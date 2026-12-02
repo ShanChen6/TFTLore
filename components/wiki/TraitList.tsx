@@ -22,6 +22,9 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
               {t.icon && <Image src={t.icon} alt="" width={24} height={24} />}
             </span>
             <h3 className="text-lg font-semibold">{t.name}</h3>
+            {t.countBy === "stars" && (
+              <span className="chip ml-auto border-amber-300/30 text-amber-200">Tính theo tổng cấp sao ★</span>
+            )}
           </div>
 
           {t.introHtml && (

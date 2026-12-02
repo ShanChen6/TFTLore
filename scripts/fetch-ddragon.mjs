@@ -156,6 +156,7 @@ async function main() {
       name: dd.name,
       description: "",
       icon: await saveImage("trait", dd.image.full, "traits", id, 64),
+      ...(src.traitCountBy?.[name] ? { countBy: src.traitCountBy[name] } : {}),
       breakpoints: uniq.map((count, i) => ({
         count,
         style: uniq.length === 1 && count === 1 ? "unique" : PLACEHOLDER_STYLES[Math.min(i, 3)],

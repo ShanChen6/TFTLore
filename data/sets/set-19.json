@@ -241,6 +241,7 @@
       "name": "K/DA",
       "description": "",
       "icon": "/assets/set19/traits/DA_KDA19.webp",
+      "countBy": "stars",
       "breakpoints": [
         {
           "count": 3,
@@ -262,6 +263,24 @@
         },
         {
           "count": 10,
+          "style": "prismatic",
+          "effect": "",
+          "variables": {}
+        },
+        {
+          "count": 13,
+          "style": "prismatic",
+          "effect": "",
+          "variables": {}
+        },
+        {
+          "count": 15,
+          "style": "prismatic",
+          "effect": "",
+          "variables": {}
+        },
+        {
+          "count": 21,
           "style": "prismatic",
           "effect": "",
           "variables": {}

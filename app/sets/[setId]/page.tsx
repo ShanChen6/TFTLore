@@ -59,6 +59,7 @@ export default async function SetPage({ params }: Props) {
       introHtml: f.introHtml,
       breakpoints: t.breakpoints.map((b, i) => ({ count: b.count, style: b.style, effectHtml: f.effectsHtml[i] ?? "" })),
       champions: set.champions.filter((c) => c.traits.includes(t.id)).map((c) => c.id),
+      ...(t.countBy ? { countBy: t.countBy } : {}),
     };
   });
 

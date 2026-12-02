@@ -33,7 +33,14 @@ export function SynergyPanel({ traits }: { traits: ActiveTrait[] }) {
           </span>
           <span className="w-6 text-center font-mono font-bold">{t.count}</span>
           <div className="min-w-0 flex-1">
-            <p className="truncate text-sm font-medium">{t.trait.name}</p>
+            <p className="truncate text-sm font-medium">
+              {t.trait.name}
+              {t.trait.countBy === "stars" && (
+                <span className="ml-1 text-[10px] text-amber-200" title="Tính theo tổng cấp sao của các tướng khác nhau">
+                  ★ cấp sao
+                </span>
+              )}
+            </p>
             <p className="flex flex-wrap gap-x-1 text-[11px] text-white/55">
               {t.trait.breakpoints.map((b, i) => (
                 <span key={i} className={i === t.level ? "font-bold text-white" : ""}>
