@@ -64,11 +64,12 @@ npm run assets:fetch    # tải icon, chuyển sang .webp và cập nhật đư�
 
 ### Mùa 19 (dữ liệu nhập tay) & cơ chế Mở khóa tướng
 
-- CommunityDragon chưa có Set 19, nên `data/sets/set-19.json` được sinh từ file nhập tay `data/preview/set-19.json`
-  bằng `npm run data:preview` (tên tướng, giá 1–5 và 7 vàng, Tộc/Hệ, mốc kích hoạt; icon tái dùng từ mùa trước).
-  Mùa nhập tay có `preview: true` (chưa có chỉ số/kỹ năng) và chưa được tính vào Kỷ Lục & Hoài Niệm.
-  Khi Riot công bố dữ liệu: `npm run data:fetch -- 19 && npm run assets:fetch -- 19`.
-- Điều kiện mở khóa tướng nhập tay ở `data/unlocks.json` (theo mùa → apiName tướng, kèm `verified`, `source`) và
+- CommunityDragon chưa có Set 19, nên `data/sets/set-19.json` được sinh bằng `npm run data:ddragon` từ
+  [Data Dragon TFT](https://github.com/noxelisdev/TFT_DDragon) (tên tiếng Việt, giá 1–5 và 7 vàng, ảnh tướng/Tộc-Hệ/trang bị,
+  danh sách trang bị, điều kiện mở khóa). Tộc/Hệ của từng tướng và mốc kích hoạt chưa có trong Data Dragon nên nhập tay ở
+  `data/preview/set-19.json`. Mùa này có `preview: true` (chưa có chỉ số/kỹ năng) và chưa được tính vào Kỷ Lục & Hoài Niệm.
+  Khi CommunityDragon có dữ liệu: `npm run data:fetch -- 19 && npm run assets:fetch -- 19`.
+- Điều kiện mở khóa tướng lưu ở `data/unlocks.json` (theo mùa → apiName tướng, kèm `verified`, `source`) và
   được gộp vào dữ liệu mùa lúc build. Trang mùa có bộ lọc 🔒 Mở khóa, huy hiệu trên thẻ tướng và ô điều kiện trong popup;
   Team Builder đánh dấu tướng cần mở khóa và hiện điều kiện khi chọn tướng.
 

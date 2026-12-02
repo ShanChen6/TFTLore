@@ -112,7 +112,7 @@ export default async function SetPage({ params }: Props) {
             </li>
             <li className="chip">
               {set.preview
-                ? "Dữ liệu nhập tay"
+                ? "Riot Data Dragon"
                 : `Bản vá ${set.source.patch === "latest" ? "mới nhất" : set.source.patch}${
                     set.source.lang === "en_us" ? " (một phần tiếng Anh)" : ""
                   }`}
@@ -121,8 +121,8 @@ export default async function SetPage({ params }: Props) {
           {set.mechanic && <p className="mt-4 max-w-3xl leading-relaxed text-white/80">{set.mechanic}</p>}
           {set.preview && (
             <p className="mt-4 max-w-3xl rounded-xl border border-amber-300/30 bg-amber-300/[0.07] px-4 py-2.5 text-sm text-amber-100">
-              Dữ liệu đang cập nhật: đã có tướng, giá, Tộc/Hệ, mốc kích hoạt và điều kiện mở khóa. Chỉ số, kỹ năng và mô
-              tả Tộc/Hệ sẽ được bổ sung khi có dữ liệu chính thức. Ảnh tướng tạm lấy từ các mùa trước.
+              Dữ liệu đang cập nhật: đã có tướng, giá, Tộc/Hệ, mốc kích hoạt, trang bị và điều kiện mở khóa. Chỉ số, kỹ
+              năng và mô tả Tộc/Hệ sẽ được bổ sung khi có dữ liệu đầy đủ.
             </p>
           )}
           <Link href={`/builder?set=${set.setId}`} className="btn-primary mt-6">

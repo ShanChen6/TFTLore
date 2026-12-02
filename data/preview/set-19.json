@@ -1,14 +1,7 @@
 {
-  "_note": "Dữ liệu SƠ BỘ Mùa 19 (Prismatic Tour), nhập tay khi CommunityDragon chưa có Set 19. Chỉ gồm tên tướng, Tộc/Hệ và mốc kích hoạt; giá tướng theo thông tin người dùng cung cấp (0 = chưa rõ). Sinh data/sets/set-19.json bằng: npm run data:preview. Khi Riot công bố dữ liệu, chạy npm run data:fetch -- 19 để thay thế.",
+  "_note": "Tộc/Hệ của từng tướng và mốc kích hoạt Mùa 19 (Data Dragon chưa có phần này), nhập tay. Tên tiếng Việt, giá, ảnh, trang bị và điều kiện mở khóa lấy từ Data Dragon bằng: npm run data:ddragon. Khi CommunityDragon có Set 19, chạy npm run data:fetch -- 19 để thay bằng dữ liệu đầy đủ.",
   "setId": "19",
   "patch": "preview-2026-12-02",
-  "_traitNames": "Tên tiếng Việt trong game (ghi đè tên tái dùng từ mùa trước).",
-  "traitNames": {
-    "Classical": "Cổ Điển",
-    "Slayer": "Đồ Tể",
-    "Swiftstriker": "Tốc Kích",
-    "Arcanist": "Thuật Sư"
-  },
   "traits": {
     "Beach Pop": [],
     "Classical": [2, 4, 6],

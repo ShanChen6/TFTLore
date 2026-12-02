@@ -3,30 +3,30 @@
   "name": "Nhạc Hội Muôn Màu",
   "nameEn": "Prismatic Tour",
   "isMidSet": false,
-  "releaseDate": "2026-12-03",
+  "releaseDate": "2026-12-02",
   "boardSize": {
     "rows": 4,
     "cols": 7
   },
   "mechanic": "Mở khóa tướng: một số tướng không bán sẵn trong cửa hàng, phải hoàn thành điều kiện trong trận để mở khóa. Chủ đề âm nhạc với các ban nhạc và nghệ sĩ solo.",
   "source": {
-    "patch": "preview-2026-12-02",
+    "patch": "ddragon-16.23.1",
     "lang": "vi_vn"
   },
   "preview": true,
   "traits": [
     {
-      "id": "TFT19_BeachPop",
+      "id": "DA_OceanSong19",
       "name": "Beach Pop",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_OceanSong19.webp",
       "breakpoints": []
     },
     {
-      "id": "TFT19_Classical",
+      "id": "DA_Virtuosos19",
       "name": "Cổ Điển",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Classical.webp",
+      "icon": "/assets/set19/traits/DA_Virtuosos19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -49,10 +49,10 @@
       ]
     },
     {
-      "id": "TFT19_EDM",
+      "id": "DA_EDM19",
       "name": "EDM",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_EDM.webp",
+      "icon": "/assets/set19/traits/DA_EDM19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -63,10 +63,10 @@
       ]
     },
     {
-      "id": "TFT19_GuFeng",
-      "name": "Gu Feng",
+      "id": "DA_Heavenscale19",
+      "name": "Cổ Phong",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Heavenscale19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -89,10 +89,10 @@
       ]
     },
     {
-      "id": "TFT19_Heartsteel",
+      "id": "DA_Heartsteel19",
       "name": "Heartsteel",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_PopBand.webp",
+      "icon": "/assets/set19/traits/DA_Heartsteel19.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -121,10 +121,10 @@
       ]
     },
     {
-      "id": "TFT19_Hyperpop",
+      "id": "DA_GlitterBomb19",
       "name": "Hyperpop",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Hyperpop.webp",
+      "icon": "/assets/set19/traits/DA_GlitterBomb19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -153,10 +153,10 @@
       ]
     },
     {
-      "id": "TFT19_Illbeats",
-      "name": "ILLBEATS",
+      "id": "DA_Illbeats19",
+      "name": "Illbeats",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_IllBeats.webp",
+      "icon": "/assets/set19/traits/DA_Illbeats19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -179,10 +179,10 @@
       ]
     },
     {
-      "id": "TFT19_IonicSpark",
+      "id": "DA_IonicSpark19",
       "name": "Ionic Spark",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_IonicSpark19.webp",
       "breakpoints": [
         {
           "count": 3,
@@ -211,10 +211,10 @@
       ]
     },
     {
-      "id": "TFT19_Jazz",
+      "id": "DA_Jazz19",
       "name": "Jazz",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Jazz.webp",
+      "icon": "/assets/set19/traits/DA_Jazz19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -237,10 +237,10 @@
       ]
     },
     {
-      "id": "TFT19_KDA",
+      "id": "DA_KDA19",
       "name": "K/DA",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_KDA.webp",
+      "icon": "/assets/set19/traits/DA_KDA19.webp",
       "breakpoints": [
         {
           "count": 3,
@@ -269,10 +269,10 @@
       ]
     },
     {
-      "id": "TFT19_Pentakill",
+      "id": "DA_Pentakill19",
       "name": "Pentakill",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Pentakill.webp",
+      "icon": "/assets/set19/traits/DA_Pentakill19.webp",
       "breakpoints": [
         {
           "count": 3,
@@ -295,10 +295,10 @@
       ]
     },
     {
-      "id": "TFT19_RB",
+      "id": "DA_RnB19",
       "name": "R&B",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_RnB19.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -315,10 +315,10 @@
       ]
     },
     {
-      "id": "TFT19_Rock",
+      "id": "DA_DemonVision19",
       "name": "Rock",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_DemonVision19.webp",
       "breakpoints": [
         {
           "count": 3,
@@ -347,10 +347,10 @@
       ]
     },
     {
-      "id": "TFT19_TrueDamage",
+      "id": "DA_TrueDamage19",
       "name": "True Damage",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_TrueDamage.webp",
+      "icon": "/assets/set19/traits/DA_TrueDamage19.webp",
       "breakpoints": [
         {
           "count": 3,
@@ -367,10 +367,10 @@
       ]
     },
     {
-      "id": "TFT19_Arcanist",
-      "name": "Thuật Sư",
+      "id": "DA_Arcanist19",
+      "name": "Pháp Sư",
       "description": "",
-      "icon": "/assets/set11/traits/TFT11_Arcanist.webp",
+      "icon": "/assets/set19/traits/DA_Arcanist19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -393,10 +393,10 @@
       ]
     },
     {
-      "id": "TFT19_Bodyguard",
+      "id": "DA_Bodyguard19",
       "name": "Vệ Sĩ",
       "description": "",
-      "icon": "/assets/set6.5/traits/Set6_Bodyguard.webp",
+      "icon": "/assets/set19/traits/DA_Bodyguard19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -419,10 +419,10 @@
       ]
     },
     {
-      "id": "TFT19_Choreographer",
-      "name": "Choreographer",
+      "id": "DA_Choreographer19",
+      "name": "Biên Đạo",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Choreographer19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -451,10 +451,10 @@
       ]
     },
     {
-      "id": "TFT19_Collab",
+      "id": "DA_Collab19",
       "name": "Collab",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Collab19.webp",
       "breakpoints": [
         {
           "count": 3,
@@ -471,10 +471,10 @@
       ]
     },
     {
-      "id": "TFT19_Encore",
+      "id": "DA_Encore19",
       "name": "Encore",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Encore19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -491,10 +491,10 @@
       ]
     },
     {
-      "id": "TFT19_Frontman",
-      "name": "Frontman",
+      "id": "DA_Frontman19",
+      "name": "Hát Chính",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Frontman19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -517,10 +517,10 @@
       ]
     },
     {
-      "id": "TFT19_Hitmaker",
+      "id": "DA_Hitmaker19",
       "name": "Hitmaker",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Hitmaker19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -537,10 +537,10 @@
       ]
     },
     {
-      "id": "TFT19_Juggernaut",
+      "id": "DA_Juggernaut19",
       "name": "Dũng Sĩ",
       "description": "",
-      "icon": "/assets/set16/traits/TFT16_Juggernaut.webp",
+      "icon": "/assets/set19/traits/DA_Juggernaut19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -563,10 +563,10 @@
       ]
     },
     {
-      "id": "TFT19_Manager",
-      "name": "Manager",
+      "id": "DA_Manager19",
+      "name": "Quản Lý",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Manager19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -589,10 +589,10 @@
       ]
     },
     {
-      "id": "TFT19_Prodigy",
+      "id": "DA_Prodigy19",
       "name": "Phi Thường",
       "description": "",
-      "icon": "/assets/set15/traits/TFT15_Prodigy.webp",
+      "icon": "/assets/set19/traits/DA_Prodigy19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -621,10 +621,10 @@
       ]
     },
     {
-      "id": "TFT19_Renegade",
+      "id": "DA_Renegade19",
       "name": "Ngoại Đạo",
       "description": "",
-      "icon": "/assets/set8.5/traits/Set8_Renegade.webp",
+      "icon": "/assets/set19/traits/DA_Renegade19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -653,10 +653,10 @@
       ]
     },
     {
-      "id": "TFT19_Slayer",
+      "id": "DA_Mosher19",
       "name": "Đồ Tể",
       "description": "",
-      "icon": "/assets/set18/traits/DA_18_Slayer.webp",
+      "icon": "/assets/set19/traits/DA_Mosher19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -679,10 +679,10 @@
       ]
     },
     {
-      "id": "TFT19_Swiftstriker",
+      "id": "DA_Swiftstriker19",
       "name": "Tốc Kích",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Swiftstriker19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -711,10 +711,10 @@
       ]
     },
     {
-      "id": "TFT19_Trickshot",
+      "id": "DA_Trickshot19",
       "name": "Xạ Thuật Sư",
       "description": "",
-      "icon": "/assets/set11/traits/TFT11_Trickshot.webp",
+      "icon": "/assets/set19/traits/DA_Trickshot19.webp",
       "breakpoints": [
         {
           "count": 2,
@@ -737,10 +737,10 @@
       ]
     },
     {
-      "id": "TFT19_8Bit",
-      "name": "8-bit",
+      "id": "DA_MissFortune19_UniqueTrait",
+      "name": "8-Bit",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_8Bit.webp",
+      "icon": "/assets/set19/traits/DA_MissFortune19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -751,10 +751,10 @@
       ]
     },
     {
-      "id": "TFT19_BeatMaster",
-      "name": "Beat Master",
+      "id": "DA_Rell19_UniqueTrait",
+      "name": "Phối Nhịp",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Rell19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -765,10 +765,10 @@
       ]
     },
     {
-      "id": "TFT19_BoyBand",
+      "id": "DA_Rakan19_UniqueTrait",
       "name": "Boy Band",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Rakan19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -779,10 +779,10 @@
       ]
     },
     {
-      "id": "TFT19_Composer",
-      "name": "Composer",
+      "id": "DA_Malzahar19_UniqueTrait",
+      "name": "Nhạc Sĩ",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Malzahar19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -793,10 +793,10 @@
       ]
     },
     {
-      "id": "TFT19_Country",
+      "id": "DA_Alistar19_UniqueTrait",
       "name": "Đồng Quê",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Country.webp",
+      "icon": "/assets/set19/traits/DA_Alistar19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -807,10 +807,10 @@
       ]
     },
     {
-      "id": "TFT19_Disco",
+      "id": "DA_Nunu19_UniqueTrait",
       "name": "Disco",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Funk.webp",
+      "icon": "/assets/set19/traits/DA_Nunu19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -821,10 +821,10 @@
       ]
     },
     {
-      "id": "TFT19_Emo",
+      "id": "DA_Amumu19_UniqueTrait",
       "name": "Emo",
       "description": "",
-      "icon": "/assets/set10/traits/TFT10_Emo.webp",
+      "icon": "/assets/set19/traits/DA_Amumu19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -835,10 +835,10 @@
       ]
     },
     {
-      "id": "TFT19_Freestyle",
+      "id": "DA_Akali_TrueDamage19_UniqueTrait",
       "name": "Freestyle",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Akali_TrueDamage19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -849,10 +849,10 @@
       ]
     },
     {
-      "id": "TFT19_Goth",
+      "id": "DA_Zeri19_UniqueTrait",
       "name": "Goth",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Zeri19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -863,10 +863,10 @@
       ]
     },
     {
-      "id": "TFT19_HypeMan",
-      "name": "Hype Man",
+      "id": "DA_Teemo19_UniqueTrait",
+      "name": "Khuấy Động",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Teemo19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -877,10 +877,10 @@
       ]
     },
     {
-      "id": "TFT19_Indie",
+      "id": "DA_Seraphine19_IndieTrait",
       "name": "Indie",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Seraphine19_IndieTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -891,10 +891,10 @@
       ]
     },
     {
-      "id": "TFT19_Mariachi",
+      "id": "DA_Nidalee19_UniqueTrait",
       "name": "Mariachi",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Nidalee19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -905,10 +905,10 @@
       ]
     },
     {
-      "id": "TFT19_MelodicHeart",
-      "name": "Melodic Heart",
+      "id": "DA_Gwen19_UniqueTrait",
+      "name": "Du Dương",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Gwen19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -919,10 +919,10 @@
       ]
     },
     {
-      "id": "TFT19_OneMonsterBand",
-      "name": "One Monster Band",
+      "id": "DA_BaronNashor19_UniqueTrait",
+      "name": "Quái Vật Solo",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_BaronNashor19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -933,10 +933,10 @@
       ]
     },
     {
-      "id": "TFT19_Producer",
-      "name": "Producer",
+      "id": "DA_Sona19_UniqueTrait",
+      "name": "Nhà Sản Xuất",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Sona19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -947,10 +947,10 @@
       ]
     },
     {
-      "id": "TFT19_RecordMogul",
-      "name": "Record Mogul",
+      "id": "DA_DrMundo19_UniqueTrait",
+      "name": "Hãng Đĩa",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_DrMundo19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -961,10 +961,10 @@
       ]
     },
     {
-      "id": "TFT19_Synthwave",
+      "id": "DA_Garen19_UniqueTrait",
       "name": "Synthwave",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Garen19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -975,10 +975,10 @@
       ]
     },
     {
-      "id": "TFT19_Tango",
+      "id": "DA_TwistedFate19_UniqueTrait",
       "name": "Tango",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_TwistedFate19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -989,10 +989,10 @@
       ]
     },
     {
-      "id": "TFT19_Windblessed",
-      "name": "Windblessed",
+      "id": "DA_Janna19_UniqueTrait",
+      "name": "Ân Phong",
       "description": "",
-      "icon": "",
+      "icon": "/assets/set19/traits/DA_Janna19_UniqueTrait.webp",
       "breakpoints": [
         {
           "count": 1,
@@ -1005,12 +1005,12 @@
   ],
   "champions": [
     {
-      "id": "TFT19_Elise",
+      "id": "DA_Elise19",
       "name": "Elise",
       "cost": 1,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Frontman"
+        "DA_IonicSpark19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -1030,15 +1030,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set14/champions/TFT14_Elise.webp"
+      "icon": "/assets/set19/champions/DA_Elise19.webp"
     },
     {
-      "id": "TFT19_Gnar",
+      "id": "DA_Gnar19",
       "name": "Gnar",
       "cost": 1,
       "traits": [
-        "TFT19_Pentakill",
-        "TFT19_Trickshot"
+        "DA_Pentakill19",
+        "DA_Trickshot19"
       ],
       "stats": {
         "hp": null,
@@ -1058,15 +1058,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Gnar.webp"
+      "icon": "/assets/set19/champions/DA_Gnar19.webp"
     },
     {
-      "id": "TFT19_Katarina",
+      "id": "DA_Katarina19",
       "name": "Katarina",
       "cost": 1,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Slayer"
+        "DA_Virtuosos19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -1086,15 +1086,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Katarina.webp"
+      "icon": "/assets/set19/champions/DA_Katarina19.webp"
     },
     {
-      "id": "TFT19_Kayn",
+      "id": "DA_Kayn19",
       "name": "Kayn",
       "cost": 1,
       "traits": [
-        "TFT19_Heartsteel",
-        "TFT19_Slayer"
+        "DA_Heartsteel19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -1114,15 +1114,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Kayn.webp"
+      "icon": "/assets/set19/champions/DA_Kayn19.webp"
     },
     {
-      "id": "TFT19_Kennen",
+      "id": "DA_Kennen19",
       "name": "Kennen",
       "cost": 1,
       "traits": [
-        "TFT19_TrueDamage",
-        "TFT19_Bodyguard"
+        "DA_TrueDamage19",
+        "DA_Bodyguard19"
       ],
       "stats": {
         "hp": null,
@@ -1142,15 +1142,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Kennen.webp"
+      "icon": "/assets/set19/champions/DA_Kennen19.webp"
     },
     {
-      "id": "TFT19_Kobuko",
+      "id": "DA_Kobuko19",
       "name": "Kobuko",
       "cost": 1,
       "traits": [
-        "TFT19_Hyperpop",
-        "TFT19_Frontman"
+        "DA_GlitterBomb19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -1170,15 +1170,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Kobuko.webp"
+      "icon": "/assets/set19/champions/DA_Kobuko19.webp"
     },
     {
-      "id": "TFT19_Lillia",
+      "id": "DA_Lillia19",
       "name": "Lillia",
       "cost": 1,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Bodyguard"
+        "DA_KDA19",
+        "DA_Bodyguard19"
       ],
       "stats": {
         "hp": null,
@@ -1198,16 +1198,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Lillia.webp"
+      "icon": "/assets/set19/champions/DA_Lillia19.webp"
     },
     {
-      "id": "TFT19_Neeko",
+      "id": "DA_Neeko19",
       "name": "Neeko",
       "cost": 1,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Encore",
-        "TFT19_Prodigy"
+        "DA_KDA19",
+        "DA_Encore19",
+        "DA_Prodigy19"
       ],
       "stats": {
         "hp": null,
@@ -1227,16 +1227,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Neeko.webp"
+      "icon": "/assets/set19/champions/DA_Neeko19.webp"
     },
     {
-      "id": "TFT19_Olaf",
+      "id": "DA_Olaf19",
       "name": "Olaf",
       "cost": 1,
       "traits": [
-        "TFT19_Pentakill",
-        "TFT19_Rock",
-        "TFT19_Juggernaut"
+        "DA_Pentakill19",
+        "DA_DemonVision19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -1256,15 +1256,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Olaf.webp"
+      "icon": "/assets/set19/champions/DA_Olaf19.webp"
     },
     {
-      "id": "TFT19_Sett",
+      "id": "DA_Sett19",
       "name": "Sett",
       "cost": 1,
       "traits": [
-        "TFT19_Heartsteel",
-        "TFT19_Frontman"
+        "DA_Heartsteel19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -1284,15 +1284,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Sett.webp"
+      "icon": "/assets/set19/champions/DA_Sett19.webp"
     },
     {
-      "id": "TFT19_Taric",
+      "id": "DA_Taric19",
       "name": "Taric",
       "cost": 1,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Juggernaut"
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -1312,15 +1312,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Taric.webp"
+      "icon": "/assets/set19/champions/DA_Taric19.webp"
     },
     {
-      "id": "TFT19_Varus",
+      "id": "DA_Varus19",
       "name": "Varus",
       "cost": 1,
       "traits": [
-        "TFT19_Rock",
-        "TFT19_Encore"
+        "DA_DemonVision19",
+        "DA_Encore19"
       ],
       "stats": {
         "hp": null,
@@ -1340,15 +1340,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_Varus.webp"
+      "icon": "/assets/set19/champions/DA_Varus19.webp"
     },
     {
-      "id": "TFT19_Yunara",
+      "id": "DA_Yunara19",
       "name": "Yunara",
       "cost": 1,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Swiftstriker"
+        "DA_IonicSpark19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -1368,16 +1368,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Yunara.webp"
+      "icon": "/assets/set19/champions/DA_Yunara19.webp"
     },
     {
-      "id": "TFT19_Ziggs",
+      "id": "DA_Ziggs19",
       "name": "Ziggs",
       "cost": 1,
       "traits": [
-        "TFT19_Hyperpop",
-        "TFT19_Arcanist",
-        "TFT19_Swiftstriker"
+        "DA_GlitterBomb19",
+        "DA_Arcanist19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -1397,15 +1397,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Ziggs.webp"
+      "icon": "/assets/set19/champions/DA_Ziggs19.webp"
     },
     {
-      "id": "TFT19_Zoe",
+      "id": "DA_Zoe19",
       "name": "Zoe",
       "cost": 1,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Arcanist"
+        "DA_OceanSong19",
+        "DA_Arcanist19"
       ],
       "stats": {
         "hp": null,
@@ -1425,16 +1425,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Zoe.webp"
+      "icon": "/assets/set19/champions/DA_Zoe19.webp"
     },
     {
-      "id": "TFT19_Annie",
+      "id": "DA_Annie19",
       "name": "Annie",
       "cost": 2,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Arcanist",
-        "TFT19_Juggernaut"
+        "DA_IonicSpark19",
+        "DA_Arcanist19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -1454,15 +1454,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Annie.webp"
+      "icon": "/assets/set19/champions/DA_Annie19.webp"
     },
     {
-      "id": "TFT19_Ashe",
+      "id": "DA_Ashe19",
       "name": "Ashe",
       "cost": 2,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Swiftstriker"
+        "DA_OceanSong19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -1482,15 +1482,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Ashe.webp"
+      "icon": "/assets/set19/champions/DA_Ashe19.webp"
     },
     {
-      "id": "TFT19_Camille",
+      "id": "DA_Camille19",
       "name": "Camille",
       "cost": 2,
       "traits": [
-        "TFT19_Rock",
-        "TFT19_Slayer"
+        "DA_DemonVision19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -1510,15 +1510,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set13/champions/TFT13_Camille.webp"
+      "icon": "/assets/set19/champions/DA_Camille19.webp"
     },
     {
-      "id": "TFT19_Ezreal",
+      "id": "DA_Ezreal19",
       "name": "Ezreal",
       "cost": 2,
       "traits": [
-        "TFT19_Heartsteel",
-        "TFT19_Encore"
+        "DA_Heartsteel19",
+        "DA_Encore19"
       ],
       "stats": {
         "hp": null,
@@ -1538,15 +1538,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Ezreal.webp"
+      "icon": "/assets/set19/champions/DA_Ezreal19.webp"
     },
     {
-      "id": "TFT19_Gragas",
+      "id": "DA_Gragas19",
       "name": "Gragas",
       "cost": 2,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Juggernaut"
+        "DA_KDA19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -1566,15 +1566,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Gragas.webp"
+      "icon": "/assets/set19/champions/DA_Gragas19.webp"
     },
     {
-      "id": "TFT19_Illaoi",
+      "id": "DA_Illaoi19",
       "name": "Illaoi",
       "cost": 2,
       "traits": [
-        "TFT19_Illbeats",
-        "TFT19_Frontman"
+        "DA_Illbeats19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -1594,16 +1594,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Illaoi.webp"
+      "icon": "/assets/set19/champions/DA_Illaoi19.webp"
     },
     {
-      "id": "TFT19_Jax",
+      "id": "DA_Jax19",
       "name": "Jax",
       "cost": 2,
       "traits": [
-        "TFT19_EDM",
-        "TFT19_Bodyguard",
-        "TFT19_Swiftstriker"
+        "DA_EDM19",
+        "DA_Bodyguard19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -1623,15 +1623,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Jax.webp"
+      "icon": "/assets/set19/champions/DA_Jax19.webp"
     },
     {
-      "id": "TFT19_Karthus",
+      "id": "DA_Karthus19",
       "name": "Karthus",
       "cost": 2,
       "traits": [
-        "TFT19_Pentakill",
-        "TFT19_Arcanist"
+        "DA_Pentakill19",
+        "DA_Arcanist19"
       ],
       "stats": {
         "hp": null,
@@ -1651,16 +1651,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Karthus.webp"
+      "icon": "/assets/set19/champions/DA_Karthus19.webp"
     },
     {
-      "id": "TFT19_Lucian",
+      "id": "DA_Lucian19",
       "name": "Lucian",
       "cost": 2,
       "traits": [
-        "TFT19_Jazz",
-        "TFT19_Hitmaker",
-        "TFT19_Encore"
+        "DA_Jazz19",
+        "DA_Hitmaker19",
+        "DA_Encore19"
       ],
       "stats": {
         "hp": null,
@@ -1680,15 +1680,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Lucian.webp"
+      "icon": "/assets/set19/champions/DA_Lucian19.webp"
     },
     {
-      "id": "TFT19_Lulu",
+      "id": "DA_Lulu19",
       "name": "Lulu",
       "cost": 2,
       "traits": [
-        "TFT19_Hyperpop",
-        "TFT19_Choreographer"
+        "DA_GlitterBomb19",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -1708,15 +1708,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Lulu.webp"
+      "icon": "/assets/set19/champions/DA_Lulu19.webp"
     },
     {
-      "id": "TFT19_Lux",
+      "id": "DA_Lux19",
       "name": "Lux",
       "cost": 2,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Prodigy"
+        "DA_IonicSpark19",
+        "DA_Prodigy19"
       ],
       "stats": {
         "hp": null,
@@ -1736,15 +1736,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Lux.webp"
+      "icon": "/assets/set19/champions/DA_Lux19.webp"
     },
     {
-      "id": "TFT19_Nasus",
+      "id": "DA_Nasus19",
       "name": "Nasus",
       "cost": 2,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Bodyguard"
+        "DA_Virtuosos19",
+        "DA_Bodyguard19"
       ],
       "stats": {
         "hp": null,
@@ -1764,15 +1764,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Nasus.webp"
+      "icon": "/assets/set19/champions/DA_Nasus19.webp"
     },
     {
-      "id": "TFT19_Qiyana",
+      "id": "DA_Qiyana19",
       "name": "Qiyana",
       "cost": 2,
       "traits": [
-        "TFT19_TrueDamage",
-        "TFT19_Renegade"
+        "DA_TrueDamage19",
+        "DA_Renegade19"
       ],
       "stats": {
         "hp": null,
@@ -1792,15 +1792,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Qiyana.webp"
+      "icon": "/assets/set19/champions/DA_Qiyana19.webp"
     },
     {
-      "id": "TFT19_RenataGlasc",
+      "id": "DA_RenataGlasc19",
       "name": "Renata Glasc",
       "cost": 2,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Choreographer"
+        "DA_Virtuosos19",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -1820,15 +1820,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set13/champions/TFT13_RenataGlasc.webp"
+      "icon": "/assets/set19/champions/DA_RenataGlasc19.webp"
     },
     {
-      "id": "TFT19_Renekton",
+      "id": "DA_Renekton19",
       "name": "Renekton",
       "cost": 2,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Frontman"
+        "DA_OceanSong19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -1848,16 +1848,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Renekton.webp"
+      "icon": "/assets/set19/champions/DA_Renekton19.webp"
     },
     {
-      "id": "TFT19_Samira",
+      "id": "DA_Samira19",
       "name": "Samira",
       "cost": 2,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Renegade",
-        "TFT19_Trickshot"
+        "DA_Virtuosos19",
+        "DA_Renegade19",
+        "DA_Trickshot19"
       ],
       "stats": {
         "hp": null,
@@ -1877,14 +1877,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Samira.webp"
+      "icon": "/assets/set19/champions/DA_Samira19.webp"
     },
     {
-      "id": "TFT19_Seraphine",
+      "id": "DA_Seraphine19_Indie",
       "name": "Seraphine",
       "cost": 2,
       "traits": [
-        "TFT19_Indie"
+        "DA_Seraphine19_IndieTrait"
       ],
       "stats": {
         "hp": null,
@@ -1904,15 +1904,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Seraphine.webp"
+      "icon": "/assets/set19/champions/DA_Seraphine19_Indie.webp"
     },
     {
-      "id": "TFT19_Tristana",
+      "id": "DA_Tristana19",
       "name": "Tristana",
       "cost": 2,
       "traits": [
-        "TFT19_Hyperpop",
-        "TFT19_Hitmaker"
+        "DA_GlitterBomb19",
+        "DA_Hitmaker19"
       ],
       "stats": {
         "hp": null,
@@ -1932,14 +1932,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Tristana.webp"
+      "icon": "/assets/set19/champions/DA_Tristana19.webp"
     },
     {
-      "id": "TFT19_Amumu",
+      "id": "DA_Amumu19",
       "name": "Amumu",
       "cost": 3,
       "traits": [
-        "TFT19_Emo"
+        "DA_Amumu19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -1959,15 +1959,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Amumu.webp"
+      "icon": "/assets/set19/champions/DA_Amumu19.webp"
     },
     {
-      "id": "TFT19_Bard",
+      "id": "DA_Bard19",
       "name": "Bard",
       "cost": 3,
       "traits": [
-        "TFT19_Jazz",
-        "TFT19_Swiftstriker"
+        "DA_Jazz19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -1987,15 +1987,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Bard.webp"
+      "icon": "/assets/set19/champions/DA_Bard19.webp"
     },
     {
-      "id": "TFT19_Braum",
+      "id": "DA_Braum19",
       "name": "Braum",
       "cost": 3,
       "traits": [
-        "TFT19_Illbeats",
-        "TFT19_Juggernaut"
+        "DA_Illbeats19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -2015,15 +2015,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Braum.webp"
+      "icon": "/assets/set19/champions/DA_Braum19.webp"
     },
     {
-      "id": "TFT19_Briar",
+      "id": "DA_Briar19",
       "name": "Briar",
       "cost": 3,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Slayer"
+        "DA_IonicSpark19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -2043,15 +2043,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Briar.webp"
+      "icon": "/assets/set19/champions/DA_Briar19.webp"
     },
     {
-      "id": "TFT19_Draven",
+      "id": "DA_Draven19",
       "name": "Draven",
       "cost": 3,
       "traits": [
-        "TFT19_Illbeats",
-        "TFT19_Trickshot"
+        "DA_Illbeats19",
+        "DA_Trickshot19"
       ],
       "stats": {
         "hp": null,
@@ -2071,16 +2071,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Draven.webp"
+      "icon": "/assets/set19/champions/DA_Draven19.webp"
     },
     {
-      "id": "TFT19_Ekko",
+      "id": "DA_Ekko19",
       "name": "Ekko",
       "cost": 3,
       "traits": [
-        "TFT19_TrueDamage",
-        "TFT19_Juggernaut",
-        "TFT19_Prodigy"
+        "DA_TrueDamage19",
+        "DA_Juggernaut19",
+        "DA_Prodigy19"
       ],
       "stats": {
         "hp": null,
@@ -2100,15 +2100,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Ekko.webp"
+      "icon": "/assets/set19/champions/DA_Ekko19.webp"
     },
     {
-      "id": "TFT19_Evelynn",
+      "id": "DA_Evelynn19",
       "name": "Evelynn",
       "cost": 3,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Renegade"
+        "DA_KDA19",
+        "DA_Renegade19"
       ],
       "stats": {
         "hp": null,
@@ -2128,15 +2128,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Evelynn.webp"
+      "icon": "/assets/set19/champions/DA_Evelynn19.webp"
     },
     {
-      "id": "TFT19_Galio",
+      "id": "DA_Galio19",
       "name": "Galio",
       "cost": 3,
       "traits": [
-        "TFT19_Jazz",
-        "TFT19_Frontman"
+        "DA_Jazz19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -2156,15 +2156,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Galio.webp"
+      "icon": "/assets/set19/champions/DA_Galio19.webp"
     },
     {
-      "id": "TFT19_KSante",
+      "id": "DA_KSante19",
       "name": "K'Sante",
       "cost": 3,
       "traits": [
-        "TFT19_Heartsteel",
-        "TFT19_Bodyguard"
+        "DA_Heartsteel19",
+        "DA_Bodyguard19"
       ],
       "stats": {
         "hp": null,
@@ -2184,15 +2184,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_KSante.webp"
+      "icon": "/assets/set19/champions/DA_KSante19.webp"
     },
     {
-      "id": "TFT19_KaiSa",
+      "id": "DA_Kaisa19",
       "name": "Kai'Sa",
       "cost": 3,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Trickshot"
+        "DA_KDA19",
+        "DA_Trickshot19"
       ],
       "stats": {
         "hp": null,
@@ -2212,15 +2212,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Kaisa.webp"
+      "icon": "/assets/set19/champions/DA_Kaisa19.webp"
     },
     {
-      "id": "TFT19_Malzahar",
+      "id": "DA_Malzahar19",
       "name": "Malzahar",
       "cost": 3,
       "traits": [
-        "TFT19_Composer",
-        "TFT19_Prodigy"
+        "DA_Malzahar19_UniqueTrait",
+        "DA_Prodigy19"
       ],
       "stats": {
         "hp": null,
@@ -2240,15 +2240,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Malzahar.webp"
+      "icon": "/assets/set19/champions/DA_Malzahar19.webp"
     },
     {
-      "id": "TFT19_Senna",
+      "id": "DA_Senna19",
       "name": "Senna",
       "cost": 3,
       "traits": [
-        "TFT19_TrueDamage",
-        "TFT19_Hitmaker"
+        "DA_TrueDamage19",
+        "DA_Hitmaker19"
       ],
       "stats": {
         "hp": null,
@@ -2268,16 +2268,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Senna.webp"
+      "icon": "/assets/set19/champions/DA_Senna19.webp"
     },
     {
-      "id": "TFT19_Swain",
+      "id": "DA_Swain19",
       "name": "Swain",
       "cost": 3,
       "traits": [
-        "TFT19_Rock",
-        "TFT19_Arcanist",
-        "TFT19_Frontman"
+        "DA_DemonVision19",
+        "DA_Arcanist19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -2297,15 +2297,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Swain.webp"
+      "icon": "/assets/set19/champions/DA_Swain19.webp"
     },
     {
-      "id": "TFT19_Syndra",
+      "id": "DA_Syndra19",
       "name": "Syndra",
       "cost": 3,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Choreographer"
+        "DA_OceanSong19",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -2325,15 +2325,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_Syndra.webp"
+      "icon": "/assets/set19/champions/DA_Syndra19.webp"
     },
     {
-      "id": "TFT19_Tibbers",
+      "id": "DA_Tibbers19",
       "name": "Tibbers",
       "cost": 3,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Bodyguard"
+        "DA_IonicSpark19",
+        "DA_Bodyguard19"
       ],
       "stats": {
         "hp": null,
@@ -2353,16 +2353,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_AnnieTibbers.webp"
+      "icon": "/assets/set19/champions/DA_Tibbers19.webp"
     },
     {
-      "id": "TFT19_Viego",
+      "id": "DA_Viego19",
       "name": "Viego",
       "cost": 3,
       "traits": [
-        "TFT19_Pentakill",
-        "TFT19_Choreographer",
-        "TFT19_Slayer"
+        "DA_Pentakill19",
+        "DA_Choreographer19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -2382,15 +2382,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Viego.webp"
+      "icon": "/assets/set19/champions/DA_Viego19.webp"
     },
     {
-      "id": "TFT19_Ahri",
+      "id": "DA_19_Ahri",
       "name": "Ahri",
       "cost": 4,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Choreographer"
+        "DA_KDA19",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -2410,14 +2410,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Ahri.webp"
+      "icon": "/assets/set19/champions/DA_19_Ahri.webp"
     },
     {
-      "id": "TFT19_Alistar",
+      "id": "DA_Alistar19",
       "name": "Alistar",
       "cost": 4,
       "traits": [
-        "TFT19_Country"
+        "DA_Alistar19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -2437,16 +2437,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set14/champions/TFT14_Alistar.webp"
+      "icon": "/assets/set19/champions/DA_Alistar19.webp"
     },
     {
-      "id": "TFT19_Alune",
+      "id": "DA_Alune19",
       "name": "Alune",
       "cost": 4,
       "traits": [
-        "TFT19_Heartsteel",
-        "TFT19_Manager",
-        "TFT19_Prodigy"
+        "DA_Heartsteel19",
+        "DA_Manager19",
+        "DA_Prodigy19"
       ],
       "stats": {
         "hp": null,
@@ -2466,15 +2466,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set11/champions/TFT11_Alune.webp"
+      "icon": "/assets/set19/champions/DA_Alune19.webp"
     },
     {
-      "id": "TFT19_Aurora",
+      "id": "DA_Aurora19",
       "name": "Aurora",
       "cost": 4,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Renegade"
+        "DA_IonicSpark19",
+        "DA_Renegade19"
       ],
       "stats": {
         "hp": null,
@@ -2494,15 +2494,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Aurora.webp"
+      "icon": "/assets/set19/champions/DA_Aurora19.webp"
     },
     {
-      "id": "TFT19_Garen",
+      "id": "DA_Garen19",
       "name": "Garen",
       "cost": 4,
       "traits": [
-        "TFT19_Synthwave",
-        "TFT19_Choreographer"
+        "DA_Garen19_UniqueTrait",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -2522,15 +2522,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Garen.webp"
+      "icon": "/assets/set19/champions/DA_Garen19.webp"
     },
     {
-      "id": "TFT19_Graves",
+      "id": "DA_Graves19",
       "name": "Graves",
       "cost": 4,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Renegade"
+        "DA_OceanSong19",
+        "DA_Renegade19"
       ],
       "stats": {
         "hp": null,
@@ -2550,15 +2550,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Graves.webp"
+      "icon": "/assets/set19/champions/DA_Graves19.webp"
     },
     {
-      "id": "TFT19_Jhin",
+      "id": "DA_Jhin19",
       "name": "Jhin",
       "cost": 4,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Encore"
+        "DA_Virtuosos19",
+        "DA_Encore19"
       ],
       "stats": {
         "hp": null,
@@ -2578,15 +2578,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Jhin.webp"
+      "icon": "/assets/set19/champions/DA_Jhin19.webp"
     },
     {
-      "id": "TFT19_Jinx",
+      "id": "DA_Jinx19",
       "name": "Jinx",
       "cost": 4,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Hitmaker"
+        "DA_IonicSpark19",
+        "DA_Hitmaker19"
       ],
       "stats": {
         "hp": null,
@@ -2606,15 +2606,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Jinx.webp"
+      "icon": "/assets/set19/champions/DA_Jinx19.webp"
     },
     {
-      "id": "TFT19_Kayle",
+      "id": "DA_Kayle19",
       "name": "Kayle",
       "cost": 4,
       "traits": [
-        "TFT19_Pentakill",
-        "TFT19_Swiftstriker"
+        "DA_Pentakill19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -2634,16 +2634,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Kayle.webp"
+      "icon": "/assets/set19/champions/DA_Kayle19.webp"
     },
     {
-      "id": "TFT19_Leona",
+      "id": "DA_Leona19",
       "name": "Leona",
       "cost": 4,
       "traits": [
-        "TFT19_KDA",
-        "TFT19_Bodyguard",
-        "TFT19_Manager"
+        "DA_KDA19",
+        "DA_Bodyguard19",
+        "DA_Manager19"
       ],
       "stats": {
         "hp": null,
@@ -2663,15 +2663,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Leona.webp"
+      "icon": "/assets/set19/champions/DA_Leona19.webp"
     },
     {
-      "id": "TFT19_Locke",
+      "id": "DA_Locke19",
       "name": "Locke",
       "cost": 4,
       "traits": [
-        "TFT19_Rock",
-        "TFT19_Swiftstriker"
+        "DA_DemonVision19",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -2691,15 +2691,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/placeholder-champion.svg"
+      "icon": "/assets/set19/champions/DA_Locke19.webp"
     },
     {
-      "id": "TFT19_Mel",
+      "id": "DA_Mel19",
       "name": "Mel",
       "cost": 4,
       "traits": [
-        "TFT19_RB",
-        "TFT19_Arcanist"
+        "DA_RnB19",
+        "DA_Arcanist19"
       ],
       "stats": {
         "hp": null,
@@ -2719,15 +2719,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Mel.webp"
+      "icon": "/assets/set19/champions/DA_Mel19.webp"
     },
     {
-      "id": "TFT19_Shyvana",
+      "id": "DA_Shyvana19",
       "name": "Shyvana",
       "cost": 4,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_Frontman"
+        "DA_IonicSpark19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -2747,15 +2747,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Shyvana.webp"
+      "icon": "/assets/set19/champions/DA_Shyvana19.webp"
     },
     {
-      "id": "TFT19_Thresh",
+      "id": "DA_Thresh19",
       "name": "Thresh",
       "cost": 4,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Frontman"
+        "DA_Virtuosos19",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -2775,15 +2775,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Thresh.webp"
+      "icon": "/assets/set19/champions/DA_Thresh19.webp"
     },
     {
-      "id": "TFT19_Vayne",
+      "id": "DA_Vayne19",
       "name": "Vayne",
       "cost": 4,
       "traits": [
-        "TFT19_Rock",
-        "TFT19_Trickshot"
+        "DA_DemonVision19",
+        "DA_Trickshot19"
       ],
       "stats": {
         "hp": null,
@@ -2803,14 +2803,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Vayne.webp"
+      "icon": "/assets/set19/champions/DA_Vayne19.webp"
     },
     {
-      "id": "TFT19_Wukong",
+      "id": "DA_Wukong19",
       "name": "Ngộ Không",
       "cost": 4,
       "traits": [
-        "TFT19_GuFeng"
+        "DA_Heavenscale19"
       ],
       "stats": {
         "hp": null,
@@ -2830,15 +2830,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Wukong.webp"
+      "icon": "/assets/set19/champions/DA_Wukong19.webp"
     },
     {
-      "id": "TFT19_Xayah",
+      "id": "DA_Xayah19",
       "name": "Xayah",
       "cost": 4,
       "traits": [
-        "TFT19_GuFeng",
-        "TFT19_Hitmaker"
+        "DA_Heavenscale19",
+        "DA_Hitmaker19"
       ],
       "stats": {
         "hp": null,
@@ -2858,15 +2858,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Xayah.webp"
+      "icon": "/assets/set19/champions/DA_Xayah19.webp"
     },
     {
-      "id": "TFT19_Yasuo",
+      "id": "DA_Yasuo19",
       "name": "Yasuo",
       "cost": 4,
       "traits": [
-        "TFT19_TrueDamage",
-        "TFT19_Slayer"
+        "DA_TrueDamage19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -2886,15 +2886,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Yasuo.webp"
+      "icon": "/assets/set19/champions/DA_Yasuo19.webp"
     },
     {
-      "id": "TFT19_Yone",
+      "id": "DA_Yone19",
       "name": "Yone",
       "cost": 4,
       "traits": [
-        "TFT19_Heartsteel",
-        "TFT19_Slayer"
+        "DA_Heartsteel19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -2914,15 +2914,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Yone.webp"
+      "icon": "/assets/set19/champions/DA_Yone19.webp"
     },
     {
-      "id": "TFT19_Yorick",
+      "id": "DA_Yorick19",
       "name": "Yorick",
       "cost": 4,
       "traits": [
-        "TFT19_Pentakill",
-        "TFT19_Juggernaut"
+        "DA_Pentakill19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -2942,15 +2942,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Yorick.webp"
+      "icon": "/assets/set19/champions/DA_Yorick19.webp"
     },
     {
-      "id": "TFT19_Yuumi",
+      "id": "DA_Yuumi19",
       "name": "Yuumi",
       "cost": 4,
       "traits": [
-        "TFT19_Illbeats",
-        "TFT19_Encore"
+        "DA_Illbeats19",
+        "DA_Encore19"
       ],
       "stats": {
         "hp": null,
@@ -2970,15 +2970,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_Yuumi.webp"
+      "icon": "/assets/set19/champions/DA_Yuumi19.webp"
     },
     {
-      "id": "TFT19_Zac",
+      "id": "DA_Zac19",
       "name": "Zac",
       "cost": 4,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Juggernaut"
+        "DA_OceanSong19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -2998,14 +2998,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Zac.webp"
+      "icon": "/assets/set19/champions/DA_Zac19.webp"
     },
     {
-      "id": "TFT19_Akali",
+      "id": "DA_AkaliKDA19",
       "name": "Akali",
       "cost": 5,
       "traits": [
-        "TFT19_KDA"
+        "DA_KDA19"
       ],
       "stats": {
         "hp": null,
@@ -3025,15 +3025,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Akali.webp"
+      "icon": "/assets/set19/champions/DA_AkaliKDA19.webp"
     },
     {
-      "id": "TFT19_AkaliTrueDamage",
+      "id": "DA_Akali_TrueDamage19",
       "name": "Akali",
       "cost": 5,
       "traits": [
-        "TFT19_TrueDamage",
-        "TFT19_Freestyle"
+        "DA_TrueDamage19",
+        "DA_Akali_TrueDamage19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -3053,14 +3053,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Akali_TrueDamage.webp"
+      "icon": "/assets/set19/champions/DA_Akali_TrueDamage19.webp"
     },
     {
-      "id": "TFT19_Aphelios",
+      "id": "DA_Aphelios19",
       "name": "Aphelios",
       "cost": 5,
       "traits": [
-        "TFT19_Heartsteel"
+        "DA_Heartsteel19"
       ],
       "stats": {
         "hp": null,
@@ -3080,15 +3080,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Aphelios.webp"
+      "icon": "/assets/set19/champions/DA_Aphelios19.webp"
     },
     {
-      "id": "TFT19_DrMundo",
+      "id": "DA_DrMundo19",
       "name": "Dr. Mundo",
       "cost": 5,
       "traits": [
-        "TFT19_RecordMogul",
-        "TFT19_Manager"
+        "DA_DrMundo19_UniqueTrait",
+        "DA_Manager19"
       ],
       "stats": {
         "hp": null,
@@ -3108,15 +3108,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_DrMundo.webp"
+      "icon": "/assets/set19/champions/DA_DrMundo19.webp"
     },
     {
-      "id": "TFT19_Gwen",
+      "id": "DA_Gwen19",
       "name": "Gwen",
       "cost": 5,
       "traits": [
-        "TFT19_IonicSpark",
-        "TFT19_MelodicHeart"
+        "DA_IonicSpark19",
+        "DA_Gwen19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -3136,16 +3136,16 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Gwen.webp"
+      "icon": "/assets/set19/champions/DA_Gwen19.webp"
     },
     {
-      "id": "TFT19_Janna",
+      "id": "DA_Janna19",
       "name": "Janna",
       "cost": 5,
       "traits": [
-        "TFT19_Windblessed",
-        "TFT19_GuFeng",
-        "TFT19_Prodigy"
+        "DA_Janna19_UniqueTrait",
+        "DA_Heavenscale19",
+        "DA_Prodigy19"
       ],
       "stats": {
         "hp": null,
@@ -3165,14 +3165,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_Janna.webp"
+      "icon": "/assets/set19/champions/DA_Janna19.webp"
     },
     {
-      "id": "TFT19_LeeSin",
+      "id": "DA_LeeSin19",
       "name": "Lee Sin",
       "cost": 5,
       "traits": [
-        "TFT19_GuFeng"
+        "DA_Heavenscale19"
       ],
       "stats": {
         "hp": null,
@@ -3192,15 +3192,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_LeeSin.webp"
+      "icon": "/assets/set19/champions/DA_LeeSin19.webp"
     },
     {
-      "id": "TFT19_MissFortune",
+      "id": "DA_MissFortune19",
       "name": "Miss Fortune",
       "cost": 5,
       "traits": [
-        "TFT19_8Bit",
-        "TFT19_Hitmaker"
+        "DA_MissFortune19_UniqueTrait",
+        "DA_Hitmaker19"
       ],
       "stats": {
         "hp": null,
@@ -3220,14 +3220,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_MissFortune.webp"
+      "icon": "/assets/set19/champions/DA_MissFortune19.webp"
     },
     {
-      "id": "TFT19_Mordekaiser",
+      "id": "DA_Mordekaiser19",
       "name": "Mordekaiser",
       "cost": 5,
       "traits": [
-        "TFT19_Pentakill"
+        "DA_Pentakill19"
       ],
       "stats": {
         "hp": null,
@@ -3247,15 +3247,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Mordekaiser.webp"
+      "icon": "/assets/set19/champions/DA_Mordekaiser19.webp"
     },
     {
-      "id": "TFT19_Nidalee",
+      "id": "DA_Nidalee19",
       "name": "Nidalee",
       "cost": 5,
       "traits": [
-        "TFT19_Mariachi",
-        "TFT19_Choreographer"
+        "DA_Nidalee19_UniqueTrait",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -3275,15 +3275,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_Nidalee.webp"
+      "icon": "/assets/set19/champions/DA_Nidalee19.webp"
     },
     {
-      "id": "TFT19_NunuWillump",
+      "id": "DA_Nunu19",
       "name": "Nunu & Willump",
       "cost": 5,
       "traits": [
-        "TFT19_Disco",
-        "TFT19_Frontman"
+        "DA_Nunu19_UniqueTrait",
+        "DA_Frontman19"
       ],
       "stats": {
         "hp": null,
@@ -3303,15 +3303,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set13/champions/TFT13_NunuWillump.webp"
+      "icon": "/assets/set19/champions/DA_Nunu19.webp"
     },
     {
-      "id": "TFT19_Pyke",
+      "id": "DA_Pyke19",
       "name": "Pyke",
       "cost": 5,
       "traits": [
-        "TFT19_Rock",
-        "TFT19_Renegade"
+        "DA_DemonVision19",
+        "DA_Renegade19"
       ],
       "stats": {
         "hp": null,
@@ -3331,15 +3331,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Pyke.webp"
+      "icon": "/assets/set19/champions/DA_Pyke19.webp"
     },
     {
-      "id": "TFT19_Rell",
+      "id": "DA_Rell19",
       "name": "Rell",
       "cost": 5,
       "traits": [
-        "TFT19_RB",
-        "TFT19_BeatMaster"
+        "DA_RnB19",
+        "DA_Rell19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -3359,15 +3359,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_Rell.webp"
+      "icon": "/assets/set19/champions/DA_Rell19.webp"
     },
     {
-      "id": "TFT19_Taliyah",
+      "id": "DA_Taliyah19",
       "name": "Taliyah",
       "cost": 5,
       "traits": [
-        "TFT19_BeachPop",
-        "TFT19_Encore"
+        "DA_OceanSong19",
+        "DA_Encore19"
       ],
       "stats": {
         "hp": null,
@@ -3387,15 +3387,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set9.5/champions/TFT9_Taliyah.webp"
+      "icon": "/assets/set19/champions/DA_Taliyah19.webp"
     },
     {
-      "id": "TFT19_Teemo",
+      "id": "DA_Teemo19",
       "name": "Teemo",
       "cost": 5,
       "traits": [
-        "TFT19_Hyperpop",
-        "TFT19_HypeMan"
+        "DA_GlitterBomb19",
+        "DA_Teemo19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -3415,15 +3415,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set17/champions/TFT17_Teemo.webp"
+      "icon": "/assets/set19/champions/DA_Teemo19.webp"
     },
     {
-      "id": "TFT19_TwistedFate",
+      "id": "DA_TwistedFate19",
       "name": "Twisted Fate",
       "cost": 5,
       "traits": [
-        "TFT19_Tango",
-        "TFT19_Trickshot"
+        "DA_TwistedFate19_UniqueTrait",
+        "DA_Trickshot19"
       ],
       "stats": {
         "hp": null,
@@ -3443,15 +3443,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_TwistedFate.webp"
+      "icon": "/assets/set19/champions/DA_TwistedFate19.webp"
     },
     {
-      "id": "TFT19_Vi",
+      "id": "DA_Vi19",
       "name": "Vi",
       "cost": 5,
       "traits": [
-        "TFT19_EDM",
-        "TFT19_Juggernaut"
+        "DA_EDM19",
+        "DA_Juggernaut19"
       ],
       "stats": {
         "hp": null,
@@ -3471,15 +3471,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Vi.webp"
+      "icon": "/assets/set19/champions/DA_Vi19.webp"
     },
     {
-      "id": "TFT19_Vladimir",
+      "id": "DA_Vladimir19",
       "name": "Vladimir",
       "cost": 5,
       "traits": [
-        "TFT19_Classical",
-        "TFT19_Arcanist"
+        "DA_Virtuosos19",
+        "DA_Arcanist19"
       ],
       "stats": {
         "hp": null,
@@ -3499,15 +3499,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set13/champions/TFT13_Vladimir.webp"
+      "icon": "/assets/set19/champions/DA_Vladimir19.webp"
     },
     {
-      "id": "TFT19_Zeri",
+      "id": "DA_Zeri19",
       "name": "Zeri",
       "cost": 5,
       "traits": [
-        "TFT19_Goth",
-        "TFT19_Swiftstriker"
+        "DA_Zeri19_UniqueTrait",
+        "DA_Swiftstriker19"
       ],
       "stats": {
         "hp": null,
@@ -3527,14 +3527,14 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set14/champions/TFT14_Zeri.webp"
+      "icon": "/assets/set19/champions/DA_Zeri19.webp"
     },
     {
-      "id": "TFT19_BaronNashor",
+      "id": "DA_BaronNashor19",
       "name": "Baron Nashor",
       "cost": 7,
       "traits": [
-        "TFT19_OneMonsterBand"
+        "DA_BaronNashor19_UniqueTrait"
       ],
       "stats": {
         "hp": null,
@@ -3554,15 +3554,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set16/champions/TFT16_BaronNashor.webp"
+      "icon": "/assets/set19/champions/DA_BaronNashor19.webp"
     },
     {
-      "id": "TFT19_Rakan",
+      "id": "DA_Rakan19",
       "name": "Rakan",
       "cost": 7,
       "traits": [
-        "TFT19_BoyBand",
-        "TFT19_Choreographer"
+        "DA_Rakan19_UniqueTrait",
+        "DA_Choreographer19"
       ],
       "stats": {
         "hp": null,
@@ -3582,15 +3582,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set15/champions/TFT15_Rakan.webp"
+      "icon": "/assets/set19/champions/DA_Rakan19.webp"
     },
     {
-      "id": "TFT19_Smeech",
+      "id": "DA_Smeech19",
       "name": "Smeech",
       "cost": 7,
       "traits": [
-        "TFT19_Jazz",
-        "TFT19_Slayer"
+        "DA_Jazz19",
+        "DA_Mosher19"
       ],
       "stats": {
         "hp": null,
@@ -3610,15 +3610,15 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set13/champions/TFT13_Gremlin.webp"
+      "icon": "/assets/set19/champions/DA_Smeech19.webp"
     },
     {
-      "id": "TFT19_Sona",
+      "id": "DA_Sona19",
       "name": "Sona",
       "cost": 7,
       "traits": [
-        "TFT19_Producer",
-        "TFT19_Collab"
+        "DA_Sona19_UniqueTrait",
+        "DA_Collab19"
       ],
       "stats": {
         "hp": null,
@@ -3638,832 +3638,1395 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set10/champions/TFT10_Sona.webp"
+      "icon": "/assets/set19/champions/DA_Sona19.webp"
     }
   ],
   "items": [
     {
-      "id": "TFT_Item_RabadonsDeathcap",
-      "name": "Mũ Phù Thủy Rabadon",
-      "components": [
-        "TFT_Item_NeedlesslyLargeRod",
-        "TFT_Item_NeedlesslyLargeRod"
-      ],
-      "description": "<tftitemrules>Chiếc mũ này có thể giúp bạn xoay chuyển cả thế giới.</tftitemrules><br><br>@TFTUnitProperty.:TFT_Augment_DeadlierCaps_TRAKey@",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_RabadonsDeathcap.webp",
-      "variables": {
-        "AP": 55,
-        "BonusDamage": 0.15,
-        "{1543aa48}": 0.15
-      }
-    },
-    {
-      "id": "TFT_Item_InfinityEdge",
-      "name": "Vô Cực Kiếm",
-      "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Nhận <TFTKeyword>Chuẩn Xác</TFTKeyword>.<br><br>{{TFT_Keyword_Precision}}",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_InfinityEdge.webp",
-      "variables": {
-        "AD": 0.35,
-        "CritChance": 35,
-        "CritDamageToGive": null
-      }
-    },
-    {
-      "id": "TFT_Item_FrozenHeart",
-      "name": "Lời Thề Hộ Vệ",
-      "components": [
-        "TFT_Item_TearOfTheGoddess",
-        "TFT_Item_ChainVest"
-      ],
-      "description": "Bắt Đầu Giao Tranh: Nhận @CombatStartMana@ Năng Lượng.<br><br>Khi còn @HealthThreshold@% Máu, nhận @TriggerMana@ Năng Lượng và Lá Chắn bằng @ShieldHealthPercent@% Máu tối đa.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_FrozenHeart.webp",
-      "variables": {
-        "Armor": 25,
-        "CombatStartMana": 20,
-        "HealthThreshold": 40,
-        "MagicResist": 25,
-        "ManaRegen": 1,
-        "ShieldDuration": 60,
-        "ShieldHealthPercent": 20,
-        "TriggerMana": 15
-      }
-    },
-    {
-      "id": "TFT_Item_Redemption",
-      "name": "Giáp Tâm Linh",
-      "components": [
-        "TFT_Item_TearOfTheGoddess",
-        "TFT_Item_GiantsBelt"
-      ],
-      "description": "Hồi lại @MissingHealthHeal*100@% Máu đã mất mỗi giây.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Redemption.webp",
-      "variables": {
-        "HealTickRate": 1,
-        "Health": 300,
-        "ManaRegen": 2,
-        "MaxHeal": 250,
-        "MissingHealthHeal": 0.02,
-        "{cd951938}": 0.08
-      }
-    },
-    {
-      "id": "TFT_Item_TacticiansRing",
-      "name": "Áo Choàng Chiến Thuật",
-      "components": [
-        "TFT_Item_Spatula",
-        "TFT_Item_FryingPan"
-      ],
-      "description": "Đội của bạn được +@MaxArmySizeIncrease@ giới hạn tướng tối đa.<br><br>@PercentGoldChance@% cơ hội rớt ra 1 vàng sau khi giao tranh @Timer@ giây.<br><br><tftitemrules>\"...và một chút may mắn.\"</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_TacticiansRing.webp",
-      "variables": {
-        "MaxArmySizeIncrease": 1,
-        "PercentGoldChance": 10,
-        "Timer": 10
-      }
-    },
-    {
-      "id": "TFT_Item_ThiefsGloves",
-      "name": "Găng Đạo Tặc",
-      "components": [
-        "TFT_Item_SparringGloves",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Mỗi vòng: Mang 2 trang bị ngẫu nhiên.<br><br><tftitemrules>[Tốn 3 ô trang bị.]</tftitemrules><br>@TFTUnitProperty.:TFT_BindOnEquipTRA@",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_ThiefsGloves.webp",
-      "variables": {
-        "CritChance": 20,
-        "Health": 150
-      }
-    },
-    {
-      "id": "TFT_Item_GuinsoosRageblade",
-      "name": "Cuồng Đao Guinsoo",
-      "components": [
-        "TFT_Item_RecurveBow",
-        "TFT_Item_NeedlesslyLargeRod"
-      ],
-      "description": "Nhận @AttackSpeedPerStack@% Tốc Độ Đánh cộng dồn mỗi giây.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_GuinsoosRageblade.webp",
-      "variables": {
-        "AP": 10,
-        "AS": 10,
-        "AttackSpeedPerStack": 7
-      }
-    },
-    {
-      "id": "TFT_Item_IonicSpark",
-      "name": "Nỏ Sét",
-      "components": [
-        "TFT_Item_NeedlesslyLargeRod",
-        "TFT_Item_NegatronCloak"
-      ],
-      "description": "@MRShred@% <TFTKeyword>Cào Xé</TFTKeyword> kẻ địch trong vòng @HexRange@ ô. Khi kẻ địch sử dụng Kỹ Năng, gây sát thương phép tương đương @ManaRatio@% Năng Lượng đã tiêu hao.<br><br><tftitemrules><tftbold>Cào Xé</tftbold>: Giảm Kháng Phép</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_IonicSpark.webp",
-      "variables": {
-        "AP": 15,
-        "Damage": 250,
-        "Health": 250,
-        "HexRange": 2,
-        "MRShred": 30,
-        "MagicResist": 35,
-        "ManaRatio": 150
-      }
-    },
-    {
-      "id": "TFT_Item_SteraksGage",
-      "name": "Móng Vuốt Sterak",
-      "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_GiantsBelt"
-      ],
-      "description": "Khi còn @HealthThreshold@% Máu, nhận một Lá Chắn bằng @PercentHealthShield*100@% Máu tối đa của chủ sở hữu, giảm dần trong vòng @ShieldDuration@ giây.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_SteraksGage.webp",
-      "variables": {
-        "AD": 0.45,
-        "Health": 300,
-        "HealthThreshold": 60,
-        "PercentHealthShield": 0.4,
-        "ShieldDuration": 4
-      }
-    },
-    {
-      "id": "TFT_Item_DragonsClaw",
-      "name": "Vuốt Rồng",
-      "components": [
-        "TFT_Item_NegatronCloak",
-        "TFT_Item_NegatronCloak"
-      ],
-      "description": "Nhận @PercentMaxHP*100@% máu tối đa.<br><br>Sau mỗi @HealthRegenInterval@ giây, hồi lại @PercentHealthDamage@% Máu tối đa.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_DragonsClaw.webp",
-      "variables": {
-        "HealthRegenInterval": 2,
-        "ICD": 0.5,
-        "MagicResist": 60,
-        "PercentHealthDamage": 2.5,
-        "PercentMaxHP": 0.06
-      }
-    },
-    {
-      "id": "TFT_Item_PowerGauntlet",
-      "name": "Chùy Đoản Côn",
-      "components": [
-        "TFT_Item_GiantsBelt",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Đòn Chí Mạng sẽ cho @BuffDamageAmp*100@% Khuếch Đại Sát Thương trong @Duration@ giây, cộng dồn tối đa @MaxStacks@ lần.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_PowerGauntlet.webp",
-      "variables": {
-        "AS": 10,
-        "BuffDamageAmp": 0.05,
-        "CritChance": 20,
-        "Duration": 5,
-        "Health": 150,
-        "MaxStacks": 4,
-        "{1543aa48}": 0.1
-      }
-    },
-    {
-      "id": "TFT_Item_GargoyleStoneplate",
-      "name": "Thú Tượng Thạch Giáp",
-      "components": [
-        "TFT_Item_ChainVest",
-        "TFT_Item_NegatronCloak"
-      ],
-      "description": "Tăng @ArmorPerEnemy@ Giáp và @MRPerEnemy@ Kháng Phép với mỗi kẻ địch đang nhắm vào chủ sở hữu.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_GargoyleStoneplate.webp",
-      "variables": {
-        "Armor": 25,
-        "ArmorPerEnemy": 10,
-        "Health": 100,
-        "MRPerEnemy": 10,
-        "MagicResist": 25,
-        "SizeIncrease": 0.075,
-        "{4dc0582f}": 20
-      }
-    },
-    {
-      "id": "TFT_Item_BrambleVest",
-      "name": "Áo Choàng Gai",
-      "components": [
-        "TFT_Item_ChainVest",
-        "TFT_Item_ChainVest"
-      ],
-      "description": "Nhận @PercentMaxHP*100@% máu tối đa.<br><br>Giảm @AutoDamageReduction*100@% sát thương từ đòn đánh. Khi bị trúng đòn đánh bất kỳ, gây <magicDamage>@1StarAoEDamage@ sát thương phép</magicDamage> lên tất cả kẻ địch liền kề.<br><br><tftitemrules>Hồi chiêu: @ICD@ giây</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_BrambleVest.webp",
-      "variables": {
-        "1StarAoEDamage": 100,
-        "2StarAoEDamage": 100,
-        "3StarAoEDamage": 100,
-        "4StarAoEDamage": 100,
-        "Armor": 50,
-        "AutoDamageReduction": 0.05,
-        "ICD": 2,
-        "PercentMaxHP": 0.06,
-        "{6688a0d5}": 100
-      }
-    },
-    {
-      "id": "TFT_Item_ChainVest",
-      "name": "Giáp Lưới",
-      "components": [],
-      "description": "%i:scaleArmor% +@Armor@ Giáp",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_ChainVest.webp",
-      "variables": {
-        "Armor": 20
-      }
-    },
-    {
-      "id": "TFT_Item_RecurveBow",
-      "name": "Cung Gỗ",
-      "components": [],
-      "description": "%i:scaleAS% +@AS@% Tốc Độ Đánh",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_RecurveBow.webp",
-      "variables": {
-        "AS": 10
-      }
-    },
-    {
-      "id": "TFT_Item_MadredsBloodrazor",
-      "name": "Diệt Khổng Lồ",
-      "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_RecurveBow"
-      ],
-      "description": "Nhận thêm @DamageAmp*100@% Khuếch Đại Sát Thương trước Tướng Đỡ Đòn.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_MadredsBloodrazor.webp",
-      "variables": {
-        "AD": 0.15,
-        "AP": 15,
-        "AS": 15,
-        "DamageAmp": 0.15,
-        "{1543aa48}": 0.15,
-        "{abb9f4ce}": 25
-      }
-    },
-    {
-      "id": "TFT_Item_RedBuff",
-      "name": "Áo Choàng Lửa",
-      "components": [
-        "TFT_Item_ChainVest",
-        "TFT_Item_GiantsBelt"
-      ],
-      "description": "Nhận @BonusPercentHP*100@% Máu tối đa. <br><br>Mỗi @ICD@ giây, gây @BurnPercent@% <TFTKeyword>Thiêu Đốt</TFTKeyword> và @GrievousWoundsPercent@% <TFTKeyword>Vết Thương Sâu</TFTKeyword> lên 1 kẻ địch trong phạm vi @HexRange@ ô trong @BurnDuration@ giây.<br><br><tftitemrules><tftbold>Thiêu Đốt</tftbold>: Gây sát thương chuẩn mỗi giây theo Máu tối đa của mục tiêu<br><tftbold>Vết Thương Sâu</tftbold>: Giảm hồi máu nhận được</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_RedBuff.webp",
-      "variables": {
-        "Armor": 20,
-        "BonusPercentHP": 0.08,
-        "BurnDuration": 10,
-        "BurnPercent": 1,
-        "GrievousWoundsPercent": 33,
-        "Health": 150,
-        "HexRange": 2,
-        "ICD": 2,
-        "MonsterCap": 100
-      }
-    },
-    {
-      "id": "TFT_Item_UnstableConcoction",
-      "name": "Bàn Tay Công Lý",
-      "components": [
-        "TFT_Item_TearOfTheGoddess",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Nhận 2 hiệu ứng:<li>@AD_NotStatBar*100@% Sức Mạnh Công Kích và @AP_NotStatBar@% Sức Mạnh Phép Thuật.<li>@StatOmnivamp_NotStatBar*100@% Hút Máu Toàn Phần.<br><br>Khi còn trên @HealthThreshold*100@% Máu, tăng gấp đôi Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Khi còn dưới @HealthThreshold*100@% Máu, nhận gấp đôi lượng Hút Máu Toàn Phần.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_UnstableConcoction.webp",
-      "variables": {
-        "AD_NotStatBar": 0.15,
-        "AP_NotStatBar": 15,
-        "CritChance": 20,
-        "HealthThreshold": 0.5,
-        "ManaRegen": 1,
-        "StatOmnivamp_NotStatBar": 0.12,
-        "{f23e83fc}": 2
-      }
-    },
-    {
-      "id": "TFT_Item_GuardianAngel",
-      "name": "Áo Choàng Bóng Tối",
-      "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_ChainVest"
-      ],
-      "description": "Khi còn @HealthThreshold@% Máu, trở nên không thể bị nhắm tới trong thoáng chốc, loại bỏ mọi hiệu ứng bất lợi và hồi lại @MissingHealthRestore*100@% Máu đã mất.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_GuardianAngel.webp",
-      "variables": {
-        "AD": 0.1,
-        "AP": 10,
-        "AS": 15,
-        "Armor": 20,
-        "DamageReduction": 100,
-        "HealthThreshold": 60,
-        "MissingHealthRestore": 0.2,
-        "StealthDuration": 1
-      }
-    },
-    {
-      "id": "TFT_Item_TearOfTheGoddess",
-      "name": "Nước Mắt Nữ Thần",
-      "components": [],
-      "description": "%i:TFTManaRegen% +@ManaRegen@ Hồi Năng Lượng",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_TearOfTheGoddess.webp",
-      "variables": {
-        "ManaRegen": 1
-      }
-    },
-    {
-      "id": "TFT_Item_NegatronCloak",
-      "name": "Áo Choàng Bạc",
-      "components": [],
-      "description": "%i:scaleMR% +@MagicResist@ Kháng Phép",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_NegatronCloak.webp",
-      "variables": {
-        "MagicResist": 20
-      }
-    },
-    {
-      "id": "TFT_Item_TitansResolve",
-      "name": "Quyền Năng Khổng Lồ",
-      "components": [
-        "TFT_Item_ChainVest",
-        "TFT_Item_RecurveBow"
-      ],
-      "description": "Nhận @StackingAD*100@% Sức Mạnh Công Kích và @StackingSP@% Sức Mạnh Phép Thuật khi tấn công hoặc nhận sát thương, cộng dồn tối đa @StackCap@ lần. <br><br>Ở cộng dồn tối đa, nhận @StackedAmp*100@% Khuếch Đại Sát Thương và đồng thời được miễn nhiễm khống chế.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_TitansResolve.webp",
-      "variables": {
-        "AS": 10,
-        "Armor": 20,
-        "StackCap": 25,
-        "StackedAmp": 0.1,
-        "StackingAD": 0.02,
-        "StackingSP": 2
-      }
-    },
-    {
-      "id": "TFT_Item_RunaansHurricane",
-      "name": "Thịnh Nộ Thủy Quái",
-      "components": [
-        "TFT_Item_NegatronCloak",
-        "TFT_Item_RecurveBow"
-      ],
-      "description": "Đòn đánh cho @ADOnAttack*100@% Sức Mạnh Công Kích cộng dồn, tối đa @MaxStacks@ đòn đánh. Sau @MaxStacks@ đòn đánh, nhận @ASCapstone*100@% Tốc Độ Đánh.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_RunaansHurricane.webp",
-      "variables": {
-        "AD": 0.1,
-        "ADOnAttack": 0.035,
-        "AS": 10,
-        "ASCapstone": 0.15,
-        "MagicResist": 20,
-        "MaxStacks": 15
-      }
-    },
-    {
-      "id": "TFT_Item_SparringGloves",
-      "name": "Găng Đấu Tập",
-      "components": [],
-      "description": "+@CritChance@ Tỉ Lệ Chí Mạng",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_SparringGloves.webp",
-      "variables": {
-        "CritChance": 20
-      }
-    },
-    {
-      "id": "TFT_Item_Bloodthirster",
-      "name": "Huyết Kiếm",
-      "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_NegatronCloak"
-      ],
-      "description": "Một lần mỗi giao tranh khi còn @HealthThreshold@% Máu, nhận Lá Chắn bằng @ShieldHealthPercent@% Máu tối đa, duy trì trong @ShieldDuration@ giây.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Bloodthirster.webp",
-      "variables": {
-        "AD": 0.15,
-        "AP": 15,
-        "HealthThreshold": 40,
-        "LifeSteal": 20,
-        "MagicResist": 20,
-        "ShieldDuration": 5,
-        "ShieldHealthPercent": 25,
-        "StatOmnivamp": 0.2
-      }
-    },
-    {
-      "id": "TFT_Item_ArchangelsStaff",
-      "name": "Quyền Trượng Thiên Thần ",
-      "components": [
-        "TFT_Item_NeedlesslyLargeRod",
-        "TFT_Item_TearOfTheGoddess"
-      ],
-      "description": "Bắt đầu giao tranh: Nhận @APPerInterval@% Sức Mạnh Phép Thuật mỗi @IntervalSeconds@ giây trong giao tranh.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_ArchangelsStaff.webp",
-      "variables": {
-        "AP": 30,
-        "APPerInterval": 20,
-        "IntervalSeconds": 5,
-        "ManaRegen": 1
-      }
-    },
-    {
-      "id": "TFT_Item_SpearOfShojin",
-      "name": "Ngọn Giáo Shojin",
-      "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_TearOfTheGoddess"
-      ],
-      "description": "Các đòn đánh giúp hồi lại @FlatManaRestore@ Năng Lượng.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_SpearOfShojin.webp",
-      "variables": {
-        "AD": 0.15,
-        "AP": 15,
-        "FlatManaRestore": 5,
-        "ManaRegen": 1
-      }
-    },
-    {
-      "id": "TFT_Item_SpectralGauntlet",
-      "name": "Giáp Vai Nguyệt Thần",
-      "components": [
-        "TFT_Item_NegatronCloak",
-        "TFT_Item_GiantsBelt"
-      ],
-      "description": "@ARReductionAmount@% <TFTKeyword>Phân Tách</TFTKeyword> kẻ địch trong vòng @HexRange@ ô. Tăng @BonusResists@ Giáp và Kháng Phép trong @BonusResistDuration@ giây đầu giao tranh.<br><br><tftitemrules><tftbold>Phân Tách</tftbold>: Giảm Giáp</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_SpectralGauntlet.webp",
-      "variables": {
-        "ARReductionAmount": 30,
-        "BonusResistDuration": 15,
-        "BonusResists": 15,
-        "Health": 250,
-        "HexRange": 2,
-        "MagicResist": 20
-      }
-    },
-    {
-      "id": "TFT_Item_Spatula",
-      "name": "Siêu Xẻng",
-      "components": [],
-      "description": "<tftitemrules>Nó phải có tác dụng gì đó...</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Spatula.webp",
-      "variables": {
-        "{fe9818ef}": 5
-      }
-    },
-    {
-      "id": "TFT_Item_Leviathan",
-      "name": "Nanh Nashor",
-      "components": [
-        "TFT_Item_RecurveBow",
-        "TFT_Item_GiantsBelt"
-      ],
-      "description": "Các đòn đánh giúp hồi lại @BaseManaOnHit@ Năng Lượng, tăng lên @ManaOnCrit@ nếu là đòn chí mạng.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Leviathan.webp",
-      "variables": {
-        "AP": 15,
-        "AS": 10,
-        "BaseManaOnHit": 2,
-        "CritChance": 20,
-        "Health": 150,
-        "ManaOnCrit": 4
-      }
-    },
-    {
-      "id": "TFT_Item_Morellonomicon",
-      "name": "Quỷ Thư Morello",
-      "components": [
-        "TFT_Item_NeedlesslyLargeRod",
-        "TFT_Item_GiantsBelt"
-      ],
-      "description": "Đòn Đánh và Kỹ Năng gây @BurnPercent@% <TFTKeyword>Thiêu Đốt</TFTKeyword> và @GrievousWoundsPercent@% <TFTKeyword>Vết Thương Sâu</TFTKeyword> lên kẻ địch trong @BurnDuration@ giây.<br><br><tftitemrules><tftbold>Thiêu Đốt</tftbold>: Gây sát thương chuẩn mỗi giây theo Máu tối đa của mục tiêu<br><tftbold>Vết Thương Sâu</tftbold>: Giảm hồi máu nhận được</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Morellonomicon.webp",
-      "variables": {
-        "AP": 20,
-        "BurnDuration": 10,
-        "BurnPercent": 1,
-        "GrievousWoundsPercent": 33,
-        "Health": 150,
-        "ManaRegen": 1,
-        "MonsterCap": 100,
-        "TicksPerSecond": 1
-      }
-    },
-    {
-      "id": "TFT_Item_RapidFireCannon",
-      "name": "Bùa Đỏ",
-      "components": [
-        "TFT_Item_RecurveBow",
-        "TFT_Item_RecurveBow"
-      ],
-      "description": "Đòn Đánh và Kỹ Năng gây @BurnPercent@% <TFTKeyword>Thiêu Đốt</TFTKeyword> và @HealingReductionPct@% <TFTKeyword>Vết Thương Sâu</TFTKeyword> lên kẻ địch trong @Duration@ giây.<br><br><tftitemrules><tftbold>Thiêu Đốt</tftbold>: Gây sát thương chuẩn mỗi giây theo Máu tối đa của mục tiêu<br><tftbold>Vết Thương Sâu</tftbold>: Giảm hồi máu nhận được</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_RapidFireCannon.webp",
-      "variables": {
-        "AS": 45,
-        "BonusDamage": 0.06,
-        "BurnPercent": 1,
-        "Duration": 5,
-        "HealingReductionPct": 33,
-        "HexRangeIncrease": 1,
-        "{1543aa48}": 0.03,
-        "{9f5117db}": 100
-      }
-    },
-    {
-      "id": "TFT_Item_Crownguard",
-      "name": "Vương Miện Hoàng Gia",
-      "components": [
-        "TFT_Item_NeedlesslyLargeRod",
-        "TFT_Item_ChainVest"
-      ],
-      "description": "Bắt Đầu Giao Tranh: Nhận Lá Chắn bằng @ShieldSize@% Máu tối đa trong @ShieldDuration@ giây.<br><br>Khi Lá Chắn hết hiệu lực, nhận thêm @ShieldBonusAP@% Sức Mạnh Phép Thuật.<br>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Crownguard.webp",
-      "variables": {
-        "AP": 20,
-        "Armor": 20,
-        "Health": 100,
-        "ShieldBonusAP": 25,
-        "ShieldDuration": 8,
-        "ShieldSize": 25
-      }
-    },
-    {
-      "id": "TFT_Item_BFSword",
-      "name": "Kiếm B.F.",
-      "components": [],
-      "description": "%i:scaleAD% +@AD*100@% Sức Mạnh Công Kích",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_BFSword.webp",
-      "variables": {
-        "AD": 0.1
-      }
-    },
-    {
-      "id": "TFT_Item_AdaptiveHelm",
+      "id": "DA_AdaptiveHelm",
       "name": "Mũ Thích Nghi",
       "components": [
-        "TFT_Item_NegatronCloak",
-        "TFT_Item_TearOfTheGoddess"
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_NegatronCloak"
       ],
-      "description": "Nhận thêm @ManaPercIncrease*100@% Năng Lượng từ mọi nguồn. Chủ sở hữu nhận thêm hiệu ứng tùy theo Vai Trò của họ:<br><br>Đỡ Đòn và Đấu Sĩ: Nhận @FrontlineResists@ Giáp và Kháng Phép.<br><br>Các Vai Trò Khác: Nhận thêm @BacklineADAP@% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.",
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_AdaptiveHelm.webp",
-      "variables": {
-        "BacklineADAP": 10,
-        "FrontlineResists": 30,
-        "MagicResist": 20,
-        "ManaPercIncrease": 0.15,
-        "ManaRegen": 3
-      }
-    },
-    {
-      "id": "TFT_Item_BlueBuff",
-      "name": "Bùa Xanh",
-      "components": [
-        "TFT_Item_TearOfTheGoddess",
-        "TFT_Item_TearOfTheGoddess"
-      ],
-      "description": "Nhận thêm @ModifiedADAP*100@% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật từ mọi nguồn.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_BlueBuff.webp",
-      "variables": {
-        "AD": 0.15,
-        "AP": 15,
-        "ManaRegen": 5,
-        "ModifiedADAP": 0.1
-      }
-    },
-    {
-      "id": "TFT_Item_LastWhisper",
-      "name": "Cung Xanh",
-      "components": [
-        "TFT_Item_RecurveBow",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Sát thương từ đòn đánh và Kỹ Năng sẽ khiến mục tiêu phải chịu @ArmorReductionPercent@% <TFTKeyword>Phân Tách</TFTKeyword> trong @ArmorBreakDuration@ giây. Hiệu ứng này không cộng dồn.<br><br><tftitemrules><tftbold>Phân Tách</tftbold>: Giảm Giáp</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_LastWhisper.webp",
-      "variables": {
-        "AD": 0.15,
-        "AS": 20,
-        "ArmorBreakDuration": 3,
-        "ArmorReductionPercent": 30,
-        "CritChance": 20
-      }
-    },
-    {
-      "id": "TFT_Item_JeweledGauntlet",
-      "name": "Găng Bảo Thạch",
-      "components": [
-        "TFT_Item_NeedlesslyLargeRod",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Nhận <TFTKeyword>Chuẩn Xác</TFTKeyword>.<br><br>{{TFT_Keyword_Precision}}",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_JeweledGauntlet.webp",
-      "variables": {
-        "AP": 35,
-        "CritChance": 35,
-        "CritDamageToGive": null
-      }
-    },
-    {
-      "id": "TFT_Item_GiantsBelt",
-      "name": "Đai Khổng Lồ",
-      "components": [],
-      "description": "%i:scaleHealth% +@Health@ Máu",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_GiantsBelt.webp",
-      "variables": {
-        "Health": 150
-      }
-    },
-    {
-      "id": "TFT_Item_NeedlesslyLargeRod",
-      "name": "Gậy Quá Khổ",
-      "components": [],
-      "description": "%i:scaleAP% +@AP@ Sức Mạnh Phép Thuật",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_NeedlesslyLargeRod.webp",
-      "variables": {
-        "AP": 10
-      }
-    },
-    {
-      "id": "TFT_Item_NightHarvester",
-      "name": "Trái Tim Kiên Định",
-      "components": [
-        "TFT_Item_ChainVest",
-        "TFT_Item_SparringGloves"
-      ],
-      "description": "Nhận @BaseDurability*100@% Chống Chịu. Khi còn hơn @ThresholdForEmpower*100@% Máu, thay vào đó nhận @EmpoweredDurability*100@% Chống Chịu.<br><br>@TFTUnitProperty.:TFT_Augment_WarmogsBuckle_TRAKey@",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_NightHarvester.webp",
-      "variables": {
-        "Armor": 20,
-        "BaseDurability": 0.05,
-        "CritChance": 20,
-        "EmpoweredDurability": 0.15,
-        "Health": 250,
-        "ThresholdForEmpower": 0.5
-      }
-    },
-    {
-      "id": "TFT_Item_FryingPan",
-      "name": "Chảo Vàng",
-      "components": [],
-      "description": "<tftitemrules>...còn lý do nào khác để nó ở đây nữa?</tftitemrules>",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_FryingPan.webp",
+      "icon": "/assets/set19/items/DA_AdaptiveHelm.webp",
       "variables": {}
     },
     {
-      "id": "TFT_Item_ForceOfNature",
-      "name": "Vương Miện Chiến Thuật ",
-      "components": [
-        "TFT_Item_Spatula",
-        "TFT_Item_Spatula"
-      ],
-      "description": "Đội của bạn được +@MaxArmySizeIncrease@ giới hạn tướng tối đa.<br><br>@PercentGoldChance@% cơ hội rớt ra 1 vàng khi chiến thắng giao tranh.<br><br><tftitemrules>\"...trái tim của một anh hùng...\"</tftitemrules>",
+      "id": "DA_AdaptiveHelm_Radiant",
+      "name": "Mũ Thích Nghi Ánh Sáng",
+      "components": [],
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_ForceOfNature.webp",
-      "variables": {
-        "MaxArmySizeIncrease": 1,
-        "PercentGoldChance": 10
-      }
+      "icon": "/assets/set19/items/DA_AdaptiveHelm_Radiant.webp",
+      "variables": {}
     },
     {
-      "id": "TFT_Item_Quicksilver",
-      "name": "Áo Choàng Thủy Ngân",
-      "components": [
-        "TFT_Item_SparringGloves",
-        "TFT_Item_NegatronCloak"
-      ],
-      "description": "Bắt Đầu Giao Tranh: Miễn nhiễm khống chế trong @SpellShieldDuration@ giây.<br><br>Nhận @ProcAttackSpeed*100@% Tốc Độ Đánh cộng dồn mỗi giây.",
-      "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Quicksilver.webp",
-      "variables": {
-        "AS": 15,
-        "CritChance": 20,
-        "MagicResist": 20,
-        "ProcAttackSpeed": 0.03,
-        "SpellShieldDuration": 18
-      }
+      "id": "DA_Arcanist19_Emblem",
+      "name": "Ấn Pháp Sư",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Arcanist19_Emblem.webp",
+      "variables": {}
     },
     {
-      "id": "TFT_Item_Deathblade",
+      "id": "DA_ArchangelsStaff",
+      "name": "Quyền Trượng Thiên Thần",
+      "components": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ArchangelsStaff.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ArchangelsStaffRadiant",
+      "name": "Quyền Trượng Thiên Thần Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ArchangelsStaffRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_AegisOfDawn",
+      "name": "Khiên Hừng Đông",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_AegisOfDawn.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_AegisOfDusk",
+      "name": "Khiên Hoàng Hôn",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_AegisOfDusk.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_BlightingJewel",
+      "name": "Đá Hắc Hóa",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_BlightingJewel.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_CappaJuice",
+      "name": "Nước Cappa",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_CappaJuice.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_Dawncore",
+      "name": "Lõi Bình Minh",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_Dawncore.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_DeathsDefiance",
+      "name": "Vũ Khúc Tử Thần",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_DeathsDefiance.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_EternalPact",
+      "name": "Khế Ước Vĩnh Hằng",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_EternalPact.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_Fishbones",
+      "name": "Pháo Xương Cá",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_Fishbones.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_ForbiddenIdol",
+      "name": "Dị Vật Tai Ương",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_ForbiddenIdol.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_GamblersBlade",
+      "name": "Kiếm Của Tay Bạc",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_GamblersBlade.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_GoldCollector",
+      "name": "Đại Bác Hải Tặc",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_GoldCollector.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_HellfireHatchet",
+      "name": "Rìu Hỏa Ngục",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_HellfireHatchet.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_HorizonFocus",
+      "name": "Kính Nhắm Ma Pháp",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_HorizonFocus.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_Hullcrusher",
+      "name": "Thần Búa Tiến Công",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_Hullcrusher.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_InfinityForce",
+      "name": "Tam Luyện Kiếm",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_InfinityForce.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_LichBane",
+      "name": "Kiếm Tai Ương",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_LichBane.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_LightshieldCrest",
+      "name": "Huy Hiệu Thánh Khiên",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_LightshieldCrest.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_LudensTempest",
+      "name": "Bão Tố Luden",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_LudensTempest.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_Manazane",
+      "name": "Thánh Kiếm Manazane",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_Manazane.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_Mittens",
+      "name": "Găng Đấu Sĩ",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_Mittens.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_MogulsMail",
+      "name": "Giáp Đại Hãn",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_MogulsMail.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_NavoriFlickerblade",
+      "name": "Đao Chớp",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_NavoriFlickerblade.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_RapidFireCannon",
+      "name": "Đại Bác Liên Thanh",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_RapidFireCannon.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_SeekersArmguard",
+      "name": "Giáp Tay Seeker",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_SeekersArmguard.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_SilvermereDawn",
+      "name": "Chùy Bạch Ngân",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_SilvermereDawn.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_StatikkShiv",
+      "name": "Dao Điện Statikk",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_StatikkShiv.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_TheIndomitable",
+      "name": "Bất Khuất",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_TheIndomitable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_TitanicHydra",
+      "name": "Rìu Đại Mãng Xà",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_TitanicHydra.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_VoidGauntlet",
+      "name": "Găng Hư Không",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_VoidGauntlet.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_WitsEnd",
+      "name": "Đao Tím",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_WitsEnd.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Artifact_ZhonyasParadox",
+      "name": "Lưỡng Cực Zhonya",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Artifact_ZhonyasParadox.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Bloodthirster",
+      "name": "Huyết Kiếm",
+      "components": [
+        "DA_Component_BFSword",
+        "DA_Component_NegatronCloak"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Bloodthirster.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_BloodthirsterRadiant",
+      "name": "Huyết Kiếm Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_BloodthirsterRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_BlueBuff",
+      "name": "Bùa Xanh",
+      "components": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_BlueBuff.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_BlueBuffRadiant",
+      "name": "Bùa Xanh Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_BlueBuffRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Bodyguard19_Emblem",
+      "name": "Ấn Vệ Sĩ",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Bodyguard19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_BrambleVest",
+      "name": "Áo Choàng Gai",
+      "components": [
+        "DA_Component_ChainVest",
+        "DA_Component_ChainVest"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_BrambleVest.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_BrambleVestRadiant",
+      "name": "Áo Choàng Gai Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_BrambleVestRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ChaliceOfPower",
+      "name": "Cốc Sức Mạnh",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ChaliceOfPower.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Choreographer19_Emblem",
+      "name": "Ấn Biên Đạo",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Choreographer19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_BFSword",
+      "name": "Kiếm B.F.",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_BFSword.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_ChainVest",
+      "name": "Giáp Lưới",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_ChainVest.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_FryingPan",
+      "name": "Chảo Vàng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_FryingPan.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_GiantsBelt",
+      "name": "Đai Khổng Lồ",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_GiantsBelt.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_NeedlesslyLargeRod",
+      "name": "Gậy Quá Khổ",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_NeedlesslyLargeRod.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_NegatronCloak",
+      "name": "Áo Choàng Bạc",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_NegatronCloak.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_RecurveBow",
+      "name": "Cung Gỗ",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_RecurveBow.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_SparringGloves",
+      "name": "Găng Đấu Tập",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_SparringGloves.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_Spatula",
+      "name": "Xẻng Vàng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_Spatula.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Component_TearOfTheGoddess",
+      "name": "Nước Mắt Nữ Thần",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Component_TearOfTheGoddess.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Crownguard",
+      "name": "Vương Miện Hoàng Gia",
+      "components": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_ChainVest"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Crownguard.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_CrownguardRadiant",
+      "name": "Vương Miện Hoàng Gia Kim Cương",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_CrownguardRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Deathblade",
       "name": "Kiếm Tử Thần",
       "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_BFSword"
+        "DA_Component_BFSword",
+        "DA_Component_BFSword"
       ],
-      "description": "<tftitemrules>Đem tới sự yên bình vĩnh hằng cho người mang - và cả những kẻ phải đối đầu với nó.</tftitemrules><br><br>@TFTUnitProperty.:TFT_Augment_TragicalBlade_TRAKey@",
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_Deathblade.webp",
-      "variables": {
-        "AD": 0.55,
-        "BonusDamage": 0.1,
-        "{1543aa48}": 0.1
-      }
+      "icon": "/assets/set19/items/DA_Deathblade.webp",
+      "variables": {}
     },
     {
-      "id": "TFT_Item_TacticiansScepter",
-      "name": "Lá Chắn Chiến Thuật",
+      "id": "DA_DeathbladeRadiant",
+      "name": "Kiếm Tử Thần Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_DeathbladeRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_DemonVision19_Emblem",
+      "name": "Ấn Rock",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_DemonVision19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_DragonsClaw",
+      "name": "Vuốt Rồng",
       "components": [
-        "TFT_Item_FryingPan",
-        "TFT_Item_FryingPan"
+        "DA_Component_NegatronCloak",
+        "DA_Component_NegatronCloak"
       ],
-      "description": "Đội của bạn được +@MaxArmySizeIncrease@ giới hạn tướng tối đa.<br><br>@PercentGoldChance@% cơ hội rớt ra 1 vàng khi chủ sở hữu tử trận.<br><br><tftitemrules>\"Chứa đầy tri thức của một Hiền Triết...\"</tftitemrules>",
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_TacticiansScepter.webp",
-      "variables": {
-        "MaxArmySizeIncrease": 1,
-        "PercentGoldChance": 10
-      }
+      "icon": "/assets/set19/items/DA_DragonsClaw.webp",
+      "variables": {}
     },
     {
-      "id": "TFT_Item_WarmogsArmor",
-      "name": "Giáp Máu Warmog",
+      "id": "DA_DragonsClawRadiant",
+      "name": "Vuốt Rồng Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_DragonsClawRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_EdgeOfNight",
+      "name": "Áo Choàng Bóng Tối",
       "components": [
-        "TFT_Item_GiantsBelt",
-        "TFT_Item_GiantsBelt"
+        "DA_Component_BFSword",
+        "DA_Component_ChainVest"
       ],
-      "description": "Nhận @BonusPercentHP*100@% Máu tối đa.<br>",
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_WarmogsArmor.webp",
-      "variables": {
-        "BonusPercentHP": 0.18,
-        "Health": 500
-      }
+      "icon": "/assets/set19/items/DA_EdgeOfNight.webp",
+      "variables": {}
     },
     {
-      "id": "TFT_Item_StatikkShiv",
-      "name": "Trượng Hư Vô",
+      "id": "DA_EdgeOfNightRadiant",
+      "name": "Áo Choàng Bóng Tối Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_EdgeOfNightRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Evenshroud",
+      "name": "Giáp Vai Nguyệt Thần",
       "components": [
-        "TFT_Item_RecurveBow",
-        "TFT_Item_TearOfTheGoddess"
+        "DA_Component_NegatronCloak",
+        "DA_Component_GiantsBelt"
       ],
-      "description": "Sát thương từ đòn đánh và Kỹ Năng sẽ khiến mục tiêu phải chịu @MRShred@% <TFTKeyword>Cào Xé</TFTKeyword> trong @MRShredDuration@ giây. Hiệu ứng này không cộng dồn.<br><br><tftitemrules><tftbold>Cào Xé</tftbold>: Giảm Kháng Phép</tftitemrules>",
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_StatikkShiv.webp",
-      "variables": {
-        "AP": 35,
-        "AS": 15,
-        "MRShred": 30,
-        "MRShredDuration": 5,
-        "ManaRegen": 1
-      }
+      "icon": "/assets/set19/items/DA_Evenshroud.webp",
+      "variables": {}
     },
     {
-      "id": "TFT_Item_HextechGunblade",
+      "id": "DA_EvenshroudRadiant",
+      "name": "Giáp Vai Nguyệt Thần Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_EvenshroudRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Frontman19_Emblem",
+      "name": "Ấn Hát Chính",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Frontman19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GargoyleStoneplate",
+      "name": "Thú Tượng Thạch Giáp",
+      "components": [
+        "DA_Component_ChainVest",
+        "DA_Component_NegatronCloak"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_GargoyleStoneplate.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GargoyleStoneplate_Radiant",
+      "name": "Thú Tượng Thạch Giáp Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_GargoyleStoneplate_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GiantSlayer",
+      "name": "Diệt Khổng Lồ",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_BFSword"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_GiantSlayer.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GiantSlayer_Radiant",
+      "name": "Diệt Khổng Lồ Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_GiantSlayer_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GuinsoosRageblade",
+      "name": "Cuồng Đao Guinsoo",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_GuinsoosRageblade.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GuinsoosRagebladeRadiant",
+      "name": "Cuồng Đao Guinsoo Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_GuinsoosRagebladeRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_HandOfJustice",
+      "name": "Bàn Tay Công Lý",
+      "components": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_HandOfJustice.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_HandOfJusticeRadiant",
+      "name": "Bàn Tay Công Lý Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_HandOfJusticeRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Heartsteel19_Emblem",
+      "name": "Ấn Heartsteel",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Heartsteel19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_HextechGunblade",
       "name": "Kiếm Súng Hextech",
       "components": [
-        "TFT_Item_BFSword",
-        "TFT_Item_NeedlesslyLargeRod"
+        "DA_Component_BFSword",
+        "DA_Component_NeedlesslyLargeRod"
       ],
-      "description": "Hồi máu cho đồng minh thấp Máu nhất bằng @AllyHealing*100@% lượng sát thương gây ra.<br><br><TFTTrackerLabel>Hồi Máu Đồng Minh:</TFTTrackerLabel> <TFTHighlight>@TFTUnitProperty.item:TFT_Tracker_Value1@</TFTHighlight>",
+      "description": "",
       "isUnique": false,
-      "icon": "/assets/set17/items/TFT_Item_HextechGunblade.webp",
-      "variables": {
-        "AD": 0.2,
-        "AP": 20,
-        "AllyHealing": 0.2,
-        "ManaRegen": 1,
-        "Omnivamp": 18,
-        "StatOmnivamp": 0.15
-      }
+      "icon": "/assets/set19/items/DA_HextechGunblade.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_HextechGunbladeRadiant",
+      "name": "Kiếm Súng Hextech Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_HextechGunbladeRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Hitmaker19_Emblem",
+      "name": "Ấn Hitmaker",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Hitmaker19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IllBeats19_Emblem",
+      "name": "Ấn IllBeats",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_IllBeats19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_InfinityEdge",
+      "name": "Vô Cực Kiếm",
+      "components": [
+        "DA_Component_BFSword",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_InfinityEdge.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_InfinityEdgeRadiant",
+      "name": "Vô Cực Kiếm Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_InfinityEdgeRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark",
+      "name": "Nỏ Sét",
+      "components": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_NegatronCloak"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_Emblem",
+      "name": "Ấn Ionic Spark",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_IonicSpark19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSparkRadiant",
+      "name": "Nỏ Sét Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSparkRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Item_Artifact_TalismanOfAscension",
+      "name": "Bùa Thăng Hoa",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Item_Artifact_TalismanOfAscension.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Jazz19_Emblem",
+      "name": "Ấn Jazz",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Jazz19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_JeweledGauntlet",
+      "name": "Găng Bảo Thạch",
+      "components": [
+        "DA_Component_SparringGloves",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_JeweledGauntlet.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_JeweledGauntletRadiant",
+      "name": "Găng Bảo Thạch Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_JeweledGauntletRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Juggernaut19_Emblem",
+      "name": "Ấn Dũng Sĩ",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Juggernaut19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_KDA19_Emblem",
+      "name": "Ấn K/DA",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_KDA19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_KrakensFury",
+      "name": "Thịnh Nộ Thủy Quái",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_NegatronCloak"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_KrakensFury.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_KrakensFury_Radiant",
+      "name": "Thịnh Nộ Thủy Quái Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_KrakensFury_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_LastWhisper",
+      "name": "Cung Xanh",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_LastWhisper.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_LastWhisperRadiant",
+      "name": "Cung Xanh Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_LastWhisperRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Manager19_Emblem",
+      "name": "Ấn Quản Lý",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Manager19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Morellonomicon",
+      "name": "Quỷ Thư Morello",
+      "components": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Morellonomicon.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_MorellonomiconRadiant",
+      "name": "Quỷ Thư Morello Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_MorellonomiconRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Mosher19_Emblem",
+      "name": "Ấn Đồ Tể",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Mosher19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_NashorsTooth",
+      "name": "Nanh Nashor",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_GiantsBelt"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_NashorsTooth.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_NashorsToothRadiant",
+      "name": "Nanh Nashor Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_NashorsToothRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Oceansong19_Emblem",
+      "name": "Ấn Beach Pop",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Oceansong19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Pentakill19_Emblem",
+      "name": "Ấn Pentakill",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Pentakill19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ProtectorsVow",
+      "name": "Lời Thề Hộ Vệ",
+      "components": [
+        "DA_Component_ChainVest",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ProtectorsVow.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ProtectorsVowRadiant",
+      "name": "Lời Thề Hộ Vệ Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ProtectorsVowRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Quicksilver",
+      "name": "Áo Choàng Thủy Ngân",
+      "components": [
+        "DA_Component_NegatronCloak",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Quicksilver.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_QuicksilverRadiant",
+      "name": "Áo Choàng Thủy Ngân Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_QuicksilverRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_RabadonsDeathcap",
+      "name": "Mũ Phù Thủy Rabadon",
+      "components": [
+        "DA_Component_NeedlesslyLargeRod",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_RabadonsDeathcap.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_RabadonsDeathcap_Radiant",
+      "name": "Mũ Phù Thủy Rabadon Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_RabadonsDeathcap_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_RanduinsOmen",
+      "name": "Khiên Băng Randuin",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_RanduinsOmen.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_RedBuff",
+      "name": "Bùa Đỏ",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_RecurveBow"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_RedBuff.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_RedBuffRadiant",
+      "name": "Bùa Đỏ Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_RedBuffRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Renegade19_Emblem",
+      "name": "Ấn Ngoại Đạo",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Renegade19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SpearOfShojin",
+      "name": "Ngọn Giáo Shojin",
+      "components": [
+        "DA_Component_TearOfTheGoddess",
+        "DA_Component_BFSword"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SpearOfShojin.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SpearOfShojinRadiant",
+      "name": "Ngọn Giáo Shojin Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SpearOfShojinRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SpiritVisage",
+      "name": "Giáp Tâm Linh",
+      "components": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SpiritVisage.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SpiritVisage_Radiant",
+      "name": "Giáp Tâm Linh Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SpiritVisage_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SteadfastHeart",
+      "name": "Trái Tim Kiên Định",
+      "components": [
+        "DA_Component_ChainVest",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SteadfastHeart.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SteadfastHeartRadiant",
+      "name": "Trái Tim Kiên Định Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SteadfastHeartRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SteraksGage",
+      "name": "Móng Vuốt Sterak",
+      "components": [
+        "DA_Component_BFSword",
+        "DA_Component_GiantsBelt"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SteraksGage.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SteraksGageRadiant",
+      "name": "Móng Vuốt Sterak Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SteraksGageRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_StrikersFlail",
+      "name": "Chùy Đoản Côn",
+      "components": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_StrikersFlail.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_StrikersFlailRadiant",
+      "name": "Chùy Đoản Côn Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_StrikersFlailRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SunfireCape",
+      "name": "Áo Choàng Lửa",
+      "components": [
+        "DA_Component_ChainVest",
+        "DA_Component_GiantsBelt"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SunfireCape.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_SunfireCape_Radiant",
+      "name": "Áo Choàng Lửa Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_SunfireCape_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Swiftstriker19_Emblem",
+      "name": "Ấn Tốc Kích",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Swiftstriker19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_TacticiansCape",
+      "name": "Áo Choàng Chiến Thuật",
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_FryingPan"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_TacticiansCape.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_TacticiansCrown",
+      "name": "Vương Miện Chiến Thuật",
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_Spatula"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_TacticiansCrown.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_TacticiansShield",
+      "name": "Lá Chắn Chiến Thuật",
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_FryingPan"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_TacticiansShield.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ThiefsGloves",
+      "name": "Găng Đạo Tặc",
+      "components": [
+        "DA_Component_SparringGloves",
+        "DA_Component_SparringGloves"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ThiefsGloves.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ThiefsGlovesRadiant",
+      "name": "Găng Đạo Tặc Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ThiefsGlovesRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_TitansResolve",
+      "name": "Quyền Năng Khổng Lồ",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_ChainVest"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_TitansResolve.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_TitansResolve_Radiant",
+      "name": "Quyền Năng Khổng Lồ Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_TitansResolve_Radiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_TrueDamage19_Emblem",
+      "name": "Ấn True Damage",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_TrueDamage19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Virtuosos19_Emblem",
+      "name": "Ấn Cổ Điển",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Virtuosos19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_VoidStaff",
+      "name": "Trượng Hư Vô",
+      "components": [
+        "DA_Component_RecurveBow",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_VoidStaff.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_VoidStaffRadiant",
+      "name": "Trượng Hư Vô Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_VoidStaffRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_WarmogsArmor",
+      "name": "Giáp Máu Warmog",
+      "components": [
+        "DA_Component_GiantsBelt",
+        "DA_Component_GiantsBelt"
+      ],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_WarmogsArmor.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_WarmogsArmorRadiant",
+      "name": "Giáp Máu Warmog Ánh Sáng",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_WarmogsArmorRadiant.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ZekesHerald",
+      "name": "Tụ Bão Zeke",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ZekesHerald.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_ZZRotPortal",
+      "name": "Thông Đạo Zz'rot",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_ZZRotPortal.webp",
+      "variables": {}
     }
   ]
 }

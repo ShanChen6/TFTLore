@@ -1,0 +1,263 @@
+#!/usr/bin/env node
+// Sinh data/sets/set-19.json từ Data Dragon TFT (https://github.com/noxelisdev/TFT_DDragon):
+// tên tướng tiếng Việt, giá, ảnh tướng / Tộc-Hệ / trang bị chính thức, danh sách trang bị
+// và điều kiện mở khóa. Data Dragon chưa có Tộc/Hệ của từng tướng, mốc kích hoạt, chỉ số và
+// kỹ năng, nên Tộc/Hệ + mốc kích hoạt vẫn lấy từ file nhập tay data/preview/set-19.json.
+//
+// Cách dùng:
+//   npm run data:ddragon                       # tải từ GitHub (raw.githubusercontent.com)
+//   npm run data:ddragon -- --from ../TFT_DDragon   # dùng bản clone sẵn trên máy
+//
+// Ảnh được chuyển sang .webp tại public/assets/set19/<loại>/<id>.webp.
+// Điều kiện mở khóa được ghi vào data/unlocks.json (mục "19").
+// Nếu môi trường đi qua proxy, chạy kèm NODE_USE_ENV_PROXY=1.
+
+import { mkdir, readFile, writeFile } from "node:fs/promises";
+import path from "node:path";
+import sharp from "sharp";
+
+const SET_ID = "19";
+const REMOTE = "https://raw.githubusercontent.com/noxelisdev/TFT_DDragon/master";
+const LANG = "vi_VN";
+const DATA_DIR = path.resolve("data/sets");
+const PREVIEW_FILE = path.resolve(`data/preview/set-${SET_ID}.json`);
+const META_FILE = path.resolve("data/set-meta.json");
+const UNLOCKS_FILE = path.resolve("data/unlocks.json");
+const ASSET_DIR = path.resolve(`public/assets/set${SET_ID}`);
+const ASSET_URL = `/assets/set${SET_ID}`;
+// Mùa có cùng hệ trang bị DA_ để lấy công thức ghép.
+const RECIPE_SET = "18";
+
+const argFrom = process.argv.indexOf("--from");
+const LOCAL = argFrom > 0 ? path.resolve(process.argv[argFrom + 1]) : null;
+
+/** Tên tướng trong file nhập tay -> apiName Data Dragon (khi không suy ra được từ tên). */
+const CHAMPION_IDS = {
+  Ahri: "DA_19_Ahri",
+  Akali: "DA_AkaliKDA19",
+  AkaliTrueDamage: "DA_Akali_TrueDamage19",
+  Seraphine: "DA_Seraphine19_Indie",
+  KSante: "DA_KSante19",
+  KaiSa: "DA_Kaisa19",
+  NunuWillump: "DA_Nunu19",
+  RenataGlasc: "DA_RenataGlasc19",
+  DrMundo: "DA_DrMundo19",
+  NgoKhong: "DA_Wukong19",
+  Wukong: "DA_Wukong19",
+};
+
+/** Tên Tộc/Hệ trong file nhập tay -> apiName Data Dragon. */
+const TRAIT_IDS = {
+  "Beach Pop": "DA_OceanSong19",
+  Classical: "DA_Virtuosos19",
+  EDM: "DA_EDM19",
+  "Gu Feng": "DA_Heavenscale19",
+  Heartsteel: "DA_Heartsteel19",
+  Hyperpop: "DA_GlitterBomb19",
+  Illbeats: "DA_Illbeats19",
+  "Ionic Spark": "DA_IonicSpark19",
+  Jazz: "DA_Jazz19",
+  "K/DA": "DA_KDA19",
+  Pentakill: "DA_Pentakill19",
+  "R&B": "DA_RnB19",
+  Rock: "DA_DemonVision19",
+  "True Damage": "DA_TrueDamage19",
+  Arcanist: "DA_Arcanist19",
+  Bodyguard: "DA_Bodyguard19",
+  Choreographer: "DA_Choreographer19",
+  Collab: "DA_Collab19",
+  Encore: "DA_Encore19",
+  Frontman: "DA_Frontman19",
+  Hitmaker: "DA_Hitmaker19",
+  Juggernaut: "DA_Juggernaut19",
+  Manager: "DA_Manager19",
+  Prodigy: "DA_Prodigy19",
+  Renegade: "DA_Renegade19",
+  Slayer: "DA_Mosher19",
+  Swiftstriker: "DA_Swiftstriker19",
+  Trickshot: "DA_Trickshot19",
+  "8-Bit": "DA_MissFortune19_UniqueTrait",
+  "Beat Master": "DA_Rell19_UniqueTrait",
+  "Boy Band": "DA_Rakan19_UniqueTrait",
+  Composer: "DA_Malzahar19_UniqueTrait",
+  Country: "DA_Alistar19_UniqueTrait",
+  Disco: "DA_Nunu19_UniqueTrait",
+  Emo: "DA_Amumu19_UniqueTrait",
+  Freestyle: "DA_Akali_TrueDamage19_UniqueTrait",
+  Goth: "DA_Zeri19_UniqueTrait",
+  "Hype Man": "DA_Teemo19_UniqueTrait",
+  Indie: "DA_Seraphine19_IndieTrait",
+  Mariachi: "DA_Nidalee19_UniqueTrait",
+  "Melodic Heart": "DA_Gwen19_UniqueTrait",
+  "One Monster Band": "DA_BaronNashor19_UniqueTrait",
+  Producer: "DA_Sona19_UniqueTrait",
+  "Record Mogul": "DA_DrMundo19_UniqueTrait",
+  Synthwave: "DA_Garen19_UniqueTrait",
+  Tango: "DA_TwistedFate19_UniqueTrait",
+  Windblessed: "DA_Janna19_UniqueTrait",
+};
+
+const PLACEHOLDER_STYLES = ["bronze", "silver", "gold", "prismatic"];
+const slug = (s) =>
+  s
+    .normalize("NFD")
+    .replace(/[̀-ͯ]/g, "")
+    .replace(/đ/gi, "d")
+    .replace(/[^A-Za-z0-9]/g, "");
+const stripTags = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+
+async function load(rel) {
+  if (LOCAL) return readFile(path.join(LOCAL, rel));
+  const url = `${REMOTE}/${rel}`;
+  const res = await fetch(url);
+  if (!res.ok) throw new Error(`Tải ${url} thất bại: HTTP ${res.status}`);
+  return Buffer.from(await res.arrayBuffer());
+}
+const loadJson = async (name) => JSON.parse((await load(`data/${LANG}/${name}`)).toString("utf8")).data;
+
+async function saveImage(group, file, kind, id, width) {
+  const buf = await load(`img/${group}/${file}`);
+  const dir = path.join(ASSET_DIR, kind);
+  await mkdir(dir, { recursive: true });
+  const img = sharp(buf).resize({ width, withoutEnlargement: true }).webp({ quality: 82 });
+  await img.toFile(path.join(dir, `${id}.webp`));
+  // Ảnh tướng cần thêm bản "-sm" (lib/ui.ts thumb()).
+  if (kind === "champions") await sharp(buf).resize({ width: 128 }).webp({ quality: 80 }).toFile(path.join(dir, `${id}-sm.webp`));
+  return `${ASSET_URL}/${kind}/${id}.webp`;
+}
+
+/** Trang bị thuộc Mùa 19 hiển thị trên trang (bỏ vật phẩm tiêu hao, rương, nhiệm vụ…). */
+function keepItem(id) {
+  if (/Consumable|PrismaticQuest|Chest|Masterwork|Reforger|Salvager|CHANGEME|UniqueItem|Encore|Heavenscale19_/i.test(id))
+    return false;
+  return true;
+}
+
+async function main() {
+  const [champions, traits, items, unlockables] = await Promise.all([
+    loadJson("tft-champion.json"),
+    loadJson("tft-trait.json"),
+    loadJson("tft-item.json"),
+    loadJson("tft-unlockable.json"),
+  ]);
+  const version = JSON.parse((await load(`data/${LANG}/tft-champion.json`)).toString("utf8")).version;
+  const src = JSON.parse(await readFile(PREVIEW_FILE, "utf8"));
+  const meta = JSON.parse(await readFile(META_FILE, "utf8"))[SET_ID] ?? {};
+
+  // ---- Tộc/Hệ
+  const outTraits = [];
+  for (const [name, counts] of Object.entries(src.traits)) {
+    const id = TRAIT_IDS[name];
+    const dd = id && traits[id];
+    if (!dd) throw new Error(`Không tìm thấy Tộc/Hệ "${name}" (${id}) trong Data Dragon`);
+    const uniq = [...new Set(counts)].filter((n) => n > 0).sort((a, b) => a - b);
+    outTraits.push({
+      id,
+      name: dd.name,
+      description: "",
+      icon: await saveImage("trait", dd.image.full, "traits", id, 64),
+      breakpoints: uniq.map((count, i) => ({
+        count,
+        style: uniq.length === 1 && count === 1 ? "unique" : PLACEHOLDER_STYLES[Math.min(i, 3)],
+        effect: "",
+        variables: {},
+      })),
+      _name: name,
+    });
+  }
+  const traitIdOf = new Map(outTraits.map((t) => [t._name, t.id]));
+
+  // ---- Điều kiện mở khóa
+  const unlocks = {};
+  for (const [id, u] of Object.entries(unlockables)) {
+    const parts = u.conditions.map((c, i) => {
+      const text = stripTags(c.description).replace(/\.$/, "");
+      return i === 0 ? text : text.charAt(0).toLowerCase() + text.slice(1);
+    });
+    let condition = parts.join(" và ") + ".";
+    if (u.fieldInCombat) condition = `Trong giao tranh: ${condition.charAt(0).toLowerCase()}${condition.slice(1)}`;
+    if (u.requiredPlayerLevel > 0) condition += ` Yêu cầu cấp ${u.requiredPlayerLevel}.`;
+    unlocks[id] = { condition, verified: true, source: `Riot Data Dragon (TFT_DDragon, bản ${version})` };
+  }
+
+  // ---- Tướng
+  const seen = new Set();
+  const outChampions = [];
+  for (const [name, , traitNames, idOverride] of src.champions) {
+    const k = slug(idOverride ?? name.replace(/\s*\(.*\)$/, ""));
+    const id = CHAMPION_IDS[k] ?? `DA_${k}19`;
+    const dd = champions[id];
+    if (!dd) throw new Error(`Không tìm thấy tướng "${name}" (${id}) trong Data Dragon`);
+    seen.add(id);
+    outChampions.push({
+      id,
+      name: dd.name,
+      cost: dd.cost,
+      traits: traitNames.map((t) => traitIdOf.get(t)),
+      stats: { hp: null, mana: { initial: null, max: null }, armor: null, mr: null, ad: null, as: null, range: null },
+      ability: { name: "", description: "", icon: "", variables: {} },
+      icon: await saveImage("champion", dd.image.icon, "champions", id, 256),
+    });
+  }
+  const missing = Object.keys(champions).filter((id) => !seen.has(id));
+  if (missing.length) throw new Error(`Tướng có trong Data Dragon nhưng thiếu Tộc/Hệ trong file nhập tay: ${missing.join(", ")}`);
+
+  // ---- Trang bị (công thức ghép lấy từ mùa cùng hệ DA_)
+  const recipeSet = JSON.parse(await readFile(path.join(DATA_DIR, `set-${RECIPE_SET}.json`), "utf8"));
+  const recipe = new Map(recipeSet.items.map((i) => [i.id, i.components]));
+  const outItems = [];
+  for (const [id, dd] of Object.entries(items)) {
+    if (!keepItem(id)) continue;
+    outItems.push({
+      id,
+      name: dd.name,
+      components: recipe.get(id) ?? [],
+      description: "",
+      isUnique: /_Emblem$|Artifact/i.test(id),
+      icon: await saveImage("item", dd.image.full, "items", id, 96),
+      variables: {},
+    });
+  }
+
+  const used = new Set(outChampions.flatMap((c) => c.traits));
+  const out = {
+    setId: Number(SET_ID),
+    name: meta.name ?? `Mùa ${SET_ID}`,
+    nameEn: meta.nameEn ?? null,
+    isMidSet: false,
+    releaseDate: meta.releaseDate ?? null,
+    boardSize: { rows: 4, cols: 7 },
+    mechanic: meta.mechanic ?? "",
+    source: { patch: `ddragon-${version}`, lang: "vi_vn" },
+    // Chưa có chỉ số, kỹ năng và mô tả Tộc/Hệ.
+    preview: true,
+    traits: outTraits.filter((t) => used.has(t.id)).map((t) => ({ ...t, _name: undefined })),
+    champions: outChampions,
+    items: outItems,
+  };
+  await writeFile(path.join(DATA_DIR, `set-${SET_ID}.json`), JSON.stringify(out, null, 2) + "\n");
+
+  // Mục lục: thêm/cập nhật mùa này.
+  const indexFile = path.join(DATA_DIR, "index.json");
+  const index = JSON.parse(await readFile(indexFile, "utf8"));
+  const entry = { id: SET_ID, name: out.name, nameEn: out.nameEn, releaseDate: out.releaseDate, isMidSet: false, preview: true };
+  const pos = index.findIndex((e) => e.id === SET_ID);
+  if (pos >= 0) index[pos] = entry;
+  else index.push(entry);
+  await writeFile(indexFile, JSON.stringify(index, null, 2) + "\n");
+
+  const allUnlocks = JSON.parse(await readFile(UNLOCKS_FILE, "utf8"));
+  allUnlocks[SET_ID] = Object.fromEntries(Object.entries(unlocks).sort(([a], [b]) => a.localeCompare(b)));
+  await writeFile(UNLOCKS_FILE, JSON.stringify(allUnlocks, null, 2) + "\n");
+
+  console.log(
+    `✔ Mùa ${SET_ID} (Data Dragon ${version}): ${outChampions.length} tướng, ${out.traits.length} tộc/hệ, ` +
+      `${outItems.length} trang bị (${outItems.filter((i) => i.components.length).length} có công thức), ` +
+      `${Object.keys(unlocks).length} điều kiện mở khóa`,
+  );
+}
+
+main().catch((err) => {
+  console.error(err);
+  process.exit(1);
+});
