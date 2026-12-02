@@ -6,3 +6,6 @@ export const SITE_URL =
     : "http://localhost:3000");
 
 export const SITE_NAME = "TFTLore";
+
+/** Mùa hiện hành: hiển thị nổi bật ở trang chủ và thanh điều hướng. */
+export const CURRENT_SET_ID = "19";

@@ -1,7 +1,7 @@
 import Image from "next/image";
 import HtmlText from "./HtmlText";
 import type { ChampionView, TraitView } from "./view";
-import { costColor, thumb, TRAIT_STYLE } from "@/lib/ui";
+import { costColor, costLabel, thumb, TRAIT_STYLE } from "@/lib/ui";
 
 export default function TraitList({ traits, champions }: { traits: TraitView[]; champions: ChampionView[] }) {
   const champById = new Map(champions.map((c) => [c.id, c]));
@@ -16,7 +16,7 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
   return (
     <ul className="grid gap-3 md:grid-cols-2">
       {sorted.map((t) => (
-        <li key={t.id} id={`trait-${t.id}`} className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+        <li key={t.id} id={`trait-${t.id}`} className="surface p-4">
           <div className="flex items-center gap-3">
             <span className="hex flex h-10 w-10 shrink-0 items-center justify-center bg-slate-700">
               {t.icon && <Image src={t.icon} alt="" width={24} height={24} />}
@@ -54,7 +54,7 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
               .filter((c): c is ChampionView => !!c)
               .sort((a, b) => a.cost - b.cost)
               .map((c) => (
-                <li key={c.id} title={`${c.name} (${c.cost} vàng)`}>
+                <li key={c.id} title={`${c.name} (${costLabel(c.cost)})`}>
                   <Image
                     src={thumb(c.icon)}
                     alt={c.name}

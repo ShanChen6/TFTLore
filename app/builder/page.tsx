@@ -14,7 +14,8 @@ export default function BuilderPage() {
   const sets = getSetIndex();
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-24">
-      <h1 className="text-2xl font-extrabold sm:text-3xl">Xếp đội hình</h1>
+      <p className="eyebrow">Team Builder đa mùa</p>
+      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Xếp đội hình</h1>
       <p className="mt-1 mb-6 text-sm text-white/60">
         Chọn mùa, kéo tướng lên bàn cờ, gắn trang bị và chia sẻ đội hình bằng liên kết – không cần đăng nhập.
       </p>

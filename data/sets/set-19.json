@@ -3,7 +3,7 @@
   "name": "Nhạc Hội Muôn Màu",
   "nameEn": "Prismatic Tour",
   "isMidSet": false,
-  "releaseDate": "2026-12-09",
+  "releaseDate": "2026-12-03",
   "boardSize": {
     "rows": 4,
     "cols": 7
@@ -24,7 +24,7 @@
     },
     {
       "id": "TFT19_Classical",
-      "name": "Nhạc Trưởng",
+      "name": "Cổ Điển",
       "description": "",
       "icon": "/assets/set10/traits/TFT10_Classical.webp",
       "breakpoints": [
@@ -368,7 +368,7 @@
     },
     {
       "id": "TFT19_Arcanist",
-      "name": "Pháp Sư",
+      "name": "Thuật Sư",
       "description": "",
       "icon": "/assets/set11/traits/TFT11_Arcanist.webp",
       "breakpoints": [
@@ -654,7 +654,7 @@
     },
     {
       "id": "TFT19_Slayer",
-      "name": "Tàn Phá",
+      "name": "Đồ Tể",
       "description": "",
       "icon": "/assets/set18/traits/DA_18_Slayer.webp",
       "breakpoints": [
@@ -680,7 +680,7 @@
     },
     {
       "id": "TFT19_Swiftstriker",
-      "name": "Swiftstriker",
+      "name": "Tốc Kích",
       "description": "",
       "icon": "",
       "breakpoints": [
@@ -1035,7 +1035,7 @@
     {
       "id": "TFT19_Gnar",
       "name": "Gnar",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Pentakill",
         "TFT19_Trickshot"
@@ -1063,7 +1063,7 @@
     {
       "id": "TFT19_Katarina",
       "name": "Katarina",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Classical",
         "TFT19_Slayer"
@@ -1091,7 +1091,7 @@
     {
       "id": "TFT19_Kayn",
       "name": "Kayn",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Heartsteel",
         "TFT19_Slayer"
@@ -1119,7 +1119,7 @@
     {
       "id": "TFT19_Kennen",
       "name": "Kennen",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_TrueDamage",
         "TFT19_Bodyguard"
@@ -1147,7 +1147,7 @@
     {
       "id": "TFT19_Kobuko",
       "name": "Kobuko",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Hyperpop",
         "TFT19_Frontman"
@@ -1175,7 +1175,7 @@
     {
       "id": "TFT19_Lillia",
       "name": "Lillia",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_KDA",
         "TFT19_Bodyguard"
@@ -1203,7 +1203,7 @@
     {
       "id": "TFT19_Neeko",
       "name": "Neeko",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_KDA",
         "TFT19_Encore",
@@ -1232,7 +1232,7 @@
     {
       "id": "TFT19_Olaf",
       "name": "Olaf",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Pentakill",
         "TFT19_Rock",
@@ -1261,7 +1261,7 @@
     {
       "id": "TFT19_Sett",
       "name": "Sett",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Heartsteel",
         "TFT19_Frontman"
@@ -1289,7 +1289,7 @@
     {
       "id": "TFT19_Taric",
       "name": "Taric",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Juggernaut"
@@ -1317,7 +1317,7 @@
     {
       "id": "TFT19_Varus",
       "name": "Varus",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Rock",
         "TFT19_Encore"
@@ -1345,7 +1345,7 @@
     {
       "id": "TFT19_Yunara",
       "name": "Yunara",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Swiftstriker"
@@ -1373,7 +1373,7 @@
     {
       "id": "TFT19_Ziggs",
       "name": "Ziggs",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_Hyperpop",
         "TFT19_Arcanist",
@@ -1402,7 +1402,7 @@
     {
       "id": "TFT19_Zoe",
       "name": "Zoe",
-      "cost": 0,
+      "cost": 1,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Arcanist"
@@ -1430,7 +1430,7 @@
     {
       "id": "TFT19_Annie",
       "name": "Annie",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Arcanist",
@@ -1459,7 +1459,7 @@
     {
       "id": "TFT19_Ashe",
       "name": "Ashe",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Swiftstriker"
@@ -1487,7 +1487,7 @@
     {
       "id": "TFT19_Camille",
       "name": "Camille",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Rock",
         "TFT19_Slayer"
@@ -1515,7 +1515,7 @@
     {
       "id": "TFT19_Ezreal",
       "name": "Ezreal",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Heartsteel",
         "TFT19_Encore"
@@ -1543,7 +1543,7 @@
     {
       "id": "TFT19_Gragas",
       "name": "Gragas",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_KDA",
         "TFT19_Juggernaut"
@@ -1571,7 +1571,7 @@
     {
       "id": "TFT19_Illaoi",
       "name": "Illaoi",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Illbeats",
         "TFT19_Frontman"
@@ -1599,7 +1599,7 @@
     {
       "id": "TFT19_Jax",
       "name": "Jax",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_EDM",
         "TFT19_Bodyguard",
@@ -1628,7 +1628,7 @@
     {
       "id": "TFT19_Karthus",
       "name": "Karthus",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Pentakill",
         "TFT19_Arcanist"
@@ -1656,7 +1656,7 @@
     {
       "id": "TFT19_Lucian",
       "name": "Lucian",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Jazz",
         "TFT19_Hitmaker",
@@ -1685,7 +1685,7 @@
     {
       "id": "TFT19_Lulu",
       "name": "Lulu",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Hyperpop",
         "TFT19_Choreographer"
@@ -1713,7 +1713,7 @@
     {
       "id": "TFT19_Lux",
       "name": "Lux",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Prodigy"
@@ -1741,7 +1741,7 @@
     {
       "id": "TFT19_Nasus",
       "name": "Nasus",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Classical",
         "TFT19_Bodyguard"
@@ -1769,7 +1769,7 @@
     {
       "id": "TFT19_Qiyana",
       "name": "Qiyana",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_TrueDamage",
         "TFT19_Renegade"
@@ -1797,7 +1797,7 @@
     {
       "id": "TFT19_RenataGlasc",
       "name": "Renata Glasc",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Classical",
         "TFT19_Choreographer"
@@ -1825,7 +1825,7 @@
     {
       "id": "TFT19_Renekton",
       "name": "Renekton",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Frontman"
@@ -1853,7 +1853,7 @@
     {
       "id": "TFT19_Samira",
       "name": "Samira",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Classical",
         "TFT19_Renegade",
@@ -1882,7 +1882,7 @@
     {
       "id": "TFT19_Seraphine",
       "name": "Seraphine",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Indie"
       ],
@@ -1909,7 +1909,7 @@
     {
       "id": "TFT19_Tristana",
       "name": "Tristana",
-      "cost": 0,
+      "cost": 2,
       "traits": [
         "TFT19_Hyperpop",
         "TFT19_Hitmaker"
@@ -1937,7 +1937,7 @@
     {
       "id": "TFT19_Amumu",
       "name": "Amumu",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Emo"
       ],
@@ -1964,7 +1964,7 @@
     {
       "id": "TFT19_Bard",
       "name": "Bard",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Jazz",
         "TFT19_Swiftstriker"
@@ -1992,7 +1992,7 @@
     {
       "id": "TFT19_Braum",
       "name": "Braum",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Illbeats",
         "TFT19_Juggernaut"
@@ -2020,7 +2020,7 @@
     {
       "id": "TFT19_Briar",
       "name": "Briar",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Slayer"
@@ -2048,7 +2048,7 @@
     {
       "id": "TFT19_Draven",
       "name": "Draven",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Illbeats",
         "TFT19_Trickshot"
@@ -2076,7 +2076,7 @@
     {
       "id": "TFT19_Ekko",
       "name": "Ekko",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_TrueDamage",
         "TFT19_Juggernaut",
@@ -2105,7 +2105,7 @@
     {
       "id": "TFT19_Evelynn",
       "name": "Evelynn",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_KDA",
         "TFT19_Renegade"
@@ -2133,7 +2133,7 @@
     {
       "id": "TFT19_Galio",
       "name": "Galio",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Jazz",
         "TFT19_Frontman"
@@ -2161,7 +2161,7 @@
     {
       "id": "TFT19_KSante",
       "name": "K'Sante",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Heartsteel",
         "TFT19_Bodyguard"
@@ -2189,7 +2189,7 @@
     {
       "id": "TFT19_KaiSa",
       "name": "Kai'Sa",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_KDA",
         "TFT19_Trickshot"
@@ -2217,7 +2217,7 @@
     {
       "id": "TFT19_Malzahar",
       "name": "Malzahar",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Composer",
         "TFT19_Prodigy"
@@ -2245,7 +2245,7 @@
     {
       "id": "TFT19_Senna",
       "name": "Senna",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_TrueDamage",
         "TFT19_Hitmaker"
@@ -2273,7 +2273,7 @@
     {
       "id": "TFT19_Swain",
       "name": "Swain",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Rock",
         "TFT19_Arcanist",
@@ -2302,7 +2302,7 @@
     {
       "id": "TFT19_Syndra",
       "name": "Syndra",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Choreographer"
@@ -2330,7 +2330,7 @@
     {
       "id": "TFT19_Tibbers",
       "name": "Tibbers",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Bodyguard"
@@ -2358,7 +2358,7 @@
     {
       "id": "TFT19_Viego",
       "name": "Viego",
-      "cost": 0,
+      "cost": 3,
       "traits": [
         "TFT19_Pentakill",
         "TFT19_Choreographer",
@@ -2387,7 +2387,7 @@
     {
       "id": "TFT19_Ahri",
       "name": "Ahri",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_KDA",
         "TFT19_Choreographer"
@@ -2415,7 +2415,7 @@
     {
       "id": "TFT19_Alistar",
       "name": "Alistar",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Country"
       ],
@@ -2442,7 +2442,7 @@
     {
       "id": "TFT19_Alune",
       "name": "Alune",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Heartsteel",
         "TFT19_Manager",
@@ -2471,7 +2471,7 @@
     {
       "id": "TFT19_Aurora",
       "name": "Aurora",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Renegade"
@@ -2499,7 +2499,7 @@
     {
       "id": "TFT19_Garen",
       "name": "Garen",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Synthwave",
         "TFT19_Choreographer"
@@ -2527,7 +2527,7 @@
     {
       "id": "TFT19_Graves",
       "name": "Graves",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Renegade"
@@ -2555,7 +2555,7 @@
     {
       "id": "TFT19_Jhin",
       "name": "Jhin",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Classical",
         "TFT19_Encore"
@@ -2583,7 +2583,7 @@
     {
       "id": "TFT19_Jinx",
       "name": "Jinx",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Hitmaker"
@@ -2611,7 +2611,7 @@
     {
       "id": "TFT19_Kayle",
       "name": "Kayle",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Pentakill",
         "TFT19_Swiftstriker"
@@ -2639,7 +2639,7 @@
     {
       "id": "TFT19_Leona",
       "name": "Leona",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_KDA",
         "TFT19_Bodyguard",
@@ -2668,7 +2668,7 @@
     {
       "id": "TFT19_Locke",
       "name": "Locke",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Rock",
         "TFT19_Swiftstriker"
@@ -2696,7 +2696,7 @@
     {
       "id": "TFT19_Mel",
       "name": "Mel",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_RB",
         "TFT19_Arcanist"
@@ -2724,7 +2724,7 @@
     {
       "id": "TFT19_Shyvana",
       "name": "Shyvana",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_Frontman"
@@ -2752,7 +2752,7 @@
     {
       "id": "TFT19_Thresh",
       "name": "Thresh",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Classical",
         "TFT19_Frontman"
@@ -2780,7 +2780,7 @@
     {
       "id": "TFT19_Vayne",
       "name": "Vayne",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Rock",
         "TFT19_Trickshot"
@@ -2807,8 +2807,8 @@
     },
     {
       "id": "TFT19_Wukong",
-      "name": "Wukong",
-      "cost": 0,
+      "name": "Ngộ Không",
+      "cost": 4,
       "traits": [
         "TFT19_GuFeng"
       ],
@@ -2835,7 +2835,7 @@
     {
       "id": "TFT19_Xayah",
       "name": "Xayah",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_GuFeng",
         "TFT19_Hitmaker"
@@ -2863,7 +2863,7 @@
     {
       "id": "TFT19_Yasuo",
       "name": "Yasuo",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_TrueDamage",
         "TFT19_Slayer"
@@ -2891,7 +2891,7 @@
     {
       "id": "TFT19_Yone",
       "name": "Yone",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Heartsteel",
         "TFT19_Slayer"
@@ -2919,7 +2919,7 @@
     {
       "id": "TFT19_Yorick",
       "name": "Yorick",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Pentakill",
         "TFT19_Juggernaut"
@@ -2947,7 +2947,7 @@
     {
       "id": "TFT19_Yuumi",
       "name": "Yuumi",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_Illbeats",
         "TFT19_Encore"
@@ -2975,7 +2975,7 @@
     {
       "id": "TFT19_Zac",
       "name": "Zac",
-      "cost": 0,
+      "cost": 4,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Juggernaut"
@@ -3003,7 +3003,7 @@
     {
       "id": "TFT19_Akali",
       "name": "Akali",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_KDA"
       ],
@@ -3030,7 +3030,7 @@
     {
       "id": "TFT19_AkaliTrueDamage",
       "name": "Akali",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_TrueDamage",
         "TFT19_Freestyle"
@@ -3058,7 +3058,7 @@
     {
       "id": "TFT19_Aphelios",
       "name": "Aphelios",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Heartsteel"
       ],
@@ -3085,7 +3085,7 @@
     {
       "id": "TFT19_DrMundo",
       "name": "Dr. Mundo",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_RecordMogul",
         "TFT19_Manager"
@@ -3113,7 +3113,7 @@
     {
       "id": "TFT19_Gwen",
       "name": "Gwen",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_IonicSpark",
         "TFT19_MelodicHeart"
@@ -3141,7 +3141,7 @@
     {
       "id": "TFT19_Janna",
       "name": "Janna",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Windblessed",
         "TFT19_GuFeng",
@@ -3170,7 +3170,7 @@
     {
       "id": "TFT19_LeeSin",
       "name": "Lee Sin",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_GuFeng"
       ],
@@ -3197,7 +3197,7 @@
     {
       "id": "TFT19_MissFortune",
       "name": "Miss Fortune",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_8Bit",
         "TFT19_Hitmaker"
@@ -3225,7 +3225,7 @@
     {
       "id": "TFT19_Mordekaiser",
       "name": "Mordekaiser",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Pentakill"
       ],
@@ -3252,7 +3252,7 @@
     {
       "id": "TFT19_Nidalee",
       "name": "Nidalee",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Mariachi",
         "TFT19_Choreographer"
@@ -3280,7 +3280,7 @@
     {
       "id": "TFT19_NunuWillump",
       "name": "Nunu & Willump",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Disco",
         "TFT19_Frontman"
@@ -3308,7 +3308,7 @@
     {
       "id": "TFT19_Pyke",
       "name": "Pyke",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Rock",
         "TFT19_Renegade"
@@ -3336,7 +3336,7 @@
     {
       "id": "TFT19_Rell",
       "name": "Rell",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_RB",
         "TFT19_BeatMaster"
@@ -3364,7 +3364,7 @@
     {
       "id": "TFT19_Taliyah",
       "name": "Taliyah",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_BeachPop",
         "TFT19_Encore"
@@ -3392,7 +3392,7 @@
     {
       "id": "TFT19_Teemo",
       "name": "Teemo",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Hyperpop",
         "TFT19_HypeMan"
@@ -3420,7 +3420,7 @@
     {
       "id": "TFT19_TwistedFate",
       "name": "Twisted Fate",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Tango",
         "TFT19_Trickshot"
@@ -3448,7 +3448,7 @@
     {
       "id": "TFT19_Vi",
       "name": "Vi",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_EDM",
         "TFT19_Juggernaut"
@@ -3476,7 +3476,7 @@
     {
       "id": "TFT19_Vladimir",
       "name": "Vladimir",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Classical",
         "TFT19_Arcanist"
@@ -3504,7 +3504,7 @@
     {
       "id": "TFT19_Zeri",
       "name": "Zeri",
-      "cost": 0,
+      "cost": 5,
       "traits": [
         "TFT19_Goth",
         "TFT19_Swiftstriker"
@@ -3532,7 +3532,7 @@
     {
       "id": "TFT19_BaronNashor",
       "name": "Baron Nashor",
-      "cost": 0,
+      "cost": 7,
       "traits": [
         "TFT19_OneMonsterBand"
       ],
@@ -3559,7 +3559,7 @@
     {
       "id": "TFT19_Rakan",
       "name": "Rakan",
-      "cost": 0,
+      "cost": 7,
       "traits": [
         "TFT19_BoyBand",
         "TFT19_Choreographer"
@@ -3587,7 +3587,7 @@
     {
       "id": "TFT19_Smeech",
       "name": "Smeech",
-      "cost": 0,
+      "cost": 7,
       "traits": [
         "TFT19_Jazz",
         "TFT19_Slayer"
@@ -3615,7 +3615,7 @@
     {
       "id": "TFT19_Sona",
       "name": "Sona",
-      "cost": 0,
+      "cost": 7,
       "traits": [
         "TFT19_Producer",
         "TFT19_Collab"

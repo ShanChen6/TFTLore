@@ -31,9 +31,7 @@ type DragInfo = { type: "champion" | "unit" | "item"; icon: string } | null;
 
 export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const params = useSearchParams();
-  // Mặc định: mùa mới nhất đã ra mắt (bỏ mùa dữ liệu sơ bộ).
-  const latest = sets.filter((s) => !s.preview).at(-1) ?? sets[sets.length - 1];
-  const initialSet = sets.some((s) => s.id === params.get("set")) ? params.get("set")! : latest.id;
+  const initialSet = sets.some((s) => s.id === params.get("set")) ? params.get("set")! : sets[sets.length - 1].id;
   const initialCode = useRef(params.get("code"));
 
   const [setId, setSetId] = useState(initialSet);
@@ -179,7 +177,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
     if (!exportRef.current) return;
     try {
       const { toPng } = await import("html-to-image");
-      const url = await toPng(exportRef.current, { pixelRatio: 2, backgroundColor: "#020617", cacheBust: true });
+      const url = await toPng(exportRef.current, { pixelRatio: 2, backgroundColor: "#07080f", cacheBust: true });
       const a = document.createElement("a");
       a.href = url;
       a.download = `tftlore-mua-${setId}.png`;
@@ -212,7 +210,6 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             <option key={s.id} value={s.id}>
               {s.name}
               {s.nameEn ? ` – ${s.nameEn}` : ""}
-              {s.preview ? " (sơ bộ)" : ""}
             </option>
           ))}
         </select>
@@ -245,7 +242,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_280px]">
           <div className="min-w-0 space-y-4">
             {/* vùng xuất ảnh: bàn cờ + tộc/hệ đang kích hoạt */}
-            <div ref={exportRef} className="rounded-xl border border-white/10 bg-slate-950 p-3 sm:p-4">
+            <div ref={exportRef} className="rounded-2xl border border-white/[0.08] bg-slate-950 p-3 sm:p-4">
               <div className="mb-3 flex items-baseline justify-between gap-2">
                 <p className="font-semibold">
                   {data.name}
@@ -308,7 +305,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             </div>
           </div>
 
-          <aside className="rounded-xl border border-white/10 bg-slate-900/60 p-3 lg:sticky lg:top-20 lg:self-start">
+          <aside className="surface p-3 lg:sticky lg:top-20 lg:self-start">
             <h2 className="mb-2 font-semibold">Tộc/Hệ</h2>
             <SynergyPanel traits={traits} />
           </aside>

@@ -87,7 +87,7 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         </p>
       </div>
 
-      <div className="min-w-0 rounded-xl border border-white/10 bg-slate-900/60 p-4">
+      <div className="min-w-0 surface p-4">
         {sel?.kind === "component" && (
           <ComponentDetail
             component={byId.get(sel.id)!}

@@ -1,6 +1,6 @@
 # TFTLore
 
-Thư viện tra cứu (Wiki/Hoài niệm) cho trọn bộ các mùa giải Đấu Trường Chân Lý (TFT): 18 mùa chính và 7 mùa giữa kỳ (3.5 – 9.5), kèm công cụ xếp đội hình (Team Builder) đa mùa và đồng hồ đếm ngược Mùa 19 (*Nhạc Hội Muôn Màu*).
+Thư viện tra cứu (Wiki/Hoài niệm) cho trọn bộ các mùa giải Đấu Trường Chân Lý (TFT): 18 mùa chính và 7 mùa giữa kỳ (3.5 – 9.5), kèm công cụ xếp đội hình (Team Builder) đa mùa và Mùa 19 hiện hành (*Nhạc Hội Muôn Màu*) với cơ chế mở khóa tướng.
 
 **Công nghệ:** Next.js (App Router), TypeScript, Tailwind CSS, Node.js, `@dnd-kit/core`, `lz-string`.
 
@@ -10,6 +10,12 @@ Thư viện tra cứu (Wiki/Hoài niệm) cho trọn bộ các mùa giải Đấ
 - `develop` — nhánh phát triển, mọi commit hằng ngày nằm ở đây.
 
 Xem lộ trình chi tiết tại [docs/ROADMAP.md](docs/ROADMAP.md).
+
+## Giao diện
+
+Hệ thiết kế khai báo trong `app/globals.css` (`@theme`): nền đêm ánh tím, điểm nhấn vàng Hextech, dải màu "Kim Cương";
+font Be Vietnam Pro (nội dung) và Chakra Petch (tiêu đề) qua `next/font`. Các lớp dùng chung: `surface`, `eyebrow`,
+`btn-primary`, `btn-ghost`, `chip`, `text-prismatic`.
 
 ## Phát triển
 
@@ -22,7 +28,7 @@ npm run dev
 
 | Đường dẫn | Nội dung |
 |---|---|
-| `/` | Hero + đếm ngược Mùa 19, dòng thời gian toàn bộ các mùa |
+| `/` | Hero giới thiệu mùa hiện hành (`CURRENT_SET_ID` trong `lib/site.ts`), tướng mở khóa, dòng thời gian toàn bộ các mùa |
 | `/sets/[setId]` | Chi tiết mùa (`1`, `3.5`, `18`…): danh sách tướng có bộ lọc và popup chi tiết, Tộc/Hệ kèm mốc kích hoạt, bảng ghép trang bị |
 | `/builder?set=<id>&code=<…>` | Team Builder đa mùa: bàn cờ lục giác (3×7 ở Mùa 1, 4×7 các mùa khác), kéo thả tướng/trang bị, tự tính Tộc/Hệ, chia sẻ bằng liên kết và xuất ảnh PNG |
 | `/nostalgia` | Kỷ Lục & Hoài Niệm: bảng vàng tướng xuất hiện nhiều mùa nhất, tiến hóa Tộc/Hệ kinh điển, Đại sảnh Danh vọng CKTG |
@@ -56,11 +62,11 @@ npm run assets:fetch    # tải icon, chuyển sang .webp và cập nhật đư�
 - Tên tiếng Việt, ngày ra mắt và cơ chế từng mùa được chỉnh tay trong `data/set-meta.json`.
 - Nếu môi trường đi qua proxy, chạy kèm `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21).
 
-### Mùa 19 (dữ liệu sơ bộ) & cơ chế Mở khóa tướng
+### Mùa 19 (dữ liệu nhập tay) & cơ chế Mở khóa tướng
 
 - CommunityDragon chưa có Set 19, nên `data/sets/set-19.json` được sinh từ file nhập tay `data/preview/set-19.json`
-  bằng `npm run data:preview` (tên tướng, Tộc/Hệ, mốc kích hoạt; giá chưa rõ ghi `0`; icon tái dùng từ mùa trước).
-  Mùa sơ bộ có `preview: true`, không tính vào Kỷ Lục & Hoài Niệm, và hiển thị ở thẻ "Sắp ra mắt" trên dòng thời gian.
+  bằng `npm run data:preview` (tên tướng, giá 1–5 và 7 vàng, Tộc/Hệ, mốc kích hoạt; icon tái dùng từ mùa trước).
+  Mùa nhập tay có `preview: true` (chưa có chỉ số/kỹ năng) và chưa được tính vào Kỷ Lục & Hoài Niệm.
   Khi Riot công bố dữ liệu: `npm run data:fetch -- 19 && npm run assets:fetch -- 19`.
 - Điều kiện mở khóa tướng nhập tay ở `data/unlocks.json` (theo mùa → apiName tướng, kèm `verified`, `source`) và
   được gộp vào dữ liệu mùa lúc build. Trang mùa có bộ lọc 🔒 Mở khóa, huy hiệu trên thẻ tướng và ô điều kiện trong popup;

@@ -68,7 +68,7 @@ export default function ChampionBrowser({
           value={trait}
           onChange={(e) => setTrait(e.target.value)}
           aria-label="Lọc theo Tộc/Hệ"
-          className="rounded-lg border border-white/15 bg-slate-900 px-3 py-1.5 text-sm"
+          className="rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm"
         >
           <option value="">Mọi Tộc/Hệ</option>
           {sortedTraits.map((t) => (
@@ -83,7 +83,7 @@ export default function ChampionBrowser({
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Tìm tướng…"
           aria-label="Tìm tướng theo tên"
-          className="rounded-lg border border-white/15 bg-slate-900 px-3 py-1.5 text-sm sm:ml-auto sm:w-56"
+          className="rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm sm:ml-auto sm:w-56"
         />
       </div>
 
@@ -94,11 +94,18 @@ export default function ChampionBrowser({
           <li key={c.id}>
             <button
               onClick={() => setSelected(c)}
-              className={`group w-full overflow-hidden rounded-lg border-2 bg-slate-900 text-left transition hover:-translate-y-0.5 ${costColor(c.cost).border}`}
+              className={`group w-full overflow-hidden rounded-xl border-2 bg-slate-900 text-left shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:shadow-fuchsia-500/10 ${costColor(c.cost).border}`}
             >
               <div className="relative aspect-square">
                 {/* 4 ảnh đầu nằm trong màn hình đầu tiên: tải ngay để cải thiện LCP */}
-                <Image src={c.icon} alt={c.name} fill sizes="128px" className="object-cover" priority={i < 4} />
+                <Image
+                  src={c.icon}
+                  alt={c.name}
+                  fill
+                  sizes="128px"
+                  className="object-cover transition duration-300 group-hover:scale-105"
+                  priority={i < 4}
+                />
                 <span
                   className={`absolute top-1 right-1 rounded px-1 text-[10px] font-bold ${costColor(c.cost).bg}`}
                 >
@@ -144,7 +151,7 @@ function FilterButton({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-lg border px-3 py-1.5 text-sm transition ${
+      className={`rounded-full border px-3.5 py-1.5 text-sm transition ${
         active ? "border-amber-300 bg-amber-300/15 text-amber-100" : "border-white/15 hover:border-white/40"
       }`}
     >
@@ -185,7 +192,7 @@ function ChampionModal({
       aria-label={champ.name}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-2xl border border-white/10 bg-slate-900 sm:rounded-2xl"
+        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/60 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative h-48 sm:h-56">

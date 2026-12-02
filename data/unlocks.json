@@ -1,10 +1,165 @@
 {
-  "_note": "Tướng cần mở khóa trong trận (cơ chế Mở khóa tướng), theo mùa và apiName tướng. Dữ liệu CommunityDragon không có điều kiện mở khóa nên nhập tay tại đây; lib/data.ts gộp vào dữ liệu mùa lúc build. verified = đã đối chiếu với nguồn chính thức (trong game / Riot).",
+  "_note": "Tướng cần mở khóa trong trận (cơ chế Mở khóa tướng), theo mùa và apiName tướng. Dữ liệu CommunityDragon không có điều kiện mở khóa nên nhập tay tại đây; lib/data.ts gộp vào dữ liệu mùa lúc build. verified = đã đối chiếu với thông tin trong game.",
   "19": {
+    "TFT19_Kobuko": {
+      "condition": "Trong giao tranh: Ziggs 2 sao mang 1 trang bị.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Ashe": {
+      "condition": "Trong giao tranh: 1 tướng Beach Pop mang 2 trang bị.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Lulu": {
+      "condition": "Trong giao tranh: tướng Hyperpop của bạn tung chiêu 10 lần khi Tộc/Hệ này được kích hoạt.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Samira": {
+      "condition": "Trong giao tranh: 2 trang bị trên một tướng Cổ Điển, Ngoại Đạo hoặc Xạ Thuật Sư.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Seraphine": {
+      "condition": "Đổi lại cửa hàng 4 lần trước vòng đi chợ giai đoạn 2.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Tristana": {
+      "condition": "Trong giao tranh: đạt 5 lần hạ gục khi Tộc/Hệ này được kích hoạt.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Evelynn": {
+      "condition": "Trong giao tranh: 3 tướng K/DA hoặc Ngoại Đạo khác nhau.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Tibbers": {
+      "condition": "Trong giao tranh: Annie 2 sao mang 1 trang bị.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Alistar": {
+      "condition": "Trong giao tranh: 1 Giáp Lưới được trang bị cho Thuật Sư hoặc Xạ Thủ. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Alune": {
+      "condition": "Trong giao tranh: 4 tướng Heartsteel hoặc Phi Thường khác nhau. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Jinx": {
+      "condition": "Trong giao tranh: 3 trang bị trên 1 tướng Ionic Spark hoặc Hitmaker. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Kayle": {
+      "condition": "Trong giao tranh: 4 tướng Pentakill hoặc Tốc Kích khác nhau. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Wukong": {
+      "condition": "Trong giao tranh: đồng đội gây 25.000 sát thương khi có Xayah trên sân.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Thresh": {
+      "condition": "Trong giao tranh: kẻ địch bị Mê Hoặc tổng cộng 275 giây bởi tướng Cổ Điển.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Vayne": {
+      "condition": "Trong giao tranh: 5 cấp sao của các tướng Rock hoặc Xạ Thuật Sư khác nhau. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Yasuo": {
+      "condition": "Trong giao tranh: 6 cấp sao của các tướng True Damage hoặc Đồ Tể khác nhau. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Zac": {
+      "condition": "Trong giao tranh: 5 tướng Dũng Sĩ hoặc Beach Pop khác nhau. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Akali": {
+      "condition": "Trong giao tranh: 12 cấp sao khác nhau của tướng K/DA, khi chưa mở khóa Akali True Damage.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_AkaliTrueDamage": {
+      "condition": "Kiếm 320 điểm Hào Nhoáng True Damage khi chưa mở khóa Akali K/DA.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Aphelios": {
+      "condition": "Trong giao tranh: Alune hoặc Yone 2 sao.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Gwen": {
+      "condition": "Trong giao tranh: người hâm mộ Ionic Spark cổ vũ 250 lần.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Janna": {
+      "condition": "Kiếm 25 vàng lợi tức khi triển khai Xayah.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_LeeSin": {
+      "condition": "Gây 40 sát thương khi triển khai Xayah.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Mordekaiser": {
+      "condition": "Trong giao tranh: 9 cấp sao của các tướng Pentakill khác nhau.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Pyke": {
+      "condition": "Có từ 85 vàng trở lên khi kết thúc giao tranh. Yêu cầu cấp 7.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Taliyah": {
+      "condition": "Trong giao tranh: mỗi bậc giá có 1 tướng bắt đầu giao tranh trên ô Beach Pop.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Teemo": {
+      "condition": "Thu thập 900 điểm Phấn Khích Hyperpop.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Vladimir": {
+      "condition": "Trong giao tranh: chỉ có 1 tướng ở 2 hàng trên của bàn đấu. Yêu cầu cấp 8.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_BaronNashor": {
+      "condition": "Thu thập đủ 5 thành viên nhóm nhạc của Baron và gây 60.000 sát thương bằng Malzahar mạnh nhất của bạn.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Rakan": {
+      "condition": "Thắng 4 giao tranh liên tiếp ở cấp 8 trở lên và thua 3 giao tranh liên tiếp ở cấp 8 trở lên.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
     "TFT19_Smeech": {
-      "condition": "Kích hoạt 9 Tộc/Hệ cùng lúc trên bàn cờ (thường ở cấp 9).",
-      "verified": false,
-      "source": "Mẹo đội hình của cộng đồng (tftacademy.com), chưa có thông tin chính thức từ Riot."
+      "condition": "Trong giao tranh: kích hoạt từ 9 Tộc/Hệ không phải Độc Nhất trở lên. Yêu cầu cấp 9.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
+    },
+    "TFT19_Sona": {
+      "condition": "Tướng Collab được truyền cảm hứng 20 lần trong giao tranh người chơi. Yêu cầu cấp 10.",
+      "verified": true,
+      "source": "Thông tin trong game (03/12/2026)"
     }
   }
 }

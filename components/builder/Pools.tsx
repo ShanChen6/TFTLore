@@ -137,7 +137,7 @@ export function ItemPool({ items, onPick }: { items: BuilderItem[]; onPick: (id:
   const visible = items.filter((i) => i.kind === active).sort((a, b) => a.name.localeCompare(b.name, "vi"));
 
   return (
-    <div className="rounded-xl border border-white/10 bg-slate-900/60 p-3">
+    <div className="surface p-3">
       <div className="flex flex-wrap items-center gap-1.5">
         <h2 className="mr-auto font-semibold">Trang bị</h2>
         {kinds.map((k) => (

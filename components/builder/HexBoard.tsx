@@ -11,6 +11,7 @@ const COST_BG: Record<number, string> = {
   3: "bg-sky-500",
   4: "bg-fuchsia-500",
   5: "bg-amber-400",
+  7: "bg-rose-400",
   0: "bg-slate-500",
 };
 

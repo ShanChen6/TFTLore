@@ -80,7 +80,7 @@ async function main() {
     const uniq = [...new Set(counts)].filter((n) => n > 0).sort((a, b) => a - b);
     return {
       id: traitId(name),
-      name: old?.name ?? name,
+      name: src.traitNames?.[name] ?? old?.name ?? name,
       description: "",
       icon: old?.icon ?? "",
       breakpoints: uniq.map((count, i) => ({

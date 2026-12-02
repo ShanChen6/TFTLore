@@ -30,7 +30,8 @@ export default function NostalgiaPage() {
 
   return (
     <div className="mx-auto max-w-6xl px-4 pt-8 pb-24">
-      <h1 className="text-3xl font-extrabold sm:text-4xl">Kỷ Lục & Hoài Niệm</h1>
+      <p className="eyebrow">2019 – nay</p>
+      <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Kỷ Lục & Hoài Niệm</h1>
       <p className="mt-2 max-w-2xl text-white/60">
         Nhìn lại hành trình Đấu Trường Chân Lý từ 2019: những gương mặt quen thuộc, các Tộc/Hệ kinh điển và
         những nhà vô địch thế giới.
@@ -51,7 +52,7 @@ export default function NostalgiaPage() {
       {/* Kỷ lục nhanh */}
       <dl className="mt-8 grid grid-cols-2 gap-3 md:grid-cols-5">
         {records.map((r) => (
-          <div key={r.label} className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+          <div key={r.label} className="surface p-4">
             <dt className="text-xs text-white/50">{r.label}</dt>
             <dd className="mt-1 text-3xl font-extrabold text-amber-300">{r.value}</dd>
             <dd className="mt-1 text-xs text-white/60">{r.detail}</dd>
@@ -68,7 +69,7 @@ export default function NostalgiaPage() {
         </p>
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {champions.map((c, rank) => (
-            <li key={c.key} className="rounded-xl border border-white/10 bg-slate-900/60 p-4">
+            <li key={c.key} className="surface p-4">
               <div className="flex items-center gap-3">
                 <span className="w-6 text-center font-mono text-lg font-bold text-white/55">{rank + 1}</span>
                 <Image src={thumb(c.icon)} alt="" width={48} height={48} className="h-12 w-12 rounded-lg object-cover" />
@@ -141,7 +142,7 @@ export default function NostalgiaPage() {
                 {t.appearances.map((a) => (
                   <li
                     key={`${a.setId}-${a.name}`}
-                    className="w-60 shrink-0 snap-start rounded-xl border border-white/10 bg-slate-900/60 p-3"
+                    className="w-60 shrink-0 snap-start surface p-3"
                   >
                     <Link href={`/sets/${a.setId}#traits`} className="text-xs text-white/50 hover:text-white">
                       {a.setName}
@@ -193,7 +194,7 @@ export default function NostalgiaPage() {
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {hall.map((e) => (
-            <li key={e.setId} className="flex flex-col rounded-xl border border-white/10 bg-slate-900/60 p-4">
+            <li key={e.setId} className="flex flex-col surface p-4">
               <div className="flex items-start justify-between gap-2">
                 <Link href={`/sets/${e.setId}`} className="text-xs text-white/50 hover:text-white">
                   {e.set?.name}

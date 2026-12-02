@@ -13,6 +13,8 @@ export function costColor(cost: number): { border: string; text: string; bg: str
       return { border: "border-fuchsia-500", text: "text-fuchsia-300", bg: "bg-fuchsia-700 text-white" };
     case 5:
       return { border: "border-amber-400", text: "text-amber-300", bg: "bg-amber-400 text-slate-950" };
+    case 7: // tướng 7 vàng (Mùa 19)
+      return { border: "border-rose-400", text: "text-rose-300", bg: "bg-gradient-to-br from-rose-500 to-fuchsia-600 text-white" };
     case 0: // chưa rõ giá (dữ liệu sơ bộ)
       return { border: "border-white/25", text: "text-white/60", bg: "bg-slate-700 text-white" };
     default:
