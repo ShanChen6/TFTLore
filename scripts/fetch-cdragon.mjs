@@ -52,6 +52,9 @@ const SET_SOURCES = [
   ["16", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet16"] }],
   ["17", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet17"] }],
   ["18", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet18"], itemFamily: "DA" }],
+  // Mùa 19 chưa có trên CommunityDragon: data/sets/set-19.json hiện là dữ liệu sơ bộ sinh bởi
+  // `npm run data:preview`. pending: thiếu dữ liệu thì giữ nguyên file sơ bộ, chỉ cảnh báo.
+  ["19", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet19"], pending: true }],
 ];
 
 // Các file tiếng Việt dùng để dịch dữ liệu tiếng Anh của mùa 1–6.
@@ -309,7 +312,8 @@ async function main() {
       }
     }
     if (!raw) {
-      problems.push(`Mùa ${id}: không tìm thấy dữ liệu trong bản vá ${src.patch}`);
+      if (src.pending) console.warn(`… Mùa ${id}: CommunityDragon chưa có dữ liệu, giữ bản sơ bộ.`);
+      else problems.push(`Mùa ${id}: không tìm thấy dữ liệu trong bản vá ${src.patch}`);
       continue;
     }
 
@@ -334,13 +338,20 @@ async function main() {
   }
 
   // Mục lục các mùa theo thứ tự thời gian, dùng cho trang Dòng thời gian & script ảnh.
-  const index = SET_SOURCES.map(([id]) => ({
-    id,
-    name: meta[id]?.name ?? `Mùa ${id}`,
-    nameEn: meta[id]?.nameEn ?? null,
-    releaseDate: meta[id]?.releaseDate ?? null,
-    isMidSet: id.includes("."),
-  }));
+  const index = [];
+  for (const [id] of SET_SOURCES) {
+    const file = path.join(OUT_DIR, `set-${id}.json`);
+    if (!(await exists(file))) continue; // mùa chưa có dữ liệu (kể cả sơ bộ)
+    const { preview } = JSON.parse(await readFile(file, "utf8"));
+    index.push({
+      id,
+      name: meta[id]?.name ?? `Mùa ${id}`,
+      nameEn: meta[id]?.nameEn ?? null,
+      releaseDate: meta[id]?.releaseDate ?? null,
+      isMidSet: id.includes("."),
+      ...(preview ? { preview: true } : {}),
+    });
+  }
   await writeFile(path.join(OUT_DIR, "index.json"), JSON.stringify(index, null, 2) + "\n");
 
   if (problems.length) {

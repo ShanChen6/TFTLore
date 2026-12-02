@@ -28,9 +28,20 @@ export interface ChampionStats {
   range: number | null;
 }
 
+/** Điều kiện mở khóa tướng (cơ chế Mở khóa tướng – Mùa 16, 19). Nhập tay ở data/unlocks.json. */
+export interface ChampionUnlock {
+  /** Mô tả điều kiện mở khóa. */
+  condition: string;
+  /** Đã đối chiếu với nguồn chính thức (trong game / Riot) hay chưa. */
+  verified: boolean;
+  /** Nguồn tham khảo (tùy chọn). */
+  source?: string;
+}
+
 export interface Champion {
   id: string;
   name: string;
+  /** Giá tướng; 0 = chưa rõ (dữ liệu sơ bộ). */
   cost: number;
   traits: string[];
   stats: ChampionStats;
@@ -42,6 +53,8 @@ export interface Champion {
     variables: Record<string, (number | null)[]>;
   };
   icon: string;
+  /** Có = tướng phải mở khóa trong trận, không bán sẵn trong cửa hàng. */
+  unlock?: ChampionUnlock;
 }
 
 export interface Item {
@@ -67,6 +80,8 @@ export interface SetData {
   mechanic: string;
   /** Bản vá & ngôn ngữ CommunityDragon đã dùng để sinh dữ liệu. */
   source: { patch: string; lang: "vi_vn" | "en_us" };
+  /** Dữ liệu sơ bộ (nhập tay, chưa có trên CommunityDragon): thiếu giá, chỉ số, kỹ năng. */
+  preview?: boolean;
   traits: Trait[];
   champions: Champion[];
   items: Item[];
@@ -79,4 +94,6 @@ export interface SetIndexEntry {
   nameEn: string | null;
   releaseDate: string | null;
   isMidSet: boolean;
+  /** Mùa chưa ra mắt, đang dùng dữ liệu sơ bộ. */
+  preview?: boolean;
 }

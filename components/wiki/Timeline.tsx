@@ -1,12 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import Countdown from "@/components/Countdown";
-import { coverChampionIcon, getSet, getSetIndex } from "@/lib/data";
+import { coverChampionIcon, getReleasedSetIndex, getSet } from "@/lib/data";
 import { SEASON_19 } from "@/lib/season19";
 import { formatDate } from "@/lib/ui";
 
 export default function Timeline() {
-  const entries = getSetIndex().map((entry) => {
+  // Mùa 19 (dữ liệu sơ bộ) hiển thị ở thẻ "Sắp ra mắt" cuối trục.
+  const entries = getReleasedSetIndex().map((entry) => {
     const set = getSet(entry.id)!;
     return {
       ...entry,
@@ -91,13 +92,18 @@ export default function Timeline() {
             aria-hidden
             className="absolute top-6 left-4 z-10 h-5 w-5 -translate-x-1/2 animate-pulse rounded-full border-2 border-slate-950 bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-amber-300 md:left-1/2"
           />
-          <div className="relative z-10 w-full rounded-xl border border-dashed border-fuchsia-400/50 bg-slate-950 p-4 text-center md:w-96">
+          <Link
+            href={`/sets/${SEASON_19.setId}`}
+            className="relative z-10 block w-full rounded-xl border border-dashed border-fuchsia-400/50 bg-slate-950 p-4 text-center transition hover:border-fuchsia-300 md:w-96"
+          >
             <p className="text-xs uppercase tracking-widest text-fuchsia-300">Sắp ra mắt</p>
             <h3 className="mt-1 text-xl font-bold">Mùa 19 – {SEASON_19.name}</h3>
+            <p className="text-sm text-white/60">{SEASON_19.nameEn}</p>
             <p className="mt-2 text-sm text-white/70">
               Còn <Countdown target={SEASON_19.releaseAt} compact />
             </p>
-          </div>
+            <p className="mt-2 text-xs text-fuchsia-200">Xem trước tướng, Tộc/Hệ & tướng mở khóa →</p>
+          </Link>
         </div>
       </li>
     </ol>

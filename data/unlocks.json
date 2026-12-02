@@ -1,0 +1,10 @@
+{
+  "_note": "Tướng cần mở khóa trong trận (cơ chế Mở khóa tướng), theo mùa và apiName tướng. Dữ liệu CommunityDragon không có điều kiện mở khóa nên nhập tay tại đây; lib/data.ts gộp vào dữ liệu mùa lúc build. verified = đã đối chiếu với nguồn chính thức (trong game / Riot).",
+  "19": {
+    "TFT19_Smeech": {
+      "condition": "Kích hoạt 9 Tộc/Hệ cùng lúc trên bàn cờ (thường ở cấp 9).",
+      "verified": false,
+      "source": "Mẹo đội hình của cộng đồng (tftacademy.com), chưa có thông tin chính thức từ Riot."
+    }
+  }
+}

@@ -5,7 +5,7 @@ import { useEffect, useMemo, useState } from "react";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
 import type { ChampionDetail, ChampionView, TraitView } from "./view";
-import { costColor } from "@/lib/ui";
+import { costColor, costLabel, costShort } from "@/lib/ui";
 
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -22,9 +22,11 @@ export default function ChampionBrowser({
   const [cost, setCost] = useState<number | null>(null);
   const [trait, setTrait] = useState<string>("");
   const [query, setQuery] = useState("");
+  const [lockedOnly, setLockedOnly] = useState(false);
   const [selected, setSelected] = useState<ChampionView | null>(null);
 
   const traitById = useMemo(() => new Map(traits.map((t) => [t.id, t])), [traits]);
+  const unlockCount = useMemo(() => champions.filter((c) => c.unlock).length, [champions]);
   const costs = useMemo(() => [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b), [champions]);
   const sortedTraits = useMemo(() => [...traits].sort((a, b) => a.name.localeCompare(b.name, "vi")), [traits]);
 
@@ -32,10 +34,11 @@ export default function ChampionBrowser({
     const q = normalize(query.trim());
     return champions
       .filter((c) => cost === null || c.cost === cost)
+      .filter((c) => !lockedOnly || c.unlock)
       .filter((c) => !trait || c.traits.includes(trait))
       .filter((c) => !q || normalize(c.name).includes(q))
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
-  }, [champions, cost, trait, query]);
+  }, [champions, cost, trait, query, lockedOnly]);
 
   return (
     <div>
@@ -46,9 +49,20 @@ export default function ChampionBrowser({
           </FilterButton>
           {costs.map((c) => (
             <FilterButton key={c} active={cost === c} onClick={() => setCost(cost === c ? null : c)}>
-              <span className={costColor(c).text}>{c}</span> vàng
+              {c > 0 ? (
+                <>
+                  <span className={costColor(c).text}>{c}</span> vàng
+                </>
+              ) : (
+                "Chưa rõ giá"
+              )}
             </FilterButton>
           ))}
+          {unlockCount > 0 && (
+            <FilterButton active={lockedOnly} onClick={() => setLockedOnly(!lockedOnly)}>
+              <span aria-hidden>🔒</span> Mở khóa <span className="text-white/55">{unlockCount}</span>
+            </FilterButton>
+          )}
         </div>
         <select
           value={trait}
@@ -88,8 +102,16 @@ export default function ChampionBrowser({
                 <span
                   className={`absolute top-1 right-1 rounded px-1 text-[10px] font-bold ${costColor(c.cost).bg}`}
                 >
-                  {c.cost}
+                  {costShort(c.cost)}
                 </span>
+                {c.unlock && (
+                  <span
+                    className="absolute bottom-1 left-1 rounded bg-fuchsia-700/90 px-1 text-[10px] font-semibold"
+                    title={`Cần mở khóa: ${c.unlock.condition}`}
+                  >
+                    🔒 Mở khóa
+                  </span>
+                )}
               </div>
               <div className="px-1.5 py-1">
                 <p className="truncate text-sm font-semibold">{c.name}</p>
@@ -178,7 +200,7 @@ function ChampionModal({
           </button>
           <div className="absolute bottom-3 left-4">
             <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${costColor(champ.cost).bg}`}>
-              {champ.cost} vàng
+              {costLabel(champ.cost)}
             </span>
             <h3 className="mt-1 text-2xl font-bold">{champ.name}</h3>
             <div className="mt-1 flex flex-wrap gap-1.5">
@@ -196,6 +218,7 @@ function ChampionModal({
         </div>
 
         <div className="space-y-5 p-4">
+          {champ.unlock && <UnlockBox unlock={champ.unlock} />}
           {detail ? (
             <ChampionDetailBody detail={detail} />
           ) : (
@@ -209,8 +232,35 @@ function ChampionModal({
   );
 }
 
+function UnlockBox({ unlock }: { unlock: NonNullable<ChampionView["unlock"]> }) {
+  return (
+    <div className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/10 p-3">
+      <p className="text-sm font-semibold text-fuchsia-200">
+        <span aria-hidden>🔒</span> Tướng mở khóa
+        {!unlock.verified && (
+          <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-normal text-white/70">
+            Chưa xác minh
+          </span>
+        )}
+      </p>
+      <p className="mt-1 text-sm text-white/85">
+        Không bán sẵn trong cửa hàng. Điều kiện mở khóa: {unlock.condition}
+      </p>
+      {unlock.source && <p className="mt-1 text-[11px] text-white/55">Nguồn: {unlock.source}</p>}
+    </div>
+  );
+}
+
 function ChampionDetailBody({ detail }: { detail: ChampionDetail }) {
   const s = detail.stats;
+  const hasStats = Object.values(s).some((v) => v != null && (typeof v !== "object" || v.max != null));
+  if (!hasStats && !detail.ability.name && !detail.ability.html) {
+    return (
+      <p className="py-6 text-center text-sm text-white/55">
+        Chưa có chỉ số và kỹ năng chính thức. Dữ liệu sẽ được cập nhật khi Riot công bố.
+      </p>
+    );
+  }
   const stats: [string, string | number | null][] = [
     ["Máu", s.hp],
     ["Năng lượng", s.mana.max == null ? null : `${s.mana.initial ?? 0}/${s.mana.max}`],

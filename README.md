@@ -56,6 +56,16 @@ npm run assets:fetch    # tải icon, chuyển sang .webp và cập nhật đư�
 - Tên tiếng Việt, ngày ra mắt và cơ chế từng mùa được chỉnh tay trong `data/set-meta.json`.
 - Nếu môi trường đi qua proxy, chạy kèm `NODE_USE_ENV_PROXY=1` (Node ≥ 22.21).
 
+### Mùa 19 (dữ liệu sơ bộ) & cơ chế Mở khóa tướng
+
+- CommunityDragon chưa có Set 19, nên `data/sets/set-19.json` được sinh từ file nhập tay `data/preview/set-19.json`
+  bằng `npm run data:preview` (tên tướng, Tộc/Hệ, mốc kích hoạt; giá chưa rõ ghi `0`; icon tái dùng từ mùa trước).
+  Mùa sơ bộ có `preview: true`, không tính vào Kỷ Lục & Hoài Niệm, và hiển thị ở thẻ "Sắp ra mắt" trên dòng thời gian.
+  Khi Riot công bố dữ liệu: `npm run data:fetch -- 19 && npm run assets:fetch -- 19`.
+- Điều kiện mở khóa tướng nhập tay ở `data/unlocks.json` (theo mùa → apiName tướng, kèm `verified`, `source`) và
+  được gộp vào dữ liệu mùa lúc build. Trang mùa có bộ lọc 🔒 Mở khóa, huy hiệu trên thẻ tướng và ô điều kiện trong popup;
+  Team Builder đánh dấu tướng cần mở khóa và hiện điều kiện khi chọn tướng.
+
 ## Kỷ Lục & Hoài Niệm
 
 - Bảng vàng và Tiến hóa Tộc/Hệ được tính tự động từ dữ liệu (`lib/nostalgia.ts`), nhận diện tướng/Tộc-Hệ xuyên mùa qua apiName.

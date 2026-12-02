@@ -70,7 +70,14 @@ export function buildBuilderData(set: SetData, id: string): BuilderData {
     rows: set.boardSize.rows,
     cols: set.boardSize.cols,
     champions: set.champions
-      .map((c) => ({ id: c.id, name: c.name, cost: c.cost, icon: thumb(c.icon), traits: c.traits }))
+      .map((c) => ({
+        id: c.id,
+        name: c.name,
+        cost: c.cost,
+        icon: thumb(c.icon),
+        traits: c.traits,
+        ...(c.unlock ? { unlock: c.unlock.condition + (c.unlock.verified ? "" : " (chưa xác minh)") } : {}),
+      }))
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi")),
     traits: set.traits.map((t) => ({
       id: t.id,

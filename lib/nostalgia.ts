@@ -1,5 +1,5 @@
 import "server-only";
-import { getSet, getSetIndex } from "./data";
+import { getReleasedSetIndex as getSetIndex, getSet } from "./data";
 import type { TraitStyle } from "./types";
 
 /** Khóa nhận diện xuyên mùa: bỏ tiền tố mùa (TFT9_, Set3_, DA_18_…) và hậu tố số. */

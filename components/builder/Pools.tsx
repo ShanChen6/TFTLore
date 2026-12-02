@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, BuilderTrait, ItemKind } from "@/lib/builder";
-import { costColor } from "@/lib/ui";
+import { costColor, costLabel } from "@/lib/ui";
 
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
@@ -100,11 +100,19 @@ function PoolChampion({ champ, onPick }: { champ: BuilderChampion; onPick: () =>
       {...attributes}
       {...listeners}
       onClick={onPick}
-      title={`${champ.name} (${champ.cost} vàng)`}
+      title={`${champ.name} (${costLabel(champ.cost)})${champ.unlock ? `\nCần mở khóa: ${champ.unlock}` : ""}`}
       className={`w-full touch-manipulation ${isDragging ? "opacity-30" : ""}`}
     >
       <span className={`relative block aspect-square overflow-hidden rounded-md border-2 ${costColor(champ.cost).border}`}>
         <Image src={champ.icon} alt="" fill sizes="56px" className="object-cover" draggable={false} />
+        {champ.unlock && (
+          <span
+            className="absolute right-0 bottom-0 rounded-tl bg-fuchsia-700 px-0.5 text-[9px] leading-tight"
+            aria-label="Cần mở khóa"
+          >
+            🔒
+          </span>
+        )}
       </span>
       <span className="mt-0.5 block truncate text-center text-[10px] text-white/70">{champ.name}</span>
     </button>
