@@ -13,6 +13,8 @@ export interface BuilderChampion {
   cost: number;
   icon: string;
   traits: string[];
+  /** Điều kiện mở khóa (tướng không bán sẵn trong cửa hàng). */
+  unlock?: string;
 }
 
 export interface BuilderTrait {

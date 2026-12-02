@@ -1,10 +1,11 @@
+import Link from "next/link";
 import Countdown from "@/components/Countdown";
 import Timeline from "@/components/wiki/Timeline";
-import { getSetIndex } from "@/lib/data";
+import { getReleasedSetIndex } from "@/lib/data";
 import { SEASON_19 } from "@/lib/season19";
 
 export default function Home() {
-  const index = getSetIndex();
+  const index = getReleasedSetIndex();
   const mainSets = index.filter((s) => !s.isMidSet).length;
   const midSets = index.length - mainSets;
 
@@ -27,12 +28,20 @@ export default function Home() {
           <div className="mt-4">
             <Countdown target={SEASON_19.releaseAt} />
           </div>
-          <a
-            href="#timeline"
-            className="mt-10 rounded-full border border-amber-300/50 px-5 py-2 text-sm text-amber-200 transition hover:bg-amber-300/10"
-          >
-            Xem dòng thời gian ↓
-          </a>
+          <div className="mt-10 flex flex-wrap justify-center gap-3">
+            <Link
+              href={`/sets/${SEASON_19.setId}`}
+              className="rounded-full bg-fuchsia-500/20 px-5 py-2 text-sm text-fuchsia-100 ring-1 ring-fuchsia-400/50 transition hover:bg-fuchsia-500/30"
+            >
+              Xem trước Mùa 19 →
+            </Link>
+            <a
+              href="#timeline"
+              className="rounded-full border border-amber-300/50 px-5 py-2 text-sm text-amber-200 transition hover:bg-amber-300/10"
+            >
+              Xem dòng thời gian ↓
+            </a>
+          </div>
         </div>
       </section>
 

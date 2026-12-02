@@ -173,5 +173,13 @@
     "nameEn": null,
     "releaseDate": "2026-08-12",
     "isMidSet": false
+  },
+  {
+    "id": "19",
+    "name": "Nhạc Hội Muôn Màu",
+    "nameEn": "Prismatic Tour",
+    "releaseDate": "2026-12-09",
+    "isMidSet": false,
+    "preview": true
   }
 ]

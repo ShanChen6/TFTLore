@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { ActiveTrait, BuilderChampion, BuilderItem, BuilderTrait, Unit } from "@/lib/builder";
 import { MAX_STARS } from "@/lib/builder";
-import { costColor, TRAIT_STYLE } from "@/lib/ui";
+import { costColor, costLabel, TRAIT_STYLE } from "@/lib/ui";
 
 export function SynergyPanel({ traits }: { traits: ActiveTrait[] }) {
   if (!traits.length) {
@@ -76,8 +76,13 @@ export function UnitPanel({
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{champ.name}</p>
           <p className="truncate text-xs text-white/50">
-            {champ.cost} vàng · {champ.traits.map((t) => traitById.get(t)?.name ?? t).join(" · ")}
+            {costLabel(champ.cost)} · {champ.traits.map((t) => traitById.get(t)?.name ?? t).join(" · ")}
           </p>
+          {champ.unlock && (
+            <p className="mt-1 text-xs text-fuchsia-200">
+              <span aria-hidden>🔒</span> Mở khóa: {champ.unlock}
+            </p>
+          )}
           <div className="mt-1.5 flex gap-1" role="group" aria-label="Cấp sao">
             {Array.from({ length: MAX_STARS }, (_, i) => i + 1).map((s) => (
               <button

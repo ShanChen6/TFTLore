@@ -44,6 +44,7 @@ export default async function SetPage({ params }: Props) {
     cost: c.cost,
     icon: c.icon,
     traits: c.traits,
+    ...(c.unlock ? { unlock: c.unlock } : {}),
   }));
 
   const traits: TraitView[] = set.traits.map((t) => {
@@ -91,6 +92,12 @@ export default async function SetPage({ params }: Props) {
           {set.source.lang === "en_us" && " (một phần tiếng Anh)"}
         </p>
         {set.mechanic && <p className="mt-3 max-w-3xl text-white/80">{set.mechanic}</p>}
+        {set.preview && (
+          <p className="mt-4 max-w-3xl rounded-lg border border-amber-300/40 bg-amber-300/10 px-3 py-2 text-sm text-amber-100">
+            Dữ liệu sơ bộ, chưa chính thức: mới có danh sách tướng, Tộc/Hệ và mốc kích hoạt. Giá tướng, chỉ số, kỹ
+            năng và mô tả Tộc/Hệ sẽ được cập nhật khi Riot công bố. Ảnh tướng tạm lấy từ các mùa trước.
+          </p>
+        )}
         <Link
           href={`/builder?set=${set.setId}`}
           className="mt-4 inline-block rounded-lg border border-amber-300/50 px-4 py-2 text-sm text-amber-200 hover:bg-amber-300/10"

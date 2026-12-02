@@ -13,9 +13,21 @@ export function costColor(cost: number): { border: string; text: string; bg: str
       return { border: "border-fuchsia-500", text: "text-fuchsia-300", bg: "bg-fuchsia-700 text-white" };
     case 5:
       return { border: "border-amber-400", text: "text-amber-300", bg: "bg-amber-400 text-slate-950" };
+    case 0: // chưa rõ giá (dữ liệu sơ bộ)
+      return { border: "border-white/25", text: "text-white/60", bg: "bg-slate-700 text-white" };
     default:
       return { border: "border-rose-400", text: "text-rose-300", bg: "bg-rose-700 text-white" };
   }
+}
+
+/** Nhãn giá: "3 vàng", hoặc "Chưa rõ giá" với dữ liệu sơ bộ (giá 0). */
+export function costLabel(cost: number): string {
+  return cost > 0 ? `${cost} vàng` : "Chưa rõ giá";
+}
+
+/** Ký hiệu giá ngắn trên thẻ tướng. */
+export function costShort(cost: number): string {
+  return cost > 0 ? String(cost) : "?";
 }
 
 export const TRAIT_STYLE: Record<TraitStyle, { label: string; className: string }> = {

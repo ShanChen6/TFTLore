@@ -31,7 +31,9 @@ type DragInfo = { type: "champion" | "unit" | "item"; icon: string } | null;
 
 export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const params = useSearchParams();
-  const initialSet = sets.some((s) => s.id === params.get("set")) ? params.get("set")! : sets[sets.length - 1].id;
+  // Mặc định: mùa mới nhất đã ra mắt (bỏ mùa dữ liệu sơ bộ).
+  const latest = sets.filter((s) => !s.preview).at(-1) ?? sets[sets.length - 1];
+  const initialSet = sets.some((s) => s.id === params.get("set")) ? params.get("set")! : latest.id;
   const initialCode = useRef(params.get("code"));
 
   const [setId, setSetId] = useState(initialSet);
@@ -210,6 +212,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             <option key={s.id} value={s.id}>
               {s.name}
               {s.nameEn ? ` – ${s.nameEn}` : ""}
+              {s.preview ? " (sơ bộ)" : ""}
             </option>
           ))}
         </select>
