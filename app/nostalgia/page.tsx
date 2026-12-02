@@ -138,7 +138,7 @@ export default function NostalgiaPage() {
               <h3 className="text-lg font-semibold">
                 {t.title} <span className="text-sm font-normal text-white/55">· {t.appearances.length} mùa</span>
               </h3>
-              <ol className="mt-3 flex snap-x gap-3 overflow-x-auto pb-2">
+              <ol className="mt-3 flex snap-x gap-3 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]">
                 {t.appearances.map((a) => (
                   <li
                     key={`${a.setId}-${a.name}`}
@@ -179,6 +179,8 @@ export default function NostalgiaPage() {
                     </ul>
                   </li>
                 ))}
+                {/* chừa chỗ cho lớp mờ báo hiệu còn nội dung để cuộn */}
+                <li aria-hidden className="w-10 shrink-0" />
               </ol>
             </div>
           ))}

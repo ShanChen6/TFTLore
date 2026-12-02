@@ -92,7 +92,7 @@ export default async function SetPage({ params }: Props) {
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/80 to-slate-950" />
         <div className="relative">
-          <Link href="/#timeline" className="text-sm text-white/55 hover:text-white">
+          <Link href="/#timeline" className="-ml-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm text-white/60 hover:text-white">
             ← Dòng thời gian
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
@@ -132,10 +132,10 @@ export default async function SetPage({ params }: Props) {
         </div>
       </header>
 
-      <nav className="sticky top-[53px] z-10 -mx-4 mb-8 flex gap-1 overflow-x-auto border-b border-white/[0.07] bg-slate-950/85 px-4 py-2 backdrop-blur-xl">
+      <nav className="sticky top-[var(--nav-h)] z-10 -mx-4 mb-8 flex gap-1 overflow-x-auto border-b border-white/[0.07] bg-slate-950/85 px-4 py-2 backdrop-blur-xl">
         {sections.map((s) => (
-          <a key={s.id} href={`#${s.id}`} className="shrink-0 rounded-full px-3.5 py-1.5 text-sm hover:bg-white/10">
-            {s.label} <span className="text-white/45">{s.count}</span>
+          <a key={s.id} href={`#${s.id}`} className="flex min-h-11 shrink-0 items-center gap-1 rounded-full px-3.5 text-sm hover:bg-white/10">
+            {s.label} <span className="text-white/55">{s.count}</span>
           </a>
         ))}
       </nav>

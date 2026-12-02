@@ -18,8 +18,8 @@ export default function Navbar() {
   const pathname = usePathname() ?? "/";
   return (
     <header className="sticky top-0 z-20 border-b border-white/[0.07] bg-slate-950/75 backdrop-blur-xl">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-2.5">
-        <Link href="/" className="flex items-center gap-2" aria-label="TFTLore – Trang chủ">
+      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-1">
+        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-full" aria-label="TFTLore – Trang chủ">
           <Logo className="h-8 w-8" />
           <span className="font-display text-lg font-bold tracking-tight">
             TFT<span className="text-amber-300">Lore</span>
@@ -33,7 +33,7 @@ export default function Navbar() {
                 <Link
                   href={l.href}
                   aria-current={active ? "page" : undefined}
-                  className={`relative flex items-center gap-1.5 rounded-full px-2.5 py-1.5 transition sm:px-3 ${
+                  className={`relative flex min-h-11 items-center gap-1.5 rounded-full px-2.5 transition sm:px-3 ${
                     active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
                   }`}
                 >

@@ -3,7 +3,7 @@ import Logo from "./Logo";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.07] bg-slate-950/60 px-4 py-10 text-xs text-white/45">
+    <footer className="border-t border-white/[0.07] bg-slate-950/60 px-4 py-10 text-xs text-white/55">
       <div className="mx-auto max-w-6xl space-y-4">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 text-white">

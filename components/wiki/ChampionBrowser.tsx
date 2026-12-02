@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useMemo, useState } from "react";
+import { useMemo, useState } from "react";
+import { useDialogFocus } from "../useDialogFocus";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
 import type { ChampionDetail, ChampionView, TraitView } from "./view";
+import { LockIcon } from "../Icons";
 import { costColor, costLabel, costShort } from "@/lib/ui";
 
 const normalize = (s: string) =>
@@ -60,7 +62,7 @@ export default function ChampionBrowser({
           ))}
           {unlockCount > 0 && (
             <FilterButton active={lockedOnly} onClick={() => setLockedOnly(!lockedOnly)}>
-              <span aria-hidden>🔒</span> Mở khóa <span className="text-white/55">{unlockCount}</span>
+              <LockIcon className="h-3.5 w-3.5" /> Mở khóa <span className="text-white/55">{unlockCount}</span>
             </FilterButton>
           )}
         </div>
@@ -68,7 +70,7 @@ export default function ChampionBrowser({
           value={trait}
           onChange={(e) => setTrait(e.target.value)}
           aria-label="Lọc theo Tộc/Hệ"
-          className="rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm"
+          className="min-h-11 rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm sm:min-h-9"
         >
           <option value="">Mọi Tộc/Hệ</option>
           {sortedTraits.map((t) => (
@@ -83,7 +85,7 @@ export default function ChampionBrowser({
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Tìm tướng…"
           aria-label="Tìm tướng theo tên"
-          className="rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm sm:ml-auto sm:w-56"
+          className="min-h-11 rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm sm:order-first sm:min-h-9 sm:w-56"
         />
       </div>
 
@@ -94,7 +96,8 @@ export default function ChampionBrowser({
           <li key={c.id}>
             <button
               onClick={() => setSelected(c)}
-              className={`group w-full overflow-hidden rounded-xl border-2 bg-slate-900 text-left shadow-lg shadow-black/30 transition hover:-translate-y-0.5 hover:shadow-fuchsia-500/10 ${costColor(c.cost).border}`}
+              aria-haspopup="dialog"
+              className={`group w-full overflow-hidden rounded-xl border-2 bg-slate-900 text-left shadow-lg shadow-black/30 transition motion-safe:hover:-translate-y-0.5 hover:shadow-fuchsia-500/10 ${costColor(c.cost).border}`}
             >
               <div className="relative aspect-square">
                 {/* 4 ảnh đầu nằm trong màn hình đầu tiên: tải ngay để cải thiện LCP */}
@@ -103,7 +106,7 @@ export default function ChampionBrowser({
                   alt={c.name}
                   fill
                   sizes="128px"
-                  className="object-cover transition duration-300 group-hover:scale-105"
+                  className="object-cover transition duration-300 motion-safe:group-hover:scale-105"
                   priority={i < 4}
                 />
                 <span
@@ -113,16 +116,16 @@ export default function ChampionBrowser({
                 </span>
                 {c.unlock && (
                   <span
-                    className="absolute bottom-1 left-1 rounded bg-fuchsia-700/90 px-1 text-[10px] font-semibold"
+                    className="absolute bottom-1 left-1 flex items-center gap-0.5 rounded bg-fuchsia-700/90 px-1 text-[10px] font-semibold"
                     title={`Cần mở khóa: ${c.unlock.condition}`}
                   >
-                    🔒 Mở khóa
+                    <LockIcon className="h-3 w-3" /> Mở khóa
                   </span>
                 )}
               </div>
               <div className="px-1.5 py-1">
                 <p className="truncate text-sm font-semibold">{c.name}</p>
-                <p className="truncate text-[10px] text-white/50">
+                <p className="truncate text-xs text-white/50">
                   {c.traits.map((t) => traitById.get(t)?.name ?? t).join(" · ")}
                 </p>
               </div>
@@ -151,7 +154,7 @@ function FilterButton({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`rounded-full border px-3.5 py-1.5 text-sm transition ${
+      className={`min-h-11 rounded-full border px-3.5 py-1.5 text-sm transition sm:min-h-9 ${
         active ? "border-amber-300 bg-amber-300/15 text-amber-100" : "border-white/15 hover:border-white/40"
       }`}
     >
@@ -171,15 +174,7 @@ function ChampionModal({
   traitById: Map<string, TraitView>;
   onClose: () => void;
 }) {
-  useEffect(() => {
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
-    window.addEventListener("keydown", onKey);
-    document.body.style.overflow = "hidden";
-    return () => {
-      window.removeEventListener("keydown", onKey);
-      document.body.style.overflow = "";
-    };
-  }, [onClose]);
+  const dialogRef = useDialogFocus<HTMLDivElement>(onClose);
 
   const { details, error } = useSetDetails(setId);
   const detail = details?.champions[champ.id];
@@ -187,21 +182,23 @@ function ChampionModal({
     <div
       className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
       onClick={onClose}
-      role="dialog"
-      aria-modal="true"
-      aria-label={champ.name}
     >
       <div
-        className="max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-t-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/60 sm:rounded-3xl"
+        ref={dialogRef}
+        role="dialog"
+        aria-modal="true"
+        aria-label={champ.name}
+        tabIndex={-1}
+        className="max-h-[90vh] w-full max-w-2xl outline-none overflow-y-auto rounded-t-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/60 sm:rounded-3xl"
         onClick={(e) => e.stopPropagation()}
       >
         <div className="relative h-48 sm:h-56">
-          <Image src={champ.icon} alt={champ.name} fill sizes="672px" className="object-cover object-top" />
+          <Image src={champ.icon} alt="" fill sizes="672px" className="object-cover object-top" />
           <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
           <button
             onClick={onClose}
             aria-label="Đóng"
-            className="absolute top-3 right-3 rounded-full bg-black/60 px-3 py-1 text-sm hover:bg-black/80"
+            className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-base hover:bg-black/90"
           >
             ✕
           </button>
@@ -243,9 +240,9 @@ function UnlockBox({ unlock }: { unlock: NonNullable<ChampionView["unlock"]> }) 
   return (
     <div className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/10 p-3">
       <p className="text-sm font-semibold text-fuchsia-200">
-        <span aria-hidden>🔒</span> Tướng mở khóa
+        <LockIcon className="-mt-0.5 h-4 w-4" /> Tướng mở khóa
         {!unlock.verified && (
-          <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-[10px] font-normal text-white/70">
+          <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-xs font-normal text-white/70">
             Chưa xác minh
           </span>
         )}
@@ -253,7 +250,7 @@ function UnlockBox({ unlock }: { unlock: NonNullable<ChampionView["unlock"]> }) 
       <p className="mt-1 text-sm text-white/85">
         Không bán sẵn trong cửa hàng. Điều kiện mở khóa: {unlock.condition}
       </p>
-      {unlock.source && <p className="mt-1 text-[11px] text-white/55">Nguồn: {unlock.source}</p>}
+      {unlock.source && <p className="mt-1 text-xs text-white/55">Nguồn: {unlock.source}</p>}
     </div>
   );
 }
@@ -282,7 +279,7 @@ function ChampionDetailBody({ detail }: { detail: ChampionDetail }) {
       <dl className="grid grid-cols-4 gap-2 text-center sm:grid-cols-7">
         {stats.map(([label, value]) => (
           <div key={label} className="rounded-lg bg-white/5 px-1 py-2">
-            <dt className="text-[10px] text-white/50">{label}</dt>
+            <dt className="text-xs text-white/50">{label}</dt>
             <dd className="font-mono text-sm">{value ?? "–"}</dd>
           </div>
         ))}
@@ -293,7 +290,7 @@ function ChampionDetailBody({ detail }: { detail: ChampionDetail }) {
         <p className="mt-1 text-sm leading-relaxed text-white/80">
           <HtmlText html={detail.ability.html} />
         </p>
-        <p className="mt-1 text-[11px] text-white/55">
+        <p className="mt-1 text-xs text-white/55">
           Giá trị dạng a / b / c tương ứng 1★ / 2★ / 3★. Dấu “?” là giá trị được tính trong trận.
         </p>
       </div>

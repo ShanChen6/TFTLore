@@ -46,7 +46,7 @@ export default function Timeline() {
                 aria-hidden
                 className={`absolute top-7 left-4 z-10 -translate-x-1/2 rounded-full border-2 border-slate-950 md:left-1/2 ${
                   s.current
-                    ? "h-5 w-5 animate-pulse bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-amber-300"
+                    ? "h-5 w-5 motion-safe:animate-pulse bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-amber-300"
                     : s.isMidSet
                       ? "h-3 w-3 bg-fuchsia-400"
                       : "h-4 w-4 bg-amber-300"
@@ -54,7 +54,7 @@ export default function Timeline() {
               />
               <Link
                 href={`/sets/${s.id}`}
-                className={`group relative block w-full overflow-hidden rounded-2xl border bg-slate-900/80 transition hover:-translate-y-0.5 hover:shadow-xl hover:shadow-fuchsia-500/10 md:w-[calc(50%-2.25rem)] ${
+                className={`group relative block w-full overflow-hidden rounded-2xl border bg-slate-900/80 transition motion-safe:hover:-translate-y-0.5 hover:shadow-xl hover:shadow-fuchsia-500/10 md:w-[calc(50%-2.25rem)] ${
                   s.current ? "border-fuchsia-400/50 ring-1 ring-fuchsia-400/20" : "border-white/[0.08] hover:border-amber-300/50"
                 }`}
               >
@@ -64,7 +64,7 @@ export default function Timeline() {
                     alt=""
                     fill
                     sizes="(min-width: 768px) 480px, 100vw"
-                    className="object-cover object-top opacity-35 transition duration-500 group-hover:scale-105 group-hover:opacity-50"
+                    className="object-cover object-top opacity-35 transition duration-500 motion-safe:group-hover:scale-105 group-hover:opacity-50"
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/20" />

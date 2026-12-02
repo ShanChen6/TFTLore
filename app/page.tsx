@@ -3,6 +3,7 @@ import Link from "next/link";
 import Timeline from "@/components/wiki/Timeline";
 import { getSet, getSetIndex } from "@/lib/data";
 import { CURRENT_SET_ID } from "@/lib/site";
+import { HexIcon, LockIcon, TimelineIcon, TrophyIcon } from "@/components/Icons";
 import { costColor, formatDate, thumb } from "@/lib/ui";
 
 export default function Home() {
@@ -32,19 +33,19 @@ export default function Home() {
       href: "/#timeline",
       title: "Dòng thời gian",
       text: "Đi qua từng mùa giải từ 2019: tướng, Tộc/Hệ kèm mốc kích hoạt và bảng ghép trang bị.",
-      icon: "⌛",
+      icon: TimelineIcon,
     },
     {
       href: "/builder",
       title: "Xếp đội hình",
       text: "Bàn cờ lục giác cho mọi mùa: kéo thả tướng, gắn trang bị, tự tính Tộc/Hệ và chia sẻ bằng liên kết.",
-      icon: "⬢",
+      icon: HexIcon,
     },
     {
       href: "/nostalgia",
       title: "Kỷ Lục & Hoài Niệm",
       text: "Những vị tướng góp mặt nhiều mùa nhất, sự tiến hóa của các Tộc/Hệ kinh điển và Đại sảnh CKTG.",
-      icon: "★",
+      icon: TrophyIcon,
     },
   ];
 
@@ -74,12 +75,14 @@ export default function Home() {
               </span>
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 text-xs text-white/60">
-                  <span className="inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-400" />
+                  <span className="inline-block h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-emerald-400" />
                   Mùa hiện hành · {formatDate(current.releaseDate)}
                 </span>
-                <span className="mt-0.5 block truncate font-display text-lg font-semibold">
+                <span className="mt-0.5 block font-display text-lg leading-snug font-semibold">
                   {current.name}
-                  {current.nameEn && <span className="ml-2 text-sm font-normal text-white/55">{current.nameEn}</span>}
+                  {current.nameEn && (
+                    <span className="block text-sm font-normal text-white/55 sm:ml-2 sm:inline">{current.nameEn}</span>
+                  )}
                 </span>
                 <span className="block text-xs text-white/55">
                   {current.champions.length} tướng · {current.traits.length} Tộc/Hệ · {unlockables.length} tướng mở khóa
@@ -116,15 +119,16 @@ export default function Home() {
                     alt={c.name}
                     fill
                     sizes="(min-width: 1024px) 150px, 30vw"
-                    className="object-cover transition duration-500 group-hover:scale-110"
+                    className="object-cover transition duration-500 motion-safe:group-hover:scale-110"
                     priority={i < 3}
                   />
                   <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 pt-6 pb-1.5 text-xs font-semibold">
                     {c.name}
                   </span>
                   {c.unlock && (
-                    <span className="absolute top-1.5 left-1.5 rounded-full bg-fuchsia-600/90 px-1.5 text-[10px]">
-                      🔒
+                    <span className="absolute top-1.5 left-1.5 flex items-center gap-1 rounded-full bg-fuchsia-700/90 px-1.5 py-0.5 text-[10px] font-semibold">
+                      <LockIcon className="h-3 w-3" />
+                      <span className="sr-only sm:not-sr-only">Mở khóa</span>
                     </span>
                   )}
                 </li>
@@ -136,9 +140,9 @@ export default function Home() {
         {/* Số liệu */}
         <dl className="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map(([value, label]) => (
-            <div key={label} className="surface px-4 py-4">
-              <dd className="font-display text-3xl font-bold text-amber-300">{value}</dd>
+            <div key={label} className="surface flex flex-col-reverse px-4 py-4">
               <dt className="mt-0.5 text-xs text-white/55">{label}</dt>
+              <dd className="font-display text-3xl font-bold text-amber-300">{value}</dd>
             </div>
           ))}
         </dl>
@@ -154,11 +158,11 @@ export default function Home() {
                   aria-hidden
                   className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-300/10 text-lg text-amber-300"
                 >
-                  {f.icon}
+                  <f.icon className="h-5 w-5" />
                 </span>
                 <h2 className="mt-4 text-lg font-semibold">{f.title}</h2>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-white/60">{f.text}</p>
-                <span className="mt-4 text-sm text-amber-300 transition group-hover:translate-x-1">Khám phá →</span>
+                <span className="mt-4 text-sm text-amber-300 transition motion-safe:group-hover:translate-x-1">Khám phá →</span>
               </Link>
             </li>
           ))}

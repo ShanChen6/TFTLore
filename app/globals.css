@@ -27,6 +27,29 @@ body {
   background-attachment: fixed;
 }
 
+:root {
+  /* Chiều cao navbar: dùng cho thanh dính và scroll-margin của các mục neo. */
+  --nav-h: 53px;
+}
+
+/* Vòng focus bàn phím thống nhất, dễ thấy trên nền tối và trên ảnh. */
+:focus-visible {
+  outline: 2px solid var(--color-amber-300);
+  outline-offset: 2px;
+}
+
+/* Tôn trọng cài đặt giảm chuyển động của hệ điều hành. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
 h1,
 h2,
 h3 {
@@ -44,7 +67,7 @@ h3 {
   }
   /* Nhãn nhỏ phía trên tiêu đề. */
   .eyebrow {
-    @apply text-xs font-semibold tracking-[0.2em] text-amber-300/90 uppercase;
+    @apply text-xs font-semibold tracking-[0.14em] text-balance text-amber-300/90 uppercase sm:tracking-[0.2em];
   }
   .text-prismatic {
     @apply bg-gradient-to-r from-cyan-200 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent;

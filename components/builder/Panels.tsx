@@ -3,6 +3,7 @@
 import Image from "next/image";
 import type { ActiveTrait, BuilderChampion, BuilderItem, BuilderTrait, Unit } from "@/lib/builder";
 import { MAX_STARS } from "@/lib/builder";
+import { LockIcon } from "../Icons";
 import { costColor, costLabel, TRAIT_STYLE } from "@/lib/ui";
 
 export function SynergyPanel({ traits }: { traits: ActiveTrait[] }) {
@@ -36,12 +37,12 @@ export function SynergyPanel({ traits }: { traits: ActiveTrait[] }) {
             <p className="truncate text-sm font-medium">
               {t.trait.name}
               {t.trait.countBy === "stars" && (
-                <span className="ml-1 text-[10px] text-amber-200" title="Tính theo tổng cấp sao của các tướng khác nhau">
+                <span className="ml-1 text-xs text-amber-200" title="Tính theo tổng cấp sao của các tướng khác nhau">
                   ★ cấp sao
                 </span>
               )}
             </p>
-            <p className="flex flex-wrap gap-x-1 text-[11px] text-white/55">
+            <p className="flex flex-wrap gap-x-1 text-xs text-white/55">
               {t.trait.breakpoints.map((b, i) => (
                 <span key={i} className={i === t.level ? "font-bold text-white" : ""}>
                   {i > 0 && <span className="text-white/20">›</span>} {b.count}
@@ -87,7 +88,7 @@ export function UnitPanel({
           </p>
           {champ.unlock && (
             <p className="mt-1 text-xs text-fuchsia-200">
-              <span aria-hidden>🔒</span> Mở khóa: {champ.unlock}
+              <LockIcon className="-mt-0.5 h-3.5 w-3.5" /> Mở khóa: {champ.unlock}
             </p>
           )}
           <div className="mt-1.5 flex gap-1" role="group" aria-label="Cấp sao">
@@ -96,7 +97,7 @@ export function UnitPanel({
                 key={s}
                 onClick={() => onStars(s)}
                 aria-pressed={unit.stars === s}
-                className={`rounded px-2 py-0.5 text-xs ${
+                className={`min-h-11 min-w-11 rounded-lg px-2 text-sm sm:min-h-8 ${
                   unit.stars === s ? "bg-amber-300 text-slate-900" : "bg-white/10 hover:bg-white/20"
                 }`}
               >
@@ -105,7 +106,11 @@ export function UnitPanel({
             ))}
           </div>
         </div>
-        <button onClick={onClose} aria-label="Bỏ chọn" className="text-white/50 hover:text-white">
+        <button
+          onClick={onClose}
+          aria-label="Bỏ chọn"
+          className="-mt-1 -mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
+        >
           ✕
         </button>
       </div>
@@ -121,7 +126,7 @@ export function UnitPanel({
                 key={i}
                 onClick={() => onRemoveItem(i)}
                 title={`Gỡ ${item.name}`}
-                className="flex items-center gap-1 rounded bg-white/5 py-0.5 pr-2 pl-0.5 text-xs hover:bg-rose-500/20"
+                className="flex min-h-11 items-center gap-1.5 rounded-lg bg-white/5 py-1 pr-2 pl-1 text-xs hover:bg-rose-500/20"
               >
                 <Image src={item.icon} alt="" width={28} height={28} className="rounded" />
                 <span className="max-w-28 truncate">{item.name}</span>
@@ -133,7 +138,7 @@ export function UnitPanel({
 
       <button
         onClick={onRemove}
-        className="mt-3 w-full rounded-lg border border-rose-400/40 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10"
+        className="mt-3 min-h-11 w-full rounded-lg border border-rose-400/40 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10"
       >
         Xóa khỏi bàn cờ
       </button>

@@ -27,6 +27,8 @@ import {
 } from "@/lib/builder";
 import type { SetIndexEntry } from "@/lib/types";
 
+type Toast = { msg: string; action?: { label: string; run: () => void } };
+
 type DragInfo = { type: "champion" | "unit" | "item"; icon: string } | null;
 
 export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
@@ -39,7 +41,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const [error, setError] = useState<string | null>(null);
   const [units, setUnits] = useState<Unit[]>([]);
   const [selectedPos, setSelectedPos] = useState<number | null>(null);
-  const [toast, setToast] = useState<string | null>(null);
+  const [toast, setToast] = useState<Toast | null>(null);
   const [drag, setDrag] = useState<DragInfo>(null);
   const exportRef = useRef<HTMLDivElement>(null);
 
@@ -82,9 +84,11 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const traits = useMemo(() => (data ? computeTraits(units, data) : []), [units, data]);
   const cells = data ? data.rows * data.cols : 0;
 
-  const notify = useCallback((msg: string) => {
-    setToast(msg);
-    window.setTimeout(() => setToast((t) => (t === msg ? null : t)), 2500);
+  const notify = useCallback((msg: string, action?: Toast["action"]) => {
+    const next: Toast = { msg, action };
+    setToast(next);
+    // Toast có nút hành động ở lại lâu hơn để kịp bấm.
+    window.setTimeout(() => setToast((t) => (t === next ? null : t)), action ? 6000 : 2500);
   }, []);
 
   // ---- thao tác ----------------------------------------------------------
@@ -177,7 +181,13 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
     if (!exportRef.current) return;
     try {
       const { toPng } = await import("html-to-image");
-      const url = await toPng(exportRef.current, { pixelRatio: 2, backgroundColor: "#07080f", cacheBust: true });
+      const url = await toPng(exportRef.current, {
+        pixelRatio: 2,
+        backgroundColor: "#07080f",
+        cacheBust: true,
+        // Bỏ dòng hướng dẫn khỏi ảnh xuất.
+        filter: (node) => !(node instanceof HTMLElement && "noExport" in node.dataset),
+      });
       const a = document.createElement("a");
       a.href = url;
       a.download = `tftlore-mua-${setId}.png`;
@@ -188,9 +198,20 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   };
 
   const changeSet = (id: string) => {
-    if (units.length && !window.confirm("Đổi mùa sẽ xóa đội hình hiện tại. Tiếp tục?")) return;
+    const prevSet = setId;
+    const prevCode = code;
     setUnits([]);
     setSetId(id);
+    // Không chặn bằng hộp thoại: đổi mùa ngay và cho phép hoàn tác.
+    if (prevCode) {
+      notify("Đã đổi mùa và xóa đội hình cũ.", {
+        label: "Hoàn tác",
+        run: () => {
+          initialCode.current = prevCode;
+          setSetId(prevSet);
+        },
+      });
+    }
   };
 
   const selectedUnit = units.find((u) => u.pos === selectedPos) ?? null;
@@ -204,7 +225,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
           value={setId}
           onChange={(e) => changeSet(e.target.value)}
           aria-label="Chọn mùa"
-          className="rounded-lg border border-white/15 bg-slate-900 px-3 py-2 text-sm font-medium"
+          className="min-h-11 max-w-full rounded-lg border border-white/15 bg-slate-900 px-3 py-2 text-sm font-medium sm:min-h-9"
         >
           {sets.map((s) => (
             <option key={s.id} value={s.id}>
@@ -250,6 +271,13 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 </p>
                 <span className="text-xs text-amber-300/80">TFTLore</span>
               </div>
+              <p data-no-export className="mb-2 text-center text-xs text-white/60" aria-live="polite">
+                {units.length === 0
+                  ? "Bấm vào một tướng bên dưới để thêm lên bàn cờ, hoặc kéo thả vào ô bất kỳ."
+                  : selectedPos !== null
+                    ? "Bấm một ô trống để chuyển tướng đang chọn, hoặc bấm lại tướng để bỏ chọn."
+                    : "Bấm vào tướng trên bàn cờ để chỉnh sao, trang bị hoặc đổi chỗ."}
+              </p>
               <HexBoard
                 rows={data.rows}
                 cols={data.cols}
@@ -259,6 +287,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 selectedPos={selectedPos}
                 onSelect={setSelectedPos}
                 onRemove={removeUnit}
+                onMove={moveUnit}
               />
               {traits.some((t) => t.style) && (
                 <div className="mt-4 flex flex-wrap gap-1.5">
@@ -328,9 +357,21 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         <div
           role="status"
           data-toast
-          className="fixed bottom-4 left-1/2 z-50 -translate-x-1/2 rounded-lg border border-white/10 bg-slate-800 px-4 py-2 text-sm shadow-lg"
+          className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-lg border border-white/10 bg-slate-800 py-2 pr-2 pl-4 text-sm shadow-lg"
         >
-          {toast}
+          <span>{toast.msg}</span>
+          {toast.action && (
+            <button
+              type="button"
+              onClick={() => {
+                toast.action!.run();
+                setToast(null);
+              }}
+              className="min-h-11 shrink-0 rounded-md px-3 font-semibold text-amber-300 hover:bg-white/10"
+            >
+              {toast.action.label}
+            </button>
+          )}
         </div>
       )}
     </DndContext>
@@ -350,7 +391,8 @@ function ToolbarButton({
     <button
       onClick={onClick}
       disabled={disabled}
-      className="rounded-lg border border-white/15 px-3 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40"
+      title={disabled ? "Thêm tướng lên bàn cờ trước" : undefined}
+      className="min-h-11 rounded-lg border border-white/15 px-3 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
     >
       {children}
     </button>
