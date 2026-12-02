@@ -22,6 +22,8 @@ export interface BuilderTrait {
   name: string;
   icon: string;
   breakpoints: { count: number; style: TraitStyle }[];
+  /** "stars": đếm tổng cấp sao thay vì số tướng. */
+  countBy?: "stars";
 }
 
 export type ItemKind = "completed" | "emblem" | "special";
@@ -85,13 +87,16 @@ const STYLE_RANK: Record<TraitStyle, number> = {
 /**
  * Đếm Tộc/Hệ trên bàn cờ:
  * - Mỗi tướng chỉ tính một lần dù xuất hiện nhiều lần (đếm theo tướng độc nhất).
+ * - Tộc/Hệ có countBy = "stars" (vd. K/DA Mùa 19) cộng cấp sao của từng tướng độc nhất
+ *   (lấy bản có sao cao nhất) thay vì đếm số tướng.
  * - Ấn Tộc/Hệ cộng thêm tộc/hệ cho tướng đang giữ (nếu tướng chưa có tộc/hệ đó).
  * Sắp xếp: Kim Cương → Vàng/Độc nhất → Bạc → Đồng → chưa kích hoạt.
  */
 export function computeTraits(units: Unit[], data: BuilderData): ActiveTrait[] {
   const champById = new Map(data.champions.map((c) => [c.id, c]));
   const itemById = new Map(data.items.map((i) => [i.id, i]));
-  const contributors = new Map<string, Set<string>>();
+  // tộc/hệ -> (tướng -> cấp sao cao nhất trên bàn)
+  const contributors = new Map<string, Map<string, number>>();
 
   for (const u of units) {
     const champ = champById.get(u.champion);
@@ -102,17 +107,19 @@ export function computeTraits(units: Unit[], data: BuilderData): ActiveTrait[] {
       if (t) traits.add(t);
     }
     for (const t of traits) {
-      if (!contributors.has(t)) contributors.set(t, new Set());
-      contributors.get(t)!.add(u.champion);
+      if (!contributors.has(t)) contributors.set(t, new Map());
+      const byChamp = contributors.get(t)!;
+      byChamp.set(u.champion, Math.max(byChamp.get(u.champion) ?? 0, u.stars));
     }
   }
 
   const traitById = new Map(data.traits.map((t) => [t.id, t]));
   const result: ActiveTrait[] = [];
-  for (const [id, set] of contributors) {
+  for (const [id, byChamp] of contributors) {
     const trait = traitById.get(id);
     if (!trait) continue;
-    const count = set.size;
+    const count =
+      trait.countBy === "stars" ? [...byChamp.values()].reduce((sum, s) => sum + s, 0) : byChamp.size;
     let level = -1;
     trait.breakpoints.forEach((b, i) => {
       if (count >= b.count) level = i;

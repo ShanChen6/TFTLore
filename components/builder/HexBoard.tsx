@@ -11,6 +11,7 @@ const COST_BG: Record<number, string> = {
   3: "bg-sky-500",
   4: "bg-fuchsia-500",
   5: "bg-amber-400",
+  7: "bg-rose-400",
   0: "bg-slate-500",
 };
 
@@ -23,6 +24,7 @@ export default function HexBoard({
   selectedPos,
   onSelect,
   onRemove,
+  onMove,
 }: {
   rows: number;
   cols: number;
@@ -32,6 +34,7 @@ export default function HexBoard({
   selectedPos: number | null;
   onSelect: (pos: number | null) => void;
   onRemove: (pos: number) => void;
+  onMove: (from: number, to: number) => void;
 }) {
   const unitAt = new Map(units.map((u) => [u.pos, u]));
   return (
@@ -42,7 +45,12 @@ export default function HexBoard({
             const pos = r * cols + c;
             const unit = unitAt.get(pos);
             return (
-              <HexCell key={pos} pos={pos}>
+              <HexCell
+                key={pos}
+                pos={pos}
+                label={`Hàng ${r + 1}, ô ${c + 1}`}
+                onMoveHere={selectedPos !== null && !unit ? () => onMove(selectedPos, pos) : undefined}
+              >
                 {unit && champById.get(unit.champion) && (
                   <BoardUnit
                     unit={unit}
@@ -62,11 +70,34 @@ export default function HexBoard({
   );
 }
 
-function HexCell({ pos, children }: { pos: number; children?: React.ReactNode }) {
+function HexCell({
+  pos,
+  label,
+  onMoveHere,
+  children,
+}: {
+  pos: number;
+  label: string;
+  /** Có giá trị khi đang chọn một tướng và ô này trống: bấm để chuyển tướng tới đây. */
+  onMoveHere?: () => void;
+  children?: React.ReactNode;
+}) {
   const { setNodeRef, isOver } = useDroppable({ id: `cell:${pos}`, data: { pos } });
   return (
     <div ref={setNodeRef} className="hex-cell relative">
-      <div className={`hex absolute inset-0 transition ${isOver ? "bg-amber-300/40" : "bg-white/[0.07]"}`} />
+      <div
+        className={`hex absolute inset-0 transition ${
+          isOver ? "bg-amber-300/40" : onMoveHere ? "bg-amber-300/[0.12]" : "bg-white/[0.07]"
+        }`}
+      />
+      {onMoveHere && (
+        <button
+          type="button"
+          onClick={onMoveHere}
+          aria-label={`Chuyển tướng đang chọn tới ${label.toLowerCase()}`}
+          className="hex absolute inset-0 cursor-pointer hover:bg-amber-300/25 focus-visible:bg-amber-300/30"
+        />
+      )}
       {children}
     </div>
   );
@@ -97,12 +128,22 @@ function BoardUnit({
       {...attributes}
       {...listeners}
       onClick={onSelect}
+      onKeyDown={(e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          onSelect();
+        } else if (e.key === "Delete" || e.key === "Backspace") {
+          e.preventDefault();
+          onRemove();
+        }
+      }}
+      aria-pressed={selected}
       onContextMenu={(e) => {
         e.preventDefault();
         onRemove();
       }}
-      title={`${champ.name} – bấm để chỉnh, chuột phải để xóa`}
-      aria-label={champ.name}
+      title={`${champ.name} – bấm để chọn, kéo để đổi chỗ, chuột phải hoặc phím Delete để xóa`}
+      aria-label={`${champ.name}, ${unit.stars} sao${unit.items.length ? `, ${unit.items.length} trang bị` : ""}`}
       className={`absolute inset-0 cursor-grab touch-none ${isDragging ? "opacity-30" : ""}`}
     >
       <div className={`hex absolute inset-0 ${selected ? "bg-white" : COST_BG[champ.cost] ?? "bg-rose-400"}`} />

@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "data:fetch": "node scripts/fetch-cdragon.mjs",
-    "data:preview": "node scripts/build-preview.mjs",
+    "data:ddragon": "node scripts/fetch-ddragon.mjs",
     "assets:fetch": "node scripts/fetch-assets.mjs"
   },
   "dependencies": {

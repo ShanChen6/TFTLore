@@ -8,9 +8,9 @@ export default function BuilderSkeleton({ label = "Đang tải…", withToolbar 
           <div className="flex h-[300px] items-center justify-center rounded-xl border border-white/10 bg-slate-950 text-sm text-white/50 sm:h-[460px]">
             {label}
           </div>
-          <div className="h-[420px] rounded-xl border border-white/10 bg-slate-900/60" />
+          <div className="h-[420px] surface" />
         </div>
-        <div className="h-[420px] rounded-xl border border-white/10 bg-slate-900/60" />
+        <div className="h-[420px] surface" />
       </div>
     </div>
   );

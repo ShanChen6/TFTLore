@@ -1,11 +1,25 @@
 import type { Metadata, Viewport } from "next";
+import { Be_Vietnam_Pro, Chakra_Petch } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
+const body = Be_Vietnam_Pro({
+  subsets: ["latin", "vietnamese"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-body",
+  display: "swap",
+});
+const heading = Chakra_Petch({
+  subsets: ["latin", "vietnamese"],
+  weight: ["500", "600", "700"],
+  variable: "--font-heading",
+  display: "swap",
+});
+
 const description =
-  "Bách khoa toàn thư Đấu Trường Chân Lý: tra cứu tướng, Tộc/Hệ, trang bị của mọi mùa giải (kể cả mùa giữa kỳ), xếp đội hình đa mùa và đếm ngược Mùa 19.";
+  "Bách khoa toàn thư Đấu Trường Chân Lý: tra cứu tướng, Tộc/Hệ, trang bị của mọi mùa giải (kể cả mùa giữa kỳ), xếp đội hình đa mùa, cập nhật Mùa 19 – Nhạc Hội Muôn Màu.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
@@ -17,12 +31,12 @@ export const metadata: Metadata = {
   alternates: { canonical: "./" },
 };
 
-export const viewport: Viewport = { themeColor: "#020617" };
+export const viewport: Viewport = { themeColor: "#07080f" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="vi">
-      <body className="flex min-h-screen flex-col bg-slate-950 text-white antialiased">
+    <html lang="vi" className={`${body.variable} ${heading.variable}`}>
+      <body className="flex min-h-screen flex-col text-white antialiased">
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

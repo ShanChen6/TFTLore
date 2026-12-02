@@ -32,6 +32,8 @@ export interface TraitView {
   introHtml: string;
   breakpoints: { count: number; style: TraitStyle; effectHtml: string }[];
   champions: string[];
+  /** "stars": mốc tính theo tổng cấp sao. */
+  countBy?: "stars";
 }
 
 export interface ItemView {

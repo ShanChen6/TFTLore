@@ -52,8 +52,8 @@ const SET_SOURCES = [
   ["16", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet16"] }],
   ["17", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet17"] }],
   ["18", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet18"], itemFamily: "DA" }],
-  // Mùa 19 chưa có trên CommunityDragon: data/sets/set-19.json hiện là dữ liệu sơ bộ sinh bởi
-  // `npm run data:preview`. pending: thiếu dữ liệu thì giữ nguyên file sơ bộ, chỉ cảnh báo.
+  // Mùa 19 chưa có trên CommunityDragon: data/sets/set-19.json hiện sinh bởi `npm run data:ddragon`
+  // (Data Dragon + file nhập tay). pending: thiếu dữ liệu thì giữ nguyên file đó, chỉ cảnh báo.
   ["19", { patch: "latest", lang: "vi_vn", mutators: ["TFTSet19"], pending: true }],
 ];
 
@@ -312,7 +312,7 @@ async function main() {
       }
     }
     if (!raw) {
-      if (src.pending) console.warn(`… Mùa ${id}: CommunityDragon chưa có dữ liệu, giữ bản sơ bộ.`);
+      if (src.pending) console.warn(`… Mùa ${id}: CommunityDragon chưa có dữ liệu, giữ bản Data Dragon.`);
       else problems.push(`Mùa ${id}: không tìm thấy dữ liệu trong bản vá ${src.patch}`);
       continue;
     }

@@ -16,6 +16,8 @@ export interface Trait {
   description: string;
   icon: string;
   breakpoints: TraitBreakpoint[];
+  /** "stars": mốc tính theo tổng cấp sao của các tướng khác nhau (vd. K/DA Mùa 19), mặc định theo số tướng. */
+  countBy?: "stars";
 }
 
 export interface ChampionStats {

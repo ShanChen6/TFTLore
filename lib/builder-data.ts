@@ -84,6 +84,7 @@ export function buildBuilderData(set: SetData, id: string): BuilderData {
       name: t.name,
       icon: t.icon,
       breakpoints: t.breakpoints.map((b) => ({ count: b.count, style: b.style })),
+      ...(t.countBy ? { countBy: t.countBy } : {}),
     })),
     items,
   };

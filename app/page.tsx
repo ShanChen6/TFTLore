@@ -1,52 +1,215 @@
+import Image from "next/image";
 import Link from "next/link";
-import Countdown from "@/components/Countdown";
 import Timeline from "@/components/wiki/Timeline";
-import { getReleasedSetIndex } from "@/lib/data";
-import { SEASON_19 } from "@/lib/season19";
+import { getSet, getSetIndex } from "@/lib/data";
+import { CURRENT_SET_ID } from "@/lib/site";
+import { HexIcon, LockIcon, TimelineIcon, TrophyIcon } from "@/components/Icons";
+import { costColor, formatDate, thumb } from "@/lib/ui";
 
 export default function Home() {
-  const index = getReleasedSetIndex();
+  const index = getSetIndex();
+  const sets = index.map((e) => getSet(e.id)!);
   const mainSets = index.filter((s) => !s.isMidSet).length;
   const midSets = index.length - mainSets;
+  const totalChampions = sets.reduce((n, s) => n + s.champions.length, 0);
+  const totalTraits = sets.reduce((n, s) => n + s.traits.length, 0);
+
+  const current = getSet(CURRENT_SET_ID)!;
+  const unlockables = current.champions.filter((c) => c.unlock);
+  // Ảnh ghép hero: tướng đắt nhất (ưu tiên tướng mở khóa) của mùa hiện hành.
+  const showcase = [...current.champions]
+    .sort((a, b) => b.cost - a.cost || Number(!!b.unlock) - Number(!!a.unlock))
+    .slice(0, 9);
+
+  const stats: [string, string][] = [
+    [String(mainSets), "mùa chính"],
+    [String(midSets), "mùa giữa kỳ"],
+    [totalChampions.toLocaleString("vi-VN"), "lượt tướng"],
+    [totalTraits.toLocaleString("vi-VN"), "Tộc/Hệ"],
+  ];
+
+  const features = [
+    {
+      href: "/#timeline",
+      title: "Dòng thời gian",
+      text: "Đi qua từng mùa giải từ 2019: tướng, Tộc/Hệ kèm mốc kích hoạt và bảng ghép trang bị.",
+      icon: TimelineIcon,
+    },
+    {
+      href: "/builder",
+      title: "Xếp đội hình",
+      text: "Bàn cờ lục giác cho mọi mùa: kéo thả tướng, gắn trang bị, tự tính Tộc/Hệ và chia sẻ bằng liên kết.",
+      icon: HexIcon,
+    },
+    {
+      href: "/nostalgia",
+      title: "Kỷ Lục & Hoài Niệm",
+      text: "Những vị tướng góp mặt nhiều mùa nhất, sự tiến hóa của các Tộc/Hệ kinh điển và Đại sảnh CKTG.",
+      icon: TrophyIcon,
+    },
+  ];
 
   return (
     <>
-      <section className="relative overflow-hidden px-4 py-20 sm:py-28">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(251,191,36,0.18),transparent_60%)]" />
-        <div className="relative mx-auto flex max-w-3xl flex-col items-center text-center">
-          <p className="text-sm uppercase tracking-[0.3em] text-amber-300/80">
-            {mainSets} mùa chính · {midSets} mùa giữa kỳ · 2019 – 2026
-          </p>
-          <h1 className="mt-4 text-4xl font-extrabold sm:text-6xl">TFTLore</h1>
-          <p className="mt-4 max-w-xl text-white/70">
-            Bách khoa toàn thư Đấu Trường Chân Lý: tra cứu tướng, tộc/hệ, trang bị qua từng mùa và
-            xếp đội hình ở bất kỳ mùa giải nào.
-          </p>
-          <h2 className="mt-12 text-lg font-semibold">
-            Đếm ngược Mùa 19 – <span className="text-amber-300">{SEASON_19.name}</span>
-          </h2>
-          <div className="mt-4">
-            <Countdown target={SEASON_19.releaseAt} />
-          </div>
-          <div className="mt-10 flex flex-wrap justify-center gap-3">
+      {/* Hero: mùa hiện hành */}
+      <section className="relative overflow-hidden px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+          <div className="min-w-0">
+            <p className="eyebrow">Bách khoa toàn thư Đấu Trường Chân Lý</p>
+            <h1 className="mt-4 text-4xl leading-[1.1] font-bold sm:text-6xl">
+              Mọi mùa giải TFT,
+              <br />
+              <span className="text-prismatic">trong một thư viện.</span>
+            </h1>
+            <p className="mt-5 max-w-xl text-base text-white/70 sm:text-lg">
+              Tra cứu tướng, Tộc/Hệ và trang bị của {index.length} mùa giải, xếp đội hình ở bất kỳ mùa nào và theo dõi
+              mùa mới nhất.
+            </p>
+
             <Link
-              href={`/sets/${SEASON_19.setId}`}
-              className="rounded-full bg-fuchsia-500/20 px-5 py-2 text-sm text-fuchsia-100 ring-1 ring-fuchsia-400/50 transition hover:bg-fuchsia-500/30"
+              href={`/sets/${current.setId}`}
+              className="surface surface-hover mt-8 flex max-w-xl items-center gap-4 p-4"
             >
-              Xem trước Mùa 19 →
+              <span className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-amber-300 font-display text-lg font-bold text-slate-950">
+                {current.setId}
+              </span>
+              <span className="min-w-0 flex-1">
+                <span className="flex items-center gap-2 text-xs text-white/60">
+                  <span className="inline-block h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-emerald-400" />
+                  Mùa hiện hành · {formatDate(current.releaseDate)}
+                </span>
+                <span className="mt-0.5 block font-display text-lg leading-snug font-semibold">
+                  {current.name}
+                  {current.nameEn && (
+                    <span className="block text-sm font-normal text-white/55 sm:ml-2 sm:inline">{current.nameEn}</span>
+                  )}
+                </span>
+                <span className="block text-xs text-white/55">
+                  {current.champions.length} tướng · {current.traits.length} Tộc/Hệ · {unlockables.length} tướng mở khóa
+                </span>
+              </span>
+              <span aria-hidden className="text-amber-300">
+                →
+              </span>
             </Link>
-            <a
-              href="#timeline"
-              className="rounded-full border border-amber-300/50 px-5 py-2 text-sm text-amber-200 transition hover:bg-amber-300/10"
-            >
-              Xem dòng thời gian ↓
-            </a>
+
+            <div className="mt-6 flex flex-wrap gap-3">
+              <Link href={`/builder?set=${current.setId}`} className="btn-primary">
+                Xếp đội hình Mùa {current.setId}
+              </Link>
+              <a href="#timeline" className="btn-ghost">
+                Xem dòng thời gian
+              </a>
+            </div>
+          </div>
+
+          {/* Ảnh ghép tướng */}
+          <div className="relative mx-auto w-full max-w-md">
+            <div className="absolute -inset-8 rounded-full bg-gradient-to-br from-cyan-400/20 via-fuchsia-500/25 to-amber-300/20 blur-3xl" />
+            <ul className="relative grid grid-cols-3 gap-3">
+              {showcase.map((c, i) => (
+                <li
+                  key={c.id}
+                  className={`group relative aspect-square overflow-hidden rounded-2xl border-2 bg-slate-900 shadow-xl shadow-black/40 ${costColor(c.cost).border} ${
+                    i % 3 === 1 ? "translate-y-4" : ""
+                  }`}
+                >
+                  <Image
+                    src={c.icon}
+                    alt={c.name}
+                    fill
+                    sizes="(min-width: 1024px) 150px, 30vw"
+                    className="object-cover transition duration-500 motion-safe:group-hover:scale-110"
+                    priority={i < 3}
+                  />
+                  <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 pt-6 pb-1.5 text-xs font-semibold">
+                    {c.name}
+                  </span>
+                  {c.unlock && (
+                    <span className="absolute top-1.5 left-1.5 flex items-center gap-1 rounded-full bg-fuchsia-700/90 px-1.5 py-0.5 text-[10px] font-semibold">
+                      <LockIcon className="h-3 w-3" />
+                      <span className="sr-only sm:not-sr-only">Mở khóa</span>
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
           </div>
         </div>
+
+        {/* Số liệu */}
+        <dl className="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4">
+          {stats.map(([value, label]) => (
+            <div key={label} className="surface flex flex-col-reverse px-4 py-4">
+              <dt className="mt-0.5 text-xs text-white/55">{label}</dt>
+              <dd className="font-display text-3xl font-bold text-amber-300">{value}</dd>
+            </div>
+          ))}
+        </dl>
       </section>
 
+      {/* Tính năng */}
+      <section className="px-4 pb-20">
+        <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+          {features.map((f) => (
+            <li key={f.href}>
+              <Link href={f.href} className="surface surface-hover group flex h-full flex-col p-5">
+                <span
+                  aria-hidden
+                  className="flex h-10 w-10 items-center justify-center rounded-xl bg-amber-300/10 text-lg text-amber-300"
+                >
+                  <f.icon className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-lg font-semibold">{f.title}</h2>
+                <p className="mt-1.5 flex-1 text-sm leading-relaxed text-white/60">{f.text}</p>
+                <span className="mt-4 text-sm text-amber-300 transition motion-safe:group-hover:translate-x-1">Khám phá →</span>
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      {/* Mùa mở khóa nổi bật */}
+      {unlockables.length > 0 && (
+        <section className="px-4 pb-20">
+          <div className="surface mx-auto max-w-6xl overflow-hidden p-5 sm:p-8">
+            <div className="flex flex-wrap items-end justify-between gap-4">
+              <div>
+                <p className="eyebrow">Cơ chế Mùa {current.setId}</p>
+                <h2 className="mt-2 text-2xl font-bold sm:text-3xl">Tướng mở khóa</h2>
+                <p className="mt-2 max-w-2xl text-sm text-white/60">
+                  {unlockables.length} tướng không bán sẵn trong cửa hàng. Hoàn thành điều kiện trong trận để đưa họ vào
+                  đội hình.
+                </p>
+              </div>
+              <Link href={`/sets/${current.setId}#champions`} className="btn-ghost">
+                Xem điều kiện mở khóa
+              </Link>
+            </div>
+            <ul className="mt-6 flex flex-wrap gap-2">
+              {[...unlockables]
+                .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"))
+                .map((c) => (
+                  <li key={c.id} title={`${c.name}: ${c.unlock!.condition}`}>
+                    <Image
+                      src={thumb(c.icon)}
+                      alt={c.name}
+                      width={48}
+                      height={48}
+                      className={`h-12 w-12 rounded-xl border-2 object-cover ${costColor(c.cost).border}`}
+                    />
+                  </li>
+                ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
       <section id="timeline" className="scroll-mt-20 px-4 pb-24">
-        <h2 className="mb-10 text-center text-2xl font-bold sm:text-3xl">Dòng thời gian các mùa giải</h2>
+        <div className="mx-auto mb-12 max-w-6xl text-center">
+          <p className="eyebrow">2019 – {current.releaseDate?.slice(0, 4) ?? "nay"}</p>
+          <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Dòng thời gian các mùa giải</h2>
+        </div>
         <Timeline />
       </section>
     </>

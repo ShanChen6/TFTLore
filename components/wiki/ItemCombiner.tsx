@@ -87,7 +87,7 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         </p>
       </div>
 
-      <div className="min-w-0 rounded-xl border border-white/10 bg-slate-900/60 p-4">
+      <div className="min-w-0 surface p-4">
         {sel?.kind === "component" && (
           <ComponentDetail
             component={byId.get(sel.id)!}
@@ -162,7 +162,7 @@ function Matrix({
                   {item ? (
                     <ItemIcon item={item} size={36} active={selectedItem === item.id} onClick={() => onSelect({ kind: "item", id: item.id })} />
                   ) : (
-                    <span className="block h-9 w-9" />
+                    <span className="block h-11 w-11" />
                   )}
                 </td>
               );
@@ -180,7 +180,7 @@ function ItemIcon({ item, size, active, onClick }: { item: ItemView; size: numbe
       onClick={onClick}
       title={item.name}
       aria-label={item.name}
-      className={`block overflow-hidden rounded border-2 transition ${active ? "border-amber-300" : "border-transparent hover:border-white/40"}`}
+      className={`block overflow-hidden rounded-md border-2 p-[2px] transition ${active ? "border-amber-300" : "border-transparent hover:border-white/40"}`}
     >
       <Image src={item.icon} alt={item.name} width={size} height={size} />
     </button>
@@ -221,7 +221,7 @@ function ComponentDetail({
           if (!result) return null;
           return (
             <li key={other.id}>
-              <button onClick={() => onPick(result.id)} className="flex w-full items-center gap-2 rounded-lg p-1 text-left text-sm hover:bg-white/5">
+              <button onClick={() => onPick(result.id)} className="flex min-h-11 w-full items-center gap-2 rounded-lg p-1 text-left text-sm hover:bg-white/5">
                 <Image src={component.icon} alt="" width={24} height={24} className="rounded" />
                 <span className="text-white/55">+</span>
                 <Image src={other.icon} alt={other.name} width={24} height={24} className="rounded" />

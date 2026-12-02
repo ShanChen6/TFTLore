@@ -1,13 +1,11 @@
 import Image from "next/image";
 import Link from "next/link";
-import Countdown from "@/components/Countdown";
-import { coverChampionIcon, getReleasedSetIndex, getSet } from "@/lib/data";
-import { SEASON_19 } from "@/lib/season19";
+import { coverChampionIcon, getSet, getSetIndex } from "@/lib/data";
+import { CURRENT_SET_ID } from "@/lib/site";
 import { formatDate } from "@/lib/ui";
 
 export default function Timeline() {
-  // Mùa 19 (dữ liệu sơ bộ) hiển thị ở thẻ "Sắp ra mắt" cuối trục.
-  const entries = getReleasedSetIndex().map((entry) => {
+  const entries = getSetIndex().map((entry) => {
     const set = getSet(entry.id)!;
     return {
       ...entry,
@@ -16,6 +14,7 @@ export default function Timeline() {
       champions: set.champions.length,
       traits: set.traits.length,
       year: entry.releaseDate?.slice(0, 4) ?? null,
+      current: entry.id === CURRENT_SET_ID,
     };
   });
 
@@ -26,7 +25,7 @@ export default function Timeline() {
       {/* trục dọc */}
       <div
         aria-hidden
-        className="absolute top-0 bottom-0 left-4 w-px bg-gradient-to-b from-amber-300/60 via-white/15 to-fuchsia-400/60 md:left-1/2"
+        className="absolute top-0 bottom-0 left-4 w-px bg-gradient-to-b from-amber-300/50 via-white/10 to-fuchsia-400/70 md:left-1/2"
       />
       {entries.map((s, i) => {
         const showYear = s.year && s.year !== lastYear;
@@ -35,8 +34,8 @@ export default function Timeline() {
         return (
           <li key={s.id} className="relative">
             {showYear && (
-              <div className="relative z-10 mb-4 flex pl-10 md:justify-center md:pl-0">
-                <span className="rounded-full border border-amber-300/40 bg-slate-950 px-3 py-0.5 text-sm font-bold text-amber-300">
+              <div className="relative z-10 mb-5 flex pl-10 md:justify-center md:pl-0">
+                <span className="rounded-full border border-amber-300/30 bg-slate-950 px-3.5 py-1 font-display text-sm font-bold text-amber-300">
                   {s.year}
                 </span>
               </div>
@@ -45,13 +44,19 @@ export default function Timeline() {
               {/* chấm trên trục */}
               <span
                 aria-hidden
-                className={`absolute top-6 left-4 z-10 -translate-x-1/2 rounded-full border-2 border-slate-950 md:left-1/2 ${
-                  s.isMidSet ? "h-3 w-3 bg-fuchsia-400" : "h-4 w-4 bg-amber-300"
+                className={`absolute top-7 left-4 z-10 -translate-x-1/2 rounded-full border-2 border-slate-950 md:left-1/2 ${
+                  s.current
+                    ? "h-5 w-5 motion-safe:animate-pulse bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-amber-300"
+                    : s.isMidSet
+                      ? "h-3 w-3 bg-fuchsia-400"
+                      : "h-4 w-4 bg-amber-300"
                 }`}
               />
               <Link
                 href={`/sets/${s.id}`}
-                className="group relative block w-full overflow-hidden rounded-xl border border-white/10 bg-slate-900 transition hover:border-amber-300/60 hover:shadow-lg hover:shadow-amber-500/10 md:w-[calc(50%-2rem)]"
+                className={`group relative block w-full overflow-hidden rounded-2xl border bg-slate-900/80 transition motion-safe:hover:-translate-y-0.5 hover:shadow-xl hover:shadow-fuchsia-500/10 md:w-[calc(50%-2.25rem)] ${
+                  s.current ? "border-fuchsia-400/50 ring-1 ring-fuchsia-400/20" : "border-white/[0.08] hover:border-amber-300/50"
+                }`}
               >
                 {s.cover && (
                   <Image
@@ -59,24 +64,30 @@ export default function Timeline() {
                     alt=""
                     fill
                     sizes="(min-width: 768px) 480px, 100vw"
-                    className="object-cover object-top opacity-30 transition group-hover:scale-105 group-hover:opacity-40"
+                    className="object-cover object-top opacity-35 transition duration-500 motion-safe:group-hover:scale-105 group-hover:opacity-50"
                   />
                 )}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/80 to-transparent" />
-                <div className="relative p-4">
-                  <div className="flex items-center gap-2 text-xs text-white/60">
+                <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/20" />
+                <div className="relative p-5">
+                  <div className="flex flex-wrap items-center gap-2 text-xs text-white/60">
                     <span className="font-mono">{formatDate(s.releaseDate)}</span>
                     {s.isMidSet && (
-                      <span className="rounded bg-fuchsia-500/20 px-1.5 py-0.5 text-fuchsia-300">Giữa mùa</span>
+                      <span className="rounded-full bg-fuchsia-500/20 px-2 py-0.5 text-fuchsia-200">Giữa mùa</span>
+                    )}
+                    {s.current && (
+                      <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400 px-2 py-0.5 font-semibold text-slate-950">
+                        Mùa hiện hành
+                      </span>
                     )}
                   </div>
-                  <h3 className="mt-1 text-xl font-bold">
+                  <h3 className="mt-1.5 text-xl font-bold">
                     {s.name}
-                    {s.nameEn && <span className="ml-2 text-sm font-normal text-white/60">{s.nameEn}</span>}
+                    {s.nameEn && <span className="ml-2 text-sm font-normal text-white/55">{s.nameEn}</span>}
                   </h3>
                   {s.mechanic && <p className="mt-2 line-clamp-2 text-sm text-white/70">{s.mechanic}</p>}
-                  <p className="mt-3 text-xs text-white/50">
-                    {s.champions} tướng · {s.traits} tộc/hệ
+                  <p className="mt-3 flex gap-3 text-xs text-white/50">
+                    <span>{s.champions} tướng</span>
+                    <span>{s.traits} Tộc/Hệ</span>
                   </p>
                 </div>
               </Link>
@@ -84,28 +95,6 @@ export default function Timeline() {
           </li>
         );
       })}
-
-      {/* Mùa 19 sắp ra mắt */}
-      <li className="relative">
-        <div className="flex pl-10 md:justify-center md:pl-0">
-          <span
-            aria-hidden
-            className="absolute top-6 left-4 z-10 h-5 w-5 -translate-x-1/2 animate-pulse rounded-full border-2 border-slate-950 bg-gradient-to-br from-cyan-300 via-fuchsia-400 to-amber-300 md:left-1/2"
-          />
-          <Link
-            href={`/sets/${SEASON_19.setId}`}
-            className="relative z-10 block w-full rounded-xl border border-dashed border-fuchsia-400/50 bg-slate-950 p-4 text-center transition hover:border-fuchsia-300 md:w-96"
-          >
-            <p className="text-xs uppercase tracking-widest text-fuchsia-300">Sắp ra mắt</p>
-            <h3 className="mt-1 text-xl font-bold">Mùa 19 – {SEASON_19.name}</h3>
-            <p className="text-sm text-white/60">{SEASON_19.nameEn}</p>
-            <p className="mt-2 text-sm text-white/70">
-              Còn <Countdown target={SEASON_19.releaseAt} compact />
-            </p>
-            <p className="mt-2 text-xs text-fuchsia-200">Xem trước tướng, Tộc/Hệ & tướng mở khóa →</p>
-          </Link>
-        </div>
-      </li>
     </ol>
   );
 }
