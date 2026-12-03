@@ -1080,7 +1080,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 60,
           "max": 120
@@ -1093,12 +1098,15 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Kén Nhện",
-        "description": "",
+        "description": "Biến thành Dạng Nhện, nhận <tftbonus>280/330/400</tftbonus> Máu. Sau đó, bắn tơ vào kẻ địch đã gây nhiều sát thương nhất trong vòng này, Làm Choáng kẻ địch đầu tiên trúng phải trong 1.5 giây và gây <magicDamage>90/135/200</magicDamage> sát thương phép.\n\nNhững lần thi triển tiếp theo hồi <tftbonus>230/300/350</tftbonus> Máu, sau đó bắn tơ.",
         "icon": "",
         "variables": {}
       },
@@ -1115,7 +1123,12 @@
       ],
       "role": "Đặc Thù Hỗn Hợp",
       "stats": {
-        "hp": null,
+        "hp": 500,
+        "hpByStar": [
+          500,
+          900,
+          1620
+        ],
         "mana": {
           "initial": 0,
           "max": 3
@@ -1128,12 +1141,15 @@
           60,
           90
         ],
+        "ap": 100,
         "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Làm Việc Chăm Chỉ",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Mỗi đòn đánh thứ 3 được thay bằng một tảng đá gây <physicalDamage>120/180/270</physicalDamage> sát thương vật lý và cho Gnar 1.09 Tốc Độ Đánh.",
         "icon": "",
         "variables": {}
       },
@@ -1176,7 +1192,7 @@
       },
       "ability": {
         "name": "Khúc Sonata Lưỡi Kiếm",
-        "description": "",
+        "description": "Xoay tròn, chém những kẻ địch liền kề gây <magicDamage>120/180/285</magicDamage> sát thương phép. Sau đó, xẻ thịt mục tiêu hiện tại, gây <magicDamage>240/360/575</magicDamage> sát thương phép lên chúng. Kẻ địch trúng chiêu bị Thu Hút trong 5 giây.\n\nKẻ địch bị Thu Hút sẽ trao hiệu ứng thưởng cho tướng Cổ Điển.",
         "icon": "",
         "variables": {}
       },
@@ -1219,7 +1235,7 @@
       },
       "ability": {
         "name": "Bóng Đêm Huyền Bí",
-        "description": "Lướt tới và chém, gây <physicalDamage>130/200/315</physicalDamage> sát thương vật lý lên những kẻ địch trên một đường thẳng dài 2 ô.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Khi còn 70% Máu, biến thành Sát Thủ Bóng Đêm, tạm thời không thể bị chọn làm mục tiêu và gây thêm 35% sát thương phép đến hết giao tranh.",
+        "description": "Lướt tới và chém, gây <physicalDamage>130/200/315</physicalDamage> sát thương vật lý lên những kẻ địch trên một đường thẳng dài 2 ô.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Khi còn 70% Máu, biến thành Sát Thủ Bóng Đêm, trong chốc lát không thể bị chọn làm mục tiêu và gây thêm 35% sát thương phép cho đến hết giao tranh.",
         "icon": "",
         "variables": {}
       },
@@ -1262,7 +1278,7 @@
       },
       "ability": {
         "name": "Điện Giật",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Giảm toàn bộ sát thương nhận vào đi 12/15/19. Mỗi giây, phóng điện vào những kẻ địch liền kề, gây <magicDamage>12/18/30</magicDamage> sát thương phép.",
         "icon": "",
         "variables": {}
       },
@@ -1348,7 +1364,7 @@
       },
       "ability": {
         "name": "Chúng Tôi Yêu K/DA",
-        "description": "",
+        "description": "Hồi <tftbonus>280/350/550</tftbonus> Máu và tấn công mục tiêu, gây <magicDamage>120/180/270</magicDamage> sát thương phép lên những kẻ địch trong khu vực hình tròn 1 ô và áp dụng 10% Suy Yếu lên chúng trong 5 giây.\n\n<tftbold>Suy Yếu:</tftbold> Giảm Sát Thương Gây Ra.",
         "icon": "",
         "variables": {}
       },
@@ -1366,7 +1382,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 500,
+        "hpByStar": [
+          500,
+          900,
+          1620
+        ],
         "mana": {
           "initial": 0,
           "max": 40
@@ -1379,12 +1400,15 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Câu Lạc Bộ Người Hâm Mộ K/DA",
-        "description": "",
+        "description": "Tập hợp câu lạc bộ người hâm mộ K/DA, ném 3 dải hoa giấy vào mục tiêu, mỗi dải gây <magicDamage>75/115/175</magicDamage> sát thương phép. Nếu hạ gục mục tiêu, nhận vĩnh viễn 1% Sức Mạnh Phép Thuật.",
         "icon": "",
         "variables": {}
       },
@@ -1402,7 +1426,12 @@
       ],
       "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
           "initial": 0,
           "max": 0
@@ -1415,12 +1444,15 @@
           90,
           135
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Ragnarok Và Rock",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi tấn công, hồi <tftbonus>18.5/22.5/31.5</tftbonus> Máu.\n\nKhi bị hạ gục, thay vào đó hồi đầy Máu và nhận thêm chưa có số liệu Tốc Độ Đánh, nhưng liên tục mất chưa có số liệu Máu tối đa mỗi giây.",
         "icon": "",
         "variables": {}
       },
@@ -1523,7 +1555,12 @@
       ],
       "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 500,
+        "hpByStar": [
+          500,
+          900,
+          1620
+        ],
         "mana": {
           "initial": 30,
           "max": 70
@@ -1536,12 +1573,15 @@
           53,
           79
         ],
+        "ap": 100,
         "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Một Ngàn Mũi Tên",
-        "description": "",
+        "description": "Bắn một cơn mưa tên, gây <physicalDamage>260/390/590</physicalDamage> sát thương vật lý lên mục tiêu và <tftbonus>130/195/295</tftbonus> sát thương lên những kẻ địch liền kề. Áp dụng 20% Làm Chậm lên chúng trong 4 giây.\n\n<tftbold>Làm Chậm:</tftbold> Giảm Tốc Độ Đánh.",
         "icon": "",
         "variables": {}
       },
@@ -1602,7 +1642,12 @@
       ],
       "role": "Xạ Thủ Phép",
       "stats": {
-        "hp": null,
+        "hp": 500,
+        "hpByStar": [
+          500,
+          900,
+          1620
+        ],
         "mana": {
           "initial": 0,
           "max": 50
@@ -1615,12 +1660,15 @@
           15,
           23
         ],
+        "ap": 100,
         "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Bom Lấp Lánh",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh gây <magicDamage>40/60/90</magicDamage> sát thương phép cộng thêm.\n\n<tftbold>Kích Hoạt:</tftbold> Ném một quả bom vào mục tiêu gây <magicDamage>180/270/405</magicDamage> sát thương phép lên kẻ đó và <magicDamage>80/120/180</magicDamage> sát thương phép lên những kẻ địch liền kề.",
         "icon": "",
         "variables": {}
       },
@@ -1663,7 +1711,7 @@
       },
       "ability": {
         "name": "Nghịch Bóng",
-        "description": "",
+        "description": "Bắn một quả bóng nảy về phía sau và chuyển hướng nó về phía kẻ địch xa nhất, gây <magicDamage>450/675/1000</magicDamage> sát thương phép lên kẻ địch đầu tiên trúng phải. Nếu mục tiêu bị hạ gục, bóng sẽ nảy đi, gây sát thương phụ trội lên kẻ địch tiếp theo trúng đòn.",
         "icon": "",
         "variables": {}
       },
@@ -1724,7 +1772,12 @@
       ],
       "role": "Xạ Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 20,
           "max": 60
@@ -1737,12 +1790,15 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 5
       },
       "ability": {
         "name": "Cảm Hứng Liên Xạ",
-        "description": "",
+        "description": "6 đòn đánh tiếp theo nhận 50% Tốc Độ Đánh và được thay thế bằng những loạt 3 mũi tên. Mỗi mũi tên gây <physicalDamage>33/50/75</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
@@ -1828,7 +1884,7 @@
       },
       "ability": {
         "name": "Cắn Răng Chịu Đựng",
-        "description": "",
+        "description": "Bắn một tên lửa đánh dấu mục tiêu, sau đó bắn một phát thứ hai để kích nổ dấu ấn. Vụ nổ gây <physicalDamage>220/330/500</physicalDamage> sát thương vật lý lên mục tiêu và <physicalDamage>72.6/108.9/165</physicalDamage> sát thương vật lý lên những kẻ địch trong phạm vi 1 ô.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Vụ nổ gây thêm 25% sát thương. Mỗi lần thi triển thứ 3 sẽ đánh trúng kẻ địch trong bán kính 2 ô.",
         "icon": "",
         "variables": {}
       },
@@ -1845,7 +1901,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 950,
+        "hpByStar": [
+          950,
+          1710,
+          3078
+        ],
         "mana": {
           "initial": 30,
           "max": 80
@@ -1858,12 +1919,15 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.55,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Cuồng Nhiệt Cùng Người Hâm Mộ",
-        "description": "",
+        "description": "Trở nên phấn khích trong 5 giây, hồi <tftbonus>75/80/87</tftbonus> máu mỗi giây và gây thêm <magicDamage>117/137/157</magicDamage> sát thương phép trên đòn đánh.\n\nVới mỗi đồng minh K/DA 3 sao, tăng cả hai hiệu ứng thêm 15%. (Tổng Tăng: chưa có số liệu)",
         "icon": "",
         "variables": {}
       },
@@ -1906,7 +1970,7 @@
       },
       "ability": {
         "name": "Tiền Bản Quyền Siêu Hit",
-        "description": "<tftbold>Kích Hoạt:</tftbold> Hồi <tftbonus>275/325/475</tftbonus> Máu và gây <magicDamage>120/180/270</magicDamage> sát thương phép trên một đường thẳng dài 2 ô.",
+        "description": "<tftbold>Kích Hoạt:</tftbold> Hồi <tftbonus>275/325/475</tftbonus> Máu và gây <magicDamage>120/180/270</magicDamage> sát thương phép trên một đường thẳng dài 2 ô.\n\n<tftbold>Nhiệm Vụ:</tftbold> Khi thi triển trong giao tranh với người chơi, Illaoi nhận 2 Danh Tiếng + 1 với mỗi 10 vàng bạn có, tính tối đa 70 vàng. Khi đạt 200 Danh Tiếng, Illaoi đạt chứng nhận Bạch Kim, nhận 15% Chống Chịu và thay vào đó rơi ra 1 vàng mỗi lần thi triển.\n\nIllaoi đã đạt chứng nhận Bạch Kim!",
         "icon": "",
         "variables": {}
       },
@@ -1924,7 +1988,12 @@
       ],
       "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 750,
+        "hpByStar": [
+          750,
+          1350,
+          2430
+        ],
         "mana": {
           "initial": 0,
           "max": 30
@@ -1937,12 +2006,15 @@
           23,
           34
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Nghiền Nát Tức Thì",
-        "description": "",
+        "description": "Đập mục tiêu hiện tại, gây <magicDamage>200/300/480</magicDamage> sát thương phép và hồi máu bằng 20% lượng sát thương gây ra. Nhận 15% Tốc Độ Đánh cho đến hết giao tranh.\n\n<tftbold>Nâng Cấp EDM:</tftbold> Bắn tia năng lượng vào 2 kẻ địch gần nhất gây <magicDamage>50/75/115</magicDamage> sát thương phép, giảm đi 40% với mỗi kẻ địch tia năng lượng xuyên qua.",
         "icon": "",
         "variables": {}
       },
@@ -1985,7 +2057,7 @@
       },
       "ability": {
         "name": "Khúc Cầu Hồn",
-        "description": "",
+        "description": "Sau một khoảng trễ ngắn, gây <magicDamage>440/660/930</magicDamage> sát thương phép lên mục tiêu hiện tại. Nếu hạ gục mục tiêu, tái kích hoạt kỹ năng này với 70% hiệu lực.",
         "icon": "",
         "variables": {}
       },
@@ -2003,7 +2075,12 @@
       ],
       "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 20
@@ -2016,12 +2093,15 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Truy Cùng Diệt Tận",
-        "description": "",
+        "description": "Lướt tới một ô gần đó, sau đó bắn 2 phát vào mục tiêu, mỗi phát gây <physicalDamage>88/132/198</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
@@ -2038,7 +2118,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 40
@@ -2051,12 +2136,15 @@
           53,
           79
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Cô Nàng Khuấy Động",
-        "description": "",
+        "description": "<tftbold>Luân phiên giữa 2 hiệu ứng:</tftbold>\n\n<tftbold>Biến Hóa!:</tftbold> Cho một đồng minh 80%/90%/100% Tốc Độ Đánh giảm dần và <magicDamage>20/30/45</magicDamage> sát thương phép trên đòn đánh trong 5 giây.\n\n<tftbold>Khổng Lồ Hóa:</tftbold> Tăng Máu của một đồng minh thêm <tftbonus>175/260/395</tftbonus> trong 5 giây. Trong thời gian hiệu lực, những kẻ địch liền kề chịu <magicDamage>20/30/45</magicDamage> sát thương phép mỗi giây.",
         "icon": "",
         "variables": {}
       },
@@ -2142,7 +2230,7 @@
       },
       "ability": {
         "name": "Hộ Thần Nghệ Thuật",
-        "description": "",
+        "description": "Tạo ra một vùng ảnh hưởng tráng lệ rộng 2 ô, tồn tại trong 5 giây. Trong thời gian hiệu lực, Nasus hồi <tftbonus>100/150/250</tftbonus> máu mỗi giây và các đồng minh trong vùng được hồi <tftbonus>25/35/60</tftbonus> máu. Kẻ địch chịu <magicDamage>30/45/70</magicDamage> sát thương phép và bị Thu Hút nếu có Máu tối đa thấp hơn Nasus.\n\nKẻ địch bị Thu Hút sẽ trao hiệu ứng thưởng cho tướng Cổ Điển.",
         "icon": "",
         "variables": {}
       },
@@ -2159,7 +2247,12 @@
       ],
       "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 750,
+        "hpByStar": [
+          750,
+          1350,
+          2430
+        ],
         "mana": {
           "initial": 0,
           "max": 40
@@ -2172,12 +2265,15 @@
           68,
           101
         ],
+        "ap": 100,
         "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Danh Sách Nhạc Ngẫu Nhiên",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Vòng của Qiyana thay đổi màu sắc theo chu kỳ, ban cho kỹ năng của cô các hiệu ứng thưởng khác nhau.\n\n<tftbold>Kích Hoạt:</tftbold> Lướt đi để tấn công những kẻ địch trên một đường thẳng, gây <physicalDamage>225/335/510</physicalDamage> sát thương vật lý lên mục tiêu và <tftbonus>112.5/167.5/255</tftbonus> sát thương lên những kẻ địch khác trúng chiêu.\n\nĐỏ: Gây 20% sát thương cộng thêm\n\n<tftbold>Xanh Lá:</tftbold> Hồi máu bằng 20% lượng sát thương gây ra\n\n<tftbold>Xanh Lam:</tftbold> Hoàn trả 10 năng lượng\n\n<tftbold>Vàng:</tftbold> Nhận 1 vàng và áp dụng ngẫu nhiên một trong các hiệu ứng khác.",
         "icon": "",
         "variables": {}
       },
@@ -2194,7 +2290,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 45
@@ -2207,12 +2308,15 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Nhịp Điệu Thù Địch",
-        "description": "",
+        "description": "Bắn 1 khuông nhạc vào mục tiêu, áp dụng 2 cộng dồn Độc Tố. Các cộng dồn Độc Tố gây <magicDamage>160/240/580</magicDamage> sát thương phép trong 15 giây. Ngoài ra, áp dụng 1 cộng dồn Độc Tố lên 2 kẻ địch ở gần, ưu tiên những kẻ địch chưa bị trúng độc.\n\nKẻ địch bị Thu Hút trong 3 giây khi trúng Độc Tố, tăng lên 6 giây nếu cấp sao của chúng thấp hơn hoặc bằng của Renata.\n\nKẻ địch bị Thu Hút trao hiệu ứng thưởng cho các tướng Cổ Điển.",
         "icon": "",
         "variables": {}
       },
@@ -2229,7 +2333,12 @@
       ],
       "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 950,
+        "hpByStar": [
+          950,
+          1710,
+          3078
+        ],
         "mana": {
           "initial": 60,
           "max": 110
@@ -2242,12 +2351,15 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Cá Sấu Rock",
-        "description": "",
+        "description": "Trở nên to lớn, nhận <tftbonus>180/230/325</tftbonus> Máu tối đa cho đến hết giao tranh. Sau đó, xoay người, gây <physicalDamage>176/221/316</physicalDamage> sát thương vật lý lên những kẻ địch liền kề.",
         "icon": "",
         "variables": {}
       },
@@ -2265,7 +2377,12 @@
       ],
       "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 60
@@ -2278,12 +2395,15 @@
           63,
           95
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Đạn Và Hoa Hồng",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi Samira chí mạng một kẻ địch, kẻ đó bị Thu Hút trong 3 giây.\n\n<tftbold>Kích Hoạt:</tftbold> Bắn 10 viên đạn vào mục tiêu hiện tại, mỗi viên gây <tftbonus>39/59/89</tftbonus> sát thương.\n\nNhững kẻ địch bị Thu Hút sẽ ban hiệu ứng thưởng cho tướng Cổ Điển.",
         "icon": "",
         "variables": {}
       },
@@ -2299,7 +2419,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 0,
           "max": 50
@@ -2312,12 +2437,15 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Buổi Phát Trực Tiếp Nổi Bật",
-        "description": "",
+        "description": "<tftbold>Ca Sĩ Độc Lập:</tftbold> Phóng một dòng nốt nhạc vào mục tiêu trong khi tạo dáng trước người hâm mộ, gây <magicDamage>600/900/1350</magicDamage> sát thương phép trong 2.5 giây.\n\n<tftbold>Ngôi Sao Đang Lên:</tftbold> Phóng thêm các nốt nhạc vào những kẻ địch gần đó.\n\n<tftbold>Siêu Sao:</tftbold> Ném những nốt cao vào tất cả kẻ địch.",
         "icon": "",
         "variables": {}
       },
@@ -2360,7 +2488,7 @@
       },
       "ability": {
         "name": "Kẻ Lắc Lư",
-        "description": "",
+        "description": "Ném bom vào 3 kẻ địch gần đó rồi kích nổ, mỗi quả gây <physicalDamage>140/210/315</physicalDamage> sát thương vật lý. Vụ nổ cuối cùng thay vào đó gây <tftbonus>280/420/630</tftbonus> sát thương.",
         "icon": "",
         "variables": {}
       },
@@ -2376,7 +2504,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          3888
+        ],
         "mana": {
           "initial": 60,
           "max": 120
@@ -2389,12 +2522,15 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "U Sầu Và Cô Đơn",
-        "description": "",
+        "description": "Hồi <tftbonus>475/625/750</tftbonus> Máu. Quăng dải băng vào 4 kẻ địch gần nhất, gây <magicDamage>100/150/240</magicDamage> sát thương phép và Làm Choáng kẻ đó trong 1.25 giây.",
         "icon": "",
         "variables": {}
       },
@@ -2411,7 +2547,12 @@
       ],
       "role": "Xạ Thủ Phép",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
           "initial": 20,
           "max": 80
@@ -2424,12 +2565,15 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Rung Chuông Cùng Tôi Nào",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Nhận Sừng Du Hành. Khi được trang bị, thi triển kỹ năng tạo ra kinh nghiệm và đòn đánh hồi thêm Năng Lượng.\n\n<tftbold>Kích Hoạt:</tftbold> Triệu hồi một làn sóng meep gây <magicDamage>210/315/505</magicDamage> sát thương phép lên những kẻ địch trúng phải, giảm 30% với mỗi kẻ địch mà làn sóng đi qua.",
         "icon": "",
         "variables": {}
       },
@@ -2446,7 +2590,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          3564
+        ],
         "mana": {
           "initial": 75,
           "max": 135
@@ -2459,12 +2608,15 @@
           83,
           124
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Cú Nện Dồn Nhịp",
-        "description": "",
+        "description": "Nhận <tftbonus>385/435/485</tftbonus> Lá Chắn trong 4 giây. Sau đó, nện xuống đất, gây <magicDamage>120/180/300</magicDamage> sát thương phép lên những kẻ địch liền kề và Làm Choáng chúng trong 1.5 giây.",
         "icon": "",
         "variables": {}
       },
@@ -2481,7 +2633,12 @@
       ],
       "role": "Sát Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          2754
+        ],
         "mana": {
           "initial": 0,
           "max": 30
@@ -2494,12 +2651,15 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Đột Kích Ăn Vặt",
-        "description": "",
+        "description": "Hồi <tftbonus>100/150/200</tftbonus> Máu và đá một món ăn nhẹ về phía kẻ địch xa nhất trong phạm vi 3 ô. Lao tới đó, gây <physicalDamage>100/150/240</physicalDamage> sát thương vật lý trong khu vực 1 ô.\n\nSau đó, ăn ngấu nghiến, nhận thêm 200% Tốc Độ Đánh cho 3 đòn đánh tiếp theo và thay chúng bằng những nhát chém gây <physicalDamage>100/150/240</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
@@ -2516,20 +2676,33 @@
       ],
       "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 60
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Xoay Tôi Vòng Vòng (Như Chiếc Rìu)",
+        "description": "Ném một chiếc đĩa nhạc xoay khổng lồ vào mục tiêu, gây <physicalDamage>140/210/340</physicalDamage> sát thương vật lý. Chiếc đĩa để lại một xoáy hút tồn tại trong 3 giây, gây <physicalDamage>115/175/285</physicalDamage> sát thương vật lý mỗi giây chia đều cho những kẻ địch trong phạm vi 1 ô.",
         "icon": "",
         "variables": {}
       },
@@ -2545,21 +2718,35 @@
         "DA_Juggernaut19",
         "DA_Prodigy19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          3564
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 120
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Quay Ngược Thời Gian",
+        "description": "<tftbold>Nội Tại:</tftbold> Hoàn lại 30% lượng sát thương đã nhận trong 4 giây.\n\n<tftbold>Kích Hoạt:</tftbold> Lập tức hồi toàn bộ lượng sát thương đang được hoàn lại + <tftbonus>150/180/250</tftbonus> Máu. Sau đó, đánh mạnh vào mục tiêu hiện tại, gây <magicDamage>230/345/675</magicDamage> sát thương phép.",
         "icon": "",
         "variables": {}
       },
@@ -2574,21 +2761,35 @@
         "DA_KDA19",
         "DA_Renegade19"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          2754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Hung Ác",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi bắt đầu giao tranh, dịch chuyển ra phía sau mục tiêu hiện tại, sau đó tiến vào trạng thái ẩn mình trong 15 giây. Trong trạng thái ẩn mình, không thể bị đòn đánh chọn làm mục tiêu và nhận 50% Chống Chịu nếu còn ít nhất 3 đồng minh khác sống sót.\n\n<tftbold>Kích Hoạt:</tftbold> Gây <magicDamage>280/420/700</magicDamage> sát thương phép lên mục tiêu hiện tại và <magicDamage>120/180/300</magicDamage> sát thương phép lên những kẻ địch khác trong phạm vi hình bán nguyệt. Bỏ qua 40% Kháng Phép của kẻ địch.",
         "icon": "",
         "variables": {}
       },
@@ -2603,21 +2804,35 @@
         "DA_Jazz19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          3564
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 50,
+          "max": 120
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Thổi Bùng Giông Bão",
+        "description": "Nhận <tftbonus>435/510/610</tftbonus> Lá Chắn trong 4 giây. Làm Choáng trong 1 giây và gây <magicDamage>120/180/300</magicDamage> sát thương phép lên kẻ địch đã gây nhiều sát thương nhất trong giao tranh này.",
         "icon": "",
         "variables": {}
       },
@@ -2632,21 +2847,35 @@
         "DA_Heartsteel19",
         "DA_Bodyguard19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          3564
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 70,
+          "max": 140
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Đến Rồi Đây!",
+        "description": "Nhận <tftbonus>550/650/800</tftbonus> Lá Chắn trong 4 giây. Lao tới và đẩy mục tiêu, Làm Choáng chúng cùng các kẻ địch khác trúng chiêu trong 1.25 giây. Sau đó, quật chúng xuống, gây <physicalDamage>150/225/360</physicalDamage> sát thương vật lý. Sau khi lao tới, Khiêu Khích những kẻ địch gần đó.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Nhận 25 Giáp và Kháng Phép; đòn đánh gây thêm <physicalDamage>50/75/120</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
@@ -2661,21 +2890,35 @@
         "DA_KDA19",
         "DA_Trickshot19"
       ],
+      "role": "Xạ Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 5
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Mưa Tên Lửa",
+        "description": "<tftbold>Nội Tại:</tftbold> Cứ mỗi 3 đòn đánh, bắn 3 tên lửa gây <physicalDamage>42/63/100</physicalDamage> sát thương vật lý.\n\n<tftbold>Kích Hoạt:</tftbold> Nhận 15% Tốc Độ Đánh cho đến hết giao tranh.",
         "icon": "",
         "variables": {}
       },
@@ -2690,21 +2933,35 @@
         "DA_Malzahar19_UniqueTrait",
         "DA_Prodigy19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 800,
+        "hpByStar": [
+          800,
+          1440,
+          2592
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 35,
+        "adByStar": [
+          35,
+          53,
+          79
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tạp Âm Cấm Kỵ",
+        "description": "Bắn một tia năng lượng vào mục tiêu trong 2 giây, gây <magicDamage>380/570/960</magicDamage> sát thương phép. Năng lượng phát nổ 4 lần theo nhịp, Cào Xé kẻ địch 30% trong phạm vi 1 ô trong 4 giây và gây <magicDamage>40/60/110</magicDamage> sát thương phép mỗi lần nổ.\n\n<tftbold>Cào Xé:</tftbold> Giảm Kháng Phép",
         "icon": "",
         "variables": {}
       },
@@ -2747,7 +3004,7 @@
       },
       "ability": {
         "name": "Âm Vang Hủy Diệt",
-        "description": "",
+        "description": "Bắn vào mục tiêu, gây <physicalDamage>165/245/400</physicalDamage> sát thương vật lý và đánh dấu chúng. Nếu mục tiêu đã bị đánh dấu, thay vào đó kích nổ dấu ấn, gây <tftbonus>247.5/367.5/600</tftbonus> sát thương.\n\nKhi kích nổ dấu ấn hoặc hạ gục kẻ địch bị đánh dấu, nhận 8% Khuếch Đại Sát Thương cho đến hết giao tranh.",
         "icon": "",
         "variables": {}
       },
@@ -2763,21 +3020,35 @@
         "DA_Arcanist19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          3564
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 70,
+          "max": 120
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 40,
+        "adByStar": [
+          40,
+          60,
+          90
+        ],
+        "ap": 100,
+        "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Luận Án Của Ác Quỷ",
+        "description": "Tiến vào Dạng Quỷ, nhận <tftbonus>220/275/400</tftbonus> Máu tối đa và gây <magicDamage>20/30/48</magicDamage> sát thương phép lên kẻ địch liền kề mỗi giây. Những lần tung chiêu tiếp theo hồi lại <tftbonus>275/350/475</tftbonus> Máu và tăng sát thương thêm 5/8/12.",
         "icon": "",
         "variables": {}
       },
@@ -2792,21 +3063,35 @@
         "DA_OceanSong19",
         "DA_Choreographer19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Giao Bóng Nào!",
+        "description": "Đập một quả bóng chuyền vào mục tiêu, gây <magicDamage>300/450/720</magicDamage> sát thương phép. Bóng nảy tới kẻ địch có ít trang bị nhất ở phía sau mục tiêu, gây <magicDamage>110/165/265</magicDamage> sát thương phép.",
         "icon": "",
         "variables": {}
       },
@@ -2821,21 +3106,35 @@
         "DA_IonicSpark19",
         "DA_Bodyguard19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1000,
+        "hpByStar": [
+          1000,
+          1800,
+          3240
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Người Bạn Thân Của Cô Gái",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi còn 30% Máu hoặc khi Annie mạnh nhất của bạn bị hạ gục, trở nên điên cuồng, nhận 300 Máu tối đa, 100% Sức Mạnh Công Kích và 200% Tốc Độ Đánh giảm dần trong 6 giây.\n\n<tftbold>Kích Hoạt:</tftbold> Nhận <tftbonus>500/600/750</tftbonus> Lá Chắn trong 4 giây. Nếu đang điên cuồng, làm mới lượng Tốc Độ Đánh đang giảm dần.",
         "icon": "",
         "variables": {}
       },
@@ -2851,21 +3150,35 @@
         "DA_Choreographer19",
         "DA_Mosher19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          2754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 55,
+        "mr": 55,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tách Biệt",
+        "description": "Triệu hồi các thanh kiếm (số lượng chưa có số liệu) quanh mục tiêu. Sau một khoảng trễ ngắn, đâm xuyên mục tiêu, mỗi thanh kiếm gây <physicalDamage>39/59/93</physicalDamage> sát thương vật lý.\n\nSau mỗi 8 lần tham gia hạ gục, nhận vĩnh viễn một thanh kiếm.",
         "icon": "",
         "variables": {}
       },
@@ -2880,21 +3193,35 @@
         "DA_KDA19",
         "DA_Choreographer19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Thiêu Rụi Tất Cả",
+        "description": "<tftbold>Nội Tại:</tftbold> Bắt đầu giao tranh với 6 ngọn hồ hỏa và nhận thêm 2 ngọn sau mỗi lần thi triển, tối đa 14. Sau đó tiến vào trạng thái thăng hoa, di chuyển nhanh hơn và cường hóa những lần thi triển tiếp theo.\n\n<tftbold>Kích Hoạt:</tftbold> Phóng toàn bộ hồ hỏa vào mục tiêu, mỗi ngọn gây <magicDamage>28/42/400</magicDamage> sát thương phép. Nếu đang thăng hoa, thay vào đó phóng một trái tim gây <magicDamage>235/350/2000</magicDamage> sát thương phép lên mục tiêu và chia đều hồ hỏa cho tất cả kẻ địch trong phạm vi 2 ô quanh mục tiêu.",
         "icon": "",
         "variables": {}
       },
@@ -2908,21 +3235,35 @@
       "traits": [
         "DA_Alistar19_UniqueTrait"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1400,
+        "hpByStar": [
+          1400,
+          2520,
+          5536
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 70,
+          "max": 155
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bò Xanh Khóc Trong Mưa",
+        "description": "Hồi <tftbonus>265/300/2000</tftbonus> Máu, tăng lên tới 100% dựa trên Máu đã mất. Sau đó đập mạnh mục tiêu, hất tung những kẻ địch trong phạm vi 3 ô xung quanh mục tiêu trong 1.5 giây và gây <magicDamage>100/150/2500</magicDamage> sát thương phép lên tất cả kẻ địch trúng đòn.",
         "icon": "",
         "variables": {}
       },
@@ -2981,21 +3322,35 @@
         "DA_IonicSpark19",
         "DA_Renegade19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 60
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 35,
+        "adByStar": [
+          35,
+          53,
+          79
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Hai Thế Giới Cách Biệt",
+        "description": "Dịch chuyển ra xa rồi bắn một luồng năng lượng xuyên qua đường thẳng tối ưu. Vụ nổ gây <magicDamage>275/415/2000</magicDamage> sát thương phép lên 2 kẻ địch có Máu cao nhất và <magicDamage>90/135/1500</magicDamage> sát thương phép lên các kẻ địch còn lại. Sau đó, dịch chuyển trở về.",
         "icon": "",
         "variables": {}
       },
@@ -3010,21 +3365,35 @@
         "DA_Garen19_UniqueTrait",
         "DA_Choreographer19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          5212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 70,
+        "mr": 70,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Thanh Kiếm Chân Lý",
+        "description": "Hồi <tftbonus>456/506/2556</tftbonus> Máu, sau đó bắn một luồng sóng về phía mục tiêu hiện tại, gây <physicalDamage>70/105/3000</physicalDamage> sát thương vật lý lên kẻ địch trúng chiêu và Làm Suy Yếu chúng 10% trong 4 giây.\n\n<tftbold>Suy Yếu:</tftbold> Giảm Sát Thương Gây Ra",
         "icon": "",
         "variables": {}
       },
@@ -3039,21 +3408,35 @@
         "DA_OceanSong19",
         "DA_Renegade19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          4564
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 85,
+        "adByStar": [
+          85,
+          128,
+          191
+        ],
+        "ap": 100,
+        "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 2
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tay Trái Tự Do",
+        "description": "Trong 2 đòn đánh tiếp theo, nhận 125% Tốc Độ Đánh, lướt tới mục tiêu và thay thế các đòn đánh bằng 5 viên đạn theo hình nón, mỗi viên gây <physicalDamage>45/67/360</physicalDamage> sát thương vật lý. Khi hạ gục, cường hóa thêm 1 đòn đánh.",
         "icon": "",
         "variables": {}
       },
@@ -3068,21 +3451,35 @@
         "DA_Virtuosos19",
         "DA_Encore19"
       ],
+      "role": "Đặc Thù Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 804,
+        "hpByStar": [
+          804,
+          1447,
+          3605
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 4,
+          "max": 4
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 44,
+        "mr": 44,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.84,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 5
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tứ Tấu Đàn Dây",
+        "description": "<tftbold>Nội Tại:</tftbold> Chuyển mỗi 1% Tốc Độ Đánh cộng thêm thành 0.8% Sức Mạnh Công Kích.\n\nĐòn đánh triệu hồi những cây vĩ cầm cùng tấn công, gây <physicalDamage>25/38/124</physicalDamage> sát thương vật lý và Thu Hút mục tiêu trong 4 giây. Mỗi đòn đánh thứ 4 được cường hóa, gây <physicalDamage>94/141/848</physicalDamage> sát thương vật lý và đặt lại những cây vĩ cầm.\n\nTừ chuỗi thứ 4 trở đi, tất cả vĩ cầm đều được giữ lại, Jhin nhận tầm đánh vô hạn và đòn đánh có khả năng xuyên mục tiêu, giảm 60% sát thương với mỗi mục tiêu trúng đòn.",
         "icon": "",
         "variables": {}
       },
@@ -3097,21 +3494,35 @@
         "DA_IonicSpark19",
         "DA_Hitmaker19"
       ],
+      "role": "Xạ Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 90
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bùm Bùm Đoàng Đoàng",
+        "description": "Nhanh chóng bắn nhiều tên lửa (số lượng chưa có số liệu) vào những kẻ địch gần đó, mỗi quả gây <physicalDamage>49/74/330</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
@@ -3154,7 +3565,7 @@
       },
       "ability": {
         "name": "Bậc Thang Tới Địa Ngục",
-        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh gây thêm <magicDamage>40/60/500</magicDamage> sát thương phép.",
+        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh gây thêm <magicDamage>40/60/500</magicDamage> sát thương phép.\n\n<tftbold>Kích Hoạt:</tftbold> Trong 4 giây, nhận 80% Tốc Độ Đánh, tầm đánh vô hạn và triệu hồi một thanh kiếm với mỗi đòn đánh. Sau đó, cho mưa kiếm trút xuống mục tiêu, gây <tftbonus>180/270/2000</tftbonus> sát thương lên tất cả kẻ địch trong phạm vi 2 ô, cộng thêm <magicDamage>37/55/400</magicDamage> sát thương phép lên mục tiêu với mỗi thanh kiếm.",
         "icon": "",
         "variables": {}
       },
@@ -3170,21 +3581,35 @@
         "DA_Bodyguard19",
         "DA_Manager19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          5212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 60,
+          "max": 115
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Màn Trình Diễn Ánh Sáng Đồng Bộ",
+        "description": "Nhận <tftbonus>600/750/2000</tftbonus> Lá Chắn trong 4 giây. Gọi xuống 7 tia sáng lên những kẻ địch xung quanh, mỗi tia gây <magicDamage>50/75/2000</magicDamage> sát thương phép và giảm Kháng Phép của mục tiêu đi 4.",
         "icon": "",
         "variables": {}
       },
@@ -3199,21 +3624,35 @@
         "DA_DemonVision19",
         "DA_Swiftstriker19"
       ],
+      "role": "Sát Thủ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1000,
+        "hpByStar": [
+          1000,
+          1800,
+          4240
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 10,
+        "adByStar": [
+          10,
+          15,
+          23
+        ],
+        "ap": 100,
+        "as": 0.9,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Truy Đuổi Tội Lỗi (Bài Hát Đinh Hồn)",
+        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh gây thêm <magicDamage>45/68/500</magicDamage> sát thương phép. Toàn bộ sát thương Locke gây lên kẻ địch tăng 10% với mỗi dấu ấn hắn đã đặt lên chúng.\n\n<tftbold>Kích Hoạt:</tftbold> Ném 3 Đinh Hồn vào kẻ địch xa nhất trong phạm vi 4 ô, mỗi chiếc gây <magicDamage>15/22/400</magicDamage> sát thương phép và đánh dấu tất cả kẻ địch trúng chiêu. Sau đó, dịch chuyển tới kẻ địch đó và gây <magicDamage>150/225/2000</magicDamage> sát thương phép.",
         "icon": "",
         "variables": {}
       },
@@ -3228,21 +3667,35 @@
         "DA_RnB19",
         "DA_Arcanist19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Chuỗi Blues",
+        "description": "Bắn 30 tia năng lượng chia cho 3 kẻ địch gần nhất, mỗi tia gây <magicDamage>18/28/200</magicDamage> sát thương phép và gây 1 cộng dồn Xanh Lam. Với mỗi 3 cộng dồn Xanh Lam, kẻ địch chịu thêm 5% sát thương từ Kỹ Năng này.",
         "icon": "",
         "variables": {}
       },
@@ -3257,21 +3710,35 @@
         "DA_IonicSpark19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1000,
+        "hpByStar": [
+          1000,
+          1800,
+          4240
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Long Lực",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi còn 70% Máu, biến thành Dạng Rồng. Trong dạng này, nhận 300 Máu tối đa, 150% Tốc Độ Đánh và mỗi đòn đánh thứ 3 gây thêm <magicDamage>150/225/3000</magicDamage> sát thương phép trong khu vực 1 ô.\n\n<tftbold>Kích Hoạt:</tftbold> Nhận chưa có số liệu Lá Chắn trong 4 giây.",
         "icon": "",
         "variables": {}
       },
@@ -3314,7 +3781,7 @@
       },
       "ability": {
         "name": "Con Đường Tăm Tối (Điệp Khúc)",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi kẻ địch gây sát thương lên Thresh, chúng sẽ bị Thu Hút trong 12 giây nếu lượng Máu hiện tại của chúng thấp hơn Thresh.\n\n<tftbold>Kích Hoạt:</tftbold> Hồi phục <tftbonus>350/450/2000</tftbonus> Máu. Sau đó, hút <tftbonus>80/100/1200</tftbonus> Máu tối đa từ tối đa 3 kẻ địch gần đó trong 3 giây.\n\nCác tướng Cổ Điển có thể Thu Hút kẻ địch, nhận thêm hiệu ứng thưởng khi tấn công chúng.",
         "icon": "",
         "variables": {}
       },
@@ -3329,21 +3796,35 @@
         "DA_DemonVision19",
         "DA_Trickshot19"
       ],
+      "role": "Xạ Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 62,
+        "adByStar": [
+          62,
+          93,
+          140
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 5
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Giờ Phút Đen Tối Nhất",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi thi triển hoặc bị đánh trúng, nhào lộn và nhận 25% Chống Chịu trong 2 giây. (Hồi chiêu: 4 giây)\n\n<tftbold>Kích Hoạt:</tftbold> Nhận sức mạnh quỷ dữ, cường hóa 3 đòn đánh tiếp theo để gây sát thương vật lý bằng <tftbonus>175/265/2000</tftbonus> + 2% Máu tối đa của mục tiêu.",
         "icon": "",
         "variables": {}
       },
@@ -3357,21 +3838,35 @@
       "traits": [
         "DA_Heavenscale19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1350,
+        "hpByStar": [
+          1350,
+          2430,
+          5374
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Mánh Khóe Của Những Kẻ Tinh Quái Huyền Thoại",
+        "description": "Hồi <tftbonus>508/608/2108</tftbonus> Máu và phóng ra 6 phân thân theo vòng tròn 2 ô rồi nhanh chóng quay lại. Các phân thân đánh cắp 5 Giáp và Kháng Phép từ những kẻ địch chúng đi qua và gây <physicalDamage>30/45/3000</physicalDamage> sát thương vật lý. Khi phân thân quay lại, Ngộ Không nhận được chỉ số chống chịu đã đánh cắp.",
         "icon": "",
         "variables": {}
       },
@@ -3386,21 +3881,35 @@
         "DA_Heavenscale19",
         "DA_Hitmaker19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 60
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Lông Vũ Bay Như Lá Trong Gió",
+        "description": "Triệu hồi 30 lông vũ tấn công mục tiêu, mỗi chiếc gây <physicalDamage>23/35/166</physicalDamage> sát thương vật lý và giảm 1 Giáp.",
         "icon": "",
         "variables": {}
       },
@@ -3415,21 +3924,35 @@
         "DA_TrueDamage19",
         "DA_Mosher19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1100,
+        "hpByStar": [
+          1100,
+          1980,
+          4564
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.85,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Trăng Trối",
+        "description": "Lao tới và đâm về phía trước, gây <physicalDamage>165/250/1400</physicalDamage> sát thương vật lý lên kẻ địch theo đường thẳng.Mỗi lần tung chiêu thứ 3, hất tung mục tiêu và gây <physicalDamage>400/600/2500</physicalDamage> sát thương vật lý.\n\nSau đó đập chúng xuống, gây <physicalDamage>210/315/1700</physicalDamage> sát thương vật lý lên kẻ địch trong phạm vi 1 ô.",
         "icon": "",
         "variables": {}
       },
@@ -3444,21 +3967,35 @@
         "DA_Heartsteel19",
         "DA_Mosher19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1150,
+        "hpByStar": [
+          1150,
+          2070,
+          4726
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 70,
+        "mr": 70,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "ap": 100,
+        "as": 0.85,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Hai Mặt",
+        "description": "<tftbold>Nội Tại:</tftbold> Kỹ năng này tỉ lệ với Sức Mạnh Công Kích hoặc Sức Mạnh Phép Thuật, tùy vào chỉ số nào cao hơn. Đòn đánh gây <physicalDamage>55/82/123</physicalDamage> sát thương vật lý.\n\n<tftbold>Kích Hoạt:</tftbold> Chém liên hoàn vào mục tiêu và tối đa 2 kẻ địch ở gần 10 lần, mỗi lần gây <physicalDamage>35/55/400</physicalDamage> sát thương vật lý. Sau loạt tấn công, tung ra một nhát chém cực mạnh gây <physicalDamage>175/265/1500</physicalDamage> sát thương vật lý lên mục tiêu.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Chiêu thức chém thêm 2 lần và bỏ qua 25% Giáp.",
         "icon": "",
         "variables": {}
       },
@@ -3473,21 +4010,35 @@
         "DA_Pentakill19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          5212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 50,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 65,
+        "adByStar": [
+          65,
+          98,
+          146
+        ],
+        "ap": 100,
+        "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Vũ Khúc Tử Thần",
+        "description": "Chơi một bản solo hoành tráng, hồi <tftbonus>544/629/2104</tftbonus> Máu và tạo ra một khu vực 2 ô gây <magicDamage>25/40/1250</magicDamage> sát thương phép mỗi giây cho những kẻ địch bên trong. Nốt nhạc cuối cùng gây <magicDamage>100/150/2400</magicDamage> sát thương phép lên kẻ địch trong khu vực và Làm Chậm chúng đi 20% trong 4 giây.\n\n<tftbold>Làm Chậm:</tftbold> Giảm Tốc Độ Đánh",
         "icon": "",
         "variables": {}
       },
@@ -3502,21 +4053,35 @@
         "DA_Illbeats19",
         "DA_Encore19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 20
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Cô Gái Ơi, Đặt Đĩa Nhạc Lên (Đầu Nào)",
+        "description": "Ném ra một chiếc đĩa xoay gây <magicDamage>175/265/1400</magicDamage> sát thương phép và chồng lên đầu mục tiêu, giảm Kháng Phép của kẻ đó đi 1 mỗi giây.\n\nKhi mục tiêu có 5 chiếc đĩa, chồng đĩa sẽ đổ sụp, gây 40% tổng sát thương của chồng đĩa trên mục tiêu và 40% sát thương chia đều cho 4 kẻ địch lân cận.\n\nNếu một kẻ địch bị hạ gục khi đang có đĩa, đĩa sẽ bay sang kẻ địch khác.",
         "icon": "",
         "variables": {}
       },
@@ -3531,21 +4096,35 @@
         "DA_OceanSong19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          5212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 60,
+          "max": 110
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 65,
+        "adByStar": [
+          65,
+          98,
+          146
+        ],
+        "ap": 100,
+        "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Đạn Đại Bác!",
+        "description": "Vận sức trong 2 giây, nhận 15% Chống Chịu và hồi lại <tftbonus>631/681/2656</tftbonus> Máu. Sau đó nhảy và giáng xuống mục tiêu, gây <magicDamage>250/375/3500</magicDamage> sát thương phép lên kẻ địch liền kề và hất tung chúng trong thoáng chốc.",
         "icon": "",
         "variables": {}
       },
@@ -3559,21 +4138,35 @@
       "traits": [
         "DA_KDA19"
       ],
+      "role": "Sát Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 45
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.85,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Cô Nàng Trượt Ván",
+        "description": "Trượt ván xuyên qua đường thẳng dài nhất gồm những kẻ địch chưa bị sơn, gây <physicalDamage>80/120/5999</physicalDamage> sát thương vật lý lên những kẻ địch trúng chiêu và xịt sơn lên chúng cũng như bất kỳ ô nào trên đường đi. Những kẻ địch bị dính sơn hoặc đứng trên các ô bị xịt sơn sẽ chịu Tổn Thương 10%.\n\nSau mỗi lần tung chiêu thứ 3, châm ngòi vệt sơn, gây <physicalDamage>260/390/19496.75</physicalDamage> sát thương vật lý lên tất cả kẻ địch bị dính sơn hoặc đang đứng trên 1 ô bị xịt sơn.\n\n<tftbold>Tổn Thương:</tftbold> Tăng Sát Thương Gánh Chịu",
         "icon": "",
         "variables": {}
       },
@@ -3588,21 +4181,35 @@
         "DA_TrueDamage19",
         "DA_Akali_TrueDamage19_UniqueTrait"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.85,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Hạ Gục Như Domino",
+        "description": "<tftbold>Nội Tại Mặt B:</tftbold> Sau mỗi 4 lần tham gia hạ gục, hồi 1 Máu Người Chơi.\n\n<tftbold>Kích Hoạt:</tftbold> Liên tục chém xuyên qua mục tiêu hiện tại, gây <magicDamage>550/825/9999</magicDamage> sát thương phép, tăng 50% khi tấn công tướng chống chịu. Trong lúc thi triển, nhận 25% Chống Chịu và không thể bị đòn đánh chọn làm mục tiêu.\n\nSau đó, dịch chuyển qua mục tiêu và ném một quả bom gây <magicDamage>620/930/9999</magicDamage> sát thương phép chia đều cho tất cả kẻ địch trong phạm vi 2 ô.",
         "icon": "",
         "variables": {}
       },
@@ -3616,21 +4223,35 @@
       "traits": [
         "DA_Heartsteel19"
       ],
+      "role": "Xạ Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          6916
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 180
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 5
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bùng Nổ Giai Điệu",
+        "description": "<tftbold>Nội Tại:</tftbold> Nhận một Thăng Hoa Luân sau mỗi 4 đòn đánh, tối đa 15. Đòn đánh gây <physicalDamage>7/10/200</physicalDamage> sát thương vật lý cộng thêm với mỗi Thăng Hoa Luân được trang bị. Sau khi thu thập đủ 15, nhận 30% Sức Mạnh Công Kích và tầm đánh vô hạn.\n\n<tftbold>Kích Hoạt:</tftbold> Bắn tia sét vào 3 kẻ địch gần nhất gây <physicalDamage>340/510/3300</physicalDamage> sát thương vật lý, sau đó tách ra thành 16 tia sét gây <physicalDamage>51/76.5/3300</physicalDamage> sát thương vật lý lên những kẻ địch mà chúng bay qua. Nhận 75% Tốc Độ Đánh trong 4 giây.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Bắt đầu giao tranh với 5 Thăng Hoa Luân được trang bị.",
         "icon": "",
         "variables": {}
       },
@@ -3645,21 +4266,35 @@
         "DA_DrMundo19_UniqueTrait",
         "DA_Manager19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          8212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 80
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 80,
+        "adByStar": [
+          80,
+          120,
+          180
+        ],
+        "ap": 100,
+        "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Thương Vụ Lớn",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi có từ 3000 Máu tối đa trở lên, Dr. Mundo trở nên Phấn Khích, nhận thêm 20% Máu tối đa và khiến đòn đánh gây thêm <magicDamage>89/114/2300</magicDamage> sát thương phép.\n\n<tftbold>Kích Hoạt:</tftbold> Hồi <tftbonus>480/530/4300</tftbonus> Máu trong 5 giây và gây <magicDamage>25/29/102</magicDamage> sát thương phép mỗi giây lên tất cả kẻ địch trong phạm vi 2 ô.",
         "icon": "",
         "variables": {}
       },
@@ -3674,21 +4309,35 @@
         "DA_IonicSpark19",
         "DA_Gwen19_UniqueTrait"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 10,
+        "adByStar": [
+          10,
+          15,
+          23
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 2
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Lấp Lánh Trong Đêm",
+        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh gây thêm <magicDamage>60/90/1000</magicDamage> sát thương phép lên mục tiêu và <magicDamage>22/35/500</magicDamage> sát thương phép lên những kẻ địch khác trong phạm vi hình nón. Lướt tới các mục tiêu mới.\n\n<tftbold>Kích Hoạt:</tftbold> Triệu hồi một chiếc kéo khổng lồ trên đấu trường. Sau một khoảng trễ ngắn, chiếc kéo cắt ngang qua mục tiêu, gây <magicDamage>90/135/4000</magicDamage> sát thương phép lên tất cả kẻ địch trúng phải, cộng thêm <tftbonus>830/1300/8000</tftbonus> sát thương chia đều giữa chúng. Nếu đánh trúng 1 kẻ địch trở xuống, hoàn lại 50 Năng Lượng.",
         "icon": "",
         "variables": {}
       },
@@ -3732,7 +4381,7 @@
       },
       "ability": {
         "name": "Thánh Ca Cuồng Phong Thiên Giới",
-        "description": "",
+        "description": "Phóng thiên long vào tối đa 3 kẻ địch ở gần, mỗi thiên long gây <magicDamage>155/250/9999</magicDamage> sát thương phép.\n\nSau 4 lần thi triển, Cuồng Phong Thiên Giới bao phủ đấu trường, gây <magicDamage>1800/2700/9000</magicDamage> sát thương phép lên tất cả kẻ địch trong 45 giây.",
         "icon": "",
         "variables": {}
       },
@@ -3746,21 +4395,35 @@
       "traits": [
         "DA_Heavenscale19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 70,
+        "mr": 70,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.85,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Liên Chiêu Thượng Giới Đại Náo Thiên Cung",
+        "description": "Tung ra combo <tftbonus>2/2/99</tftbonus> đòn tấn công uy lực, bắt đầu bằng Long Kích rồi lần lượt thực hiện các chiêu thức tiếp theo. Các lần thi triển sau sẽ kéo dài combo.\n\n<tftbold>Long Kích:</tftbold> Gây <physicalDamage>190/300/10560</physicalDamage> sát thương vật lý lên mục tiêu. Những kẻ địch khác trong phạm vi 2 ô chịu 40% sát thương từ đòn đánh này.\n\n<tftbold>Cuồng Phong Quyền:</tftbold> Gây <physicalDamage>256.5/405/14256</physicalDamage> sát thương vật lý lên mục tiêu và hất tung chúng trong 1 giây. Những kẻ địch khác trong phạm vi 1 ô chịu 50% sát thương từ đòn đánh này.\n\n<tftbold>Thiên Quyền:</tftbold> Gây <physicalDamage>475/750/26400</physicalDamage> sát thương vật lý lên mục tiêu và đánh dấu chúng. Nếu mục tiêu đã bị đánh dấu, cú đấm sẽ đánh thẳng vào điểm yếu của kẻ đó, gây 400% sát thương chuẩn cộng thêm.",
         "icon": "",
         "variables": {}
       },
@@ -3775,21 +4438,35 @@
         "DA_MissFortune19_UniqueTrait",
         "DA_Hitmaker19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          6916
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 80,
+        "adByStar": [
+          80,
+          120,
+          180
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Phù Thủy Bi Lăn",
+        "description": "Bắn 1 viên bi lăn về phía mục tiêu, gây <physicalDamage>145/225/2245</physicalDamage> sát thương vật lý. Sau khi trúng 1 kẻ địch, nó tiếp tục nảy cho đến khi gây sát thương lên kẻ địch 12 lần, mỗi lần trúng giảm 30% sát thương. (Sát thương tối thiểu: 20%)",
         "icon": "",
         "variables": {}
       },
@@ -3803,21 +4480,35 @@
       "traits": [
         "DA_Pentakill19"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 60
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 75,
+        "adByStar": [
+          75,
+          113,
+          169
+        ],
+        "ap": 100,
+        "as": 0.5,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bàn Tay Diệt Vong",
+        "description": "Nhận 40% Chống Chịu trong thời gian ngắn. Triệu hồi một móng vuốt gây <magicDamage>100/150/800</magicDamage> sát thương phép trên một đường thẳng cực rộng. 4 kẻ địch gần nhất chịu thêm 25% sát thương và bị kéo về phía Mordekaiser.\n\nTrong phần còn lại của giao tranh, nhận 20% Hút Máu Toàn Phần, tăng 1 Tầm Đánh và thay thế đòn đánh bằng cú nện gây <magicDamage>300/480/3000</magicDamage> sát thương phép lên mục tiêu và <tftbonus>70/105/1500</tftbonus> sát thương lên những kẻ địch khác trong phạm vi 2 ô.",
         "icon": "",
         "variables": {}
       },
@@ -3832,21 +4523,35 @@
         "DA_Nidalee19_UniqueTrait",
         "DA_Choreographer19"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 45
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 6
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tiệc Vồ Mồi / Vũ Điệu Đời Thường",
+        "description": "<tftbold>Tiệc Vồ Mồi:</tftbold> Vồ 4 lần lên kẻ địch, gây <magicDamage>135/200/1500</magicDamage> sát thương phép, tăng thêm 40% với mỗi cú vồ.\n\n<tftbold>Vũ Điệu Đời Thường:</tftbold> Hồi <tftbonus>325/500/2000</tftbonus> Máu. Phóng một ngọn giáo vào mục tiêu, gây <magicDamage>380/570/3000</magicDamage> sát thương phép và rải 3 bông hoa quanh chúng. Hoa gây <magicDamage>80/120/500</magicDamage> sát thương phép lên kẻ địch trong bán kính 1 ô sau một khoảng trễ ngắn.\n\nThi triển Tiệc Vồ Mồi ở Dạng Báo và Vũ Điệu Đời Thường ở Dạng Người.",
         "icon": "",
         "variables": {}
       },
@@ -3861,21 +4566,35 @@
         "DA_Nunu19_UniqueTrait",
         "DA_Frontman19"
       ],
+      "role": "Đặc Thù Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 75
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 15,
+        "adByStar": [
+          15,
+          23,
+          34
+        ],
+        "ap": 100,
+        "as": 0.5,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Đến Giờ Disco!",
+        "description": "<tftbold>Nội Tại:</tftbold> Nhận Hồi Năng Lượng. Chậm rãi lăn một quả cầu Disco, gây sát thương phép (chưa có số liệu) lên tất cả kẻ địch mà nó đi qua.\n\n<tftbold>Kích Hoạt:</tftbold> Trong phần còn lại của giao tranh, di chuyển nhanh hơn và tăng kích thước cũng như sát thương của quả cầu Disco thêm 30%.",
         "icon": "",
         "variables": {}
       },
@@ -3890,21 +4609,35 @@
         "DA_DemonVision19",
         "DA_Renegade19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 70,
+        "adByStar": [
+          70,
+          105,
+          158
+        ],
+        "ap": 100,
+        "as": 0.9,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Hành Quyết Tới Đây",
+        "description": "<tftbold>Nội Tại:</tftbold> Mỗi khi 1 kẻ địch tụt xuống dưới 10%/10%/93% Máu tối đa, lập tức thi triển lên chúng, rồi lướt về mục tiêu hiện tại.\n\n<tftbold>Kích Hoạt:</tftbold> Gây <physicalDamage>300/470/4000</physicalDamage> sát thương vật lý lên mục tiêu và <tftbonus>130/215/800</tftbonus> lên tất cả kẻ địch khác theo hình chữ X. Hành quyết mọi kẻ địch dưới 10%/10%/93% Máu.",
         "icon": "",
         "variables": {}
       },
@@ -3919,21 +4652,35 @@
         "DA_RnB19",
         "DA_Rell19_UniqueTrait"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          8212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Pháo Nhịp Điệu / Kim Mã Chiến",
+        "description": "<tftbold>Pháo Nhịp Điệu:</tftbold> Nhận <tftbonus>600/725/2000</tftbonus> Lá Chắn trong 4 giây và triệu hồi 3 chiếc loa. Mỗi giây, chúng phát ra một làn sóng âm thanh, gây <magicDamage>104/156/1950</magicDamage> sát thương phép lên các kẻ địch trúng chiêu.\n\n<tftbold>Kim Mã Chiến:</tftbold> Lao vào một nhóm kẻ địch, gây <magicDamage>124.8/187.2/39000</magicDamage> sát thương phép lên kẻ địch ở trung tâm và <tftbonus>156/234/39000</tftbonus> sát thương chia đều cho các kẻ địch trong phạm vi 2 ô.\n\nThi triển Pháo Nhịp Điệu khi không cưỡi ngựa và Kim Mã Chiến khi đang cưỡi ngựa.",
         "icon": "",
         "variables": {}
       },
@@ -3948,21 +4695,35 @@
         "DA_OceanSong19",
         "DA_Encore19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 950,
+        "hpByStar": [
+          950,
+          1710,
+          7078
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Lướt Sóng Khán Giả",
+        "description": "Ném 3 tảng đá vào mục tiêu, mỗi tảng gây <magicDamage>185/280/2000</magicDamage> sát thương phép.\n\nMỗi lần tung chiêu thứ 3, nhanh chóng đổi vị trí và thay vào đó lướt đi theo một đường thẳng. Kẻ địch trúng chiêu chịu sát thương phép bằng <tftbonus>160/240/2000</tftbonus> + 2%/3%/50% Máu tối đa và bị hất tung trong chốc lát.",
         "icon": "",
         "variables": {}
       },
@@ -3977,21 +4738,35 @@
         "DA_GlitterBomb19",
         "DA_Teemo19_UniqueTrait"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          6916
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Gây Sốt",
+        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh áp dụng Lây Lan, gây <magicDamage>110/165/1337</magicDamage> sát thương phép trong 15 giây. Kẻ địch bị lây nhiễm sẽ biến thành thây ma khi bị hạ gục, tìm kiếm những kẻ địch chưa bị ảnh hưởng và phát nổ, gây <tftbonus>70/105/800</tftbonus> sát thương lên kẻ địch liền kề và áp dụng Lây Lan.\n\n<tftbold>Kích Hoạt:</tftbold> Phóng ra một cây nấm áp dụng Lây Lan lên kẻ địch trong bán kính 3 ô và gây <magicDamage>530/800/13337</magicDamage> sát thương phép, giảm đi 20% với mỗi ô cách xa tâm.",
         "icon": "",
         "variables": {}
       },
@@ -4006,21 +4781,35 @@
         "DA_TwistedFate19_UniqueTrait",
         "DA_Trickshot19"
       ],
+      "role": "Xạ Thủ Phép",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          6916
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Cortado Biến Số",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi bắt đầu giao tranh, rút một lá bài cho mỗi tướng trong cửa hàng. Nếu cửa hàng đã được làm mới trong vòng này, nhận phần thưởng dựa trên những lá bài rút được!\n\n<tftbold>1 hoặc 2 lá cùng loại:</tftbold> 1 vàng.\n\n<tftbold>3 lá cùng loại:</tftbold> Một tướng ngẫu nhiên.\n\n<tftbold>4 lá cùng loại:</tftbold> Một trang bị thành phần.\n\n<tftbold>5 lá cùng loại:</tftbold> Một Hộp Bí Ẩn!\n\n<tftbold>Kích Hoạt:</tftbold> 5 đòn đánh tiếp theo nhận 100% Tốc Độ Đánh và được thay bằng những lá bài gây <magicDamage>100/150/2000</magicDamage> sát thương phép lên mục tiêu và <magicDamage>30/45/1000</magicDamage> sát thương phép lên 2 kẻ địch gần đó.",
         "icon": "",
         "variables": {}
       },
@@ -4035,21 +4824,35 @@
         "DA_EDM19",
         "DA_Juggernaut19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          7888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 80,
+        "adByStar": [
+          80,
+          120,
+          180
+        ],
+        "ap": 100,
+        "as": 0.9,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Thả Nhịp Thôi Nào",
+        "description": "Triệu hồi 2 nắm đấm ảo ảnh khổng lồ. Nhận <tftbonus>300/400/500</tftbonus> Lá Chắn trong 2 giây và ban <tftbonus>125/165/215</tftbonus> Lá Chắn cho 2 đồng minh ở gần. Nện mục tiêu 5 lần, mỗi lần gây <physicalDamage>130/200/1000</physicalDamage> sát thương vật lý lên mục tiêu và <tftbonus>35/55/400</tftbonus> sát thương lên tất cả kẻ địch khác trong phạm vi 2 ô.\n\n<tftbold>Nâng Cấp EDM:</tftbold> Nện thêm một lần nữa và hồi máu bằng 15% lượng sát thương gây ra bởi kỹ năng này.",
         "icon": "",
         "variables": {}
       },
@@ -4064,21 +4867,35 @@
         "DA_Virtuosos19",
         "DA_Arcanist19"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1150,
+        "hpByStar": [
+          1150,
+          2070,
+          7726
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 40,
+        "adByStar": [
+          40,
+          60,
+          90
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 2
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bóng Ma Nhà Hát",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi một kẻ địch bị Cào Xé, chúng sẽ bị Thu Hút cho đến hết giao tranh.\n\n<tftbold>Kích Hoạt:</tftbold> Gây <magicDamage>100/150/999</magicDamage> sát thương phép lên 3 kẻ địch gần nhất, Cào Xé chúng (thời lượng chưa có số liệu) và hồi máu dựa trên lượng sát thương gây ra (tỷ lệ: chưa có số liệu).\n\nCứ mỗi lần thi triển thứ 5, thả một chiếc đèn chùm xuống giữa đấu trường. Chiếc đèn gây <magicDamage>380/600/9999</magicDamage> sát thương phép lên tất cả kẻ địch, giảm 10% với mỗi ô chúng cách tâm chấn.\n\n<tftbold>Cào Xé:</tftbold> Giảm Kháng Phép.\n\nCác tướng Cổ Điển có thể Thu Hút kẻ địch, nhận thêm hiệu ứng thưởng khi tấn công chúng.",
         "icon": "",
         "variables": {}
       },
@@ -4093,21 +4910,35 @@
         "DA_Zeri19_UniqueTrait",
         "DA_Swiftstriker19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          6916
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 150
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tia Laser Sau Nửa Đêm",
+        "description": "Lướt nhanh quanh sân đấu, nhắm 6 tia laser vào mục tiêu hiện tại. Các tia laser bắn liên tiếp, mỗi tia gây <physicalDamage>165/250/1500</physicalDamage> sát thương vật lý lên kẻ địch trúng phải và bỏ qua 40% Giáp của chúng.",
         "icon": "",
         "variables": {}
       },
@@ -4121,21 +4952,35 @@
       "traits": [
         "DA_BaronNashor19_UniqueTrait"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 2500,
+        "hpByStar": [
+          2500,
+          4500,
+          12100
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 80,
+          "max": 120
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 80,
+        "mr": 80,
+        "ad": 140,
+        "adByStar": [
+          140,
+          210,
+          315
+        ],
+        "ap": 100,
+        "as": 0.55,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 2
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tập Hợp Dàn Giao Hưởng",
+        "description": "Triệu hồi một dàn nhạc 8 thành viên và một Sứ Giả Giai Điệu, hất tung tất cả kẻ địch trong 1 giây. Gây <physicalDamage>550/825/2475</physicalDamage> sát thương vật lý và <magicDamage>650/1000/3000</magicDamage> sát thương phép chia đều cho tất cả kẻ địch.\n\nMỗi đơn vị được triệu hồi tấn công 4 lần, mỗi đòn gây <physicalDamage>33/50/250</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
@@ -4150,21 +4995,35 @@
         "DA_Rakan19_UniqueTrait",
         "DA_Choreographer19"
       ],
+      "role": "Sát Thủ Phép",
       "stats": {
-        "hp": null,
+        "hp": 1450,
+        "hpByStar": [
+          1450,
+          2610,
+          8698
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 55
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 80,
+        "mr": 80,
+        "ad": 65,
+        "adByStar": [
+          65,
+          98,
+          146
+        ],
+        "ap": 100,
+        "as": 0.9,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 2
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bay Lượn Như Chim Công",
+        "description": "Lao tới một nhóm kẻ địch gần đó, sau đó phóng 8 lông vũ chia đều cho các kẻ địch trong phạm vi 1 ô, mỗi chiếc gây <magicDamage>100/180/2400</magicDamage> sát thương phép. Rakan đánh trúng các kẻ địch trong phạm vi 2 ô và hất tung chúng trong chốc lát.",
         "icon": "",
         "variables": {}
       },
@@ -4179,21 +5038,35 @@
         "DA_Jazz19",
         "DA_Mosher19"
       ],
+      "role": "Đặc Thù Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 1300,
+        "hpByStar": [
+          1300,
+          2340,
+          8212
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 4
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 65,
+        "mr": 65,
+        "ad": 70,
+        "adByStar": [
+          70,
+          105,
+          158
+        ],
+        "ap": 100,
+        "as": 0.9,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Nhịp Thăng Hoa",
+        "description": "<tftbold>Nội Tại:</tftbold> Nhận từ 1 đến 4 Nhịp mỗi đòn đánh. Mỗi 4 giây, thi triển.\n\n<tftbold>Kích Hoạt:</tftbold> Nhận <tftbonus>250/375/40000</tftbonus> Lá Chắn trong 3 giây và gây <physicalDamage>100/150/4000</physicalDamage> sát thương vật lý lên tất cả kẻ địch trong phạm vi 2 ô. Sau đó tấn công mục tiêu hiện tại 4 lần, mỗi lần gây <physicalDamage>240/360/2600</physicalDamage> sát thương vật lý + <tftbonus>12/18/350</tftbonus> cho mỗi Nhịp.\n\nSau khi tung ra 15 Nhịp, nhận 1 Ấn của một tộc/hệ bạn chưa kích hoạt và tăng số Nhịp cần thiết.",
         "icon": "",
         "variables": {}
       },
@@ -4208,21 +5081,35 @@
         "DA_Sona19_UniqueTrait",
         "DA_Collab19"
       ],
+      "role": "Đặc Thù Phép",
       "stats": {
-        "hp": null,
+        "hp": 1000,
+        "hpByStar": [
+          1000,
+          1800,
+          7240
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 220
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 0,
+        "adByStar": [
+          0,
+          0,
+          0
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 10
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Kết Hợp Cùng Sona",
+        "description": "<tftbold>Nội Tại:</tftbold> Không thể đánh thường. Thay vào đó, cứ mỗi 3 giây, nhận Năng Lượng (chưa có số liệu), gây <magicDamage>120/180/1000</magicDamage> sát thương phép lên 3 kẻ địch gần nhất và tạo cho 2 đồng minh <tftbonus>40/65/9999</tftbonus> Lá Chắn trong 3 giây. Sona ở trạng thái Không Thể Cản Phá.\n\n<tftbold>Kích Hoạt:</tftbold> Phóng một làn sóng âm thanh xuyên qua đấu trường, gây <magicDamage>1400/2200/9999999</magicDamage> sát thương phép chia đều cho tất cả kẻ địch và Làm Choáng chúng trong 2 giây. Tạo tổng cộng <tftbonus>250/450/99999</tftbonus> Lá Chắn chia đều cho các đồng minh trong 5 giây.",
         "icon": "",
         "variables": {}
       },
