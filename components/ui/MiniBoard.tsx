@@ -1,3 +1,6 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
 import HexPortrait from "./HexPortrait";
 
 export interface MiniBoardUnit {
@@ -9,46 +12,67 @@ export interface MiniBoardUnit {
   highlight?: boolean;
 }
 
-/** Bàn cờ mẫu chỉ đọc (lục giác đỉnh nhọn, hàng lẻ thụt nửa ô). Hàng 0 là hàng đầu (gần đối thủ). */
+const GAP = 4;
+
+/**
+ * Bàn cờ mẫu chỉ đọc (lục giác đỉnh nhọn, hàng lẻ thụt nửa ô). Hàng 0 là hàng đầu (gần đối thủ).
+ * Ô co giãn theo bề rộng khung chứa, trong khoảng minCell đến maxCell.
+ */
 export default function MiniBoard({
   rows,
   cols,
   units,
-  cell = 44,
+  minCell = 36,
+  maxCell = 84,
 }: {
   rows: number;
   cols: number;
   units: MiniBoardUnit[];
-  cell?: number;
+  minCell?: number;
+  maxCell?: number;
 }) {
+  const ref = useRef<HTMLDivElement>(null);
+  const [width, setWidth] = useState(0);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    ro.observe(el);
+    return () => ro.disconnect();
+  }, []);
+  // bề rộng một hàng = cols ô + (cols - 1) khe + nửa ô thụt của hàng lẻ
+  const fit = Math.floor((width - (cols - 1) * GAP - GAP / 2) / (cols + 0.5));
+  const cell = width ? Math.max(minCell, Math.min(maxCell, fit)) : 44;
   const at = new Map(units.map((u) => [u.pos, u]));
   const h = Math.round(cell * 1.15);
   return (
-    <div className="mx-auto w-max max-w-full overflow-x-auto pb-1" role="img" aria-label="Bàn cờ mẫu">
-      {Array.from({ length: rows }, (_, r) => (
-        <div
-          key={r}
-          className="flex gap-1"
-          style={{ marginLeft: r % 2 ? cell / 2 + 2 : 0, marginTop: r ? -h * 0.22 : 0 }}
-        >
-          {Array.from({ length: cols }, (_, c) => {
-            const u = at.get(r * cols + c);
-            return u ? (
-              <HexPortrait
-                key={c}
-                name={u.name}
-                icon={u.icon}
-                cost={u.cost}
-                size={cell}
-                items={u.items}
-                highlight={u.highlight}
-              />
-            ) : (
-              <span key={c} className="hex-v block shrink-0 bg-white/[0.06]" style={{ width: cell, height: h }} />
-            );
-          })}
-        </div>
-      ))}
+    <div ref={ref} className="w-full">
+      <div className="mx-auto w-max max-w-full overflow-x-auto pb-1" role="img" aria-label="Bàn cờ mẫu">
+        {Array.from({ length: rows }, (_, r) => (
+          <div
+            key={r}
+            className="flex"
+            style={{ gap: GAP, marginLeft: r % 2 ? cell / 2 + GAP / 2 : 0, marginTop: r ? -h * 0.22 : 0 }}
+          >
+            {Array.from({ length: cols }, (_, c) => {
+              const u = at.get(r * cols + c);
+              return u ? (
+                <HexPortrait
+                  key={c}
+                  name={u.name}
+                  icon={u.icon}
+                  cost={u.cost}
+                  size={cell}
+                  items={u.items}
+                  highlight={u.highlight}
+                />
+              ) : (
+                <span key={c} className="hex-v block shrink-0 bg-white/[0.06]" style={{ width: cell, height: h }} />
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

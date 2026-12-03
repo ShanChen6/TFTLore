@@ -892,9 +892,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
         )}
       </div>
       <Panel title="Bàn cờ mẫu">
-        <div className="overflow-x-auto">
-          <MiniBoard rows={v.board.rows} cols={v.board.cols} units={v.board.units} cell={44} />
-        </div>
+        <MiniBoard rows={v.board.rows} cols={v.board.cols} units={v.board.units} />
         <p className="mt-2 text-center text-xs text-white/45">Hàng trên là hàng đầu. Ô sáng là tướng chủ lực.</p>
         <div className="mt-4 flex flex-wrap justify-center gap-2">
           <ButtonLink href={v.href} icon={IconBuilder}>
