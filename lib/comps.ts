@@ -49,12 +49,15 @@ export interface LadderComp extends CompBase {
   reached: number | null;
   /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
   path?: {
-    milestones: number[];
+    level: number;
+    units: string[];
     add: string[];
-    size: number;
+    remove: string[];
+    milestones: number[];
     active: string[];
     viaEmblem: string[];
     emblemHolder: string | null;
+    alternatives: Record<string, string[]>;
   }[];
 }
 export interface CompsData {
@@ -115,10 +118,14 @@ export interface CompView {
   milestones?: { value: number; reached: boolean; next: boolean }[];
   /** Lộ trình kích mốc Tộc/Hệ (Lõi Thứ Hạng Tộc Hệ). */
   path?: {
+    level: number;
+    /** Mốc đạt thêm ở cấp này; reached = mốc cao nhất đang giữ. */
     milestones: number[];
-    add: ChampMini[];
+    reached: number | null;
+    add: (ChampMini & { alternatives: ChampMini[] })[];
+    remove: ChampMini[];
     size: number;
-    /** Tướng đeo Ấn ở bước này (tướng lên sớm nhất chưa có Tộc/Hệ của Ấn). */
+    /** Tướng đeo Ấn, chỉ ghi khi đổi người giữ so với cấp trước. */
     emblemHolder: string | null;
     traits: { id: string; name: string; icon: string; isNew: boolean; viaEmblem: boolean }[];
   }[];
@@ -267,11 +274,16 @@ export function buildCompViews(set: SetData, data: CompsData) {
       milestones: c.milestones.map((m) => ({ value: m, reached: m <= c.activeNonUnique, next: m === next })),
       path: (c.path ?? []).map((st, i, all) => {
         const before = new Set(i ? all[i - 1].active : []);
+        const reachedNow = c.milestones.filter((m) => m <= st.active.length).pop() ?? null;
+        const holder = st.emblemHolder !== (i ? all[i - 1].emblemHolder : null) ? st.emblemHolder : null;
         return {
+          level: st.level,
           milestones: st.milestones,
-          add: st.add.map(mini),
-          size: st.size,
-          emblemHolder: st.emblemHolder ? (champ.get(st.emblemHolder)?.name ?? null) : null,
+          reached: reachedNow,
+          add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
+          remove: st.remove.map(mini),
+          size: st.units.length,
+          emblemHolder: holder ? (champ.get(holder)?.name ?? null) : null,
           traits: st.active
             .map((id) => ({
               id,

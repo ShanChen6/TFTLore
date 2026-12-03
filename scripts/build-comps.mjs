@@ -367,63 +367,102 @@ const allEmblemTraits = [...emblemItem.keys()].filter((t) => !isUnique(t)).sort(
 const holderFor = (units, T) =>
   units.filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
 /**
- * Lộ trình kích mốc: thứ tự lên tướng (trong đội hình cuối) sao cho số Tộc/Hệ không độc nhất được kích hoạt
- * tăng nhanh nhất, tính cả Ấn nhận ngay khi chọn Lõi. Quy hoạch động trên mọi tập con của bàn cờ:
- * ưu tiên tổng số Tộc/Hệ qua từng bước, hòa thì đưa tướng rẻ lên trước.
+ * Lộ trình kích mốc theo cấp: Lõi Thứ Hạng Tộc Hệ thường chọn ở vòng 2-1 (cấp 3), từ đó mỗi cấp có số tướng
+ * trên bàn bằng cấp và chỉ dùng tướng có tỉ lệ ra thực tế trong shop ở cấp đó (SHOP_CAP: số tướng tối đa theo giá).
+ * Lập kế hoạch ngược từ đội hình cuối: bàn cờ mỗi cấp cân bằng giữa số Tộc/Hệ kích được (tính Ấn của Lõi) và số
+ * tướng giữ lại được ở cấp sau, nên chấp nhận "lùi 1 tiến 2": bỏ mốc sớm để không phải bán đi mua lại.
+ * Mỗi tướng mới kèm vài phương án thay thế (tướng có trong shop ở cấp đó, giữ nguyên số Tộc/Hệ).
  */
-function ladderPath(units, T) {
-  const n = units.length;
-  const full = (1 << n) - 1;
-  const active = new Array(full + 1);
-  for (let S = 0; S <= full; S++) {
-    const u = units.filter((_, i) => S & (1 << i));
-    // Ấn chỉ có tác dụng khi đeo cho tướng chưa có Tộc/Hệ đó
-    const holder = u.some((c) => !c.traits.includes(T));
-    active[S] = activeTraits(traitCounts(u, holder ? [{ trait: T }] : [])).map(([t]) => t);
-  }
-  const best = new Array(full + 1);
-  best[0] = { score: 0, cost: 0, prev: -1 };
-  const bits = (S) => S.toString(2).replace(/0/g, "").length;
-  const order = [...Array(full + 1).keys()].sort((x, y) => bits(x) - bits(y));
-  for (const S of order) {
-    if (!S) continue;
-    const k = bits(S);
-    for (let i = 0; i < n; i++) {
-      if (!(S & (1 << i))) continue;
-      const P = S & ~(1 << i);
-      const p = best[P];
-      const cand = { score: p.score + active[S].length, cost: p.cost + units[i].cost * (n - k + 1), prev: P, add: i };
-      const cur = best[S];
-      if (!cur || cand.score > cur.score || (cand.score === cur.score && cand.cost < cur.cost)) best[S] = cand;
-    }
-  }
-  const seq = [];
-  for (let S = full; S; S = best[S].prev) seq.unshift({ S, add: best[S].add });
-  const steps = [];
-  let done = 0;
-  let from = 0;
-  seq.forEach(({ S }, k) => {
-    const count = active[S].length;
-    const hit = LADDER_MILESTONES.filter((m) => m > done && m <= count);
-    if (!hit.length) return;
-    const u = units.filter((_, i) => S & (1 << i));
-    const without = new Set(activeTraits(traitCounts(u)).map(([t]) => t));
-    steps.push({
-      milestones: hit,
-      add: seq.slice(from, k + 1).map((x) => units[x.add].id),
-      size: k + 1,
-      active: active[S],
-      viaEmblem: active[S].filter((t) => !without.has(t)),
-      // người giữ Ấn: tướng lên sớm nhất chưa có Tộc/Hệ của Ấn
-      emblemHolder:
-        seq
-          .slice(0, k + 1)
-          .map((x) => units[x.add])
-          .find((c) => !c.traits.includes(T))?.id ?? null,
+const SHOP_CAP = {
+  3: { 1: 9, 2: 2 },
+  4: { 1: 9, 2: 9, 3: 1 },
+  5: { 1: 9, 2: 9, 3: 2 },
+  6: { 1: 9, 2: 9, 3: 9 },
+  7: { 1: 9, 2: 9, 3: 9, 4: 2 },
+  8: { 1: 9, 2: 9, 3: 9, 4: 9 },
+  9: { 1: 9, 2: 9, 3: 9, 4: 9, 5: 2 },
+  10: { 1: 9, 2: 9, 3: 9, 4: 9, 5: 9 },
+};
+const LADDER_START = 3;
+const KEEP_WEIGHT = 0.7;
+function ladderActive(u, T) {
+  const holder = u.some((c) => !c.traits.includes(T));
+  return activeTraits(traitCounts(u, holder ? [{ trait: T }] : [])).map(([t]) => t);
+}
+const fitsShop = (u, cap) => {
+  const byCost = {};
+  for (const c of u) byCost[c.cost] = (byCost[c.cost] ?? 0) + 1;
+  return Object.entries(byCost).every(([k, n]) => n <= (cap[k] ?? 0));
+};
+function ladderPath(finalUnits, T, level) {
+  const finalIds = new Set(finalUnits.map((c) => c.id));
+  const boards = { [level]: finalUnits };
+  for (let lv = level - 1; lv >= LADDER_START; lv--) {
+    const cap = SHOP_CAP[lv];
+    const next = new Set(boards[lv + 1].map((c) => c.id));
+    boards[lv] = search({
+      size: lv,
+      candidates: pool.filter((c) => cap[c.cost]),
+      prefer: boards[lv + 1].filter((c) => cap[c.cost]),
+      seed: hash(`path-${T}-${level}-${lv}`),
+      restarts: 60,
+      steps: 500,
+      score: (u) => [
+        fitsShop(u, cap) ? 1 : 0,
+        ladderActive(u, T).length + KEEP_WEIGHT * u.filter((c) => next.has(c.id)).length,
+        u.filter((c) => finalIds.has(c.id)).length,
+        -u.reduce((a, c) => a + c.cost, 0),
+      ],
     });
-    done = hit.at(-1);
-    from = k + 1;
-  });
+  }
+  const steps = [];
+  let prev = [];
+  let done = 0;
+  let holder = null;
+  for (let lv = LADDER_START; lv <= level; lv++) {
+    const units = boards[lv];
+    const cap = SHOP_CAP[lv] ?? SHOP_CAP[10];
+    const active = ladderActive(units, T);
+    const without = new Set(activeTraits(traitCounts(units)).map(([t]) => t));
+    const hit = LADDER_MILESTONES.filter((m) => m > done && m <= active.length);
+    const ids = new Set(units.map((c) => c.id));
+    const prevIds = new Set(prev.map((c) => c.id));
+    const add = units.filter((c) => !prevIds.has(c.id));
+    steps.push({
+      level: lv,
+      units: [...units].sort((a, b) => a.cost - b.cost || a.id.localeCompare(b.id)).map((c) => c.id),
+      add: add.map((c) => c.id),
+      remove: prev.filter((c) => !ids.has(c.id)).map((c) => c.id),
+      milestones: hit,
+      active,
+      viaEmblem: active.filter((t) => !without.has(t)),
+      // người giữ Ấn: giữ nguyên tướng đang đeo nếu còn trên bàn, không thì tướng đắt nhất chưa có Tộc/Hệ của Ấn
+      emblemHolder:
+        (holder && ids.has(holder) ? holder : null) ??
+        [...units].filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost)[0]?.id ??
+        null,
+      // phương án thay thế cho từng tướng mới: giữ nguyên số Tộc/Hệ, vẫn có trong shop ở cấp này
+      alternatives: Object.fromEntries(
+        add.map((c) => [
+          c.id,
+          pool
+            .filter((x) => !ids.has(x.id) && !prevIds.has(x.id) && cap[x.cost])
+            .map((x) => units.map((y) => (y === c ? x : y)))
+            .filter((u) => fitsShop(u, cap) && ladderActive(u, T).length >= active.length)
+            .map((u) => u.find((y) => !ids.has(y.id)))
+            .sort(
+              (a, b) =>
+                Number(finalIds.has(b.id)) - Number(finalIds.has(a.id)) || a.cost - b.cost || a.id.localeCompare(b.id),
+            )
+            .slice(0, 3)
+            .map((x) => x.id),
+        ]),
+      ),
+    });
+    if (hit.length) done = hit.at(-1);
+    holder = steps.at(-1).emblemHolder;
+    prev = units;
+  }
   return steps;
 }
 
@@ -454,7 +493,7 @@ const ladderComps = ladderAug
           rarity: ladderAug.rarity ?? null,
           milestones: LADDER_MILESTONES,
           reached,
-          path: ladderPath(units, T),
+          path: ladderPath(units, T, level),
           ...d,
           ...extras(units, null),
         };
