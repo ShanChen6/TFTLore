@@ -19,7 +19,8 @@ font Be Vietnam Pro (nội dung) và Chakra Petch (tiêu đề) qua `next/font`.
 và `px-page` (lề 16/24/32px theo màn hình).
 
 Bộ component dùng chung nằm ở `components/ui` (`Container`, `Button`/`ButtonLink`, `Chip`, `Card`, `SectionHeading`,
-`ChampionAvatar`, `Segmented`). Icon dùng thư viện [lucide-react](https://lucide.dev), không dùng emoji hay ký tự.
+`ChampionAvatar`, `Segmented`, `SearchInput`, `Select`, `HexPortrait`, `MiniBoard`, `RarityBadge`). Icon gom về
+`components/ui/icons.tsx`, dùng [react-icons](https://react-icons.github.io/react-icons/) (bộ Game Icons và Tabler), không dùng emoji hay ký tự.
 Bố cục thích ứng điện thoại (menu gập), máy tính bảng, desktop và màn hình lớn (2xl).
 
 Logo nằm ở `public/brand` (`logo-mark.webp`, `logo-wordmark.webp`), dùng qua `components/Logo.tsx`
@@ -93,9 +94,10 @@ npm run assets:fetch    # tải icon, chuyển sang .webp và cập nhật đư�
 
 ### Banner các mùa
 
-Đặt banner chính thức tại `public/assets/banners/set-<id>.webp`, hoặc chuyển cả thư mục ảnh bằng
-`npm run assets:banners -- <thư-mục>` (tên file chứa số mùa, tự cắt 1920×640 WebP). Chưa có banner thì trang mùa và
-Dòng thời gian dùng ảnh tướng đại diện.
+Banner chính thức (ảnh màn hình chờ của từng mùa) được tải từ CommunityDragon bằng `npm run assets:fetch-banners`
+(danh sách bản vá và đường dẫn ở `scripts/fetch-banners.mjs`). Mùa nào CommunityDragon không có (Mùa 2, Mùa 19) thì
+chuyển ảnh bằng `npm run assets:banners -- <thư-mục>` (tên file chứa số mùa). Mỗi mùa có `set-<id>.webp` (1600px) và
+`set-<id>-sm.webp` (640px, dùng cho Dòng thời gian).
 
 ## Kỷ Lục & Hoài Niệm
 

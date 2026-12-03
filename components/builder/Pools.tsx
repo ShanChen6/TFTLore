@@ -1,10 +1,12 @@
 "use client";
 
 import Image from "next/image";
+import Select from "../ui/Select";
+import SearchInput from "../ui/SearchInput";
 import { useMemo, useState } from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, BuilderTrait, ItemKind } from "@/lib/builder";
-import { Lock as LockIcon } from "lucide-react";
+import { IconLock as LockIcon } from "../ui/icons";
 import { costColor, costLabel } from "@/lib/ui";
 
 const normalize = (s: string) =>
@@ -45,36 +47,25 @@ export function ChampionPool({
     >
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="mr-auto font-semibold">Tướng</h2>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Tìm tướng…"
-          aria-label="Tìm tướng"
-          className="min-h-11 w-32 rounded-lg border border-white/15 bg-slate-950 px-2 py-1 text-sm sm:min-h-8 sm:w-40"
-        />
-        <select
+        <SearchInput value={query} onChange={setQuery} label="Tìm tướng" placeholder="Tìm tướng…" className="w-36 sm:w-44" />
+        <Select
           value={trait}
-          onChange={(e) => setTrait(e.target.value)}
-          aria-label="Lọc theo Tộc/Hệ"
-          className="min-h-11 max-w-36 rounded-lg border border-white/15 bg-slate-950 px-2 py-1 text-sm sm:min-h-8"
-        >
-          <option value="">Mọi Tộc/Hệ</option>
-          {sortedTraits.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-        <select
+          onChange={setTrait}
+          label="Lọc theo Tộc/Hệ"
+          size="sm"
+          className="max-w-40"
+          options={[{ value: "", label: "Mọi Tộc/Hệ" }, ...sortedTraits.map((t) => ({ value: t.id, label: t.name }))]}
+        />
+        <Select
           value={sortBy}
-          onChange={(e) => setSortBy(e.target.value as "cost" | "name")}
-          aria-label="Sắp xếp"
-          className="min-h-11 rounded-lg border border-white/15 bg-slate-950 px-2 py-1 text-sm sm:min-h-8"
-        >
-          <option value="cost">Theo giá</option>
-          <option value="name">Theo tên</option>
-        </select>
+          onChange={setSortBy}
+          label="Sắp xếp"
+          size="sm"
+          options={[
+            { value: "cost" as const, label: "Theo giá" },
+            { value: "name" as const, label: "Theo tên" },
+          ]}
+        />
       </div>
       <p className="mt-1 text-xs text-white/55">
         Kéo tướng lên bàn cờ hoặc bấm để tự xếp vào ô trống. Kéo tướng từ bàn cờ về đây để xóa.

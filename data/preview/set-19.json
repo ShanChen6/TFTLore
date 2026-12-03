@@ -4,6 +4,10 @@
   "patch": "preview-2026-12-02",
   "_traitCountBy": "Tộc/Hệ tính mốc theo tổng cấp sao của các tướng khác nhau, không theo số tướng.",
   "traitCountBy": { "K/DA": "stars" },
+  "_origins": "Tộc (ban nhạc / dòng nhạc). Còn lại là Hệ. Theo quy luật các mùa gần đây: Ấn Tộc ghép từ Xẻng Vàng, Ấn Hệ ghép từ Chảo Vàng.",
+  "origins": ["Beach Pop", "Classical", "EDM", "Gu Feng", "Heartsteel", "Hyperpop", "Illbeats", "Ionic Spark", "Jazz", "K/DA", "Pentakill", "R&B", "Rock", "True Damage"],
+  "_emblemRecipes": "Công thức Ấn: { \"<id Ấn>\": [\"DA_Component_Spatula\" | \"DA_Component_FryingPan\", \"<id mảnh>\"] }. Điền khi có bảng công thức chính thức.",
+  "emblemRecipes": {},
   "traits": {
     "Beach Pop": [],
     "Classical": [2, 4, 6],

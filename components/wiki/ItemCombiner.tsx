@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
-import type { ItemView } from "./view";
+import type { EmblemCraftingView, ItemView } from "./view";
 
 type Selection = { kind: "component"; id: string } | { kind: "item"; id: string } | null;
 
@@ -19,7 +19,15 @@ function groupOf(item: ItemView): string {
   return "Khác";
 }
 
-export default function ItemCombiner({ setId, items }: { setId: string; items: ItemView[] }) {
+export default function ItemCombiner({
+  setId,
+  items,
+  emblemCrafting,
+}: {
+  setId: string;
+  items: ItemView[];
+  emblemCrafting?: EmblemCraftingView;
+}) {
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
   // Mảnh cơ bản = trang bị không có công thức nhưng được dùng để ghép trang bị khác.
@@ -50,11 +58,13 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
     for (const i of items) {
       const inMatrix = componentIds.has(i.id) || (i.components.length === 2 && i.components.every((c) => componentIds.has(c)));
       if (inMatrix) continue;
+      // Ấn đã hiển thị ở khu ghép Ấn
+      if (emblemCrafting?.tools.some((t) => t.emblems.some((e) => e.id === i.id))) continue;
       const g = groupOf(i);
       groups.set(g, [...(groups.get(g) ?? []), i]);
     }
     return [...groups.entries()];
-  }, [items, componentIds]);
+  }, [items, componentIds, emblemCrafting]);
 
   const [sel, setSelRaw] = useState<Selection>(components[0] ? { kind: "component", id: components[0].id } : null);
   const [touched, setTouched] = useState(false);
@@ -100,6 +110,48 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         {sel?.kind === "item" && <ItemDetail item={byId.get(sel.id)!} html={htmlOf(sel.id)} byId={byId} />}
         {!sel && <p className="text-sm text-white/50">Mùa này không có dữ liệu ghép đồ.</p>}
       </div>
+
+      {emblemCrafting && (
+        <section className="lg:col-span-2" aria-labelledby="ghep-an">
+          <h3 id="ghep-an" className="text-lg font-bold">
+            Ghép Ấn bằng Xẻng Vàng và Chảo Vàng
+          </h3>
+          <p className="mt-1 text-sm text-white/60">
+            Ghép dụng cụ với 1 mảnh trang bị cơ bản để nhận Ấn. Hai dụng cụ ghép với nhau cho trang bị Chiến Thuật (xem
+            bảng phía trên).
+          </p>
+          <div className="mt-3 grid gap-3 md:grid-cols-2">
+            {emblemCrafting.tools.map((t) => (
+              <div key={t.tool.id} className="rounded-xl border border-white/[0.07] bg-slate-950/40 p-3">
+                <div className="flex items-center gap-2">
+                  <ItemIcon item={t.tool} size={40} active={sel?.kind === "item" && sel.id === t.tool.id} onClick={() => setSel({ kind: "item", id: t.tool.id })} />
+                  <span className="text-white/50">+ 1 mảnh =</span>
+                  <span className="font-semibold">{t.label}</span>
+                </div>
+                <ul className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
+                  {t.emblems.map((e) => (
+                    <li key={e.id}>
+                      <button
+                        type="button"
+                        onClick={() => setSel({ kind: "item", id: e.id })}
+                        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-1.5 text-left text-sm transition hover:bg-white/[0.06] ${
+                          sel?.kind === "item" && sel.id === e.id ? "bg-amber-300/10 ring-1 ring-amber-300/50" : ""
+                        }`}
+                      >
+                        <Image src={e.icon} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded" />
+                        <span className="min-w-0 truncate">{e.name.replace(/^Ấn /, "")}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
+          <p className="mt-2 text-xs text-white/45">
+            Ấn nào ghép từ mảnh nào sẽ được cập nhật khi có bảng công thức chính thức của mùa.
+          </p>
+        </section>
+      )}
 
       {special.length > 0 && (
         <div className="lg:col-span-2">

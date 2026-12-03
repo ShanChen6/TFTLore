@@ -55,3 +55,45 @@ export function thumb(icon: string): string {
     ? icon.replace(/\.webp$/, "-sm.webp")
     : icon;
 }
+
+/** Bậc Lõi Nâng Cấp: 1 Bạc, 2 Vàng, 3 Kim Cương. `frame` = viền icon, `chip` = nhãn. */
+export const RARITY: Record<1 | 2 | 3, { label: string; frame: string; chip: string; text: string }> = {
+  1: {
+    label: "Bạc",
+    frame: "ring-2 ring-slate-300/80",
+    chip: "border-slate-300/40 bg-slate-300/10 text-slate-100",
+    text: "text-slate-200",
+  },
+  2: {
+    label: "Vàng",
+    frame: "ring-2 ring-amber-300",
+    chip: "border-amber-300/50 bg-amber-300/10 text-amber-100",
+    text: "text-amber-200",
+  },
+  3: {
+    label: "Kim Cương",
+    frame: "ring-2 ring-fuchsia-300 shadow-[0_0_12px_rgb(240_171_252/0.45)]",
+    chip: "border-fuchsia-300/50 bg-gradient-to-r from-cyan-300/15 via-fuchsia-300/15 to-amber-200/15 text-fuchsia-100",
+    text: "text-prismatic",
+  },
+};
+
+/** Màu nền viền lục giác theo giá tướng (chân dung kiểu bàn cờ). */
+export function costHexBg(cost: number): string {
+  switch (cost) {
+    case 1:
+      return "bg-slate-400";
+    case 2:
+      return "bg-emerald-500";
+    case 3:
+      return "bg-sky-500";
+    case 4:
+      return "bg-fuchsia-500";
+    case 5:
+      return "bg-amber-400";
+    case 7:
+      return "bg-gradient-to-br from-rose-400 to-fuchsia-500";
+    default:
+      return "bg-white/30";
+  }
+}

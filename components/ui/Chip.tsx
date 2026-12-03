@@ -1,4 +1,4 @@
-import type { LucideIcon } from "lucide-react";
+import type { Icon as LucideIcon } from "./icons";
 
 type Tone = "default" | "gold" | "accent" | "warning" | "highlight";
 
@@ -15,17 +15,19 @@ export default function Chip({
   tone = "default",
   icon: Icon,
   className = "",
+  as: Tag = "span",
   children,
 }: {
+  as?: "span" | "li";
   tone?: Tone;
   icon?: LucideIcon;
   className?: string;
   children: React.ReactNode;
 }) {
   return (
-    <span className={`chip ${TONE[tone]} ${className}`}>
+    <Tag className={`chip ${TONE[tone]} ${className}`}>
       {Icon && <Icon aria-hidden className="h-3.5 w-3.5 shrink-0" />}
       {children}
-    </span>
+    </Tag>
   );
 }

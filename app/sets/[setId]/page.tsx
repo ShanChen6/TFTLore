@@ -2,12 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { ArrowLeft, ArrowRight } from "lucide-react";
+import { ButtonLink, Chip } from "@/components/ui";
+import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconBuilder, IconComps } from "@/components/ui/icons";
 import AugmentBrowser, { type AugmentView } from "@/components/wiki/AugmentBrowser";
 import ChampionBrowser from "@/components/wiki/ChampionBrowser";
 import ItemCombiner from "@/components/wiki/ItemCombiner";
 import TraitList from "@/components/wiki/TraitList";
-import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
+import type { ChampionView, EmblemCraftingView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
 import { formatTrait } from "@/lib/format";
 import { CURRENT_SET_ID } from "@/lib/site";
@@ -25,7 +26,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { setId } = await params;
   const set = getSet(setId);
   if (!set) return {};
-  const title = `${set.name}${set.nameEn ? ` (${set.nameEn})` : ""} – TFTLore`;
+  const title = `${set.name} – TFTLore`;
   return {
     title,
     description: `Tra cứu ${set.champions.length} tướng, ${set.traits.length} tộc/hệ và bảng ghép trang bị của ${set.name} Đấu Trường Chân Lý.`,
@@ -73,6 +74,22 @@ export default async function SetPage({ params }: Props) {
     isUnique: i.isUnique,
   }));
 
+  // Ấn chưa có công thức: nhóm theo Xẻng Vàng (Ấn Tộc) / Chảo Vàng (Ấn Hệ) theo loại Tộc/Hệ
+  const traitKind = new Map(set.traits.map((t) => [t.id.toLowerCase(), t.kind]));
+  const emblemsNoRecipe = items.filter((i) => /_Emblem$/i.test(i.id) && i.components.length === 0);
+  const kindOf = (i: ItemView) => traitKind.get(i.id.replace(/_Emblem$/i, "").toLowerCase());
+  const spatula = items.find((i) => /Component_Spatula$/.test(i.id));
+  const pan = items.find((i) => /Component_FryingPan$/.test(i.id));
+  const emblemCrafting: EmblemCraftingView | undefined =
+    spatula && pan && emblemsNoRecipe.some((i) => kindOf(i))
+      ? {
+          tools: [
+            { tool: spatula, label: "Ấn Tộc", emblems: emblemsNoRecipe.filter((i) => kindOf(i) === "origin") },
+            { tool: pan, label: "Ấn Hệ", emblems: emblemsNoRecipe.filter((i) => kindOf(i) === "class") },
+          ],
+        }
+      : undefined;
+
   const GROUP_ORDER = { trait: 0, emblem: 1, hero: 2, other: 3 } as const;
   const traitNames = new Map(set.traits.map((t) => [t.id, t.name]));
   const augments: AugmentView[] = (set.augments ?? [])
@@ -85,11 +102,13 @@ export default async function SetPage({ params }: Props) {
       ...(a.trait ? { traitName: traitNames.get(a.trait) ?? a.trait } : {}),
       ...(a.tier ? { tier: a.tier } : {}),
       ...(a.emblems ? { emblems: a.emblems } : {}),
+      ...(a.rarity ? { rarity: a.rarity } : {}),
     }))
     .sort(
       (a, b) =>
         GROUP_ORDER[a.group] - GROUP_ORDER[b.group] ||
         (a.traitName ?? "").localeCompare(b.traitName ?? "", "vi") ||
+        (a.rarity ?? 9) - (b.rarity ?? 9) ||
         a.name.localeCompare(b.name, "vi"),
     );
 
@@ -123,28 +142,23 @@ export default async function SetPage({ params }: Props) {
             <ArrowLeft aria-hidden className="mr-1 h-4 w-4" /> Dòng thời gian
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
-            <span className="chip font-display font-semibold text-amber-200">Mùa {setId}</span>
-            {set.isMidSet && <span className="chip border-fuchsia-400/30 text-fuchsia-200">Giữa mùa</span>}
-            {setId === CURRENT_SET_ID && (
-              <span className="chip border-transparent bg-gradient-to-r from-fuchsia-500 to-amber-400 font-semibold text-slate-950">
-                Mùa hiện hành
-              </span>
-            )}
+            <Chip tone="gold">Mùa {setId}</Chip>
+            {set.isMidSet && <Chip tone="accent">Giữa mùa</Chip>}
+            {setId === CURRENT_SET_ID && <Chip tone="highlight">Mùa hiện hành</Chip>}
           </div>
           <h1 className="mt-3 text-4xl font-bold sm:text-5xl">{set.name}</h1>
-          {set.nameEn && <p className="mt-1 text-lg text-white/60">{set.nameEn}</p>}
           <ul className="mt-4 flex flex-wrap gap-2">
-            <li className="chip">Ra mắt {formatDate(set.releaseDate)}</li>
-            <li className="chip">
+            <Chip as="li">Ra mắt {formatDate(set.releaseDate)}</Chip>
+            <Chip as="li">
               Bàn cờ {set.boardSize.rows}×{set.boardSize.cols}
-            </li>
-            <li className="chip">
+            </Chip>
+            <Chip as="li">
               {set.preview
-                ? "Riot Data Dragon"
+                ? "Dữ liệu Riot Data Dragon"
                 : `Bản vá ${set.source.patch === "latest" ? "mới nhất" : set.source.patch}${
                     set.source.lang === "en_us" ? " (một phần tiếng Anh)" : ""
                   }`}
-            </li>
+            </Chip>
           </ul>
           {set.mechanic && <p className="mt-4 max-w-3xl leading-relaxed text-white/80">{set.mechanic}</p>}
           {set.preview && (
@@ -153,9 +167,9 @@ export default async function SetPage({ params }: Props) {
               năng và mô tả Tộc/Hệ sẽ được bổ sung khi có dữ liệu đầy đủ.
             </p>
           )}
-          <Link href={`/builder?set=${set.setId}`} className="btn-primary mt-6">
-            Xếp đội hình {set.name} <ArrowRight aria-hidden className="h-4 w-4" />
-          </Link>
+          <ButtonLink href={`/builder?set=${set.setId}`} icon={IconBuilder} className="mt-6">
+            Xếp đội hình {set.name}
+          </ButtonLink>
         </div>
       </header>
 
@@ -180,7 +194,7 @@ export default async function SetPage({ params }: Props) {
 
       <section id="items" className="mt-16 scroll-mt-32 [content-visibility:auto] [contain-intrinsic-size:auto_900px]">
         <h2 className="mb-5 text-2xl font-bold sm:text-3xl">Bảng ghép trang bị</h2>
-        <ItemCombiner setId={setId} items={items} />
+        <ItemCombiner setId={setId} items={items} emblemCrafting={emblemCrafting} />
       </section>
 
       {augments.length > 0 && (
@@ -188,9 +202,9 @@ export default async function SetPage({ params }: Props) {
           <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
             <h2 className="text-2xl font-bold sm:text-3xl">Lõi Nâng Cấp</h2>
             {setId === CURRENT_SET_ID && (
-              <Link href="/comps" className="btn-ghost min-h-11">
-                Đội hình đề xuất theo Lõi <ArrowRight aria-hidden className="h-4 w-4" />
-              </Link>
+              <ButtonLink href="/comps" variant="ghost" icon={IconComps}>
+                Đội hình đề xuất theo Lõi
+              </ButtonLink>
             )}
           </div>
           <AugmentBrowser augments={augments} />

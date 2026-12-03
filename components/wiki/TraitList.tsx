@@ -1,4 +1,6 @@
 import Image from "next/image";
+import Chip from "../ui/Chip";
+import { IconStar } from "../ui/icons";
 import HtmlText from "./HtmlText";
 import type { ChampionView, TraitView } from "./view";
 import { costColor, costLabel, thumb, TRAIT_STYLE } from "@/lib/ui";
@@ -23,7 +25,9 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
             </span>
             <h3 className="text-lg font-semibold">{t.name}</h3>
             {t.countBy === "stars" && (
-              <span className="chip ml-auto border-amber-300/30 text-amber-200">Tính theo tổng cấp sao ★</span>
+              <Chip tone="warning" icon={IconStar} className="ml-auto">
+                Tính theo tổng cấp sao
+              </Chip>
             )}
           </div>
 

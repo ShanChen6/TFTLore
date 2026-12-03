@@ -20,6 +20,7 @@
       "name": "Beach Pop",
       "description": "",
       "icon": "/assets/set19/traits/DA_OceanSong19.webp",
+      "kind": "origin",
       "breakpoints": []
     },
     {
@@ -27,6 +28,7 @@
       "name": "Cổ Điển",
       "description": "",
       "icon": "/assets/set19/traits/DA_Virtuosos19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 2,
@@ -53,6 +55,7 @@
       "name": "EDM",
       "description": "",
       "icon": "/assets/set19/traits/DA_EDM19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 2,
@@ -67,6 +70,7 @@
       "name": "Cổ Phong",
       "description": "",
       "icon": "/assets/set19/traits/DA_Heavenscale19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 2,
@@ -93,6 +97,7 @@
       "name": "Heartsteel",
       "description": "",
       "icon": "/assets/set19/traits/DA_Heartsteel19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 1,
@@ -125,6 +130,7 @@
       "name": "Hyperpop",
       "description": "",
       "icon": "/assets/set19/traits/DA_GlitterBomb19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 2,
@@ -157,6 +163,7 @@
       "name": "Illbeats",
       "description": "",
       "icon": "/assets/set19/traits/DA_Illbeats19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 2,
@@ -183,6 +190,7 @@
       "name": "Ionic Spark",
       "description": "",
       "icon": "/assets/set19/traits/DA_IonicSpark19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 3,
@@ -215,6 +223,7 @@
       "name": "Jazz",
       "description": "",
       "icon": "/assets/set19/traits/DA_Jazz19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 2,
@@ -242,6 +251,7 @@
       "description": "",
       "icon": "/assets/set19/traits/DA_KDA19.webp",
       "countBy": "stars",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 3,
@@ -292,6 +302,7 @@
       "name": "Pentakill",
       "description": "",
       "icon": "/assets/set19/traits/DA_Pentakill19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 3,
@@ -318,6 +329,7 @@
       "name": "R&B",
       "description": "",
       "icon": "/assets/set19/traits/DA_RnB19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 1,
@@ -338,6 +350,7 @@
       "name": "Rock",
       "description": "",
       "icon": "/assets/set19/traits/DA_DemonVision19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 3,
@@ -370,6 +383,7 @@
       "name": "True Damage",
       "description": "",
       "icon": "/assets/set19/traits/DA_TrueDamage19.webp",
+      "kind": "origin",
       "breakpoints": [
         {
           "count": 3,
@@ -390,6 +404,7 @@
       "name": "Pháp Sư",
       "description": "",
       "icon": "/assets/set19/traits/DA_Arcanist19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -416,6 +431,7 @@
       "name": "Vệ Sĩ",
       "description": "",
       "icon": "/assets/set19/traits/DA_Bodyguard19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -442,6 +458,7 @@
       "name": "Biên Đạo",
       "description": "",
       "icon": "/assets/set19/traits/DA_Choreographer19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -474,6 +491,7 @@
       "name": "Collab",
       "description": "",
       "icon": "/assets/set19/traits/DA_Collab19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 3,
@@ -494,6 +512,7 @@
       "name": "Encore",
       "description": "",
       "icon": "/assets/set19/traits/DA_Encore19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -514,6 +533,7 @@
       "name": "Hát Chính",
       "description": "",
       "icon": "/assets/set19/traits/DA_Frontman19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -540,6 +560,7 @@
       "name": "Hitmaker",
       "description": "",
       "icon": "/assets/set19/traits/DA_Hitmaker19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -560,6 +581,7 @@
       "name": "Dũng Sĩ",
       "description": "",
       "icon": "/assets/set19/traits/DA_Juggernaut19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -586,6 +608,7 @@
       "name": "Quản Lý",
       "description": "",
       "icon": "/assets/set19/traits/DA_Manager19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -612,6 +635,7 @@
       "name": "Phi Thường",
       "description": "",
       "icon": "/assets/set19/traits/DA_Prodigy19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -644,6 +668,7 @@
       "name": "Ngoại Đạo",
       "description": "",
       "icon": "/assets/set19/traits/DA_Renegade19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -676,6 +701,7 @@
       "name": "Đồ Tể",
       "description": "",
       "icon": "/assets/set19/traits/DA_Mosher19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -702,6 +728,7 @@
       "name": "Tốc Kích",
       "description": "",
       "icon": "/assets/set19/traits/DA_Swiftstriker19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -734,6 +761,7 @@
       "name": "Xạ Thuật Sư",
       "description": "",
       "icon": "/assets/set19/traits/DA_Trickshot19.webp",
+      "kind": "class",
       "breakpoints": [
         {
           "count": 2,
@@ -760,6 +788,7 @@
       "name": "8-Bit",
       "description": "",
       "icon": "/assets/set19/traits/DA_MissFortune19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -774,6 +803,7 @@
       "name": "Phối Nhịp",
       "description": "",
       "icon": "/assets/set19/traits/DA_Rell19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -788,6 +818,7 @@
       "name": "Boy Band",
       "description": "",
       "icon": "/assets/set19/traits/DA_Rakan19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -802,6 +833,7 @@
       "name": "Nhạc Sĩ",
       "description": "",
       "icon": "/assets/set19/traits/DA_Malzahar19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -816,6 +848,7 @@
       "name": "Đồng Quê",
       "description": "",
       "icon": "/assets/set19/traits/DA_Alistar19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -830,6 +863,7 @@
       "name": "Disco",
       "description": "",
       "icon": "/assets/set19/traits/DA_Nunu19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -844,6 +878,7 @@
       "name": "Emo",
       "description": "",
       "icon": "/assets/set19/traits/DA_Amumu19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -858,6 +893,7 @@
       "name": "Freestyle",
       "description": "",
       "icon": "/assets/set19/traits/DA_Akali_TrueDamage19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -872,6 +908,7 @@
       "name": "Goth",
       "description": "",
       "icon": "/assets/set19/traits/DA_Zeri19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -886,6 +923,7 @@
       "name": "Khuấy Động",
       "description": "",
       "icon": "/assets/set19/traits/DA_Teemo19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -900,6 +938,7 @@
       "name": "Indie",
       "description": "",
       "icon": "/assets/set19/traits/DA_Seraphine19_IndieTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -914,6 +953,7 @@
       "name": "Mariachi",
       "description": "",
       "icon": "/assets/set19/traits/DA_Nidalee19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -928,6 +968,7 @@
       "name": "Du Dương",
       "description": "",
       "icon": "/assets/set19/traits/DA_Gwen19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -942,6 +983,7 @@
       "name": "Quái Vật Solo",
       "description": "",
       "icon": "/assets/set19/traits/DA_BaronNashor19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -956,6 +998,7 @@
       "name": "Nhà Sản Xuất",
       "description": "",
       "icon": "/assets/set19/traits/DA_Sona19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -970,6 +1013,7 @@
       "name": "Hãng Đĩa",
       "description": "",
       "icon": "/assets/set19/traits/DA_DrMundo19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -984,6 +1028,7 @@
       "name": "Synthwave",
       "description": "",
       "icon": "/assets/set19/traits/DA_Garen19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -998,6 +1043,7 @@
       "name": "Tango",
       "description": "",
       "icon": "/assets/set19/traits/DA_TwistedFate19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -1012,6 +1058,7 @@
       "name": "Ân Phong",
       "description": "",
       "icon": "/assets/set19/traits/DA_Janna19_UniqueTrait.webp",
+      "kind": "unique",
       "breakpoints": [
         {
           "count": 1,
@@ -5054,6 +5101,7 @@
       "name": "Ép Bốn",
       "description": "Nhận 1 tướng 4 vàng ngẫu nhiên. Với mỗi trang bị được gắn trên tướng đó, đội của bạn nhận 100 máu.",
       "icon": "/assets/set19/augments/DA_18_FOURcing.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5061,6 +5109,7 @@
       "name": "Xứng Đáng Chờ Đợi",
       "description": "Lần đầu tiên bạn nâng một tướng lên 3 sao, nhận 1 bản sao của tướng đó mỗi vòng đấu cho đến hết trận. Nâng tướng đó lên 3 sao lần nữa sẽ nhận thêm bản sao. Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ.",
       "icon": "/assets/set19/augments/DA_18_WeightTheWorth.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5075,6 +5124,7 @@
       "name": "Vòng Tròn Pháp Sư",
       "description": "Nhận 1 Ấn Pháp Sư, 1 Nước Mắt Nữ Thần và 1 Swain.",
       "icon": "/assets/set19/augments/DA_19_ArcanistCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Arcanist19",
       "tier": "circlet",
@@ -5085,6 +5135,7 @@
       "name": "Vương Miện Pháp Sư",
       "description": "Nhận 1 Ấn Pháp Sư, 1 Găng Bảo Thạch và 1 Swain.",
       "icon": "/assets/set19/augments/DA_19_ArcanistCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Arcanist19",
       "tier": "crown",
@@ -5095,6 +5146,7 @@
       "name": "Vòng Tròn Biên Đạo",
       "description": "Nhận 1 Ấn Biên Đạo, 1 Đai Khổng Lồ và 1 Garen",
       "icon": "/assets/set19/augments/DA_19_ChoreographerCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Choreographer19",
       "tier": "circlet",
@@ -5105,6 +5157,7 @@
       "name": "Vương Miện Biên Đạo",
       "description": "Nhận 1 Ấn Biên Đạo, 1 Mũ Thích Nghi và 1 Syndra.",
       "icon": "/assets/set19/augments/DA_19_ChoreographerCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Choreographer19",
       "tier": "crown",
@@ -5115,6 +5168,7 @@
       "name": "Vòng Tròn Rock",
       "description": "Nhận 1 Ấn Rock, 1 Gậy Quá Khổ và 1 Swain.",
       "icon": "/assets/set19/augments/DA_19_DemonVisionCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_DemonVision19",
       "tier": "circlet",
@@ -5125,6 +5179,7 @@
       "name": "Vương Miện Rock",
       "description": "Nhận 1 Ấn Rock, 1 Bàn Tay Công Lý và 1 Camille.",
       "icon": "/assets/set19/augments/DA_19_DemonVisionCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_DemonVision19",
       "tier": "crown",
@@ -5135,6 +5190,7 @@
       "name": "Vòng Tròn Heartsteel",
       "description": "Nhận 1 Ấn Heartsteel, 1 Găng Đấu Tập và 1 K'Sante.",
       "icon": "/assets/set19/augments/DA_19_HeartsteelCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Heartsteel19",
       "tier": "circlet",
@@ -5145,6 +5201,7 @@
       "name": "Vương Miện Heartsteel",
       "description": "Nhận 1 Ấn Heartsteel, 1 Trái Tim Kiên Định và 1 K'Sante.",
       "icon": "/assets/set19/augments/DA_19_HeartsteelCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Heartsteel19",
       "tier": "crown",
@@ -5155,6 +5212,7 @@
       "name": "Heartsteel Nhạc Hội Muôn Màu",
       "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 1 Rương Trang Bị May Mắn và 7 vàng.\r\n\r\nĐể các đồng đội Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
       "icon": "/assets/set19/augments/DA_19_HeartsteelPrismaticTour.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_Heartsteel19",
       "tier": "prismatic"
@@ -5164,6 +5222,7 @@
       "name": "Heartsteel Nhạc Hội Muôn Màu+",
       "description": "Nhận Nhiệm Vụ Kim Cương Heartsteel, 3 tướng Heartsteel, 3 trang bị thành phần và 2 vàng.\r\n\r\nĐể các đồng minh Heartsteel gây sát thương, chặn sát thương và hồi máu khi đang kích hoạt 7 Heartsteel!",
       "icon": "/assets/set19/augments/DA_19_HeartsteelPrismaticTourPlus.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_Heartsteel19",
       "tier": "prismatic"
@@ -5173,6 +5232,7 @@
       "name": "Vòng Tròn Hitmaker",
       "description": "Nhận 1 Ấn Hitmaker, 1 Kiếm B.F. và 1 Senna.",
       "icon": "/assets/set19/augments/DA_19_HitmakerCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Hitmaker19",
       "tier": "circlet",
@@ -5183,6 +5243,7 @@
       "name": "Vương Miện Hitmaker",
       "description": "Nhận 1 Ấn Hitmaker, 1 Vô Cực Kiếm và 1 Senna.",
       "icon": "/assets/set19/augments/DA_19_HitmakerCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Hitmaker19",
       "tier": "crown",
@@ -5193,6 +5254,7 @@
       "name": "Vòng Tròn Illbeats",
       "description": "Nhận 1 Ấn Illbeats, 1 Nước Mắt Nữ Thần và 1 Draven.",
       "icon": "/assets/set19/augments/DA_19_IllBeatsCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Illbeats19",
       "tier": "circlet",
@@ -5203,6 +5265,7 @@
       "name": "Vương Miện Illbeats",
       "description": "Nhận 1 Ấn Illbeats, 1 Ngọn Giáo Shojin và 1 Draven.",
       "icon": "/assets/set19/augments/DA_19_IllBeatsCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Illbeats19",
       "tier": "crown",
@@ -5213,6 +5276,7 @@
       "name": "Vòng Tròn Ionic Spark",
       "description": "Nhận 1 Ấn Ionic Spark, 1 Gậy Quá Khổ và 1 Briar.",
       "icon": "/assets/set19/augments/DA_19_IonicSparkCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_IonicSpark19",
       "tier": "circlet",
@@ -5223,6 +5287,7 @@
       "name": "Vương Miện Ionic Spark",
       "description": "Nhận 1 Ấn Ionic Spark, 1 Áo Choàng Bạc và 1 Elise.",
       "icon": "/assets/set19/augments/DA_19_IonicSparkCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_IonicSpark19",
       "tier": "crown",
@@ -5233,6 +5298,7 @@
       "name": "Nhạc Hội Muôn Màu Ionic Spark",
       "description": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 1 Rương Trang Bị May Mắn và 7 vàng.\r\n\r\nKhi 7 Ionic Spark đang kích hoạt, thu thập chữ ký album trong 10 vòng đấu, rồi triển khai 10 Ionic Spark!",
       "icon": "/assets/set19/augments/DA_19_IonicSparkPrismaticTour.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_IonicSpark19",
       "tier": "prismatic"
@@ -5242,6 +5308,7 @@
       "name": "Ionic Spark Nhạc Hội Muôn Màu+",
       "description": "Nhận Nhiệm Vụ Kim Cương Ionic Spark, 3 tướng Ionic Spark, 2 trang bị thành phần và 10 vàng.\r\n\r\nKhi kích hoạt 7 Ionic Spark, thu thập chữ ký album trong 10 vòng, sau đó triển khai 10 Ionic Spark!",
       "icon": "/assets/set19/augments/DA_19_IonicSparkPrismaticTourPlus.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_IonicSpark19",
       "tier": "prismatic"
@@ -5251,6 +5318,7 @@
       "name": "Vòng Tròn Jazz",
       "description": "Nhận 1 Ấn Jazz, 1 Cung Gỗ và 1 Bard.",
       "icon": "/assets/set19/augments/DA_19_JazzCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Jazz19",
       "tier": "circlet",
@@ -5261,6 +5329,7 @@
       "name": "Vương Miện Jazz",
       "description": "Nhận 1 Ấn Jazz, 1 Giáp Tâm Linh và 1 Galio.",
       "icon": "/assets/set19/augments/DA_19_JazzCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Jazz19",
       "tier": "crown",
@@ -5271,6 +5340,7 @@
       "name": "Vòng Tròn K/DA",
       "description": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Kai'Sa.",
       "icon": "/assets/set19/augments/DA_19_KDACirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_KDA19",
       "tier": "circlet",
@@ -5281,6 +5351,7 @@
       "name": "Vương Miện K/DA",
       "description": "Nhận 1 Ấn K/DA, 1 Gậy Quá Khổ và 1 Neeko.",
       "icon": "/assets/set19/augments/DA_19_KDACrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_KDA19",
       "tier": "crown",
@@ -5291,6 +5362,7 @@
       "name": "Nhạc Hội Muôn Màu K/DA",
       "description": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 2 Máy Sao Chép Tí Hon, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 10 vàng.\r\n\r\nĐạt 21 cấp sao tướng K/DA!",
       "icon": "/assets/set19/augments/DA_19_KDAPrismaticTour.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_KDA19",
       "tier": "prismatic"
@@ -5300,6 +5372,7 @@
       "name": "K/DA Nhạc Hội Muôn Màu+",
       "description": "Nhận Nhiệm Vụ Kim Cương K/DA, 3 tướng K/DA, 1 Máy Sao Chép Tí Hon, 1 Máy Sao Chép Tướng Cỡ Nhỏ và 6 lượt làm mới miễn phí.\r\n\r\nĐạt 21 cấp sao tướng K/DA!",
       "icon": "/assets/set19/augments/DA_19_KDAPrismaticTourPlus.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_KDA19",
       "tier": "prismatic"
@@ -5309,6 +5382,7 @@
       "name": "Vòng Tròn Đồ Tể",
       "description": "Nhận 1 Ấn Đồ Tể, 1 Giáp Lưới và 1 Briar.",
       "icon": "/assets/set19/augments/DA_19_MosherCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Mosher19",
       "tier": "circlet",
@@ -5319,6 +5393,7 @@
       "name": "Vương Miện Đồ Tể",
       "description": "Nhận 1 Ấn Đồ Tể, 1 Quyền Năng Khổng Lồ và 1 Camille.",
       "icon": "/assets/set19/augments/DA_19_MosherCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Mosher19",
       "tier": "crown",
@@ -5329,6 +5404,7 @@
       "name": "Vòng Tròn Beach Pop",
       "description": "Nhận 1 Ấn Beach Pop, 1 Găng Đấu Tập và 1 Syndra.",
       "icon": "/assets/set19/augments/DA_19_OceanSongCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_OceanSong19",
       "tier": "circlet",
@@ -5339,6 +5415,7 @@
       "name": "Vương Miện Beach Pop",
       "description": "Nhận 1 Ấn Beach Pop, 1 Bùa Xanh và 1 Syndra.",
       "icon": "/assets/set19/augments/DA_19_OceanSongCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_OceanSong19",
       "tier": "crown",
@@ -5349,6 +5426,7 @@
       "name": "Vòng Tròn Pentakill",
       "description": "Nhận 1 Ấn Pentakill, 1 Áo Choàng Bạc và 1 Viego.",
       "icon": "/assets/set19/augments/DA_19_PentakillCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Pentakill19",
       "tier": "circlet",
@@ -5359,6 +5437,7 @@
       "name": "Vương Miện Pentakill",
       "description": "Nhận 1 Ấn Pentakill, 1 Cung Gỗ và 1 Gnar.",
       "icon": "/assets/set19/augments/DA_19_PentakillCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Pentakill19",
       "tier": "crown",
@@ -5369,6 +5448,7 @@
       "name": "Nhạc Hội Muôn Màu Pentakill",
       "description": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 1 Rương Trang Bị May Mắn và 7 vàng.\r\n\r\nKhi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
       "icon": "/assets/set19/augments/DA_19_PentakillPrismaticTour.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_Pentakill19",
       "tier": "prismatic"
@@ -5378,6 +5458,7 @@
       "name": "Pentakill Nhạc Hội Muôn Màu+",
       "description": "Nhận Nhiệm Vụ Kim Cương Pentakill, 3 tướng Pentakill, 2 trang bị thành phần và 10 vàng.\r\n\r\nKhi kích hoạt mốc 7 Pentakill, hãy để Lightbringer hạ gục kẻ địch và đạt cấp 10!",
       "icon": "/assets/set19/augments/DA_19_PentakillPrismaticTourPlus.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_Pentakill19",
       "tier": "prismatic"
@@ -5401,6 +5482,7 @@
       "name": "Vòng Tròn Ngoại Đạo",
       "description": "Nhận 1 Ấn Ngoại Đạo, 1 Găng Đấu Tập và 1 Qiyana 2 sao.",
       "icon": "/assets/set19/augments/DA_19_RenegadeCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Renegade19",
       "tier": "circlet",
@@ -5411,6 +5493,7 @@
       "name": "Vương Miện Ngoại Đạo",
       "description": "Nhận 1 Ấn Ngoại Đạo, 1 Bàn Tay Công Lý và 1 Qiyana.",
       "icon": "/assets/set19/augments/DA_19_RenegadeCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Renegade19",
       "tier": "crown",
@@ -5421,6 +5504,7 @@
       "name": "Vòng Tròn Tốc Kích",
       "description": "Nhận 1 Ấn Tốc Kích, 1 Cung Gỗ và 1 Bard.",
       "icon": "/assets/set19/augments/DA_19_SwiftstrikerCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Swiftstriker19",
       "tier": "circlet",
@@ -5431,6 +5515,7 @@
       "name": "Vương Miện Tốc Kích",
       "description": "Nhận 1 Ấn Tốc Kích, 1 Mũ Phù Thủy Rabadon và 1 Bard.",
       "icon": "/assets/set19/augments/DA_19_SwiftstrikerCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Swiftstriker19",
       "tier": "crown",
@@ -5441,6 +5526,7 @@
       "name": "Vòng Tròn True Damage",
       "description": "Nhận 1 Ấn True Damage, 1 Đai Khổng Lồ và 1 Ekko.",
       "icon": "/assets/set19/augments/DA_19_TrueDamageCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_TrueDamage19",
       "tier": "circlet",
@@ -5451,6 +5537,7 @@
       "name": "Vương Miện True Damage",
       "description": "Nhận 1 Ấn True Damage, 1 Vô Cực Kiếm và 1 Senna.",
       "icon": "/assets/set19/augments/DA_19_TrueDamageCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_TrueDamage19",
       "tier": "crown",
@@ -5461,6 +5548,7 @@
       "name": "True Damage Nhạc Hội Muôn Màu",
       "description": "Nhận Nhiệm Vụ Kim Cương True Damage, 3 tướng True Damage, 3 trang bị thành phần và 2 vàng.\r\n\r\nĐạt đúng chuỗi thắng và thua với 5 tướng True Damage được kích hoạt!",
       "icon": "/assets/set19/augments/DA_19_TrueDamagePrismaticTour.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_TrueDamage19",
       "tier": "prismatic"
@@ -5470,6 +5558,7 @@
       "name": "Vòng Tròn Cổ Điển",
       "description": "Nhận 1 Ấn Cổ Điển, 1 Nước Mắt Nữ Thần và 1 Renata 2 sao.",
       "icon": "/assets/set19/augments/DA_19_VirtuososCirclet.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_Virtuosos19",
       "tier": "circlet",
@@ -5480,6 +5569,7 @@
       "name": "Vương Miện Cổ Điển",
       "description": "Nhận 1 Ấn Cổ Điển, 1 Thú Tượng Thạch Giáp và 1 Nasus.",
       "icon": "/assets/set19/augments/DA_19_VirtuososCrown.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Virtuosos19",
       "tier": "crown",
@@ -5490,6 +5580,7 @@
       "name": "Vay Tạm Ứng",
       "description": "Nhận 24 Vàng. Nâng cấp tiếp theo của bạn bị giảm 1 bậc.",
       "icon": "/assets/set19/augments/DA_AdvancedLoan.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5497,6 +5588,7 @@
       "name": "Vay Tạm Ứng+",
       "description": "Nhận 33 Vàng. Nâng cấp tiếp theo của bạn bị giảm 1 bậc.",
       "icon": "/assets/set19/augments/DA_AdvancedLoanPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5504,6 +5596,7 @@
       "name": "Kim Long Lấp Lánh",
       "description": "Chọn 1 Tạo Tác sinh vàng. Nhận 1 Nam Châm Ma Thuật.",
       "icon": "/assets/set19/augments/DA_AllThatShimmers.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5511,6 +5604,7 @@
       "name": "Kim Long Lấp Lánh+",
       "description": "Chọn 1 Tạo Tác sinh vàng. Nhận 1 Nam Châm Ma Thuật và 4 vàng.",
       "icon": "/assets/set19/augments/DA_AllThatShimmers+.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5525,6 +5619,7 @@
       "name": "Arcane Viktor-y",
       "description": "Sau 8 giây giao tranh, làm choáng đội địch trong 1,5 giây. Lặp lại hiệu ứng này sau 18 giây giao tranh.\r\n\r\nĐTCL Macao Open, 2024",
       "icon": "/assets/set19/augments/DA_ArcaneViktory.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5546,6 +5641,7 @@
       "name": "Thăng Hoa",
       "description": "Sau 12 giây giao tranh, các tướng của bạn nhận thêm 35% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_Ascension.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5595,6 +5691,7 @@
       "name": "Nâng Tầm Uy Lực",
       "description": "Nâng Cấp tiếp theo của bạn được tăng một bậc.",
       "icon": "/assets/set19/augments/DA_AugmentedPower.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5602,6 +5699,7 @@
       "name": "Sơ Đồ Tuyến Sau",
       "description": "Nhận 1 tướng 3 vàng không phải Đỡ Đòn và 1 Ấn phù hợp với hệ của tướng đó.",
       "icon": "/assets/set19/augments/DA_BacklineBlueprint.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5609,6 +5707,7 @@
       "name": "Cung Dự Phòng",
       "description": "Nhận 1 Cung Gỗ. Sau khi các tướng của bạn tấn công 1000 lần, nhận thêm 2 Cung Gỗ.",
       "icon": "/assets/set19/augments/DA_BackupBows.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5616,6 +5715,7 @@
       "name": "Băng Trộm",
       "description": "Nhận 1 Găng Đạo Tặc.",
       "icon": "/assets/set19/augments/DA_BandOfThieves.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5623,6 +5723,7 @@
       "name": "Băng Trộm II",
       "description": "Nhận 2 Găng Đạo Tặc. Sau 5 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
       "icon": "/assets/set19/augments/DA_BandOfThievesII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5630,6 +5731,7 @@
       "name": "Băng Trộm II+",
       "description": "Nhận 2 Găng Đạo Tặc. Sau 5 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
       "icon": "/assets/set19/augments/DA_BandOfThievesIIPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5637,6 +5739,7 @@
       "name": "Băng Trộm II++",
       "description": "Nhận 2 Găng Đạo Tặc. Sau 3 giao tranh người chơi, nhận thêm 1 Găng Đạo Tặc.",
       "icon": "/assets/set19/augments/DA_BandOfThievesIIPlusPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5644,6 +5747,7 @@
       "name": "Hang Ổ Baron",
       "description": "Nhận 1 trang bị Đỡ Đòn ngẫu nhiên. Sau 8 giây giao tranh, đội của bạn nhận thêm 4% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật mỗi giây cho đến hết giao tranh.\r\n\r\nTFT Paris Open, 2025",
       "icon": "/assets/set19/augments/DA_BaronsLair.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5658,6 +5762,7 @@
       "name": "Đam Mê Đai Lưng",
       "description": "Nhận 4 Đai Khổng Lồ. Đai Khổng Lồ của bạn cho thêm +85 Máu.",
       "icon": "/assets/set19/augments/DA_BeltOverflow.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5665,6 +5770,7 @@
       "name": "Thợ Rèn Đai",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Đai Khổng Lồ.",
       "icon": "/assets/set19/augments/DA_BeltSmith1.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5672,6 +5778,7 @@
       "name": "Thợ Rèn Đai II",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ghép từ Đai Khổng Lồ ngay lập tức và 1 trang bị nữa sau 1 vòng đấu.",
       "icon": "/assets/set19/augments/DA_BeltSmith2.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5679,6 +5786,7 @@
       "name": "Túi Đồ Cỡ Đại",
       "description": "Nhận 3 trang bị thành phần ngẫu nhiên, 2 vàng và 1 Búa Rèn.",
       "icon": "/assets/set19/augments/DA_BigGrabBag.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5686,6 +5794,7 @@
       "name": "Quà Sinh Nhật",
       "description": "Nhận một tướng 2 sao và 1 vàng mỗi lần bạn lên cấp. Bậc của tướng sẽ là cấp của bạn trừ 4 (tối đa: 5 vàng).",
       "icon": "/assets/set19/augments/DA_BirthdayPresent.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5693,6 +5802,7 @@
       "name": "Sinh Nhật Đoàn Tụ",
       "description": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên. Ở Cấp 6, nhận 1 trang bị thành phần ngẫu nhiên. Ở Cấp 9, nhận 1 tướng 5 vàng 2 sao ngẫu nhiên.\r\n\r\nTactician's Crown Họa Thế Chi Linh, 2024",
       "icon": "/assets/set19/augments/DA_BirthdayReunion.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5700,6 +5810,7 @@
       "name": "Huấn Luyện Cận Vệ",
       "description": "Các đồng minh nhận 15 Giáp và Kháng Phép, tăng thêm 2 với mỗi cấp người chơi.\r\n\r\nChung Kết Thế Giới Thời Đại Công Nghệ, 2022",
       "icon": "/assets/set19/augments/DA_BodyguardTraining.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5707,6 +5818,7 @@
       "name": "Quà Tặng Thêm",
       "description": "Bất cứ khi nào bạn mở hộp vật phẩm, bạn có 35% cơ hội nhận được 1 hộp vật phẩm xám. Nhận 1 hộp vật phẩm xám.",
       "icon": "/assets/set19/augments/DA_BonusGift.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5714,6 +5826,7 @@
       "name": "Quà Tặng Thêm+",
       "description": "Bất cứ khi nào bạn mở hộp vật phẩm, bạn có 35% cơ hội nhận được 1 hộp vật phẩm xám. Nhận 2 hộp vật phẩm xám.",
       "icon": "/assets/set19/augments/DA_BonusGiftPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5728,6 +5841,7 @@
       "name": "Gói Tăng Cường",
       "description": "Nhận các tướng ngẫu nhiên có tổng giá là 12 vàng. (Đảm bảo có ít nhất một tướng 3 vàng!)",
       "icon": "/assets/set19/augments/DA_BoosterPack.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5735,6 +5849,7 @@
       "name": "Gói Tăng Cường+",
       "description": "Nhận các tướng ngẫu nhiên có tổng giá là 18 vàng. (Đảm bảo có ít nhất một tướng 4 vàng!)",
       "icon": "/assets/set19/augments/DA_BoosterPackPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5742,6 +5857,7 @@
       "name": "Gói Tăng Cường++",
       "description": "Nhận các tướng ngẫu nhiên có tổng giá là 26 vàng. (Đảm bảo có ít nhất một tướng 5 vàng!)",
       "icon": "/assets/set19/augments/DA_BoosterPackPlusPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5749,6 +5865,7 @@
       "name": "Tập Chịu Đòn",
       "description": "Đội của bạn nhận 30 Máu với mỗi đồng minh bắt đầu giao tranh ở 2 hàng đầu.",
       "icon": "/assets/set19/augments/DA_BoxingLessons.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5756,6 +5873,7 @@
       "name": "Phân Nhánh",
       "description": "Nhận 1 Ấn ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_BranchingOut.webp",
+      "rarity": 1,
       "group": "emblem",
       "emblems": 1
     },
@@ -5764,6 +5882,7 @@
       "name": "Phân Nhánh+",
       "description": "Nhận 1 Ấn ngẫu nhiên và 1 Búa Rèn.",
       "icon": "/assets/set19/augments/DA_BranchingOutPlus.webp",
+      "rarity": 1,
       "group": "emblem",
       "emblems": 1
     },
@@ -5772,6 +5891,7 @@
       "name": "Tự Lập Đội",
       "description": "Nhận 1 tướng 1 vàng 3 sao ngẫu nhiên. Nhận 9 vàng.",
       "icon": "/assets/set19/augments/DA_BuildABud.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5779,6 +5899,7 @@
       "name": "Bó Nấm II",
       "description": "Nhận 11 nấm, mỗi cây cho 1 lượt đổi, 2 XP hoặc 3 Máu Linh Thú.\r\n\r\nNấm có một tỉ lệ nhỏ trở nên KHỔNG LỒ và cho gấp đôi chiến lợi phẩm.",
       "icon": "/assets/set19/augments/DA_BundleOShrooms.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5786,6 +5907,7 @@
       "name": "Kho Báu Chôn Giấu III",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên ngay bây giờ và khi bắt đầu 6 vòng tiếp theo.",
       "icon": "/assets/set19/augments/DA_BuriedTreasuresIII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5793,6 +5915,7 @@
       "name": "Thua Có Tính Toán",
       "description": "Sau khi thua giao tranh, nhận 2 vàng và 1 lượt đổi Cửa Hàng miễn phí.",
       "icon": "/assets/set19/augments/DA_CalculatedLoss.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5800,6 +5923,7 @@
       "name": "Đòn Quyết Định",
       "description": "Đặt chuỗi thắng của bạn thành +4. Nhận 4 vàng.",
       "icon": "/assets/set19/augments/DA_CalledShot.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5807,6 +5931,7 @@
       "name": "Triệu Gọi Hỗn Mang",
       "description": "Nhận 1 phần thưởng mạnh mẽ và ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_CallToChaos.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5814,6 +5939,7 @@
       "name": "Tăng Vốn",
       "description": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 100% số vàng đã tích trữ. Nhận ngay 1 vàng.",
       "icon": "/assets/set19/augments/DA_CapitalGainsI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5821,6 +5947,7 @@
       "name": "Tăng Vốn II",
       "description": "Tích trữ vàng bằng với lượng lợi tức bạn kiếm được. Ở vòng 3-3, nhận lượng vàng bằng 125% số vàng đã tích trữ. Nhận ngay 3 vàng.",
       "icon": "/assets/set19/augments/DA_CapitalGainsII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5828,6 +5955,7 @@
       "name": "Đồng Minh Của Bụt",
       "description": "Nhận ngay 1 tướng 2 vàng ngẫu nhiên. Mỗi lần thăng cấp, nhận được tướng này một lần nữa.",
       "icon": "/assets/set19/augments/DA_CaretakersAlly.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5835,6 +5963,7 @@
       "name": "Chúc Phúc Của Bụt",
       "description": "Nhận 1 gói trang bị thành phần khi bạn đạt cấp 5, 6, 7 và 8.\r\n\r\nGói trang bị thành phần cho 4 lựa chọn.",
       "icon": "/assets/set19/augments/DA_CaretakersFavor.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5842,6 +5971,7 @@
       "name": "Mở Lối",
       "description": "Nhận 1 Kiếm B.F. Sau khi các tướng của bạn gây 65000 sát thương vật lý, nhận thêm 2 Kiếm B.F.",
       "icon": "/assets/set19/augments/DA_CarveAPath.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5856,6 +5986,7 @@
       "name": "Thiên Giới Ban Phước",
       "description": "Đội của bạn nhận 12% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 200 Máu.",
       "icon": "/assets/set19/augments/DA_CelestialBlessingI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5863,6 +5994,7 @@
       "name": "Phước Lành Vũ Trụ II",
       "description": "Đội của bạn nhận 18% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 400 Máu.",
       "icon": "/assets/set19/augments/DA_CelestialBlessingII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5870,6 +6002,7 @@
       "name": "Phước Lành Vũ Trụ III",
       "description": "Đội của bạn nhận 25% Hút Máu Toàn Phần. Lượng hồi máu phụ trội sẽ được chuyển thành lá chắn, tối đa 1000 Máu.",
       "icon": "/assets/set19/augments/DA_CelestialBlessingIII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5884,6 +6017,7 @@
       "name": "Phân Phối Tướng",
       "description": "Nhận 3 tướng 2 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
       "icon": "/assets/set19/augments/DA_ChampDelivery.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5891,6 +6025,7 @@
       "name": "Phân Phối Tướng+",
       "description": "Nhận 3 tướng 3 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
       "icon": "/assets/set19/augments/DA_ChampDeliveryPlus.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5898,6 +6033,7 @@
       "name": "Phân Phối Tướng++",
       "description": "Nhận 3 tướng 4 vàng. Sau 6 vòng, nhận thêm 3 tướng cùng bậc.",
       "icon": "/assets/set19/augments/DA_ChampDeliveryPlusPlus.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -5919,6 +6055,7 @@
       "name": "Mã Gian Lận II",
       "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "icon": "/assets/set19/augments/DA_CheatCodeGold.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5926,6 +6063,7 @@
       "name": "Mã Gian Lận III",
       "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "icon": "/assets/set19/augments/DA_CheatCodePrismatic.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5948,6 +6086,7 @@
       "name": "Thông Thoáng",
       "description": "Nếu không có tướng trong hàng chờ khi kết thúc giao tranh người chơi, nhận 3 XP.",
       "icon": "/assets/set19/augments/DA_ClearMind.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5955,6 +6094,7 @@
       "name": "Nhân Bản",
       "description": "Sau mỗi giao tranh người chơi, nhận 1 bản sao của một tướng ngẫu nhiên trên bàn đấu của bạn.\r\n\r\nNếu bạn có ít hơn 3 tướng khác nhau, bạn có thể nhận vàng thay vì tướng.",
       "icon": "/assets/set19/augments/DA_Cloning.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5962,6 +6102,7 @@
       "name": "Bừa Bộn",
       "description": "Nhận 4 tướng 1 vàng ngay lập tức. Nếu hàng chờ của bạn đầy khi kết thúc giao tranh người chơi, nhận 3 XP.",
       "icon": "/assets/set19/augments/DA_ClutteredMind.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5969,6 +6110,7 @@
       "name": "Quá Tải Tư Duy",
       "description": "Nhận 7 vàng, 1 tướng 1 vàng 2 sao, 1 tướng 2 vàng, 2 tướng 3 vàng, 1 XP và 1 lượt đổi Cửa Hàng.",
       "icon": "/assets/set19/augments/DA_CognitiveOverload.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5976,6 +6118,7 @@
       "name": "Cố Gắng Lật Kèo",
       "description": "Đội của bạn nhận 4 Máu và 0,4% Tốc Độ Đánh với mỗi Máu người chơi đã mất.",
       "icon": "/assets/set19/augments/DA_ComebackStory.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5983,6 +6126,7 @@
       "name": "Trung Tâm Thương Mại",
       "description": "Nhận 16 lượt đổi cửa hàng miễn phí ngay lập tức và 3 lượt đổi mỗi vòng đấu cho đến hết trận.",
       "icon": "/assets/set19/augments/DA_CommerceCore.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5990,6 +6134,7 @@
       "name": "Nhiệm Vụ Trang Bị",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên và 1 vàng. Trong 7 lần tiếp theo bạn thắng giao tranh người chơi, nhận 1 trang bị thành phần ngẫu nhiên khác nhau. Sau đó, nhận 1 vàng.",
       "icon": "/assets/set19/augments/DA_ComponentQuest.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5997,6 +6142,7 @@
       "name": "Người Bạn Vàng",
       "description": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 2 vàng.",
       "icon": "/assets/set19/augments/DA_ConstructACompanion.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6004,6 +6150,7 @@
       "name": "Nồi Nấu Ăn",
       "description": "Khi bắt đầu mỗi vòng đấu, tất cả các đồng minh đang mang trang bị Xẻng Vàng hoặc Chảo Vàng sẽ vĩnh viễn tăng cho tướng gần nhất 70 Máu. Nhận 1 Chảo Vàng.",
       "icon": "/assets/set19/augments/DA_CookingPot.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6011,6 +6158,7 @@
       "name": "Ăn Mòn",
       "description": "Tướng địch đứng ở 2 hàng trên sẽ bị mất 3 Giáp và Kháng Phép sau mỗi 2 giây.",
       "icon": "/assets/set19/augments/DA_Corrosion.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6018,6 +6166,7 @@
       "name": "Khéo Tay Hay Làm",
       "description": "Mỗi khi bạn chế tạo 1 trang bị hoàn chỉnh, nhận 2 lượt đổi.",
       "icon": "/assets/set19/augments/DA_CraftedCrafting.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6032,6 +6181,7 @@
       "name": "Giọt Lệ Bi Ai",
       "description": "Nhận 1 Nước Mắt Nữ Thần. Đội của bạn nhận 1 Hồi Năng Lượng. Sau 12 giây giao tranh, tăng hiệu ứng này lên thành 3.",
       "icon": "/assets/set19/augments/DA_CryMeARiver.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6039,6 +6189,7 @@
       "name": "Vương Miện Hắc Hóa",
       "description": "Tăng +2 số lượng tướng tối đa, nhưng bạn sẽ nhận gấp đôi sát thương lên Linh Thú khi thua giao tranh người chơi.",
       "icon": "/assets/set19/augments/DA_CursedCrown.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6046,6 +6197,7 @@
       "name": "Cấy Ghép Siêu Công Nghệ",
       "description": "Tướng có sở hữu trang bị nhận 100 Máu và 15% Sức Mạnh Công Kích. Nhận 1 Kiếm B.F.",
       "icon": "/assets/set19/augments/DA_CyberneticImplants_Gold.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6053,6 +6205,7 @@
       "name": "Trí Tuệ Siêu Công Nghệ",
       "description": "Tướng có sở hữu trang bị nhận 100 Máu và 2 Hồi Phục Năng Lượng. Nhận 1 Nước Mắt Nữ Thần.",
       "icon": "/assets/set19/augments/DA_CyberneticUplink_Gold.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6067,6 +6220,7 @@
       "name": "Song Ca Kỳ Lạ II",
       "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 5% Chống Chịu và 8% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_DangerousDuetII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6074,6 +6228,7 @@
       "name": "Song Ca Kỳ Lạ III",
       "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 8% Chống Chịu và 14% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_DangerousDuetIII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6081,6 +6236,7 @@
       "name": "Kiếm Tử Thần",
       "description": "Nhận 1 Kiếm Tử Thần. Kiếm Tử Thần vĩnh viễn tăng thêm 1% Sức Mạnh Công Kích mỗi khi chủ sở hữu tham gia hạ gục.",
       "icon": "/assets/set19/augments/DA_DeadlierBlades.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6088,6 +6244,7 @@
       "name": "Mũ Tử Thần",
       "description": "Nhận 1 Mũ Phù Thủy Rabadon. Mũ Phù Thủy Rabadon cho 1 Hồi Năng Lượng và vĩnh viễn tăng thêm 1% Sức Mạnh Phép Thuật mỗi khi chủ sở hữu tham gia hạ gục.",
       "icon": "/assets/set19/augments/DA_DeadlierCaps.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6111,6 +6268,7 @@
       "name": "Cặp Đôi Hoàn Cảnh",
       "description": "Khi triển khai đúng 2 bản sao của một tướng, cả 2 tướng đó được tăng 30% SMCK & SMPT, và 30 Giáp & Kháng Phép. Khi ghép tướng 3 sao, nhận 1 bản sao 2 sao.",
       "icon": "/assets/set19/augments/DA_DoubleTrouble.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6118,6 +6276,7 @@
       "name": "Hình Nhân Hóa",
       "description": "Mất đi tất cả tướng trên bàn đấu và hàng chờ của bạn. Nhận 1 Hình Nhân mang 60% tổng máu của tất cả các tướng đó. Hình Nhân nhận thêm 1150 Máu mỗi giai đoạn. Nhận ngẫu nhiên 1 tướng 2 vàng 2 sao không phải đỡ đòn.",
       "icon": "/assets/set19/augments/DA_Dummify.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6125,6 +6284,7 @@
       "name": "Hàng Chờ Đấu Đôi",
       "description": "Nhận 2 tướng 5 vàng ngẫu nhiên và 2 bản sao của một trang bị thành phần ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_DuoQueue.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6139,6 +6299,7 @@
       "name": "Bài Học Sơ Khai",
       "description": "Đội của bạn nhận 3% Sức Mạnh Công Kích & Sức Mạnh Phép Thuật. Lượng này sẽ tăng thêm 1% sau mỗi giao tranh người chơi. Tướng 1 vàng nhận gấp đôi.",
       "icon": "/assets/set19/augments/DA_EarlyLearnings.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6146,6 +6307,7 @@
       "name": "Tụ Điện",
       "description": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 25 - 80 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
       "icon": "/assets/set19/augments/DA_ElectrochargeI.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6153,6 +6315,7 @@
       "name": "Tụ Điện II",
       "description": "Mỗi khi đồng minh nhận 4 đòn đánh, họ sẽ gây 55 - 110 (dựa trên Giai Đoạn hiện tại) sát thương phép lên kẻ địch gần đó (1 giây hồi chiêu).",
       "icon": "/assets/set19/augments/DA_ElectrochargeII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6167,6 +6330,7 @@
       "name": "Xúc Xắc Hoành Tráng",
       "description": "Khi đạt Cấp 8, nhận 20 lượt đổi Cửa Hàng.\r\n\r\nGiải Vô Địch Runeterra Tái Hợp, 2023",
       "icon": "/assets/set19/augments/DA_EpicRolldown.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6174,6 +6338,7 @@
       "name": "Kỷ Nguyên",
       "description": "Ngay lập tức, và khi bắt đầu mỗi giai đoạn, nhận 4 XP và 2 lượt đổi miễn phí.",
       "icon": "/assets/set19/augments/DA_Epoch.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6181,6 +6346,7 @@
       "name": "Kỷ Nguyên+",
       "description": "Ngay lập tức, và khi bắt đầu mỗi giai đoạn, nhận 8 XP và 2 lượt đổi miễn phí.",
       "icon": "/assets/set19/augments/DA_EpochPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6188,6 +6354,7 @@
       "name": "Lựa Chọn Độc Quyền",
       "description": "Nhận 1 Rương Trang Bị May Mắn, 1 Nam Châm Ma Thuật và 7 vàng.",
       "icon": "/assets/set19/augments/DA_ExclusiveCustomization.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6195,6 +6362,7 @@
       "name": "Kỳ Vọng Bất Ngờ",
       "description": "Ngay bây giờ và khi bắt đầu 2 giai đoạn tiếp theo, đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đổ được.",
       "icon": "/assets/set19/augments/DA_ExpectedUnexpectedness.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6202,6 +6370,7 @@
       "name": "Cuộc Viễn Chinh",
       "description": "Khi bắt đầu mỗi vòng đấu, mất đi vị tướng ở ô ngoài cùng bên phải hàng dự bị. Sau khi tổng giá tướng mất đi theo cách này là 33 vàng, nhận một phần thưởng mạnh mẽ. Nhận ngay 1 tướng 3 vàng.",
       "icon": "/assets/set19/augments/DA_Expedition.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6209,6 +6378,7 @@
       "name": "Khóa Dự Phòng",
       "description": "Nhận 1 Đai Khổng Lồ. Sau khi các tướng của bạn chịu 75000 sát thương, nhận thêm 2 Đai Khổng Lồ.",
       "icon": "/assets/set19/augments/DA_ExtraBuckles.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6216,6 +6386,7 @@
       "name": "Cảm Thấy May Mắn+",
       "description": "Nhận 18 vàng, sau đó tung đồng xu. Nếu ra mặt ngửa, nhận thêm 6 vàng.",
       "icon": "/assets/set19/augments/DA_FeelingLucky.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6237,6 +6408,7 @@
       "name": "Phi Đội Đấu Sĩ II",
       "description": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 18% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
       "icon": "/assets/set19/augments/DA_FighterFlightII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6244,6 +6416,7 @@
       "name": "Tiền Vệ Trung Tâm",
       "description": "Tướng bắt đầu giao tranh ở chính giữa hàng trên sẽ được nhận 15% Khuếch Đại Sát Thương và 25% Máu tối đa.",
       "icon": "/assets/set19/augments/DA_FindYourCenter.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6251,6 +6424,7 @@
       "name": "Linh Hoạt",
       "description": "Nhận 1 Ấn ngẫu nhiên. Khi bắt đầu mỗi Giai Đoạn, nhận 1 Ấn ngẫu nhiên. Đội của bạn nhận 18 Máu với mỗi Ấn mà họ đang mang.",
       "icon": "/assets/set19/augments/DA_Flexible.webp",
+      "rarity": 3,
       "group": "emblem",
       "emblems": 1
     },
@@ -6259,6 +6433,7 @@
       "name": "Lệ Lưu Ly",
       "description": "Nhận 1 Nước Mắt Nữ Thần. Sau khi các tướng của bạn tiêu tốn 7000 Năng Lượng, nhận thêm 2 Nước Mắt Nữ Thần.",
       "icon": "/assets/set19/augments/DA_FlowingTears.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6266,6 +6441,7 @@
       "name": "Tập Trung Hỏa Lực",
       "description": "Đội của bạn nhận thêm 10% Sức Mạnh Công Kích. Cứ mỗi 5 giây, họ nhận thêm 4% nữa.",
       "icon": "/assets/set19/augments/DA_FocusedFire.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6273,6 +6449,7 @@
       "name": "Chế Tạo Bằng Hữu",
       "description": "Tướng 1 vàng tiếp theo bạn mua được nâng lên 3 sao. Nhận 5 vàng.",
       "icon": "/assets/set19/augments/DA_ForgeAFriend.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6280,6 +6457,7 @@
       "name": "Tôi Luyện Sức Mạnh",
       "description": "Nhận 1 Tạo Tác ngẫu nhiên. Khi bạn xuống dưới 35 Máu, nhận thêm 1 Tạo Tác ngẫu nhiên, 1 trang bị hoàn chỉnh ngẫu nhiên, và 3 trang bị thành phần ngẫu nhiên.\r\n\r\nGiải Vô Địch Remix Rumble, 2023",
       "icon": "/assets/set19/augments/DA_ForgedInStrength.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6294,6 +6472,7 @@
       "name": "Củng Cố Tuyến Trước",
       "description": "Nhận 1 tướng Đỡ Đòn 1 vàng 2 sao và 1 Ấn phù hợp với hệ của tướng đó.",
       "icon": "/assets/set19/augments/DA_FrontlineFoundation.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6301,6 +6480,7 @@
       "name": "Định Hướng Tương Lai",
       "description": "Linh Thú của bạn mất 20 Máu, nhưng sau 5 giao tranh người chơi, nhận 3 tướng 4 vàng và 5 vàng.",
       "icon": "/assets/set19/augments/DA_FutureFocused.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6308,6 +6488,7 @@
       "name": "Tải Xuống Tri Thức II",
       "description": "Nhận 30 XP.",
       "icon": "/assets/set19/augments/DA_GainGold.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6315,6 +6496,7 @@
       "name": "To Lớn & Mạnh Mẽ",
       "description": "Đội của bạn hóa lớn, được tăng 225 Máu và 10% Máu tối đa.",
       "icon": "/assets/set19/augments/DA_GiantAndMighty.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6322,6 +6504,7 @@
       "name": "Thép Mạ Vàng",
       "description": "Nhận 2 tướng 5 vàng. Nếu bạn triển khai ít nhất 1 tướng 5 vàng, các tướng từ 1 đến 4 vàng của bạn nhận được 8% Chống Chịu.\r\n\r\nTactician’s Crown K.O. Đại Chiến Anh Hùng, 2025",
       "icon": "/assets/set19/augments/DA_GildedSteel.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6329,6 +6512,7 @@
       "name": "Lấy Công Bù Thủ II",
       "description": "Đồng minh bắt đầu giao tranh ở hàng sau sẽ khởi đầu với 80% Máu nhưng được tăng 25% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_GlassCannon_Gold.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6336,6 +6520,7 @@
       "name": "Lấy Công Bù Thủ",
       "description": "Đồng minh bắt đầu giao tranh ở hàng sau sẽ khởi đầu với 80% Máu nhưng được tăng 16% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_GlassCannon_Silver.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6351,6 +6536,7 @@
       "name": "Vận Mệnh Vàng",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên và 3 vàng.",
       "icon": "/assets/set19/augments/DA_GoldDestiny.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6358,6 +6544,7 @@
       "name": "Vận Mệnh Vàng+",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên và 5 vàng.",
       "icon": "/assets/set19/augments/DA_GoldDestinyPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6365,6 +6552,7 @@
       "name": "Rồng Đẻ Trứng Vàng",
       "description": "Nhận 1 trứng vàng nở ra sau 11 vòng đấu, cho lượng lớn báu vật. Chiến thắng vòng giao tranh người chơi sẽ đẩy nhanh thời gian nở trứng thêm 1 vòng đấu.",
       "icon": "/assets/set19/augments/DA_GoldenEgg.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6372,6 +6560,7 @@
       "name": "Ván Cược Hoàng Kim",
       "description": "Nhận 2 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
       "icon": "/assets/set19/augments/DA_GoldenGamble.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6379,6 +6568,7 @@
       "name": "Ván Cược Hoàng Kim+",
       "description": "Nhận 3 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
       "icon": "/assets/set19/augments/DA_GoldenGamblePlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6386,6 +6576,7 @@
       "name": "Ván Cược Hoàng Kim++",
       "description": "Nhận 6 vàng và tung đồng xu. Nếu ra mặt ngửa, nhận 1 Rương Trang Bị Ánh Sáng May Mắn. Nếu ra mặt sấp, nhận 2 Gói Trang Bị Hoàn Chỉnh.",
       "icon": "/assets/set19/augments/DA_GoldenGamblePlusPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6393,6 +6584,7 @@
       "name": "Được Cái Này Mất Cái Kia",
       "description": "Tướng không mang trang bị có 45% xác suất rơi ra 1 vàng khi hy sinh.",
       "icon": "/assets/set19/augments/DA_GoodForSomethingI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6407,6 +6599,7 @@
       "name": "Ôm Tập Thể",
       "description": "Bắt đầu giao tranh: Đồng minh sẽ tăng cho các đồng minh liền kề khác 7 Giáp và Kháng Phép. Hiệu ứng này có thể cộng dồn.",
       "icon": "/assets/set19/augments/DA_GroupHugI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6414,6 +6607,7 @@
       "name": "Ôm Tập Thể II",
       "description": "Bắt đầu giao tranh: Đồng minh sẽ tăng cho các đồng minh liền kề khác 10 Giáp và Kháng Phép. Hiệu ứng này có thể cộng dồn.",
       "icon": "/assets/set19/augments/DA_GroupHugII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6421,6 +6615,7 @@
       "name": "Thương Vụ Khó Xơi",
       "description": "Bạn không thể chọn phần thưởng trong Vòng Đi Chợ. Nhận thêm 6 máu người chơi và 8 vàng mỗi vòng đi chợ.\r\nKhi bạn không chọn Phần Thưởng Ở Vòng Đi Chợ, bạn sẽ được trao 1 tướng chưa có người chọn cùng trang bị đi kèm.",
       "icon": "/assets/set19/augments/DA_HardBargain.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6428,6 +6623,7 @@
       "name": "Cầu Hồi Phục",
       "description": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 250 Máu.",
       "icon": "/assets/set19/augments/DA_HealingOrbsI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6435,6 +6631,7 @@
       "name": "Cầu Hồi Phục II",
       "description": "Khi 1 kẻ địch bị hạ gục, 1 đồng minh gần đó sẽ được hồi 575 Máu.",
       "icon": "/assets/set19/augments/DA_HealingOrbsII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6442,6 +6639,7 @@
       "name": "Trái Tim Sắt Đá",
       "description": "Nhận 1 Trái Tim Kiên Định. Mỗi 10 giây mà chủ sở hữu sống sót trong giao tranh, Trái Tim Kiên Định nhận thêm vĩnh viễn 18 Máu tối đa.",
       "icon": "/assets/set19/augments/DA_HeartOfSteel.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6457,6 +6655,7 @@
       "name": "Quỹ Phòng Hộ",
       "description": "Nhận 22 vàng. Lợi tức tối đa của bạn tăng lên thành 10.",
       "icon": "/assets/set19/augments/DA_HedgeFund.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6464,6 +6663,7 @@
       "name": "Túi Đồ Siêu Hùng",
       "description": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 6 vàng.",
       "icon": "/assets/set19/augments/DA_HeroicGrabBag.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6471,6 +6671,7 @@
       "name": "Túi Đồ Siêu Hùng+",
       "description": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 8 vàng.",
       "icon": "/assets/set19/augments/DA_HeroicGrabBagPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6478,6 +6679,7 @@
       "name": "Túi Đồ Siêu Hùng++",
       "description": "Nhận 2 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận 14 vàng.",
       "icon": "/assets/set19/augments/DA_HeroicGrabBagPlusPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6485,6 +6687,7 @@
       "name": "Giữ Vững Hàng Ngũ",
       "description": "Các đồng minh ở 2 hàng sau nhận 11% Sức Mạnh Phép Thuật và 11% Sức Mạnh Công Kích với mỗi đồng minh bắt đầu giao tranh ở hàng trên.",
       "icon": "/assets/set19/augments/DA_HoldTheLine.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6492,6 +6695,7 @@
       "name": "Sống Vội",
       "description": "Bạn không còn lợi tức, nhưng sẽ nhận 3 vàng khi bắt đầu mỗi vòng giao tranh người chơi. Nhận ngay 3 vàng.\r\n\r\nLợi tức là lượng vàng bạn nhận được thêm từ mỗi 10 vàng bạn giữ lại.",
       "icon": "/assets/set19/augments/DA_Hustler.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6499,6 +6703,7 @@
       "name": "Bảo Hộ Vô Tận",
       "description": "Nhận ngay 5 vàng. Tại Vòng 3-7, nhận 1 Tam Luyện Kiếm. Tam Luyện Kiếm trao cho các đồng minh cùng hàng một lá chắn bằng 15% Máu.\r\n\r\nGiải Vô Địch Quái Vật Tấn Công, 2023",
       "icon": "/assets/set19/augments/DA_InfinityProtection.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6506,6 +6711,7 @@
       "name": "Đầu Tư+",
       "description": "Nhận 26 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
       "icon": "/assets/set19/augments/DA_InvestedPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6513,6 +6719,7 @@
       "name": "Đầu Tư++",
       "description": "Nhận 45 vàng. Khi bắt đầu mỗi vòng đấu, nhận 1 lượt làm mới Cửa Hàng với mỗi 10 vàng vượt hơn 50 (tối đa 80 vàng).",
       "icon": "/assets/set19/augments/DA_InvestedPlusPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6520,6 +6727,7 @@
       "name": "Chiến Thuật Đầu Tư II",
       "description": "Tướng của bạn nhận thêm vĩnh viễn 10 máu tối đa với mỗi vàng lợi tức bạn kiếm được. Lợi tức tối đa của bạn được tăng thêm 2. Nhận ngay 6 vàng.",
       "icon": "/assets/set19/augments/DA_InvestmentStrategy.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6527,6 +6735,7 @@
       "name": "Chiến Thuật Đầu Tư",
       "description": "Tướng của bạn nhận thêm vĩnh viễn 8 máu tối đa với mỗi vàng lợi tức bạn kiếm được. Nhận ngay 3 vàng.",
       "icon": "/assets/set19/augments/DA_InvestmentStrategyI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6558,6 +6767,7 @@
       "name": "Kho Báu Sắt",
       "description": "Nhận 1 gói trang bị thành phần và 3 vàng.",
       "icon": "/assets/set19/augments/DA_IronAssets.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6565,6 +6775,7 @@
       "name": "Tiếp Tế Trang Bị",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_ItemGrabBag.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6572,6 +6783,7 @@
       "name": "Là Ta Đây",
       "description": "Nhận 1 ô vô địch ở góc dưới bên phải. Tướng bên trong nhận 15% Khuếch Đại Sát Thương và 15% Tốc Độ Đánh, đồng thời rơi ra 1 vàng mỗi 5 lần tham gia hạ gục.\r\n\r\nTactician's Crown Truyền Thuyết & Huyền Thoại, 2026",
       "icon": "/assets/set19/augments/DA_ItsMeBaby.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6587,6 +6799,7 @@
       "name": "Khảm Bảo Thạch",
       "description": "Đội của bạn nhận 15% Tỉ Lệ Chí Mạng và Chuẩn Xác.\r\n\r\nChuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
       "icon": "/assets/set19/augments/DA_JeweledLotus_I.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6594,6 +6807,7 @@
       "name": "Khảm Bảo Thạch II",
       "description": "Đội của bạn nhận 25% Tỉ Lệ Chí Mạng, 10% Sát Thương Chí Mạng và Chuẩn Xác.\r\n\r\nChuẩn Xác: Sát thương kỹ năng có thể chí mạng. Chỉ số Chuẩn Xác cộng thêm tăng 10% Sát Thương Chí Mạng.",
       "icon": "/assets/set19/augments/DA_JeweledLotus_II.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6601,6 +6815,7 @@
       "name": "Tả Xung Hữu Đột",
       "description": "Khi Bắt Đầu Giao Tranh, 2 tướng K/DA mạnh nhất không có 3 trang bị của bạn sẽ nhận một trang bị khuyên dùng tạm thời và 30 Máu. Nhận 1 Neeko và 1 Lillia.",
       "icon": "/assets/set19/augments/DA_KDA19_RunningWild.webp",
+      "rarity": 1,
       "group": "trait",
       "trait": "DA_KDA19"
     },
@@ -6609,6 +6824,7 @@
       "name": "Sức Mạnh Siêu Sao",
       "description": "Khi bạn nâng 1 tướng K/DA lên 2 sao, nhận miễn phí 1 tướng K/DA. Nhận 1 Lillia và 1 Neeko.",
       "icon": "/assets/set19/augments/DA_KDA19_StarPower.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_KDA19"
     },
@@ -6624,6 +6840,7 @@
       "name": "Khởi Động Nhanh",
       "description": "Nhận 1 tướng 2 vàng 2 sao ngẫu nhiên và 1 vàng.",
       "icon": "/assets/set19/augments/DA_KickStart.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6631,6 +6848,7 @@
       "name": "Đồ Vương",
       "description": "Sau khi thắng giao tranh người chơi, nhận 1 vàng. Nếu đối thủ có nhiều máu hơn bạn, thay vào đó nhận 6 Vàng. Nhận 1 vàng.",
       "icon": "/assets/set19/augments/DA_Kingslayer.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6645,6 +6863,7 @@
       "name": "Thăng Tiến Cuối Trận",
       "description": "Nhận 2 XP khi bắt đầu vòng giao tranh người chơi. Các tướng 5 vàng của bạn nhận thêm 12% Máu và 12% Tốc Độ Đánh.\r\n\r\nTactician's Crown Thành Phố Công Nghệ, 2025",
       "icon": "/assets/set19/augments/DA_LateGameScaling.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6652,6 +6871,7 @@
       "name": "Hướng Đến Hồi Kết",
       "description": "Khi bạn đạt Cấp 9, nhận 27 vàng.",
       "icon": "/assets/set19/augments/DA_LateGameSpecialist.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6659,6 +6879,7 @@
       "name": "Lò Rèn Tiềm Ẩn",
       "description": "Sau 8 giao tranh người chơi, nhận 1 Gói Trang Bị Tạo Tác.",
       "icon": "/assets/set19/augments/DA_LatentForge.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6666,6 +6887,7 @@
       "name": "Quân Đoàn 3 Sao",
       "description": "Nhận 1 Ấn ngẫu nhiên. Các tướng 3 vàng của bạn và mọi đồng minh được trang bị Ấn nhận 150 Máu và 12% Tốc Độ Đánh.\r\n\r\nGiải Vô Địch Ngày Phán Quyết, 2021",
       "icon": "/assets/set19/augments/DA_LegionOfThrees.webp",
+      "rarity": 2,
       "group": "emblem",
       "emblems": 1
     },
@@ -6674,6 +6896,7 @@
       "name": "Thăng Cấp!",
       "description": "Khi bạn mua XP, nhận thêm 2 XP. Ngay lập tức nhận 10 XP.",
       "icon": "/assets/set19/augments/DA_LevelUp.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6688,6 +6911,7 @@
       "name": "Chế Tạo Tại Chỗ",
       "description": "Nhận 1 Gói Trang Bị Tạo Tác ngay lập tức và sau mỗi 10 giao tranh người chơi.",
       "icon": "/assets/set19/augments/DA_LivingForge.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6695,6 +6919,7 @@
       "name": "Đo Ni Đóng Giày",
       "description": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận 2 Găng Đấu Tập và 4 vàng.",
       "icon": "/assets/set19/augments/DA_LuckyGloves.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6702,6 +6927,7 @@
       "name": "Đo Ni Đóng Giày+",
       "description": "Găng Đạo Tặc sẽ luôn cho tướng của bạn những trang bị lý tưởng. Nhận ngay 2 Găng Đấu Tập, nhận thêm 1 găng sau 4 giao tranh người chơi.",
       "icon": "/assets/set19/augments/DA_LuckyGlovesPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6709,6 +6935,7 @@
       "name": "Gói Đăng Ký Hạng Sang",
       "description": "Nhận 1 gói quà chứa 1 tướng 5 vàng, 1 tướng 1 vàng 2 sao và 5 vàng.\r\n\r\nKhi bắt đầu 2 giai đoạn tiếp theo, nhận gói quà này một lần nữa.",
       "icon": "/assets/set19/augments/DA_LuxurySubscription.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6723,6 +6950,7 @@
       "name": "Xúc Xắc Ma Pháp",
       "description": "Đổ 3 xúc xắc. Nhận nhiều loại phần thưởng dựa trên tổng số đã đổ được.",
       "icon": "/assets/set19/augments/DA_MagicRoll.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6730,6 +6958,7 @@
       "name": "Giáp Tự Chế",
       "description": "Các tướng không mang trang bị nhận 30 Giáp và Kháng Phép.",
       "icon": "/assets/set19/augments/DA_MakeshiftArmorI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6737,6 +6966,7 @@
       "name": "Giáp Tự Chế II",
       "description": "Các tướng không mang trang bị nhận 50 Giáp và Kháng Phép.",
       "icon": "/assets/set19/augments/DA_MakeshiftArmorII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6751,6 +6981,7 @@
       "name": "Đội Hình Tối Ưu",
       "description": "Nhận 10 lượt đổi Cửa Hàng miễn phí. Khi bạn đạt cấp 9, nhận 3 lượt làm mới Cửa Hàng miễn phí và 1 Máy Sao Chép Tướng.\r\n\r\nGiải Vô Địch Thiên Hà, 2020",
       "icon": "/assets/set19/augments/DA_MaxBuild.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6758,6 +6989,7 @@
       "name": "Tối Đa Hóa",
       "description": "Nhận 1 Nam Châm Hoàng Kim, 4 trang bị thành phần ngẫu nhiên và 4 vàng.",
       "icon": "/assets/set19/augments/DA_Min_Max.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6765,6 +6997,7 @@
       "name": "Kết Nối Gián Đoạn",
       "description": "Nhận 1 bản sao của mỗi tướng 1 vàng.",
       "icon": "/assets/set19/augments/DA_MissedConnections.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6772,6 +7005,7 @@
       "name": "Cơn Khát Vàng",
       "description": "Nhận 7 vàng ngay lập tức, sau đó nhận thêm 7 vàng vào khởi đầu mỗi giai đoạn. Nhặt vàng sẽ khiến Linh Thú của bạn to hơn.",
       "icon": "/assets/set19/augments/DA_MoneyHungry_NotBroken.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6779,6 +7013,7 @@
       "name": "Cơn Khát Vàng+",
       "description": "Nhận 13 vàng ngay lập tức, sau đó nhận thêm 7 vàng vào khởi đầu mỗi giai đoạn. Nhặt vàng sẽ khiến Linh Thú của bạn to hơn.",
       "icon": "/assets/set19/augments/DA_MoneyHungryPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6786,6 +7021,7 @@
       "name": "Bão Vàng",
       "description": "Nhận 7 vàng ngay bây giờ và mỗi vòng đấu cho đến hết trận.",
       "icon": "/assets/set19/augments/DA_MoneyMonsoon.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6793,6 +7029,7 @@
       "name": "Gói Trang Bị Bất Ngờ",
       "description": "Nhận 1 Gói Trang Bị Tạo Tác. Sau khi bạn mở nó, nhận 1 Gói Trang Bị Thành Phần. Sau khi bạn mở thứ đó, nhận 6 vàng.",
       "icon": "/assets/set19/augments/DA_NestingAnvils.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6800,6 +7037,7 @@
       "name": "Gói Trang Bị Bất Ngờ+",
       "description": "Nhận 1 Gói Trang Bị Tạo Tác. Sau khi bạn mở nó, nhận 1 Gói Trang Bị Thành Phần. Sau khi bạn mở thứ đó, nhận 8 vàng.",
       "icon": "/assets/set19/augments/DA_NestingAnvilsPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6807,6 +7045,7 @@
       "name": "NHẮM MẮT CHƠI BỪA",
       "description": "Các tướng tham gia giao tranh người chơi không thể được đưa về hàng chờ hoặc bán. Tướng của bạn nhận 1% Máu, 1% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật sau giao tranh người chơi.",
       "icon": "/assets/set19/augments/DA_NoScoutNoPivot.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6836,6 +7075,7 @@
       "name": "Một Bùa, Hai Bùa",
       "description": "Nhận 1 Bùa Đỏ, 1 Bùa Xanh và 1 Máy Sao Chép Tướng.",
       "icon": "/assets/set19/augments/DA_OneBuffTwoBuff.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6843,6 +7083,7 @@
       "name": "Một, Hai, Năm!",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên, 2 vàng và 1 tướng 5 vàng ngẫu nhiên",
       "icon": "/assets/set19/augments/DA_OneTwoFive.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6850,6 +7091,7 @@
       "name": "Một, Hai, Ba",
       "description": "Nhận 2 tướng 1 vàng, 2 tướng 2 vàng và 1 tướng 3 vàng.",
       "icon": "/assets/set19/augments/DA_OneTwosThree.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6857,6 +7099,7 @@
       "name": "Hàng Chờ Pandora",
       "description": "Ở đầu mỗi vòng đấu, các tướng ở 3 ô ngoài cùng bên phải hàng chờ sẽ được chuyển đổi thành tướng ngẫu nhiên cùng giá tiền. Nhận 1 vàng.",
       "icon": "/assets/set19/augments/DA_PandorasBench.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6864,6 +7107,7 @@
       "name": "Hộp Pandora",
       "description": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Sau đó rèn lại tất cả trang bị của bạn, nhận 1 nâng cấp vàng ngẫu nhiên và nhận 1 trang bị hoàn chỉnh ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_PandorasBox.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6871,6 +7115,7 @@
       "name": "Trang Bị Pandora",
       "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên.\r\n\r\nNhận 1 trang bị thành phần ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_PandorasItemsI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6878,6 +7123,7 @@
       "name": "Trang Bị Pandora III",
       "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên.\r\n\r\nNhận 1 trang bị Ánh Sáng.",
       "icon": "/assets/set19/augments/DA_PandorasItemsIII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6885,6 +7131,7 @@
       "name": "Trang Bị Pandora II",
       "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên.\r\n\r\nNhận 2 trang bị thành phần ngẫu nhiên và 1 vàng.",
       "icon": "/assets/set19/augments/DA_PandorasItemsIIMinus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6892,6 +7139,7 @@
       "name": "Trang Bị Pandora II+",
       "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên.\r\n\r\nNhận 2 trang bị thành phần ngẫu nhiên và 4 vàng.",
       "icon": "/assets/set19/augments/DA_PandorasItemsIIPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6899,6 +7147,7 @@
       "name": "Trang Bị Pandora II++",
       "description": "Bắt đầu vòng đấu: Các trang bị trên hàng chờ được đánh tráo ngẫu nhiên.\r\n\r\nNhận 2 trang bị thành phần ngẫu nhiên và 7 vàng.",
       "icon": "/assets/set19/augments/DA_PandorasItemsIIPlusPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6906,6 +7155,7 @@
       "name": "Bán Thăng Hoa",
       "description": "Sau 12 giây giao tranh, các tướng của bạn nhận thêm 20% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_PartialAscension.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6913,6 +7163,7 @@
       "name": "Kiên Nhẫn Là Một Đức Tính",
       "description": "Nhận ngay 5 lượt đổi lại. Mỗi vòng đấu, nhận 1 lượt đổi miễn phí nếu bạn không mua tướng ở vòng đấu trước.",
       "icon": "/assets/set19/augments/DA_PatienceIsAVirtue.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6920,6 +7171,7 @@
       "name": "Kiên Nhẫn Học Tập",
       "description": "Sau giao tranh người chơi, nhận thêm 2 XP nếu bạn thắng hoặc 3 XP nếu bạn thua.",
       "icon": "/assets/set19/augments/DA_PatientStudy.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6935,6 +7187,7 @@
       "name": "Ăn Trộm",
       "description": "Mỗi vòng đấu, nhận 1 bản sao 1 sao của tướng đầu tiên bạn tiêu diệt ở vòng giao tranh trước. Lần đầu tiên bạn nhận được số lượng tướng trị giá 21 vàng theo cách này, nhận 1 Găng Đạo Tặc.",
       "icon": "/assets/set19/augments/DA_Pilfer.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6949,6 +7202,7 @@
       "name": "Hào Quang Nhân Vật Chính",
       "description": "Đội của bạn nhận 10 Giáp và Kháng Phép. Sau khi còn dưới 50% Máu, tăng hiệu ứng này lên thành 40 cho đến hết giao tranh.",
       "icon": "/assets/set19/augments/DA_PlotArmor.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6956,6 +7210,7 @@
       "name": "Lò Rèn Thần Thoại",
       "description": "Chọn 1 trong 4 Tạo Tác. Tạo Tác là những trang bị mạnh mẽ hơn với hiệu ứng đặc biệt.",
       "icon": "/assets/set19/augments/DA_PortableForge.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6963,6 +7218,7 @@
       "name": "Vận Mệnh Kim Cương",
       "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên và 2 vàng.",
       "icon": "/assets/set19/augments/DA_PrismaticDestiny.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6970,6 +7226,7 @@
       "name": "Vận Mệnh Kim Cương+",
       "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên và 7 vàng.",
       "icon": "/assets/set19/augments/DA_PrismaticDestinyPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6977,6 +7234,7 @@
       "name": "Vé Kim Cương",
       "description": "Mỗi khi cửa hàng được đổi lại, bạn có 45% tỉ lệ nhận được thêm 1 lượt đổi miễn phí.",
       "icon": "/assets/set19/augments/DA_PrismaticTicket.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6984,6 +7242,7 @@
       "name": "Thệ Ước Bảo Hộ",
       "description": "Nhận 1 Lời Thề Hộ Vệ. Lời Thề Hộ Vệ cho chủ sở hữu thêm 20% Năng Lượng từ mọi nguồn và 175 Máu tối đa.",
       "icon": "/assets/set19/augments/DA_PromisedProtection.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6991,6 +7250,7 @@
       "name": "Tích Chuỗi Nhanh",
       "description": "Bạn nhận được gấp đôi tiến trình chuỗi thắng và chuỗi thua. Nhận 2 vàng.",
       "icon": "/assets/set19/augments/DA_QuickStreaks.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6998,6 +7258,7 @@
       "name": "Quang Lân Tiểu Yêu",
       "description": "Nhận 1 trang bị Găng Đạo Tặc Ánh Sáng. Vật phẩm này sẽ lắp 2 trang bị Ánh Sáng ngẫu nhiên mỗi vòng đấu.",
       "icon": "/assets/set19/augments/DA_RadiantRascal.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7005,6 +7266,7 @@
       "name": "Kho Thần Tích",
       "description": "Chọn 1 trong 5 Trang Bị Ánh Sáng. Nhận 1 Nam Châm Ma Thuật.",
       "icon": "/assets/set19/augments/DA_RadiantRelic.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7019,6 +7281,7 @@
       "name": "Xoay Bài Tự Động",
       "description": "Tất cả tướng trên sân đấu của bạn sẽ vĩnh viễn chuyển thành tướng ngẫu nhiên với giá cao hơn 1 bậc (tối đa 5). Nhận 2 Nam Châm Ma Thuật và 3 lượt đổi miễn phí.",
       "icon": "/assets/set19/augments/DA_Recombobulator.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7041,6 +7304,7 @@
       "name": "Nhân Bản",
       "description": "Chọn 1 trong 3 trang bị thành phần. Trong 2 vòng đấu tiếp theo, nhận 1 bản sao của trang bị thành phần đó.",
       "icon": "/assets/set19/augments/DA_Replication.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7048,6 +7312,7 @@
       "name": "Chương Trình Đoàn Tụ",
       "description": "Nhận các tướng có tổng giá trị 10 vàng cùng chung 1 tộc/hệ.",
       "icon": "/assets/set19/augments/DA_ReunionShowI.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7055,6 +7320,7 @@
       "name": "Chương Trình Đoàn Tụ II",
       "description": "Nhận các tướng có tổng giá trị 16 vàng cùng chung 1 tộc/hệ.",
       "icon": "/assets/set19/augments/DA_ReunionShowII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7062,6 +7328,7 @@
       "name": "Xúc Xắc Vô Tận",
       "description": "Nhận 10 lượt đổi Cửa Hàng miễn phí.",
       "icon": "/assets/set19/augments/DA_RollingForDays.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7076,6 +7343,7 @@
       "name": "Nhà Máy Tái Chế",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ngay lập tức, và 1 trang bị thành phần sau 8 vòng giao tranh người chơi. Bán tướng sẽ tách trang bị hoàn chỉnh của tướng đó ra thành trang bị thành phần (ngoại trừ các trang bị Chiến Thuật và Ấn).",
       "icon": "/assets/set19/augments/DA_SalvageBin.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7083,6 +7351,7 @@
       "name": "Nhà Máy Tái Chế+",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên ngay lập tức, và 1 trang bị thành phần sau 4 vòng giao tranh người chơi. Bán tướng sẽ tách trang bị hoàn chỉnh của tướng đó ra thành trang bị thành phần (ngoại trừ các trang bị Chiến Thuật và Ấn).",
       "icon": "/assets/set19/augments/DA_SalvageBinPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7090,6 +7359,7 @@
       "name": "Trượng Đại Thiên Sứ",
       "description": "Nhận 1 Quyền Trượng Thiên Thần. Quyền Trượng Thiên Thần tăng thêm 2 Hồi Phục Năng Lượng nếu chủ sở hữu có 110% Sức Mạnh Phép Thuật trở lên.",
       "icon": "/assets/set19/augments/DA_SeraphimsStaff.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7104,6 +7374,7 @@
       "name": "Tinh Túy Kim Long",
       "description": "Nhận 1 Kiếm Của Tay Bạc. Sau 6 giao tranh người chơi, nhận 1 Giáp Đại Hãn.",
       "icon": "/assets/set19/augments/DA_ShimmerscaleEssence.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7111,6 +7382,7 @@
       "name": "Tín Đồ Mua Sắm",
       "description": "Khi bạn thăng cấp, nhận số lượt đổi Cửa Hàng tương đương với cấp của bạn +1. Nhận 7 vàng.",
       "icon": "/assets/set19/augments/DA_ShoppingSpree.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7118,6 +7390,7 @@
       "name": "Vận Mệnh Bạc",
       "description": "Nhận 1 Nâng Cấp Bạc và 2 vàng.",
       "icon": "/assets/set19/augments/DA_SilverDestiny.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7125,6 +7398,7 @@
       "name": "Vận Mệnh Bạc+",
       "description": "Nhận 1 Nâng Cấp Bạc và 4 vàng.",
       "icon": "/assets/set19/augments/DA_SilverDestinyPlus.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7132,6 +7406,7 @@
       "name": "Vận Mệnh Bạc++",
       "description": "Nhận 1 Nâng Cấp Bạc và 7 vàng.",
       "icon": "/assets/set19/augments/DA_SilverDestinyPlusPlus.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7139,6 +7414,7 @@
       "name": "Đặc Quyền Phú Gia",
       "description": "Nhận 10 XP.",
       "icon": "/assets/set19/augments/DA_SilverSpoon.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7146,6 +7422,7 @@
       "name": "Hạ Đo Ván",
       "description": "Nhận 3 vàng. Sau mỗi giao tranh người chơi, nếu không có trang bị nào của bạn nằm ở hàng chờ (ngoài các trang bị tiêu thụ), nhận 2 XP.",
       "icon": "/assets/set19/augments/DA_Slammin.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7153,6 +7430,7 @@
       "name": "Hạ Đo Ván+",
       "description": "Nhận ngay 4 vàng và 10 XP. Sau mỗi giao tranh người chơi, nếu không có trang bị nào của bạn nằm ở hàng chờ (ngoài các trang bị tiêu thụ), nhận 2 XP.",
       "icon": "/assets/set19/augments/DA_SlamminPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7160,6 +7438,7 @@
       "name": "Chuyện Đời Thường",
       "description": "Hai lần mỗi giai đoạn, nhận 1 tướng ngẫu nhiên. Giá của tướng tăng theo Giai Đoạn. Hiệu ứng này kết thúc sau khi nhận được 1 tướng 5 vàng.",
       "icon": "/assets/set19/augments/DA_SliceOfLife.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7167,6 +7446,7 @@
       "name": "Quay Trúng Thưởng",
       "description": "Đổ 1 con xúc xắc. Nhận thưởng dựa trên số xúc xắc đổ ra.",
       "icon": "/assets/set19/augments/DA_SlightlyMagicRoll.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7174,6 +7454,7 @@
       "name": "Túi Đồ Cỡ Nhỏ",
       "description": "Nhận 2 trang bị thành phần ngẫu nhiên.",
       "icon": "/assets/set19/augments/DA_SmallGrabBag.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7181,6 +7462,7 @@
       "name": "Tôi Thăng Cấp Một Mình",
       "description": "Trong 5 giao tranh tiếp theo, bạn chỉ được triển khai 1 tướng, nhưng tướng đó sẽ được tăng mạnh chỉ số. Nhận 1 XP với mỗi mạng hạ gục tướng đó đạt được. Sau đó, nhận 2 trang bị thành phần.",
       "icon": "/assets/set19/augments/DA_SoloLeveling.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7188,6 +7470,7 @@
       "name": "Khiên Đơn Đấu",
       "description": "Nhận 1 Thú Tượng Thạch Giáp. Các đồng minh mang Thú Tượng Thạch Giáp nhận 17% Máu tối đa nếu họ đứng một mình một hàng khi bắt đầu giao tranh.",
       "icon": "/assets/set19/augments/DA_SoloPlate.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7195,6 +7478,7 @@
       "name": "Thức Tỉnh Linh Hồn",
       "description": "Bắt đầu giao tranh: Đội của bạn nhận 1,5% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật mỗi giây trong 10 giây. Khi đạt cộng dồn tối đa, gây thêm 10% sát thương chuẩn.",
       "icon": "/assets/set19/augments/DA_SoulAwakening.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7202,6 +7486,7 @@
       "name": "Song Sát Tốc Hành",
       "description": "Nhận 1 Cuồng Đao Guinsoo. Sau khi 2 người chơi đã bị loại, nhận 40 vàng.\r\n\r\nGiải Vô Địch Định Mệnh, 2021",
       "icon": "/assets/set19/augments/DA_SpeedyDoubleKill.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7209,6 +7494,7 @@
       "name": "Linh Hồn Chuộc Tội",
       "description": "Nhận 1 Giáp Tâm Linh. Mỗi 5 giây, Giáp Tâm Linh hồi lại cho các đồng minh trong phạm vi 1 ô 8% Máu đã mất của họ.",
       "icon": "/assets/set19/augments/DA_SpiritOfRedemption.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7216,6 +7502,7 @@
       "name": "Cắm Rễ Phân Tán",
       "description": "Nhận 1 Ấn ngẫu nhiên. Sau 3 giao tranh, nhận thêm 1 Ấn nữa.",
       "icon": "/assets/set19/augments/DA_SpreadingRoots.webp",
+      "rarity": 2,
       "group": "emblem",
       "emblems": 2
     },
@@ -7224,6 +7511,7 @@
       "name": "Cắm Rễ Phân Tán+",
       "description": "Nhận 2 Ấn ngẫu nhiên và 2 vàng.",
       "icon": "/assets/set19/augments/DA_SpreadingRootsPlus.webp",
+      "rarity": 2,
       "group": "emblem",
       "emblems": 2
     },
@@ -7232,6 +7520,7 @@
       "name": "Thợ Rèn Gậy II",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ ngay lập tức và sau 1 vòng đấu.",
       "icon": "/assets/set19/augments/DA_Staffsmith.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7239,6 +7528,7 @@
       "name": "Thợ Rèn Gậy",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Gậy Quá Khổ.",
       "icon": "/assets/set19/augments/DA_StaffSmith1.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7260,6 +7550,7 @@
       "name": "Bội Thu Chỉ Số II",
       "description": "Ngay lập tức và sau mỗi 5 vòng, nhận 3 vật phẩm tiêu thụ tăng chỉ số.",
       "icon": "/assets/set19/augments/DA_StatsOnStatsII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7281,6 +7572,7 @@
       "name": "Món Quà Ngọt Ngào",
       "description": "Nhận 1 gói Trang Bị Tạo Tác. Đội của bạn nhận 16 Máu với mỗi trang bị đang mang trên tướng.",
       "icon": "/assets/set19/augments/DA_SweetTreats.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7296,6 +7588,7 @@
       "name": "Đam Mê Kiếm",
       "description": "Nhận 4 Kiếm BF. Kiếm BF của bạn sẽ cho +4% Tốc Độ Đánh.",
       "icon": "/assets/set19/augments/DA_SwordOverflow.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7303,6 +7596,7 @@
       "name": "Thợ Rèn Kiếm II",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F. ngay lập tức và sau 1 vòng đấu.",
       "icon": "/assets/set19/augments/DA_Swordsmith.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7310,6 +7604,7 @@
       "name": "Thợ Rèn Kiếm",
       "description": "Nhận 1 trang bị hoàn chỉnh ngẫu nhiên được ghép từ Kiếm B.F.",
       "icon": "/assets/set19/augments/DA_SwordSmith1.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7317,6 +7612,7 @@
       "name": "Linh Thú Vào Bếp",
       "description": "Nhận 1 Ấn ngẫu nhiên. Sau 3 vòng đấu, nhận 1 Áo Choàng Chiến Thuật.",
       "icon": "/assets/set19/augments/DA_TacticiansKitchen.webp",
+      "rarity": 3,
       "group": "emblem",
       "emblems": 1
     },
@@ -7332,6 +7628,7 @@
       "name": "Xây Dựng Đội Hình",
       "description": "Nhận 1 Máy Sao Chép Tướng Cỡ Nhỏ. Nhận thêm 1 Máy Sao Chép Tướng Cỡ Nhỏ nữa sau 5 vòng giao tranh người chơi.\r\n\r\nTrang bị này cho phép bạn sao chép 1 tướng 3 vàng trở xuống.",
       "icon": "/assets/set19/augments/DA_TeamBuilding.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7353,6 +7650,7 @@
       "name": "Cực Bốc II",
       "description": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 16% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 12% Máu tối đa.",
       "icon": "/assets/set19/augments/DA_TheDropGold.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7360,6 +7658,7 @@
       "name": "Kim Long",
       "description": "Nhận 1 Giáp Đại Hãn. Tướng sở hữu Giáp Đại Hãn chiếm +1 vị trí trong đội hình nhưng nhận thêm 600 Máu và 15% Chống Chịu.\r\n\r\nGiáp Đại Hãn này mang lại vàng và tăng sức mạnh chiến đấu.\r\nGiải Vô Địch Thế Giới Rồng, 2022",
       "icon": "/assets/set19/augments/DA_TheGoldenDragon.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7367,6 +7666,7 @@
       "name": "Tòa Tháp",
       "description": "Nhận 1 Hình Nhân khổng lồ. Cứ mỗi 4 giây, nó phóng điện vào 3 kẻ địch gần nhất, gây sát thương chuẩn tương đương 5% Máu tối đa.",
       "icon": "/assets/set19/augments/DA_TheTower.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7374,6 +7674,7 @@
       "name": "Cây Tộc/Hệ",
       "description": "Nhận 3 Ấn ngẫu nhiên và 2 vàng.",
       "icon": "/assets/set19/augments/DA_TheTraitTree.webp",
+      "rarity": 3,
       "group": "emblem",
       "emblems": 3
     },
@@ -7382,6 +7683,7 @@
       "name": "Cây Tộc/Hệ+",
       "description": "Nhận 3 Ấn ngẫu nhiên, 1 Búa Rèn và 4 vàng.",
       "icon": "/assets/set19/augments/DA_TheTraitTreePlus.webp",
+      "rarity": 3,
       "group": "emblem",
       "emblems": 3
     },
@@ -7404,6 +7706,7 @@
       "name": "Vượt Thời Gian",
       "description": "Vô hiệu hóa cửa hàng của bạn trong 3 vòng tiếp theo. Sau đó nhận 32 XP.",
       "icon": "/assets/set19/augments/DA_TimeSkip.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7411,6 +7714,7 @@
       "name": "Cộng Mệt Nghỉ!",
       "description": "Đội của bạn nhận thêm 44 Máu, 4% Sức Mạnh Công Kích, 4% Sức Mạnh Phép Thuật, 4 Giáp, 4 Kháng Phép, 4% Tốc Độ Đánh và 4 Năng Lượng.",
       "icon": "/assets/set19/augments/DA_TonsOfStatsI.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7418,6 +7722,7 @@
       "name": "Cộng Mệt Nghỉ!",
       "description": "Đội của bạn nhận thêm 88 Máu, 8% Sức Mạnh Công Kích, 8% Sức Mạnh Phép Thuật, 8 Giáp, 8 Kháng Phép, 8% Tốc Độ Đánh và 8 Năng Lượng.",
       "icon": "/assets/set19/augments/DA_TonsOfStatsII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7425,6 +7730,7 @@
       "name": "Khu Giao Dịch",
       "description": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 2 vàng.",
       "icon": "/assets/set19/augments/DA_TradeSector.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7432,6 +7738,7 @@
       "name": "Khu Giao Dịch+",
       "description": "Nhận 1 lượt đổi Cửa Hàng mỗi vòng đấu. Nhận 8 vàng.",
       "icon": "/assets/set19/augments/DA_TradeSectorPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7439,6 +7746,7 @@
       "name": "Thứ Hạng Tộc Hệ",
       "description": "Nhận 1 ấn ngẫu nhiên. Sau khi triển khai 2 tộc/hệ không độc nhất trong giao tranh người chơi, nhận 1 phần thưởng. Sau đó tăng số tộc/hệ cần thiết và giá trị của phần thưởng.",
       "icon": "/assets/set19/augments/DA_TraitLadder.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7454,6 +7762,7 @@
       "name": "Song Vệ",
       "description": "Nếu bạn có đúng 2 đồng minh ở hàng đầu, tăng cho họ 100 Máu, 35 Giáp và 35 Kháng Phép.",
       "icon": "/assets/set19/augments/DA_TwinGuardians.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7461,6 +7770,7 @@
       "name": "Đẩy Nhanh Tiến Độ",
       "description": "Giảm 1 vàng khi mua XP. Nhận 2 Máu và 2 lượt đổi Cửa Hàng mỗi khi bạn thăng cấp.",
       "icon": "/assets/set19/augments/DA_UpwardMobility.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7475,6 +7785,7 @@
       "name": "Túi Đồ Urf",
       "description": "Nhận 1 Xẻng Vàng, 3 trang bị thành phần ngẫu nhiên và 5 vàng.",
       "icon": "/assets/set19/augments/DA_UrfsGrabBag.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7482,6 +7793,7 @@
       "name": "Chỉ Một Con Đường",
       "description": "Các Tướng nhận được 1% Sức Mạnh Công Kích, 1% Sức Mạnh Phép Thuật, 1,5 Giáp và 1,5 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
       "icon": "/assets/set19/augments/DA_VerticalityI.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7489,6 +7801,7 @@
       "name": "Chỉ Một Con Đường II",
       "description": "Các Tướng nhận được 2% Sức Mạnh Công Kích, 2% Sức Mạnh Phép Thuật, 2 Giáp và 2 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
       "icon": "/assets/set19/augments/DA_VerticalityII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7496,6 +7809,7 @@
       "name": "Chỉ Một Con Đường III",
       "description": "Các Tướng nhận được 3,5% Sức Mạnh Công Kích, 3,5% Sức Mạnh Phép Thuật, 3 Giáp và 3 Kháng Phép cho mỗi đồng minh có cùng tộc/hệ với họ.",
       "icon": "/assets/set19/augments/DA_VerticalityIII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7510,6 +7824,7 @@
       "name": "Túi Mù II",
       "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 8 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccessII.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7517,6 +7832,7 @@
       "name": "Hộp Mù II",
       "description": "Nhận 1 Nâng Cấp Kim Cương ngẫu nhiên, nhưng mất 12 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccessIIPlus.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7538,6 +7854,7 @@
       "name": "Đam Mê Gậy",
       "description": "Nhận 4 Gậy Quá Khổ. Gậy Quá Khổ của bạn sẽ cho +5% Tốc Độ Đánh.",
       "icon": "/assets/set19/augments/DA_WandOverflow.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7545,6 +7862,7 @@
       "name": "Đường Ra Trận",
       "description": "Nhận 1 tướng 2 vàng 2 sao. Sau khi gây 80 sát thương lên người chơi, nhận 1 rương chứa các trang bị và tướng bậc cao.",
       "icon": "/assets/set19/augments/DA_Warpath.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7552,6 +7870,7 @@
       "name": "Kề Vai Sát Cánh",
       "description": "Nhận 1 Ấn tộc/hệ ngẫu nhiên và một gói trang bị hoàn chỉnh. Các đồng minh mang tộc/hệ đó nhận 25% Tốc Độ Đánh.\r\n\r\n\r\nTactician's Crown Bước Vào Arcane, 2025",
       "icon": "/assets/set19/augments/DA_WeStickTogether.webp",
+      "rarity": 3,
       "group": "emblem",
       "emblems": 1
     },
@@ -7567,6 +7886,7 @@
       "name": "Chờ Đợi Xứng Đáng",
       "description": "Nhận 1 tướng 1 vàng ngẫu nhiên. Nhận 1 bản sao nữa của tướng đó khi bắt đầu mỗi vòng đấu cho đến hết trận.",
       "icon": "/assets/set19/augments/DA_WorththeWait.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7574,6 +7894,7 @@
       "name": "Chờ Đợi Xứng Đáng II",
       "description": "Nhận 2 bản sao của 1 tướng 2 vàng ngẫu nhiên. Nhận 1 bản sao nữa của tướng đó khi bắt đầu mỗi vòng đấu cho đến hết trận.",
       "icon": "/assets/set19/augments/DA_WorththeWaitII.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7581,6 +7902,7 @@
       "name": "Ma Thuật Đan Kết",
       "description": "Nhận 1 trang bị thành phần ngẫu nhiên. Mỗi 2200 Năng Lượng tướng của bạn tiêu hao sẽ trao thêm 1 trang bị thành phần (tối đa: 0/3).",
       "icon": "/assets/set19/augments/DA_WovenMagic.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7588,6 +7910,7 @@
       "name": "Trẻ, Khỏe & Tự Do",
       "description": "Bạn sẽ luôn được di chuyển tự do trong Vòng Đi Chợ. Nhận 5 vàng.",
       "icon": "/assets/set19/augments/DA_YoungAndWildAndFree.webp",
+      "rarity": 1,
       "group": "other"
     },
     {

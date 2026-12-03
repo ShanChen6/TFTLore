@@ -1,12 +1,14 @@
 "use client";
 
 import Image from "next/image";
+import Select from "../ui/Select";
+import SearchInput from "../ui/SearchInput";
 import { useMemo, useState } from "react";
 import { useDialogFocus } from "../useDialogFocus";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
 import type { ChampionDetail, ChampionView, TraitView } from "./view";
-import { Lock as LockIcon, X } from "lucide-react";
+import { IconLock as LockIcon, IconClose as X } from "../ui/icons";
 import { costColor, costLabel, costShort } from "@/lib/ui";
 
 const normalize = (s: string) =>
@@ -66,27 +68,13 @@ export default function ChampionBrowser({
             </FilterButton>
           )}
         </div>
-        <select
+        <Select
           value={trait}
-          onChange={(e) => setTrait(e.target.value)}
-          aria-label="Lọc theo Tộc/Hệ"
-          className="min-h-11 rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm sm:min-h-9"
-        >
-          <option value="">Mọi Tộc/Hệ</option>
-          {sortedTraits.map((t) => (
-            <option key={t.id} value={t.id}>
-              {t.name}
-            </option>
-          ))}
-        </select>
-        <input
-          type="search"
-          value={query}
-          onChange={(e) => setQuery(e.target.value)}
-          placeholder="Tìm tướng…"
-          aria-label="Tìm tướng theo tên"
-          className="min-h-11 rounded-full border border-white/15 bg-slate-900 px-3.5 py-1.5 text-sm sm:order-first sm:min-h-9 sm:w-56"
+          onChange={setTrait}
+          label="Lọc theo Tộc/Hệ"
+          options={[{ value: "", label: "Mọi Tộc/Hệ" }, ...sortedTraits.map((t) => ({ value: t.id, label: t.name }))]}
         />
+        <SearchInput value={query} onChange={setQuery} label="Tìm tướng theo tên" placeholder="Tìm tướng…" className="sm:order-first sm:w-56" />
       </div>
 
       <p className="mt-3 text-xs text-white/50">{visible.length} tướng</p>

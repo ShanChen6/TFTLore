@@ -44,11 +44,12 @@ export function coverChampionIcon(set: SetData): string | null {
 }
 
 /**
- * Banner chính thức của mùa: đặt ảnh tại public/assets/banners/set-<id>.webp (khuyến nghị 1920×640).
+ * Banner chính thức của mùa (màn hình chờ trong game), sinh bởi scripts/fetch-banners.mjs:
+ * public/assets/banners/set-<id>.webp (1600px) và set-<id>-sm.webp (640px).
  * Chưa có banner thì dùng ảnh tướng đại diện làm nền tạm.
  */
-export function setBanner(set: SetData, id: string): { src: string; official: boolean } | null {
-  const file = `/assets/banners/set-${id}.webp`;
+export function setBanner(set: SetData, id: string, size: "lg" | "sm" = "lg"): { src: string; official: boolean } | null {
+  const file = `/assets/banners/set-${id}${size === "sm" ? "-sm" : ""}.webp`;
   if (existsSync(path.join(process.cwd(), "public", file))) return { src: file, official: true };
   const cover = coverChampionIcon(set);
   return cover ? { src: cover, official: false } : null;

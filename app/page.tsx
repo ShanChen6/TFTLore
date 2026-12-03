@@ -3,7 +3,16 @@ import Link from "next/link";
 import Timeline from "@/components/wiki/Timeline";
 import { getSet, getSetIndex } from "@/lib/data";
 import { CURRENT_SET_ID } from "@/lib/site";
-import { ArrowRight, Hexagon as HexIcon, History as TimelineIcon, Lock as LockIcon, Trophy as TrophyIcon } from "lucide-react";
+import { ButtonLink } from "@/components/ui";
+import {
+  IconArrowRight as ArrowRight,
+  IconBoard as HexIcon,
+  IconBuilder,
+  IconComps,
+  IconLock as LockIcon,
+  IconNostalgia as TrophyIcon,
+  IconTimeline as TimelineIcon,
+} from "@/components/ui/icons";
 import { costColor, formatDate, thumb } from "@/lib/ui";
 
 export default function Home() {
@@ -80,9 +89,6 @@ export default function Home() {
                 </span>
                 <span className="mt-0.5 block font-display text-lg leading-snug font-semibold">
                   {current.name}
-                  {current.nameEn && (
-                    <span className="block text-sm font-normal text-white/55 sm:ml-2 sm:inline">{current.nameEn}</span>
-                  )}
                 </span>
                 <span className="block text-xs text-white/55">
                   {current.champions.length} tướng · {current.traits.length} Tộc/Hệ · {unlockables.length} tướng mở khóa
@@ -92,12 +98,12 @@ export default function Home() {
             </Link>
 
             <div className="mt-6 flex flex-wrap gap-3">
-              <Link href={`/builder?set=${current.setId}`} className="btn-primary">
+              <ButtonLink href={`/builder?set=${current.setId}`} icon={IconBuilder}>
                 Xếp đội hình Mùa {current.setId}
-              </Link>
-              <a href="#timeline" className="btn-ghost">
-                Xem dòng thời gian
-              </a>
+              </ButtonLink>
+              <ButtonLink href="/comps" variant="ghost" icon={IconComps}>
+                Đội hình đề xuất
+              </ButtonLink>
             </div>
           </div>
 
@@ -180,9 +186,9 @@ export default function Home() {
                   đội hình.
                 </p>
               </div>
-              <Link href={`/sets/${current.setId}#champions`} className="btn-ghost">
+              <ButtonLink href={`/sets/${current.setId}#champions`} variant="ghost" iconEnd={ArrowRight}>
                 Xem điều kiện mở khóa
-              </Link>
+              </ButtonLink>
             </div>
             <ul className="mt-6 flex flex-wrap gap-2">
               {[...unlockables]

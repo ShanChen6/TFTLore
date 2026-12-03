@@ -183,6 +183,53 @@ function classifyAugment(id, text, traitKey) {
   return { group: "other" };
 }
 
+// ---- Bậc Lõi Nâng Cấp (Bạc / Vàng / Kim Cương)
+// Data Dragon không ghi bậc. Lấy từ CommunityDragon (thẻ bậc của cùng Lõi ở các mùa trước),
+// rồi suy ra theo tên với Lõi riêng của Mùa 19.
+const CDRAGON_TFT = "https://raw.communitydragon.org/latest/cdragon/tft/vi_vn.json";
+const TIER_TAGS = { "{d11fd6d5}": 1, "{ce1fd21c}": 2, "{cf1fd3af}": 3 };
+
+async function loadTierIndex() {
+  try {
+    const res = await fetch(CDRAGON_TFT);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { items } = await res.json();
+    const idx = new Map();
+    const setNo = (api) => Number(/^TFT(\d+)/.exec(api)?.[1] ?? 0);
+    for (const i of items) {
+      if (!i.isAugment) continue;
+      const tier = (i.tags ?? []).map((t) => TIER_TAGS[t]).find(Boolean);
+      if (!tier) continue;
+      for (const key of [i.apiName.replace(/^.*?_Augment_/, "").toLowerCase(), `name:${i.name.trim().toLowerCase()}`]) {
+        const prev = idx.get(key);
+        if (!prev || setNo(i.apiName) > prev.set) idx.set(key, { tier, set: setNo(i.apiName) });
+      }
+    }
+    return idx;
+  } catch (e) {
+    console.warn(`  ! Không tải được bậc Lõi từ CommunityDragon (${e.message}), chỉ suy ra theo tên.`);
+    return new Map();
+  }
+}
+
+function augmentTier(id, name, idx) {
+  if (/Circlet$/.test(id)) return 1;
+  if (/Crown$/.test(id)) return 2;
+  if (/PrismaticTour(Plus)?$/.test(id)) return 3;
+  const key = id.replace(/^DA_(19_|Augment19_)?/, "").replace(/\+/g, "plus").toLowerCase();
+  const hit = idx.get(key) ?? idx.get(`name:${name.trim().toLowerCase()}`);
+  if (hit) return hit.tier;
+  const roman = / (I{1,3})\+?$/.exec(name.trim());
+  if (roman) return roman[1].length;
+  if (/(_?Silver|_?I|1)$/.test(id) && !/(II|III)$/.test(id)) return 1;
+  if (/(Gold|II|2)$/.test(id) && !/III$/.test(id)) return 2;
+  if (/(Prismatic|III|3)$/.test(id)) return 3;
+  // Bản "+" cao hơn bản gốc một bậc
+  const base = key.replace(/(plus)+$/, "");
+  if (base !== key && idx.get(base)) return Math.min(3, idx.get(base).tier + 1);
+  return null;
+}
+
 async function main() {
   const [champions, traits, items, unlockables, augments] = await Promise.all([
     loadJson("tft-champion.json"),
@@ -208,6 +255,7 @@ async function main() {
       description: "",
       icon: await saveImage("trait", dd.image.full, "traits", id, 64),
       ...(src.traitCountBy?.[name] ? { countBy: src.traitCountBy[name] } : {}),
+      kind: uniq.length === 1 && uniq[0] === 1 ? "unique" : src.origins?.includes(name) ? "origin" : "class",
       breakpoints: uniq.map((count, i) => ({
         count,
         style: uniq.length === 1 && count === 1 ? "unique" : PLACEHOLDER_STYLES[Math.min(i, 3)],
@@ -263,7 +311,8 @@ async function main() {
     outItems.push({
       id,
       name: dd.name,
-      components: recipe.get(id) ?? [],
+      // công thức Ấn nhập tay (Xẻng Vàng / Chảo Vàng + mảnh) được ưu tiên
+      components: src.emblemRecipes?.[id] ?? recipe.get(id) ?? [],
       description: "",
       isUnique: /_Emblem$|Artifact/i.test(id),
       icon: await saveImage("item", dd.image.full, "items", id, 96),
@@ -273,13 +322,16 @@ async function main() {
 
   // ---- Lõi Nâng Cấp
   const traitKey = new Map(outTraits.map((t) => [t.id.replace(/^DA_|19$/g, "").toLowerCase(), t.id]));
+  const tierIdx = await loadTierIndex();
   const outAugments = [];
   for (const [id, dd] of Object.entries(augments)) {
+    const tier = augmentTier(id, dd.name, tierIdx);
     outAugments.push({
       id,
       name: dd.name.trim(),
       description: augmentText(dd.description),
       icon: await saveImage("augment", dd.image.full, "augments", id, 64),
+      ...(tier ? { rarity: tier } : {}),
       ...classifyAugment(id, augmentText(dd.description), traitKey),
     });
   }
@@ -319,7 +371,7 @@ async function main() {
   console.log(
     `✔ Mùa ${SET_ID} (Data Dragon ${version}): ${outChampions.length} tướng, ${out.traits.length} tộc/hệ, ` +
       `${outItems.length} trang bị (${outItems.filter((i) => i.components.length).length} có công thức), ` +
-      `${outAugments.length} Lõi Nâng Cấp, ` +
+      `${outAugments.length} Lõi Nâng Cấp (${outAugments.filter((a) => a.rarity).length} rõ bậc), ` +
       `${Object.keys(unlocks).length} điều kiện mở khóa`,
   );
 }

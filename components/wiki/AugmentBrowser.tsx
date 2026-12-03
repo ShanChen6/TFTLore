@@ -2,8 +2,12 @@
 
 import Image from "next/image";
 import { useMemo, useState } from "react";
-import { Search, Sparkles } from "lucide-react";
+import { Button } from "../ui/Button";
+import Chip from "../ui/Chip";
+import RarityBadge from "../ui/RarityBadge";
+import SearchInput from "../ui/SearchInput";
 import Segmented from "../ui/Segmented";
+import { RARITY } from "@/lib/ui";
 
 export interface AugmentView {
   id: string;
@@ -14,8 +18,10 @@ export interface AugmentView {
   traitName?: string;
   tier?: "circlet" | "crown" | "prismatic";
   emblems?: number;
+  rarity?: 1 | 2 | 3;
 }
 
+type RarityFilter = "all" | "1" | "2" | "3" | "none";
 type Filter = "all" | AugmentView["group"];
 
 const GROUPS: { value: Filter; label: string }[] = [
@@ -39,6 +45,7 @@ const PAGE = 48;
 
 export default function AugmentBrowser({ augments }: { augments: AugmentView[] }) {
   const [group, setGroup] = useState<Filter>("all");
+  const [rarity, setRarity] = useState<RarityFilter>("all");
   const [q, setQ] = useState("");
   const [limit, setLimit] = useState(PAGE);
 
@@ -47,19 +54,31 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
     for (const a of augments) c[a.group] = (c[a.group] ?? 0) + 1;
     return c;
   }, [augments]);
+  const rarityCounts = useMemo(() => {
+    const c: Record<string, number> = { all: 0 };
+    for (const a of augments) {
+      if (group !== "all" && a.group !== group) continue;
+      c.all++;
+      const k = a.rarity ? String(a.rarity) : "none";
+      c[k] = (c[k] ?? 0) + 1;
+    }
+    return c;
+  }, [augments, group]);
 
   const list = useMemo(() => {
     const nq = norm(q.trim());
     return augments.filter(
       (a) =>
         (group === "all" || a.group === group) &&
+        (rarity === "all" || (rarity === "none" ? !a.rarity : String(a.rarity) === rarity)) &&
         (!nq || norm(`${a.name} ${a.description} ${a.traitName ?? ""}`).includes(nq)),
     );
-  }, [augments, group, q]);
+  }, [augments, group, rarity, q]);
 
   return (
     <div>
-      <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
+      <div className="flex flex-col gap-3">
+        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <Segmented
           label="Nhóm Lõi Nâng Cấp"
           value={group}
@@ -69,20 +88,34 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
           }}
           options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
         />
-        <label className="relative block w-full lg:w-72">
-          <span className="sr-only">Tìm Lõi Nâng Cấp</span>
-          <Search aria-hidden className="pointer-events-none absolute top-1/2 left-3.5 h-4 w-4 -translate-y-1/2 text-white/45" />
-          <input
-            type="search"
-            value={q}
-            onChange={(e) => {
-              setQ(e.target.value);
-              setLimit(PAGE);
-            }}
-            placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
-            className="min-h-11 w-full rounded-full border border-white/10 bg-white/[0.04] pr-4 pl-10 text-sm placeholder:text-white/40 focus:border-amber-300/50 focus:outline-none"
-          />
-        </label>
+        <SearchInput
+          label="Tìm Lõi Nâng Cấp"
+          value={q}
+          onChange={(v) => {
+            setQ(v);
+            setLimit(PAGE);
+          }}
+          placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
+          className="lg:w-72"
+        />
+        </div>
+        <Segmented
+          label="Bậc Lõi Nâng Cấp"
+          value={rarity}
+          onChange={(v) => {
+            setRarity(v);
+            setLimit(PAGE);
+          }}
+          options={[
+            { value: "all" as RarityFilter, label: "Mọi bậc", count: rarityCounts.all },
+            ...([1, 2, 3] as const).map((r) => ({
+              value: String(r) as RarityFilter,
+              label: <span className={RARITY[r].text}>{RARITY[r].label}</span>,
+              count: rarityCounts[String(r)] ?? 0,
+            })),
+            { value: "none" as RarityFilter, label: "Chưa rõ bậc", count: rarityCounts.none ?? 0 },
+          ]}
+        />
       </div>
 
       {list.length === 0 ? (
@@ -93,16 +126,21 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
           {list.slice(0, limit).map((a) => (
             <li key={a.id} className="surface flex gap-3 p-3.5">
-              <Image src={a.icon} alt="" width={48} height={48} className="h-12 w-12 shrink-0 rounded-lg" />
+              <Image
+                src={a.icon}
+                alt=""
+                width={48}
+                height={48}
+                className={`h-12 w-12 shrink-0 rounded-lg bg-slate-900 ${a.rarity ? RARITY[a.rarity].frame : "ring-1 ring-white/15"}`}
+              />
               <div className="min-w-0">
                 <h3 className="font-semibold leading-snug">{a.name}</h3>
                 <div className="mt-1 flex flex-wrap gap-1">
-                  {a.traitName && <span className="chip py-0.5">{a.traitName}</span>}
-                  {a.tier && <span className="chip py-0.5">{TIER_LABEL[a.tier]}</span>}
+                  {a.rarity && <RarityBadge rarity={a.rarity} />}
+                  {a.traitName && <Chip className="py-0.5">{a.traitName}</Chip>}
+                  {a.tier && <Chip className="py-0.5">{TIER_LABEL[a.tier]}</Chip>}
                   {a.emblems ? (
-                    <span className="chip border-amber-300/30 py-0.5 text-amber-100">
-                      <Sparkles aria-hidden className="h-3 w-3" /> {a.emblems} Ấn
-                    </span>
+                    <Chip className="py-0.5">+{a.emblems} Ấn</Chip>
                   ) : null}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-white/70">{a.description}</p>
@@ -113,9 +151,9 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
       )}
       {list.length > limit && (
         <div className="mt-5 text-center">
-          <button type="button" onClick={() => setLimit((l) => l + PAGE * 2)} className="btn-ghost min-h-11">
+          <Button onClick={() => setLimit((l) => l + PAGE * 2)}>
             Xem thêm {Math.min(PAGE * 2, list.length - limit)} / còn {list.length - limit} Lõi
-          </button>
+          </Button>
         </div>
       )}
     </div>

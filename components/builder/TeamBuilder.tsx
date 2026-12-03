@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Select from "../ui/Select";
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useSearchParams } from "next/navigation";
 import {
@@ -221,19 +222,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
     <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDrag(null)}>
       {/* thanh công cụ */}
       <div className="flex flex-wrap items-center gap-2">
-        <select
-          value={setId}
-          onChange={(e) => changeSet(e.target.value)}
-          aria-label="Chọn mùa"
-          className="min-h-11 max-w-full rounded-lg border border-white/15 bg-slate-900 px-3 py-2 text-sm font-medium sm:min-h-9"
-        >
-          {sets.map((s) => (
-            <option key={s.id} value={s.id}>
-              {s.name}
-              {s.nameEn ? ` – ${s.nameEn}` : ""}
-            </option>
-          ))}
-        </select>
+        <Select value={setId} onChange={changeSet} label="Chọn mùa" className="max-w-full" options={sets.map((s) => ({ value: s.id, label: s.name }))} />
         <span className="text-sm text-white/50">
           {units.length} tướng · bàn cờ {data ? `${data.rows}×${data.cols}` : "…"}
         </span>
@@ -267,7 +256,6 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
               <div className="mb-3 flex items-baseline justify-between gap-2">
                 <p className="font-semibold">
                   {data.name}
-                  {data.nameEn && <span className="ml-2 text-sm font-normal text-white/50">{data.nameEn}</span>}
                 </p>
                 <span className="text-xs text-amber-300/80">TFTLore</span>
               </div>

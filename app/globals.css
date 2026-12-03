@@ -107,6 +107,11 @@ h3 {
   clip-path: polygon(25% 5%, 75% 5%, 100% 50%, 75% 95%, 25% 95%, 0% 50%);
 }
 
+/* Lục giác đỉnh nhọn (chân dung tướng kiểu bàn cờ). */
+.hex-v {
+  clip-path: polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+}
+
 /* Bàn cờ lục giác (đỉnh nhọn hướng lên). --hex là chiều rộng mỗi ô. */
 .hex-board {
   /* 100vw trừ padding trang (32px) + khung bàn cờ (~30px) + khe giữa ô */
