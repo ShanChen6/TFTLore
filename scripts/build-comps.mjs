@@ -459,8 +459,12 @@ function ladderPath(finalUnits, T, level) {
         ]),
       ),
     });
+    // bàn cờ đầy đủ của cấp này (Tộc/Hệ, Ấn, chủ lực, vị trí) để hiển thị khi chọn cấp
+    const st = steps.at(-1);
+    const { units: _sorted, ...desc } = describe(units, st.emblemHolder ? [{ trait: T, holder: st.emblemHolder }] : []);
+    Object.assign(st, desc, extras(units, T));
     if (hit.length) done = hit.at(-1);
-    holder = steps.at(-1).emblemHolder;
+    holder = st.emblemHolder;
     prev = units;
   }
   return steps;
