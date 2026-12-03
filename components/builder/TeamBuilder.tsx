@@ -429,7 +429,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
               />
             )}
 
-            <div className="grid gap-4 2xl:grid-cols-[3fr_2fr]">
+            <div className="grid grid-cols-[minmax(0,1fr)] gap-4 2xl:grid-cols-[minmax(0,3fr)_minmax(0,2fr)]">
               <ChampionPool champions={data.champions} traits={data.traits} onPick={(id) => placeChampion(id)} />
               <ItemPool
                 items={data.items}

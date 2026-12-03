@@ -1,8 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
-import type { ChampMini, CompView, LadderStage } from "@/lib/comps";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  compViewKit,
+  type ChampMini,
+  type CompsData,
+  type CompView,
+  type LadderComp,
+  type LadderStage,
+  type SmeechComp,
+} from "@/lib/comp-views";
+import type { SetData } from "@/lib/types";
 import { RARITY, TRAIT_STYLE } from "@/lib/ui";
 import { ButtonLink } from "../ui/Button";
 import Chip from "../ui/Chip";
@@ -18,6 +27,8 @@ import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 type Tab = "trait" | "ladder" | "smeech";
 type RarityFilter = "all" | "1" | "2" | "3";
 const PER_PAGE = 10;
+/** Số Ấn tối đa chọn cùng lúc (Lõi cho tối đa 3 Ấn ngẫu nhiên). */
+const MAX_EMBLEMS = 3;
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 
@@ -30,6 +41,7 @@ export default function CompExplorer({
   unlockTargets,
   traitFilters,
   smeechIcon,
+  planner,
 }: {
   traitViews: CompView[];
   smeechViews: CompView[];
@@ -39,6 +51,8 @@ export default function CompExplorer({
   unlockTargets: { id: string; name: string; icon: string; condition: string }[];
   traitFilters: { id: string; name: string; icon: string }[];
   smeechIcon: string | null;
+  /** Dữ liệu để tự tính đội hình cho tổ hợp nhiều Ấn trên trình duyệt. */
+  planner?: { set: SetData; assumptions: CompsData["assumptions"] } | null;
 }) {
   const [tab, setTab] = useState<Tab>("trait");
   const [rarity, setRarity] = useState<RarityFilter>("all");
@@ -58,8 +72,92 @@ export default function CompExplorer({
     top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const [open, setOpen] = useState<string | null>(traitViews[0]?.id ?? null);
+  // Lõi cho Ấn ngẫu nhiên (Thứ Hạng Tộc Hệ, Smeech): chọn Ấn ban đầu (một hoặc nhiều) rồi xem đội hình theo lộ trình.
+  // null = chưa chọn, [] = không có Ấn (chỉ Smeech).
+  const [sel, setSel] = useState<string[] | null>(null);
+  const [closed, setClosed] = useState<string | null>(null);
+  const picker = tab === "ladder" || (tab === "smeech" && isSmeech);
+  const emblemOptions = useMemo(() => {
+    if (!picker) return [];
+    const views = tab === "ladder" ? ladderViews : smeechTraitViews;
+    return traitFilters
+      .map((t) => {
+        const v = views.find((x) => x.traitId === t.id);
+        return v ? { id: t.id, name: t.name, icon: v.emblems[0]?.icon ?? t.icon } : null;
+      })
+      .filter((o): o is { id: string; name: string; icon: string } => o !== null);
+  }, [picker, tab, ladderViews, smeechTraitViews, traitFilters]);
+  const allowNone = tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0");
+  const picked = useMemo(() => {
+    if (!picker || sel === null) return null;
+    if (!sel.length) return allowNone ? sel : null;
+    const ok = sel.filter((id) => emblemOptions.some((o) => o.id === id));
+    return ok.length ? ok : null;
+  }, [picker, sel, allowNone, emblemOptions]);
+  const toggleEmblem = (id: string) => {
+    const cur = sel ?? [];
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_EMBLEMS);
+    setSel(next.length ? next : null);
+    setClosed(null);
+  };
+
+  // Tổ hợp từ 2 Ấn: tính trong Web Worker (lib/comp-engine.mjs), lưu lại theo khóa tổ hợp
+  const comboKey = picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
+  const [combos, setCombos] = useState<Record<string, CompView>>({});
+  const worker = useRef<Worker | null>(null);
+  const kit = useMemo(() => (planner ? compViewKit(planner.set, planner.assumptions) : null), [planner]);
+  useEffect(() => () => worker.current?.terminate(), []);
+  useEffect(() => {
+    if (!comboKey || combos[comboKey] || !planner || !kit || !picked) return;
+    if (!worker.current) {
+      worker.current = new Worker(new URL("./plan.worker.ts", import.meta.url));
+    }
+    const w = worker.current;
+    const traits = [...picked].sort();
+    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    const kind = tab === "ladder" ? "ladder" : "smeech";
+    const onMessage = (e: MessageEvent<{ key: string; comp: Record<string, unknown> }>) => {
+      if (e.data.key !== comboKey) return;
+      const id = `combo-${comboKey}`;
+      let view: CompView;
+      if (kind === "smeech") {
+        const augments = (planner.set.augments ?? [])
+          .filter((a) => a.group === "emblem" && a.emblems === traits.length)
+          .map((a) => a.id);
+        view = kit.smeechView(
+          { ...(e.data.comp as unknown as SmeechComp), id, augments },
+          `Ấn ${names.join(" + ")}`,
+          `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
+        );
+      } else {
+        const ladder = (planner.set.augments ?? []).find((a) => /TraitLadder$/.test(a.id));
+        view = {
+          ...kit.ladderView({
+            ...(e.data.comp as unknown as LadderComp),
+            id,
+            augment: ladder?.id ?? "",
+            augments: ladder ? [ladder.id] : [],
+            rarity: ladder?.rarity ?? null,
+          }),
+          title: `Ấn ${names.join(" + ")}`,
+        };
+      }
+      setCombos((prev) => ({ ...prev, [comboKey]: view }));
+    };
+    w.addEventListener("message", onMessage);
+    w.postMessage({ key: comboKey, set: planner.set, kind, traits, level: Number(level) });
+    return () => w.removeEventListener("message", onMessage);
+  }, [comboKey, combos, planner, kit, picked, tab, level, emblemOptions]);
 
   const list = useMemo(() => {
+    if (picker) {
+      if (!picked) return [];
+      if (comboKey) return combos[comboKey] ? [combos[comboKey]] : [];
+      if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
+      return !picked.length
+        ? smeechViews.filter((v) => v.id === "smeech-0")
+        : smeechTraitViews.filter((v) => v.traitId === picked[0]);
+    }
     const nq = norm(q.trim());
     const match = (v: CompView) =>
       (trait === "all" || v.traitId === trait) &&
@@ -68,10 +166,24 @@ export default function CompExplorer({
           nq,
         ));
     if (tab === "trait") return traitViews.filter((v) => (rarity === "all" || String(v.rarity) === rarity) && match(v));
-    if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && match(v));
-    if (!isSmeech) return unlockViews.filter((v) => v.filterKey === target && match(v));
-    return [...smeechViews, ...smeechTraitViews].filter(match);
-  }, [tab, rarity, trait, q, traitViews, smeechViews, smeechTraitViews, ladderViews, unlockViews, isSmeech, target]);
+    return unlockViews.filter((v) => v.filterKey === target && match(v));
+  }, [
+    picker,
+    picked,
+    comboKey,
+    combos,
+    tab,
+    rarity,
+    trait,
+    q,
+    level,
+    traitViews,
+    smeechViews,
+    smeechTraitViews,
+    ladderViews,
+    unlockViews,
+    target,
+  ]);
 
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
 
@@ -145,8 +257,8 @@ export default function CompExplorer({
                 ]}
               />
               <p className="text-sm text-white/60">
-                Lõi tặng 1 Ấn ngẫu nhiên: mỗi đội hình xoay quanh một Ấn có thể nhận. Mốc thưởng 2 đến 10, rồi 13
-                Tộc/Hệ.
+                Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến
+                10, rồi 13 Tộc/Hệ.
               </p>
             </div>
           ) : (
@@ -174,37 +286,44 @@ export default function CompExplorer({
               />
               {targetInfo?.condition && (
                 <p className="text-sm text-white/60">
-                  Điều kiện mở khóa: {targetInfo.condition} Chọn bước trên thanh để xem đội hình trước và sau khi mở
-                  khóa.
+                  Điều kiện mở khóa: {targetInfo.condition}{" "}
+                  {isSmeech
+                    ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
+                    : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
                 </p>
               )}
             </div>
           )}
-          <SearchInput
-            label="Tìm đội hình"
-            value={q}
-            onChange={setQ}
-            placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
-            className="lg:w-72"
-          />
-        </div>
-        {(tab !== "smeech" || isSmeech) && (
-          <div
-            role="radiogroup"
-            aria-label={tab === "trait" ? "Lọc theo Tộc/Hệ" : "Lọc theo Ấn"}
-            className="flex gap-1.5 overflow-x-auto pb-1"
-          >
-            <TraitPill
-              active={trait === "all"}
-              onClick={() => setTrait("all")}
-              label={tab === "trait" ? "Mọi Tộc/Hệ" : "Mọi Ấn"}
+          {!picker && (
+            <SearchInput
+              label="Tìm đội hình"
+              value={q}
+              onChange={setQ}
+              placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
+              className="lg:w-72"
             />
+          )}
+        </div>
+        {picker && (
+          <EmblemPicker
+            options={emblemOptions}
+            value={picked}
+            onToggle={toggleEmblem}
+            onNone={
+              allowNone
+                ? () => {
+                    setSel([]);
+                    setClosed(null);
+                  }
+                : undefined
+            }
+          />
+        )}
+        {tab === "trait" && (
+          <div role="radiogroup" aria-label="Lọc theo Tộc/Hệ" className="flex gap-1.5 overflow-x-auto pb-1">
+            <TraitPill active={trait === "all"} onClick={() => setTrait("all")} label="Mọi Tộc/Hệ" />
             {traitFilters
-              .filter((t) =>
-                (tab === "trait" ? traitViews : tab === "ladder" ? ladderViews : smeechTraitViews).some(
-                  (v) => v.traitId === t.id,
-                ),
-              )
+              .filter((t) => traitViews.some((v) => v.traitId === t.id))
               .map((t) => (
                 <TraitPill
                   key={t.id}
@@ -218,10 +337,37 @@ export default function CompExplorer({
         )}
       </div>
 
-      <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
-        {list.length} đội hình
-      </p>
-      {list.length === 0 ? (
+      {picker ? (
+        !picked ? (
+          <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
+            Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
+          </p>
+        ) : comboKey && !combos[comboKey] ? (
+          <p
+            role="status"
+            className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
+          >
+            <span
+              aria-hidden
+              className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+            />
+            Đang tính đội hình cho {picked.length} Ấn đã chọn…
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {list.map((v) => (
+              <li key={v.id}>
+                <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
+              </li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
+          {list.length} đội hình
+        </p>
+      )}
+      {picker ? null : list.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
           Không có đội hình nào khớp bộ lọc.
         </p>
@@ -235,12 +381,83 @@ export default function CompExplorer({
         </ul>
       )}
       <Pagination
-        page={page}
-        total={Math.ceil(list.length / PER_PAGE)}
+        page={picker ? 1 : page}
+        total={picker ? 0 : Math.ceil(list.length / PER_PAGE)}
         onChange={setPage}
         label="Phân trang đội hình"
         className="mt-6"
       />
+    </div>
+  );
+}
+
+/** Chọn Ấn ban đầu: lưới icon Ấn, chọn một hoặc nhiều Ấn (tối đa 3) để xem đội hình theo lộ trình. */
+function EmblemPicker({
+  options,
+  value,
+  onToggle,
+  onNone,
+}: {
+  options: { id: string; name: string; icon: string }[];
+  value: string[] | null;
+  onToggle: (id: string) => void;
+  /** Có = hiện ô "Không có Ấn". */
+  onNone?: () => void;
+}) {
+  const none = value !== null && value.length === 0;
+  const btn = (active: boolean) =>
+    `relative flex min-h-11 flex-col items-center gap-1 rounded-md border px-1 py-2 text-center text-xs transition ${
+      active
+        ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+        : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+    }`;
+  return (
+    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
+      <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+        <span className="font-semibold text-white/80">Ấn ban đầu</span>
+        <span className="text-xs text-white/55">
+          {value?.length
+            ? `Đã chọn ${value.length}/${MAX_EMBLEMS}: ${value.map((id) => options.find((o) => o.id === id)?.name ?? id).join(", ")}`
+            : `Chọn 1 đến ${MAX_EMBLEMS} Ấn, bấm lại để bỏ chọn`}
+        </span>
+      </p>
+      <div
+        role="group"
+        aria-label="Chọn Ấn ban đầu"
+        className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5"
+      >
+        {onNone && (
+          <button type="button" aria-pressed={none} onClick={onNone} className={btn(none)}>
+            <span
+              aria-hidden
+              className="flex h-8 w-8 items-center justify-center rounded-sm border border-dashed border-white/25 text-white/50"
+            >
+              –
+            </span>
+            <span className="line-clamp-2 leading-tight">Không có Ấn</span>
+          </button>
+        )}
+        {options.map((o) => {
+          const i = value?.indexOf(o.id) ?? -1;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              aria-pressed={i >= 0}
+              onClick={() => onToggle(o.id)}
+              className={btn(i >= 0)}
+            >
+              <Image src={o.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-sm" />
+              <span className="line-clamp-2 leading-tight">{o.name}</span>
+              {i >= 0 && (value?.length ?? 0) > 1 && (
+                <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-sm bg-amber-300 px-0.5 text-[10px] font-bold text-slate-950">
+                  {i + 1}
+                </span>
+              )}
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -431,7 +648,10 @@ function MilestoneTrack({
   );
 }
 
-/** Thanh chọn cấp: mỗi ô là một cấp trong lộ trình, kèm mốc Tộc/Hệ đạt được ở cấp đó. */
+/** Giai đoạn trận theo cấp: cấp 3–4 đầu trận, 5–7 giữa trận, từ 8 trở đi cuối trận. */
+const phaseOf = (level: number) => (level <= 4 ? "Đầu trận" : level <= 7 ? "Giữa trận" : "Cuối trận");
+
+/** Thanh chọn cấp: mỗi ô là một cấp trong lộ trình, gom theo giai đoạn đầu, giữa và cuối trận. */
 function LevelBar({
   stages,
   value,
@@ -443,46 +663,74 @@ function LevelBar({
   onChange: (lv: number) => void;
   className?: string;
 }) {
+  const groups: { phase: string; items: { s: LadderStage; i: number }[] }[] = [];
+  stages.forEach((s, i) => {
+    const phase = phaseOf(s.level);
+    if (groups.at(-1)?.phase !== phase) groups.push({ phase, items: [] });
+    groups.at(-1)!.items.push({ s, i });
+  });
+  const showPhases = groups.length > 1;
   return (
     <div className={className}>
-      <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-1">
-        {stages.map((s, i) => {
-          const active = i === value;
-          return (
-            <button
-              key={i}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(i)}
-              title={s.milestones.length ? `Cấp ${s.level}: đạt mốc ${s.milestones.join(", ")}` : `Cấp ${s.level}`}
-              className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
-                active
-                  ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
-                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-              }`}
-            >
-              <span className="text-[10px] leading-none text-current/70 uppercase opacity-70">Cấp</span>
-              <span className="text-sm leading-tight font-bold tabular-nums">{s.level}</span>
-              <span
-                className={`mt-0.5 rounded-sm px-1 text-[10px] leading-4 font-semibold tabular-nums ${
-                  s.milestones.length || s.label ? "bg-amber-300 text-slate-950" : "text-white/40"
-                } ${s.label ? "max-w-full truncate" : ""}`}
-              >
-                {s.label ? (
-                  s.label
-                ) : s.reached ? (
-                  <>
-                    <span className="hidden sm:inline">Mốc </span>
-                    {s.reached}
-                  </>
-                ) : (
-                  "–"
-                )}
+      <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-2">
+        {groups.map((g) => (
+          <div key={g.phase} className="flex min-w-0 flex-col gap-1" style={{ flex: g.items.length }}>
+            {showPhases && (
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-white/50 uppercase">
+                <span className="truncate">{g.phase}</span>
+                <span aria-hidden className="h-px flex-1 bg-white/10" />
               </span>
-            </button>
-          );
-        })}
+            )}
+            <div className="flex gap-1">
+              {g.items.map(({ s, i }) => {
+                const active = i === value;
+                const badge = s.label ?? s.badge;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => onChange(i)}
+                    title={
+                      s.milestones.length
+                        ? `Cấp ${s.level}: đạt mốc ${s.milestones.join(", ")}`
+                        : `${g.phase}, cấp ${s.level}${s.label ? `: ${s.label}` : s.badge ? `: ${s.badge} Tộc/Hệ` : ""}`
+                    }
+                    className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
+                      active
+                        ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+                        : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+                    }`}
+                  >
+                    <span className="text-[10px] leading-none text-current/70 uppercase opacity-70">Cấp</span>
+                    <span className="text-sm leading-tight font-bold tabular-nums">{s.level}</span>
+                    <span
+                      className={`mt-0.5 max-w-full truncate rounded-sm px-1 text-[10px] leading-4 font-semibold tabular-nums ${
+                        s.milestones.length || s.label
+                          ? "bg-amber-300 text-slate-950"
+                          : s.badge
+                            ? "bg-white/10 text-white/80"
+                            : "text-white/40"
+                      }`}
+                    >
+                      {badge ? (
+                        badge
+                      ) : s.reached ? (
+                        <>
+                          <span className="hidden sm:inline">Mốc </span>
+                          {s.reached}
+                        </>
+                      ) : (
+                        "–"
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
