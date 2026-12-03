@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
 import Pagination from "../ui/Pagination";
 import Chip from "../ui/Chip";
@@ -19,6 +20,12 @@ export interface AugmentView {
   tier?: "circlet" | "crown" | "prismatic";
   emblems?: number;
   rarity?: 1 | 2 | 3;
+  /** Trang chi tiết Lõi. */
+  href: string;
+  /** Vòng có thể xuất hiện (2-1, 3-2, 4-2). */
+  stages?: string[];
+  /** Số đội hình gợi ý. */
+  comps?: number;
 }
 
 type RarityFilter = "all" | "1" | "2" | "3";
@@ -65,6 +72,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
   const [group, setGroup] = useState<Filter>("all");
   const [rarity, setRarity] = useState<RarityFilter>("all");
   const [q, setQ] = useState("");
+  const [stage, setStage] = useState("all");
   const [page, setPageRaw] = useState(1);
   const top = useRef<HTMLDivElement>(null);
   const setPage = (p: number) => {
@@ -76,20 +84,22 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
     const c: Record<string, number> = { all: 0 };
     for (const a of augments) {
       if (rarity !== "all" && String(a.rarity) !== rarity) continue;
+      if (stage !== "all" && !(a.stages ?? []).includes(stage)) continue;
       c.all++;
       c[a.group] = (c[a.group] ?? 0) + 1;
     }
     return c;
-  }, [augments, rarity]);
+  }, [augments, rarity, stage]);
   const rarityCounts = useMemo(() => {
     const c: Record<string, number> = { all: 0 };
     for (const a of augments) {
+      if (stage !== "all" && !(a.stages ?? []).includes(stage)) continue;
       c.all++;
       const k = a.rarity ? String(a.rarity) : "none";
       c[k] = (c[k] ?? 0) + 1;
     }
     return c;
-  }, [augments]);
+  }, [augments, stage]);
 
   const list = useMemo(() => {
     const nq = norm(q.trim());
@@ -97,9 +107,12 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
       (a) =>
         (group === "all" || a.group === group) &&
         (rarity === "all" || String(a.rarity) === rarity) &&
-        (!nq || norm(`${a.name} ${a.description} ${a.traitName ?? ""}`).includes(nq)),
+        (!nq || norm(`${a.name} ${a.description} ${a.traitName ?? ""}`).includes(nq)) &&
+        (stage === "all" || (a.stages ?? []).includes(stage)),
     );
-  }, [augments, group, rarity, q]);
+  }, [augments, group, rarity, q, stage]);
+
+  const hasStages = augments.some((a) => a.stages?.length);
 
   return (
     <div ref={top} className="scroll-mt-32">
@@ -159,6 +172,29 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
           className="lg:w-72"
         />
       </div>
+      {hasStages && (
+        <div className="mt-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-white/55">Vòng xuất hiện</span>
+          {["all", "2-1", "3-2", "4-2"].map((v) => (
+            <button
+              key={v}
+              type="button"
+              aria-pressed={stage === v}
+              onClick={() => {
+                setStage(v);
+                setPageRaw(1);
+              }}
+              className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition sm:min-h-8 ${
+                stage === v
+                  ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
+                  : "border-white/10 text-white/70 hover:border-white/30"
+              }`}
+            >
+              {v === "all" ? "Mọi vòng" : `Vòng ${v}`}
+            </button>
+          ))}
+        </div>
+      )}
 
       {list.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
@@ -184,9 +220,23 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
                   <span className={`hex flex h-14 w-14 shrink-0 items-center justify-center ${tone.hex}`}>
                     <Image src={a.icon} alt="" width={40} height={40} className="h-10 w-10" />
                   </span>
-                  <h3 className={`text-base leading-snug font-bold tracking-wide uppercase ${tone.title}`}>{a.name}</h3>
+                  <h3 className={`text-base leading-snug font-bold tracking-wide uppercase ${tone.title}`}>
+                    <Link href={a.href} className="after:absolute after:inset-0 hover:underline">
+                      {a.name}
+                    </Link>
+                  </h3>
                 </div>
                 <p className="mt-3 flex-1 text-sm leading-relaxed whitespace-pre-line text-white/75">{a.description}</p>
+                {(a.stages?.length || a.comps) && (
+                  <div className="mt-3 flex flex-wrap items-center gap-1.5 text-[11px]">
+                    {a.stages?.map((st) => (
+                      <span key={st} className="rounded-md bg-white/[0.07] px-1.5 py-0.5 font-mono text-white/80">
+                        {st}
+                      </span>
+                    ))}
+                    {a.comps ? <span className="ml-auto text-amber-200/80">{a.comps} đội hình gợi ý</span> : null}
+                  </div>
+                )}
                 {(a.traitName || a.tier || a.emblems) && (
                   <div className="mt-3 flex flex-wrap gap-1">
                     {a.traitName && <Chip className="py-0.5">{a.traitName}</Chip>}

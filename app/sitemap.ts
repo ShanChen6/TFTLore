@@ -1,4 +1,5 @@
 import type { MetadataRoute } from "next";
+import { augmentSlugs } from "@/lib/augment-extra";
 import { championSlugs } from "@/lib/champion-builds";
 import { getSet, getSetIndex } from "@/lib/data";
 import { CURRENT_SET_ID, SITE_URL } from "@/lib/site";
@@ -22,5 +23,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
         priority: 0.6,
       }))
     : [];
-  return [...pages, ...sets, ...champions];
+  const augments = current?.augments
+    ? [...augmentSlugs(current.augments).values()].map((slug) => ({
+        url: `${SITE_URL}/sets/${CURRENT_SET_ID}/loi/${slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.5,
+      }))
+    : [];
+  return [...pages, ...sets, ...champions, ...augments];
 }
