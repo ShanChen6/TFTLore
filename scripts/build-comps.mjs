@@ -525,7 +525,7 @@ function reassign(units, emblems) {
     .filter(Boolean);
 }
 /** Bàn cờ mạnh nhất có các tướng bắt buộc, ưu tiên giữ tướng của bước trước (focus: Tộc/Hệ cần đẩy cao). */
-function boardFor({ size, forced = [], keep = [], emblems = [], seed, focus = null }) {
+function boardFor({ size, forced = [], keep = [], emblems = [], seed, focus = null, focusCap = Infinity }) {
   const keepIds = new Set(keep.map((c) => c.id));
   return search({
     size,
@@ -536,7 +536,7 @@ function boardFor({ size, forced = [], keep = [], emblems = [], seed, focus = nu
     steps: 700,
     score: (u) => {
       const em = reassign(u, emblems);
-      const f = focus ? tierOf(focus, traitCounts(u, em).get(focus) ?? 0) : 0;
+      const f = focus ? Math.min(focusCap, tierOf(focus, traitCounts(u, em).get(focus) ?? 0)) : 0;
       // sức mạnh = tổng bậc Tộc/Hệ + giá tướng (tướng đắt mạnh hơn) + giữ tướng của bước trước
       const cost = u.reduce((a, c) => a + Math.min(c.cost, 5), 0);
       return [f, tierSum(u, em) + 0.3 * cost + 1.2 * u.filter((c) => keepIds.has(c.id)).length, cost];
@@ -593,8 +593,10 @@ const champObjs = (ids) => ids.map((id) => champById.get(id));
 for (const c of [...smeechComps, ...smeechByTrait]) {
   if (!smeech) break;
   const u0 = champObjs(c.units);
-  const u1 = boardFor({ size: 9, forced: [smeech], keep: u0, emblems: c.emblems, seed: `${c.id}-s9` });
-  const u2 = boardFor({ size: 10, forced: [smeech], keep: u1, emblems: c.emblems, seed: `${c.id}-s10` });
+  // Smeech mang Jazz: đội hình tối ưu kích hoạt ít nhất mốc đầu của Jazz (2) sau khi mở khóa
+  const jazz = { focus: "DA_Jazz19", focusCap: 1 };
+  const u1 = boardFor({ size: 9, forced: [smeech], keep: u0, emblems: c.emblems, seed: `${c.id}-s9`, ...jazz });
+  const u2 = boardFor({ size: 10, forced: [smeech], keep: u1, emblems: c.emblems, seed: `${c.id}-s10`, ...jazz });
   c.path = [
     unlockStep({
       units: u0,
@@ -609,7 +611,7 @@ for (const c of [...smeechComps, ...smeechByTrait]) {
       emblems: c.emblems,
       level: 9,
       label: "Có Smeech",
-      note: "Smeech xuất hiện trong shop: thay bàn cờ để Smeech làm chủ lực.",
+      note: "Smeech xuất hiện trong shop: thay bàn cờ để Smeech làm chủ lực, giữ ít nhất 2 Jazz.",
       carry: smeech.id,
       target: smeech.id,
     }),
