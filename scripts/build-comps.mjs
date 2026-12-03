@@ -316,9 +316,11 @@ const smeechScore = (k, fixedTrait) => (units) => {
   }
   const emblems = bestEmblems(units, k, fixed);
   const active = activeTraits(traitCounts(units, emblems)).length;
-  // ưu tiên: đủ 9 → bàn mạnh nhất (tổng giá cao, Ấn càng nhiều càng chừa chỗ cho tướng đắt)
+  // Smeech mang Jazz: bàn mở khóa có sẵn Jazz thì khi Smeech ra chỉ cần bán ít tướng hơn
+  const jazz = Math.min(1, tierOf("DA_Jazz19", traitCounts(units, emblems).get("DA_Jazz19") ?? 0));
+  // ưu tiên: đủ 9 → có Jazz → bàn mạnh nhất (tổng giá cao, Ấn càng nhiều càng chừa chỗ cho tướng đắt)
   // → dư Tộc/Hệ (an toàn khi mất tướng) → ít Ấn phải dùng
-  return [Math.min(active, NEED), units.reduce((s, c) => s + c.cost, 0), active, -emblems.length];
+  return [Math.min(active, NEED), jazz, units.reduce((s, c) => s + c.cost, 0), active, -emblems.length];
 };
 function smeechComp(k, fixedTrait = null) {
   const units = search({
