@@ -157,7 +157,7 @@ function BoardUnit({
         e.preventDefault();
         onRemove();
       }}
-      title={`${champ.name}: bấm để chọn, kéo để đổi chỗ, chuột phải hoặc phím Delete để xóa`}
+      title={`${champ.name}: chuột trái để tăng sao, chuột phải (hoặc phím Delete) để gỡ khỏi bàn cờ, kéo để đổi chỗ`}
       aria-label={`${champ.name}, ${unit.stars} sao${unit.items.length ? `, ${unit.items.length} trang bị` : ""}`}
       className={`absolute inset-0 cursor-grab touch-none ${isDragging ? "opacity-30" : ""}`}
     >

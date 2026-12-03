@@ -364,8 +364,8 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 {units.length === 0
                   ? "Bấm vào một tướng bên dưới để thêm lên bàn cờ, hoặc kéo thả vào ô bất kỳ."
                   : selectedPos !== null
-                    ? "Bấm lại tướng để tăng sao (1 đến 4 sao rồi quay về 1), hoặc bấm một ô trống để chuyển tướng."
-                    : "Bấm vào tướng trên bàn cờ để tăng sao, gắn trang bị hoặc đổi chỗ."}
+                    ? "Chuột trái vào tướng để tăng sao (1 đến 4 rồi quay về 1), chuột phải để gỡ khỏi bàn cờ, bấm ô trống để chuyển tướng."
+                    : "Chuột trái vào tướng trên bàn cờ để tăng sao, chuột phải để gỡ khỏi bàn cờ."}
               </p>
               <HexBoard
                 rows={data.rows}
