@@ -178,7 +178,7 @@ export default async function SetPage({ params }: Props) {
               {set.mechanic && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/75 sm:text-base">{set.mechanic}</p>}
               {set.preview && (
                 <p className="mt-2 max-w-3xl text-xs leading-relaxed text-amber-100/75">
-                  Dữ liệu đang cập nhật: chỉ số, kỹ năng và mô tả Tộc/Hệ sẽ được bổ sung khi có dữ liệu đầy đủ.
+                  Mô tả Tộc/Hệ đang được cập nhật và sẽ bổ sung khi có dữ liệu đầy đủ.
                 </p>
               )}
             </div>

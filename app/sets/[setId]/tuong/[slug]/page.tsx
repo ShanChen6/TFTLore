@@ -187,18 +187,6 @@ export default async function ChampionPage({ params }: Props) {
                 rows={builds.emblem}
                 empty="Chưa có bộ trang bị có Ấn đủ dữ liệu."
               />
-              <p className="text-xs text-white/50">
-                Thống kê trang bị theo xếp hạng trung bình, tỷ lệ Top 1 và số trận, tổng hợp từ{" "}
-                <a
-                  href={builds.source}
-                  className="underline hover:text-white"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  doihinhtft.vn
-                </a>{" "}
-                (Mùa {setId}, cập nhật 03/12/2026).
-              </p>
             </>
           ) : (
             <section className="surface p-5">

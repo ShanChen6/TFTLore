@@ -19,7 +19,6 @@ export interface ChampionBuilds {
   emblem: BuildRow[];
   /** Trang bị Ánh Sáng nên ưu tiên, suy ra từ các bộ trang bị mạnh nhất. */
   radiantPicks: { id: string; name: string; icon: string; from: string }[];
-  source: string;
 }
 
 type RawRow = { items: string[]; tier: string; avp?: number; top1?: string; games?: string };
@@ -92,6 +91,5 @@ export function getChampionBuilds(setId: string, set: SetData, champId: string):
     artifact: rows("artifact"),
     emblem: rows("emblem"),
     radiantPicks,
-    source: "https://doihinhtft.vn/",
   };
 }

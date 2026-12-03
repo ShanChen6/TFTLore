@@ -4,7 +4,6 @@ import Image from "next/image";
 import { useMemo, useRef, useState } from "react";
 import Pagination from "../ui/Pagination";
 import Chip from "../ui/Chip";
-import RarityBadge from "../ui/RarityBadge";
 import SearchInput from "../ui/SearchInput";
 import Segmented from "../ui/Segmented";
 import { centerInScroller } from "../ui/centerInScroller";
@@ -38,6 +37,29 @@ const TIER_LABEL = { circlet: "Vòng Tròn", crown: "Vương Miện", prismatic:
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 
 const PAGE = 24;
+
+/** Màu thẻ theo bậc Lõi: viền, nền, dải bậc, ô lục giác và tên. 0 = chưa rõ bậc. */
+const CARD_TONE: Record<number, { card: string; ribbon: string; hex: string; title: string }> = {
+  0: { card: "border-white/10 from-white/[0.04]", ribbon: "", hex: "bg-white/10", title: "text-white" },
+  1: {
+    card: "border-slate-300/30 from-slate-300/[0.08]",
+    ribbon: "bg-slate-300 text-slate-900",
+    hex: "bg-gradient-to-b from-slate-300/50 to-slate-600/40",
+    title: "text-slate-100",
+  },
+  2: {
+    card: "border-amber-300/40 from-amber-300/[0.09]",
+    ribbon: "bg-amber-300 text-amber-950",
+    hex: "bg-gradient-to-b from-amber-300/60 to-amber-700/40",
+    title: "text-amber-200",
+  },
+  3: {
+    card: "border-fuchsia-300/40 from-fuchsia-400/[0.1]",
+    ribbon: "bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-200 text-slate-950",
+    hex: "bg-gradient-to-b from-fuchsia-300/60 to-sky-600/40",
+    title: "text-fuchsia-200",
+  },
+};
 
 export default function AugmentBrowser({ augments }: { augments: AugmentView[] }) {
   const [group, setGroup] = useState<Filter>("all");
@@ -81,7 +103,11 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
 
   return (
     <div ref={top} className="scroll-mt-32">
-      <div role="radiogroup" aria-label="Bậc Lõi Nâng Cấp" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0">
+      <div
+        role="radiogroup"
+        aria-label="Bậc Lõi Nâng Cấp"
+        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0"
+      >
         {(["all", "1", "2", "3"] as const).map((r) => {
           const on = rarity === r;
           const tone = r === "all" ? null : RARITY[Number(r) as 1 | 2 | 3];
@@ -104,7 +130,9 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
                   : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25"
               }`}
             >
-              <span className={on || r === "all" ? "" : tone!.text}>{r === "all" ? "Tất cả các bậc" : `Lõi ${tone!.label}`}</span>
+              <span className={on || r === "all" ? "" : tone!.text}>
+                {r === "all" ? "Tất cả các bậc" : `Lõi ${tone!.label}`}
+              </span>
               <span className="font-normal opacity-70">{rarityCounts[r] ?? 0}</span>
             </button>
           );
@@ -131,37 +159,44 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
           className="lg:w-72"
         />
       </div>
-      <p className="mt-2 text-xs text-white/45">
-        Bậc của các Lõi chưa có trong dữ liệu Riot được suy ra từ màu icon và có thể sai lệch.
-      </p>
 
       {list.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
           Không có Lõi Nâng Cấp nào khớp bộ lọc.
         </p>
       ) : (
-        <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {list.slice((page - 1) * PAGE, page * PAGE).map((a) => (
-            <li key={a.id} className="surface flex gap-3 p-3.5">
-              <Image
-                src={a.icon}
-                alt=""
-                width={48}
-                height={48}
-                className={`h-12 w-12 shrink-0 rounded-lg bg-slate-900 ${a.rarity ? RARITY[a.rarity].frame : "ring-1 ring-white/15"}`}
-              />
-              <div className="min-w-0">
-                <h3 className="font-semibold leading-snug">{a.name}</h3>
-                <div className="mt-1 flex flex-wrap gap-1">
-                  {a.rarity && <RarityBadge rarity={a.rarity} />}
-                  {a.traitName && <Chip className="py-0.5">{a.traitName}</Chip>}
-                  {a.tier && <Chip className="py-0.5">{TIER_LABEL[a.tier]}</Chip>}
-                  {a.emblems ? <Chip className="py-0.5">+{a.emblems} Ấn</Chip> : null}
+        <ul className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+          {list.slice((page - 1) * PAGE, page * PAGE).map((a) => {
+            const tone = CARD_TONE[a.rarity ?? 0];
+            return (
+              <li
+                key={a.id}
+                className={`relative flex flex-col overflow-hidden rounded-2xl border bg-gradient-to-br to-slate-950/90 p-4 pt-5 ${tone.card}`}
+              >
+                {a.rarity && (
+                  <span
+                    className={`absolute top-0 right-4 rounded-b-lg px-2.5 py-0.5 text-[10px] font-bold tracking-wider uppercase ${tone.ribbon}`}
+                  >
+                    {RARITY[a.rarity].label}
+                  </span>
+                )}
+                <div className="flex items-center gap-3 pr-14">
+                  <span className={`hex flex h-14 w-14 shrink-0 items-center justify-center ${tone.hex}`}>
+                    <Image src={a.icon} alt="" width={40} height={40} className="h-10 w-10" />
+                  </span>
+                  <h3 className={`text-base leading-snug font-bold tracking-wide uppercase ${tone.title}`}>{a.name}</h3>
                 </div>
-                <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-white/70">{a.description}</p>
-              </div>
-            </li>
-          ))}
+                <p className="mt-3 flex-1 text-sm leading-relaxed whitespace-pre-line text-white/75">{a.description}</p>
+                {(a.traitName || a.tier || a.emblems) && (
+                  <div className="mt-3 flex flex-wrap gap-1">
+                    {a.traitName && <Chip className="py-0.5">{a.traitName}</Chip>}
+                    {a.tier && <Chip className="py-0.5">{TIER_LABEL[a.tier]}</Chip>}
+                    {a.emblems ? <Chip className="py-0.5">+{a.emblems} Ấn</Chip> : null}
+                  </div>
+                )}
+              </li>
+            );
+          })}
         </ul>
       )}
       <Pagination
