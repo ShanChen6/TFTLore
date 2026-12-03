@@ -513,12 +513,14 @@ const champById = new Map(set.champions.map((c) => [c.id, c]));
 const tierSum = (units, emblems = []) =>
   activeTraits(traitCounts(units, emblems)).reduce((s, [t, c]) => s + tierOf(t, c), 0);
 /** Giữ các Ấn (theo Tộc/Hệ), đổi người đeo nếu tướng cũ không còn trên bàn. */
-function reassign(units, emblems) {
+function reassign(units, emblems, prefer = null) {
   const load = new Map();
   return emblems
     .map((e) => {
       const ok = (c) => !c.traits.includes(e.trait) && (load.get(c.id) ?? 0) < 3;
+      // ưu tiên đeo cho chủ lực đề xuất, rồi giữ người đeo cũ, rồi tướng đắt nhất
       const h =
+        units.find((c) => c.id === prefer && ok(c)) ??
         units.find((c) => c.id === e.holder && ok(c)) ??
         units.filter(ok).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
       if (!h) return null;
@@ -547,15 +549,26 @@ function boardFor({ size, forced = [], keep = [], emblems = [], seed, focus = nu
   });
 }
 /** Một bước trong lộ trình mở khóa (cùng dạng với bước của Thứ Hạng Tộc Hệ). */
-function unlockStep({ units, prev = [], emblems = [], label, level, note, carry = null, target = null }) {
-  const em = reassign(units, emblems);
+function unlockStep({
+  units,
+  prev = [],
+  emblems = [],
+  label,
+  level,
+  note,
+  carry = null,
+  target = null,
+  keepHolder = false,
+}) {
+  const ex = extras(units, null);
+  if (carry && units.some((c) => c.id === carry)) Object.assign(ex, { carry, positions: placeUnits(units, carry) });
+  // keepHolder: giữ Ấn trên tướng lõi (bàn mở khóa), không thì đeo cho chủ lực
+  const em = reassign(units, emblems, keepHolder ? null : ex.carry);
   const ids = new Set(units.map((c) => c.id));
   const prevIds = new Set(prev.map((c) => c.id));
   const d = describe(units, em);
   const score = tierSum(units, em);
   const add = units.filter((c) => !prevIds.has(c.id));
-  const ex = extras(units, null);
-  if (carry && ids.has(carry)) Object.assign(ex, { carry, positions: placeUnits(units, carry) });
   return {
     level,
     label,
@@ -615,6 +628,7 @@ for (const c of [...smeechComps, ...smeechByTrait]) {
       emblems: coreEm,
       level: 9,
       label: "Mở khóa",
+      keepHolder: true,
       note: `Cấp 9: 8 tướng lõi (${coreNames}) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.`,
     }),
     unlockStep({

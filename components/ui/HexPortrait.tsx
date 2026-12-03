@@ -4,7 +4,7 @@ import { IconLock } from "./icons";
 
 /**
  * Chân dung tướng hình lục giác, viền màu theo giá (giống ô bàn cờ trong game).
- * `items`: icon trang bị/Ấn hiển thị dưới chân dung.
+ * `items`: icon trang bị/Ấn đè lên phần dưới chân dung.
  */
 export default function HexPortrait({
   name,
@@ -26,6 +26,7 @@ export default function HexPortrait({
   showName?: boolean;
 }) {
   const h = Math.round(size * 1.15);
+  const itemSize = Math.max(14, Math.round(size * 0.36));
   return (
     <span className="relative inline-flex shrink-0 flex-col items-center" style={{ width: size }} title={name}>
       <span
@@ -42,16 +43,21 @@ export default function HexPortrait({
         </span>
       )}
       {items.length > 0 && (
-        <span className="-mt-2 flex gap-px">
+        // Trang bị/Ấn đè lên phần dưới chân dung, như ô tướng trong game
+        <span
+          className="absolute left-1/2 z-10 flex -translate-x-1/2 gap-px"
+          style={{ top: h - itemSize - Math.round(size * 0.12) }}
+        >
           {items.map((it, i) => (
             <Image
               key={i}
               src={it.icon}
               alt={it.name}
               title={it.name}
-              width={18}
-              height={18}
-              className="h-[18px] w-[18px] rounded-sm ring-1 ring-slate-950"
+              width={itemSize}
+              height={itemSize}
+              className="rounded-sm shadow-md ring-1 shadow-black/60 ring-slate-950"
+              style={{ width: itemSize, height: itemSize }}
             />
           ))}
         </span>

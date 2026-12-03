@@ -599,7 +599,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                 className={`mt-3 rounded-lg px-3 py-2 text-xs ${v.quest.done ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-300/10 text-amber-100"}`}
               >
                 {v.quest.text}
-                {v.kind === "ladder"
+                {v.kind === "ladder" || stage
                   ? ""
                   : v.quest.done
                     ? " (đội hình này đạt được)"
