@@ -239,8 +239,47 @@ const TINT = {
     [0.15, 0.15, 0.06],
   ],
 };
+/**
+ * Icon Lõi của Data Dragon có nền vuông màu tối liền khối. Loang từ mép ảnh qua các điểm ảnh
+ * gần màu nền để làm trong suốt (giữ nguyên các mảng tối nằm bên trong biểu tượng), làm mềm viền.
+ */
+async function cutoutAugment(src) {
+  const { data, info } = await sharp(src).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: w, height: h } = info;
+  const px = (i) => [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]];
+  // màu nền = trung bình 4 góc
+  const corners = [0, w - 1, (h - 1) * w, h * w - 1].map(px);
+  const bg = [0, 1, 2].map((k) => corners.reduce((s, c) => s + c[k], 0) / 4);
+  const dist = (i) => {
+    const [r, g, b] = px(i);
+    return Math.hypot(r - bg[0], g - bg[1], b - bg[2]);
+  };
+  const HARD = 22; // chắc chắn là nền
+  const SOFT = 60; // vùng chuyển tiếp ở viền
+  const seen = new Uint8Array(w * h);
+  const stack = [];
+  for (let x = 0; x < w; x++) stack.push(x, (h - 1) * w + x);
+  for (let y = 0; y < h; y++) stack.push(y * w, y * w + w - 1);
+  while (stack.length) {
+    const i = stack.pop();
+    if (seen[i]) continue;
+    const d = dist(i);
+    if (d >= SOFT) continue;
+    seen[i] = 1;
+    // nền: trong suốt hẳn; viền: giảm dần độ đục
+    data[i * 4 + 3] = d <= HARD ? 0 : Math.round((data[i * 4 + 3] * (d - HARD)) / (SOFT - HARD));
+    if (d > HARD) continue; // không loang tiếp qua viền
+    const x = i % w;
+    if (x > 0) stack.push(i - 1);
+    if (x < w - 1) stack.push(i + 1);
+    if (i >= w) stack.push(i - w);
+    if (i < w * (h - 1)) stack.push(i + w);
+  }
+  return sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+}
+
 async function saveTintedAugment(file, id, tier) {
-  const src = await load(`img/augment/${file}`);
+  const src = await cutoutAugment(await load(`img/augment/${file}`));
   const { data, info } = await sharp(src).resize(48, 48).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
   let colored = 0;
   let pastel = 0;
@@ -253,11 +292,14 @@ async function saveTintedAugment(file, id, tier) {
     // tím/hồng/xanh lam: xanh dương là kênh mạnh nhất hoặc đỏ + xanh dương cùng cao
     if (b >= g && (b === max || r > g + 30)) pastel++;
   }
-  if (!colored || pastel / colored < 0.5) return saveImage("augment", file, "augments", id, 64);
   const dir = path.join(ASSET_DIR, "augments");
   await mkdir(dir, { recursive: true });
+  if (!tier || !colored || pastel / colored < 0.5) {
+    await sharp(src).resize({ width: 128, withoutEnlargement: true }).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
+    return `${ASSET_URL}/augments/${id}.webp`;
+  }
   await sharp(src)
-    .resize({ width: 64, withoutEnlargement: true })
+    .resize({ width: 128, withoutEnlargement: true })
     .recomb(TINT[tier])
     .linear(1.2, 6)
     .webp({ quality: 82 })
@@ -506,7 +548,7 @@ async function main() {
       id,
       name: dd.name.trim(),
       description: augmentText(dd.description),
-      icon: tier === 1 || tier === 2 ? await saveTintedAugment(dd.image.full, id, tier) : await saveImage("augment", dd.image.full, "augments", id, 64),
+      icon: await saveTintedAugment(dd.image.full, id, tier === 1 || tier === 2 ? tier : 0),
       ...(tier ? { rarity: tier } : {}),
       ...classifyAugment(id, augmentText(dd.description), traitKey),
     });
