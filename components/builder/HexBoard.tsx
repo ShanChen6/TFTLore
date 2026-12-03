@@ -5,6 +5,14 @@ import { IconStar as Star } from "../ui/icons";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, Unit } from "@/lib/builder";
 
+/** Màu sao theo cấp: 1 đồng, 2 bạc, 3 vàng, 4 cầu vồng. */
+const STAR_COLOR: Record<number, string> = {
+  1: "text-amber-700",
+  2: "text-slate-200",
+  3: "text-amber-300",
+  4: "text-fuchsia-300",
+};
+
 /** Màu nền viền lục giác theo giá tướng (dùng background vì clip-path cắt mất border). */
 const COST_BG: Record<number, string> = {
   1: "bg-slate-400",
@@ -61,7 +69,7 @@ export default function HexBoard({
                     champ={champById.get(unit.champion)!}
                     itemById={itemById}
                     selected={selectedPos === pos}
-                    onSelect={() => onSelect(selectedPos === pos ? null : pos)}
+                    onSelect={() => onSelect(pos)}
                     onRemove={() => onRemove(pos)}
                     showName={showNames}
                   />
@@ -160,11 +168,7 @@ function BoardUnit({
       {/* sao */}
       <div className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-[11px] leading-none drop-shadow">
         {Array.from({ length: unit.stars }, (_, i) => (
-          <Star
-            key={i}
-            aria-hidden
-            className={`h-3 w-3 ${unit.stars === 3 ? "text-amber-300" : unit.stars === 2 ? "text-slate-200" : "text-amber-700"}`}
-          />
+          <Star key={i} aria-hidden className={`h-3 w-3 ${STAR_COLOR[unit.stars] ?? STAR_COLOR[1]}`} />
         ))}
       </div>
       {showName && (

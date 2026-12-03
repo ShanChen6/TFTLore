@@ -66,11 +66,15 @@ h3 {
   letter-spacing: -0.01em;
 }
 
-/* Chiều rộng nội dung: 72rem, nới lên 88rem trên màn hình lớn (≥ 1536px). */
+/* Chiều rộng nội dung: 72rem, trên màn hình rộng giãn theo 94% bề ngang (tối đa 84rem từ 1280px, 112rem từ 1536px). */
 @utility max-w-page {
   max-width: 72rem;
+  /* màn rộng: nội dung giãn ra hai bên, chừa lề khoảng 3% mỗi bên */
+  @media (width >= 80rem) {
+    max-width: min(94vw, 84rem);
+  }
   @media (width >= 96rem) {
-    max-width: 88rem;
+    max-width: min(94vw, 112rem);
   }
 }
 

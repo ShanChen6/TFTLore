@@ -63,7 +63,8 @@ export interface BuilderData {
 // Trạng thái bàn cờ
 
 export const MAX_ITEMS = 3;
-export const MAX_STARS = 3;
+/** Cấp sao tối đa (4 sao: tướng được nâng thêm bằng Lõi/vật phẩm đặc biệt). */
+export const MAX_STARS = 4;
 
 export interface Unit {
   champion: string;

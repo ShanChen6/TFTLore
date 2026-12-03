@@ -20,7 +20,15 @@ import { SynergyPanel, UnitPanel } from "./Panels";
 import AugmentPanel, { AUGMENT_SLOTS } from "./AugmentPanel";
 import { IconCopy, IconImageDown, IconRedo, IconTrash, IconUndo } from "../ui/icons";
 import { ChampionPool, ItemPool } from "./Pools";
-import { canEquip, computeTraits, decodeBoard, encodeBoard, type BuilderData, type Unit } from "@/lib/builder";
+import {
+  canEquip,
+  computeTraits,
+  decodeBoard,
+  encodeBoard,
+  type BuilderData,
+  type Unit,
+  MAX_STARS,
+} from "@/lib/builder";
 import type { SetIndexEntry } from "@/lib/types";
 
 type Toast = { msg: string; action?: { label: string; run: () => void } };
@@ -277,6 +285,12 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   };
 
   const selectedUnit = units.find((u) => u.pos === selectedPos) ?? null;
+  // Bấm tướng trên bàn cờ: chọn tướng và tăng 1 sao (1 → 2 → 3 → 4 → 1)
+  const clickUnit = (pos: number | null) => {
+    if (pos === null) return setSelectedPos(null);
+    setSelectedPos(pos);
+    setUnits((prev) => prev.map((u) => (u.pos === pos ? { ...u, stars: (u.stars % MAX_STARS) + 1 } : u)));
+  };
   const currentSet = sets.find((s) => s.id === setId);
 
   return (
@@ -350,8 +364,8 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 {units.length === 0
                   ? "Bấm vào một tướng bên dưới để thêm lên bàn cờ, hoặc kéo thả vào ô bất kỳ."
                   : selectedPos !== null
-                    ? "Bấm một ô trống để chuyển tướng đang chọn, hoặc bấm lại tướng để bỏ chọn."
-                    : "Bấm vào tướng trên bàn cờ để chỉnh sao, trang bị hoặc đổi chỗ."}
+                    ? "Bấm lại tướng để tăng sao (1 đến 4 sao rồi quay về 1), hoặc bấm một ô trống để chuyển tướng."
+                    : "Bấm vào tướng trên bàn cờ để tăng sao, gắn trang bị hoặc đổi chỗ."}
               </p>
               <HexBoard
                 rows={data.rows}
@@ -360,7 +374,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 champById={champById}
                 itemById={itemById}
                 selectedPos={selectedPos}
-                onSelect={setSelectedPos}
+                onSelect={clickUnit}
                 onRemove={removeUnit}
                 onMove={moveUnit}
                 showNames={showNames}
