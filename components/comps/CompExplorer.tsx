@@ -386,6 +386,67 @@ function MilestoneTrack({
   );
 }
 
+/** Thứ tự lên tướng để kích mốc Tộc/Hệ nhanh nhất, tính cả Ấn nhận từ Lõi ngay từ đầu. */
+function LadderPath({ path, emblem }: { path: NonNullable<CompView["path"]>; emblem?: CompView["emblems"][number] }) {
+  const holderName = path.find((st) => st.emblemHolder)?.emblemHolder;
+  return (
+    <div>
+      {emblem && (
+        <p className="mb-3 flex items-center gap-2 rounded-lg bg-amber-300/10 px-3 py-2 text-xs text-amber-100">
+          <Image src={emblem.icon} alt="" width={20} height={20} className="h-5 w-5 shrink-0 rounded-sm" />
+          <span>
+            Lõi cho sẵn <b>{emblem.name}</b>
+            {holderName ? (
+              <>
+                , đeo ngay cho <b>{holderName}</b> (tướng chưa có Tộc/Hệ này) để tính thêm 1.
+              </>
+            ) : (
+              ": đeo cho tướng chưa có Tộc/Hệ này để tính thêm 1."
+            )}{" "}
+            Lên tướng theo thứ tự dưới đây để kích mốc nhanh nhất.
+          </span>
+        </p>
+      )}
+      <ol className="space-y-2">
+        {path.map((st, i) => (
+          <li key={i} className="flex gap-3 rounded-lg bg-white/[0.03] p-2.5">
+            <span className="flex w-14 shrink-0 flex-col items-center justify-center rounded-md bg-gradient-to-b from-amber-300 to-amber-400 py-1 text-slate-950">
+              <span className="text-[10px] font-semibold uppercase">Mốc</span>
+              <span className="text-base leading-none font-extrabold tabular-nums">{st.milestones.join(", ")}</span>
+            </span>
+            <div className="min-w-0 flex-1">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-semibold text-emerald-300">+</span>
+                {st.add.map((c) => (
+                  <HexPortrait key={c.id} name={c.name} icon={c.icon} cost={c.cost} size={32} locked={c.locked} />
+                ))}
+                <span className="text-xs text-white/70">{st.add.map((c) => c.name).join(", ")}</span>
+                <span className="ml-auto text-[11px] text-white/45">{st.size} tướng trên bàn</span>
+              </div>
+              <ul className="mt-1.5 flex flex-wrap gap-1">
+                {st.traits.map((t) => (
+                  <li
+                    key={t.id}
+                    className={`inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] ${
+                      t.isNew
+                        ? "bg-amber-300/15 font-semibold text-amber-100 ring-1 ring-amber-300/40"
+                        : "bg-white/[0.05] text-white/55"
+                    }`}
+                  >
+                    {t.icon && <Image src={t.icon} alt="" width={12} height={12} className="h-3 w-3" />}
+                    {t.name}
+                    {t.viaEmblem && <span className="text-amber-300">(Ấn)</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
 function TraitBadge({ t }: { t: CompView["traits"][number] }) {
   return (
     <span
@@ -428,7 +489,7 @@ function CompDetail({ v }: { v: CompView }) {
                 </li>
               ))}
             </ul>
-            {v.milestones && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
+            {v.milestones && !v.path?.length && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
             {v.quest && (
               <p
                 className={`mt-3 rounded-lg px-3 py-2 text-xs ${v.quest.done ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-300/10 text-amber-100"}`}
@@ -441,6 +502,11 @@ function CompDetail({ v }: { v: CompView }) {
                     : " (cần nâng sao hoặc thêm Ấn để đạt)"}
               </p>
             )}
+          </Panel>
+        )}
+        {v.path && v.path.length > 0 && (
+          <Panel title="Lộ trình kích mốc Tộc/Hệ" className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
+            <LadderPath path={v.path} emblem={v.emblems[0]} />
           </Panel>
         )}
         <Panel title="Tướng đầu trận">

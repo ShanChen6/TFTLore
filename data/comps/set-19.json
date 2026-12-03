@@ -7674,6 +7674,155 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Neeko19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      6,
+      7
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -7802,6 +7951,179 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_RenataGlasc19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Illbeats19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Ziggs19",
     "DA_Jax19",
@@ -7930,6 +8252,173 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Lucian19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Choreographer19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      6,
+      7
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19",
+      "DA_EDM19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Ezreal19",
@@ -8058,6 +8547,168 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Karthus19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Olaf19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Pentakill19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Locke19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Pentakill19",
+      "DA_DemonVision19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Pentakill19",
+      "DA_DemonVision19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Pentakill19",
+      "DA_DemonVision19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_EDM19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Pentakill19",
+      "DA_DemonVision19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_EDM19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Olaf19",
     "DA_Jax19",
@@ -8186,6 +8837,159 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Swain19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Ezreal19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_KDA19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_EDM19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Ezreal19",
@@ -8314,6 +9118,160 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Swiftstriker19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Swiftstriker19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 7,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Swiftstriker19",
+      "DA_GlitterBomb19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Ziggs19",
     "DA_Jax19",
@@ -8441,6 +9399,157 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Lucian19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Rell19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -8569,6 +9678,156 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Jax19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 8,
+     "active": [
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -8697,6 +9956,147 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6,
+      7
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_Illbeats19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Arcanist19",
+      "DA_Illbeats19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Arcanist19",
+      "DA_Illbeats19",
+      "DA_RnB19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Ziggs19",
@@ -8825,6 +10225,141 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Neeko19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Ziggs19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      6,
+      7
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_EDM19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    }
+   ],
    "units": [
     "DA_Elise19",
     "DA_Neeko19",
@@ -8953,6 +10488,182 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Galio19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Swain19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_KSante19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_KDA19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Braum19",
@@ -9081,6 +10792,174 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Neeko19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Juggernaut19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Swain19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Ezreal19",
@@ -9209,6 +11088,177 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Jax19",
+      "DA_Leona19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Rell19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_MissFortune19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Jax19"
+    }
+   ],
    "units": [
     "DA_Jax19",
     "DA_Lucian19",
@@ -9332,6 +11382,176 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Yone19",
+      "DA_Viego19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_KDA19",
+      "DA_Manager19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_EDM19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Olaf19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_EDM19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Locke19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_EDM19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Swain19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_DemonVision19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_EDM19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    }
+   ],
    "units": [
     "DA_Olaf19",
     "DA_Jax19",
@@ -9460,6 +11680,183 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_Yone19",
+      "DA_Mel19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Heartsteel19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Swain19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Frontman19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Gragas19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_KDA19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_KDA19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Gragas19",
     "DA_Jax19",
@@ -9588,6 +11985,166 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Yorick19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Pentakill19",
+      "DA_Choreographer19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Pentakill19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Pentakill19",
+      "DA_Choreographer19",
+      "DA_KDA19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [
+      "DA_Pentakill19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Ziggs19",
     "DA_Jax19",
@@ -9715,6 +12272,151 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Jax19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Ziggs19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Illbeats19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Illbeats19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Ziggs19",
@@ -9843,6 +12545,173 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Briar19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Aurora19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Heartsteel19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_DrMundo19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Manager19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Jax19",
@@ -9965,6 +12834,179 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Ezreal19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_RenataGlasc19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Virtuosos19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Virtuosos19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_Virtuosos19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Ezreal19",
@@ -10093,6 +13135,136 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Ekko19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Prodigy19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Senna19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Hitmaker19",
+      "DA_Prodigy19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Hitmaker19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Hitmaker19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Hitmaker19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Hitmaker19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -10221,6 +13393,173 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Swain19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Illaoi19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Illbeats19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Illbeats19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_KSante19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Heartsteel19",
+      "DA_Illbeats19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_Illbeats19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Locke19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_Illbeats19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Olaf19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_DemonVision19",
+      "DA_Swiftstriker19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_Illbeats19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Olaf19",
     "DA_Illaoi19",
@@ -10349,6 +13688,159 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Mel19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Jazz19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Arcanist19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    }
+   ],
    "units": [
     "DA_Jax19",
     "DA_Lucian19",
@@ -10470,6 +13962,150 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Yone19",
+      "DA_Katarina19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Encore19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Virtuosos19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Virtuosos19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Bodyguard19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    }
+   ],
    "units": [
     "DA_Katarina19",
     "DA_Neeko19",
@@ -10591,6 +14227,176 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Choreographer19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_RnB19",
+      "DA_Choreographer19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ezreal19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Choreographer19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Choreographer19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_RnB19",
+      "DA_Choreographer19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_RnB19",
+      "DA_Choreographer19"
+     ],
+     "viaEmblem": [
+      "DA_Choreographer19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Ziggs19",
     "DA_Ezreal19",
@@ -10712,6 +14518,154 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Sett19",
+      "DA_Swain19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Frontman19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Locke19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Gragas19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_DemonVision19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    }
+   ],
    "units": [
     "DA_Sett19",
     "DA_Gragas19",
@@ -10833,6 +14787,159 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Swain19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_KSante19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_KDA19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Prodigy19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_KDA19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_KDA19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Illbeats19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_KDA19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Frontman19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Braum19",
@@ -10954,6 +15061,162 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Ezreal19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_GlitterBomb19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_GlitterBomb19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Ziggs19",
@@ -11080,6 +15343,157 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Lucian19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Juggernaut19",
+      "DA_EDM19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Rell19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_EDM19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Heartsteel19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -11201,6 +15615,157 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Lucian19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Encore19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_DrMundo19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Manager19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Hitmaker19"
+     ],
+     "viaEmblem": [
+      "DA_Hitmaker19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -11322,6 +15887,180 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Ezreal19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Lux19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Briar19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Mosher19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_IonicSpark19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_IonicSpark19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Illbeats19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Annie19",
@@ -11443,6 +16182,179 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Briar19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Neeko19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 7,
+     "active": [
+      "DA_KDA19",
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_RenataGlasc19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_IonicSpark19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Annie19",
@@ -11564,6 +16476,154 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Sett19",
+      "DA_Swain19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Gragas19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Juggernaut19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_EDM19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Sett19"
+    }
+   ],
    "units": [
     "DA_Sett19",
     "DA_Gragas19",
@@ -11685,6 +16745,153 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Juggernaut19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Ziggs19",
     "DA_Jax19",
@@ -11805,6 +17012,154 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Yunara19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Briar19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_IonicSpark19",
+      "DA_Mosher19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_KDA19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Yunara19",
     "DA_Annie19",
@@ -11926,6 +17281,153 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Yone19",
+      "DA_Viego19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_KDA19",
+      "DA_Manager19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_RnB19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_EDM19"
+     ],
+     "viaEmblem": [
+      "DA_Manager19"
+     ],
+     "emblemHolder": "DA_Yone19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Jax19",
@@ -12046,6 +17548,175 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Jax19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Ziggs19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Katarina19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Virtuosos19",
+      "DA_Mosher19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Virtuosos19",
+      "DA_Mosher19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Virtuosos19",
+      "DA_Mosher19",
+      "DA_Illbeats19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Virtuosos19",
+      "DA_Mosher19",
+      "DA_Illbeats19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_Mosher19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    }
+   ],
    "units": [
     "DA_Katarina19",
     "DA_Ziggs19",
@@ -12167,6 +17838,166 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Ziggs19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Choreographer19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Yorick19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Pentakill19",
+      "DA_Choreographer19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Pentakill19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Pentakill19",
+      "DA_Choreographer19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [
+      "DA_Pentakill19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Ziggs19",
     "DA_Jax19",
@@ -12287,6 +18118,160 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2,
+      3
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Neeko19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Prodigy19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Prodigy19",
+      "DA_RnB19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Prodigy19",
+      "DA_RnB19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      8,
+      9
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Prodigy19",
+      "DA_RnB19",
+      "DA_EDM19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_DrMundo19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Manager19",
+      "DA_KDA19",
+      "DA_Prodigy19",
+      "DA_RnB19",
+      "DA_EDM19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [
+      "DA_Prodigy19"
+     ],
+     "emblemHolder": "DA_Ezreal19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Annie19",
@@ -12408,6 +18393,167 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Leona19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Gragas19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Swain19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Shyvana19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_Aurora19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      9
+     ],
+     "add": [
+      "DA_Rell19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      10
+     ],
+     "add": [
+      "DA_DrMundo19"
+     ],
+     "size": 9,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Manager19",
+      "DA_IonicSpark19",
+      "DA_Renegade19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_RnB19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Renegade19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Gragas19",
@@ -12524,6 +18670,157 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Jax19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_RnB19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      4,
+      5
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Yone19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_19_Ahri"
+     ],
+     "size": 7,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Swiftstriker19"
+     ],
+     "emblemHolder": "DA_Mel19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Jax19",
@@ -12644,6 +18941,136 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Senna19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Hitmaker19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      3,
+      4
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Prodigy19",
+      "DA_Hitmaker19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      5
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Prodigy19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      6
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Prodigy19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      7,
+      8
+     ],
+     "add": [
+      "DA_Leona19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Prodigy19",
+      "DA_Hitmaker19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_TrueDamage19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Hitmaker19",
+      "DA_EDM19",
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_TrueDamage19"
+     ],
+     "emblemHolder": "DA_Neeko19"
+    }
+   ],
    "units": [
     "DA_Neeko19",
     "DA_Jax19",
@@ -12765,6 +19192,150 @@
     13
    ],
    "reached": 10,
+   "path": [
+    {
+     "milestones": [
+      2
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Jax19"
+     ],
+     "size": 2,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      3
+     ],
+     "add": [
+      "DA_Bard19"
+     ],
+     "size": 3,
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      4
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "size": 4,
+     "active": [
+      "DA_Jazz19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      5,
+      6
+     ],
+     "add": [
+      "DA_Jhin19"
+     ],
+     "size": 5,
+     "active": [
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      7
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "size": 6,
+     "active": [
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Jazz19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      8
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "size": 7,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Jazz19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    },
+    {
+     "milestones": [
+      9,
+      10
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "size": 8,
+     "active": [
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_RnB19",
+      "DA_Jazz19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_KSante19"
+    }
+   ],
    "units": [
     "DA_Annie19",
     "DA_Jax19",

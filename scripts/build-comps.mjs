@@ -72,13 +72,20 @@ function bestEmblems(units, k, fixed = []) {
     const need = Math.ceil((firstBp(t) - (counts.get(t) ?? 0)) / weight(t));
     if (need >= 1 && need <= k - fixed.length) deficits.push([t, need]);
   }
-  deficits.sort((a, b) => a[1] - b[1] || costOfTrait(units, b[0]) - costOfTrait(units, a[0]) || a[0].localeCompare(b[0]));
+  deficits.sort(
+    (a, b) => a[1] - b[1] || costOfTrait(units, b[0]) - costOfTrait(units, a[0]) || a[0].localeCompare(b[0]),
+  );
   let budget = k - fixed.length;
   for (const [t, need] of deficits) {
     if (need > budget) continue;
     // người giữ: tướng chưa có Tộc/Hệ này, ưu tiên tướng đắt (thường là chủ lực)
     const holders = units
-      .filter((c) => !c.traits.includes(t) && !emblems.some((e) => e.holder === c.id && e.trait === t) && (load.get(c.id) ?? 0) < 3)
+      .filter(
+        (c) =>
+          !c.traits.includes(t) &&
+          !emblems.some((e) => e.holder === c.id && e.trait === t) &&
+          (load.get(c.id) ?? 0) < 3,
+      )
       .sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))
       .slice(0, need);
     if (holders.length < need) continue;
@@ -112,7 +119,8 @@ function hash(str) {
 function search({ size, score, seed, forced = [], prefer = [], restarts = 160, steps = 900, candidates = pool }) {
   const rand = rng(seed);
   const cmp = (a, b) => {
-    for (let i = 0; i < Math.max(a.length, b.length); i++) if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0);
+    for (let i = 0; i < Math.max(a.length, b.length); i++)
+      if ((a[i] ?? 0) !== (b[i] ?? 0)) return (a[i] ?? 0) - (b[i] ?? 0);
     return 0;
   };
   const free = candidates.filter((c) => !forced.includes(c));
@@ -173,16 +181,19 @@ const EDGE_IN = [0, 6, 1, 5, 2, 4, 3];
 function placeUnits(units, carryId) {
   const byCost = (a, b) => b.cost - a.cost || a.id.localeCompare(b.id);
   const front = units.filter(isFront).sort(byCost);
-  const back = units.filter((c) => !isFront(c)).sort((a, b) => (a.id === carryId ? -1 : b.id === carryId ? 1 : byCost(a, b)));
+  const back = units
+    .filter((c) => !isFront(c))
+    .sort((a, b) => (a.id === carryId ? -1 : b.id === carryId ? 1 : byCost(a, b)));
   const pos = {};
   const fill = (list, rows, order) => {
     let i = 0;
-    for (const r of rows) for (const c of order) {
-      if (i >= list.length) return [];
-      const p = r * COLS + c;
-      if (Object.values(pos).includes(p)) continue;
-      pos[list[i++].id] = p;
-    }
+    for (const r of rows)
+      for (const c of order) {
+        if (i >= list.length) return [];
+        const p = r * COLS + c;
+        if (Object.values(pos).includes(p)) continue;
+        pos[list[i++].id] = p;
+      }
     return list.slice(i);
   };
   const restFront = fill(front, [0, 1], CENTER_OUT);
@@ -197,12 +208,21 @@ function extras(units, mainTrait) {
   const tank = units.filter(isFront).sort(byCost)[0] ?? null;
   const early = units
     .slice()
-    .sort((a, b) => (mainTrait ? Number(b.traits.includes(mainTrait)) - Number(a.traits.includes(mainTrait)) : 0) || a.cost - b.cost)
+    .sort(
+      (a, b) =>
+        (mainTrait ? Number(b.traits.includes(mainTrait)) - Number(a.traits.includes(mainTrait)) : 0) ||
+        a.cost - b.cost,
+    )
     .filter((c) => c.cost <= 3)
     .slice(0, 4)
     .map((c) => c.id);
   const flex = mainTrait
-    ? set.champions.filter((c) => c.cost > 0 && c.cost < 7).filter((c) => c.traits.includes(mainTrait) && !units.includes(c)).sort(byCost).slice(0, 3).map((c) => c.id)
+    ? set.champions
+        .filter((c) => c.cost > 0 && c.cost < 7)
+        .filter((c) => c.traits.includes(mainTrait) && !units.includes(c))
+        .sort(byCost)
+        .slice(0, 3)
+        .map((c) => c.id)
     : [];
   return { carry: carry?.id ?? null, tank: tank?.id ?? null, early, flex, positions: placeUnits(units, carry?.id) };
 }
@@ -232,7 +252,9 @@ const traitComps = traitAugments.map((aug) => {
   const bps = traitById.get(T).breakpoints.map((b) => b.count);
   const forced = givenChampions(aug);
   // Đội hình Tộc/Hệ được dùng cả tướng mở khóa của Tộc/Hệ đó (mở khóa là một phần lối chơi)
-  const members = set.champions.filter((c) => c.cost > 0 && c.cost < 7 && c.traits.includes(T)).sort((a, b) => b.cost - a.cost);
+  const members = set.champions
+    .filter((c) => c.cost > 0 && c.cost < 7 && c.traits.includes(T))
+    .sort((a, b) => b.cost - a.cost);
   const k = aug.emblems ?? 0;
   const pickHolder = (units) =>
     units.filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
@@ -325,21 +347,86 @@ const smeechComps = [0, 1, 2, 3].map((k) => ({
   ...smeechComp(k),
 }));
 // Mọi Ấn có thể có (từ Lõi Tộc/Hệ, Lõi Ấn ngẫu nhiên hoặc ghép Xẻng/Chảo)
-const smeechByTrait = [...emblemItem.keys()].filter((t) => !isUnique(t)).sort().map((T) => ({
-  id: `smeech-trait-${T}`,
-  level: LEVEL_SMEECH,
-  emblemCount: 1,
-  trait: T,
-  augments: traitAugments.filter((a) => a.trait === T && a.emblems === 1).map((a) => a.id),
-  ...smeechComp(1, T),
-}));
+const smeechByTrait = [...emblemItem.keys()]
+  .filter((t) => !isUnique(t))
+  .sort()
+  .map((T) => ({
+    id: `smeech-trait-${T}`,
+    level: LEVEL_SMEECH,
+    emblemCount: 1,
+    trait: T,
+    augments: traitAugments.filter((a) => a.trait === T && a.emblems === 1).map((a) => a.id),
+    ...smeechComp(1, T),
+  }));
 
 // ---------- 3. Lõi Thứ Hạng Tộc Hệ: phần thưởng theo số Tộc/Hệ không độc nhất được kích hoạt (mốc 2–10, 13).
 // Lõi tặng 1 Ấn ngẫu nhiên → mỗi Ấn có thể nhận được là một trường hợp, xây đội hình quanh đúng Ấn đó.
 const ladderAug = set.augments.find((a) => /TraitLadder$/.test(a.id));
 const LADDER_MILESTONES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 13];
 const allEmblemTraits = [...emblemItem.keys()].filter((t) => !isUnique(t)).sort();
-const holderFor = (units, T) => units.filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
+const holderFor = (units, T) =>
+  units.filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
+/**
+ * Lộ trình kích mốc: thứ tự lên tướng (trong đội hình cuối) sao cho số Tộc/Hệ không độc nhất được kích hoạt
+ * tăng nhanh nhất, tính cả Ấn nhận ngay khi chọn Lõi. Quy hoạch động trên mọi tập con của bàn cờ:
+ * ưu tiên tổng số Tộc/Hệ qua từng bước, hòa thì đưa tướng rẻ lên trước.
+ */
+function ladderPath(units, T) {
+  const n = units.length;
+  const full = (1 << n) - 1;
+  const active = new Array(full + 1);
+  for (let S = 0; S <= full; S++) {
+    const u = units.filter((_, i) => S & (1 << i));
+    // Ấn chỉ có tác dụng khi đeo cho tướng chưa có Tộc/Hệ đó
+    const holder = u.some((c) => !c.traits.includes(T));
+    active[S] = activeTraits(traitCounts(u, holder ? [{ trait: T }] : [])).map(([t]) => t);
+  }
+  const best = new Array(full + 1);
+  best[0] = { score: 0, cost: 0, prev: -1 };
+  const bits = (S) => S.toString(2).replace(/0/g, "").length;
+  const order = [...Array(full + 1).keys()].sort((x, y) => bits(x) - bits(y));
+  for (const S of order) {
+    if (!S) continue;
+    const k = bits(S);
+    for (let i = 0; i < n; i++) {
+      if (!(S & (1 << i))) continue;
+      const P = S & ~(1 << i);
+      const p = best[P];
+      const cand = { score: p.score + active[S].length, cost: p.cost + units[i].cost * (n - k + 1), prev: P, add: i };
+      const cur = best[S];
+      if (!cur || cand.score > cur.score || (cand.score === cur.score && cand.cost < cur.cost)) best[S] = cand;
+    }
+  }
+  const seq = [];
+  for (let S = full; S; S = best[S].prev) seq.unshift({ S, add: best[S].add });
+  const steps = [];
+  let done = 0;
+  let from = 0;
+  seq.forEach(({ S }, k) => {
+    const count = active[S].length;
+    const hit = LADDER_MILESTONES.filter((m) => m > done && m <= count);
+    if (!hit.length) return;
+    const u = units.filter((_, i) => S & (1 << i));
+    const without = new Set(activeTraits(traitCounts(u)).map(([t]) => t));
+    steps.push({
+      milestones: hit,
+      add: seq.slice(from, k + 1).map((x) => units[x.add].id),
+      size: k + 1,
+      active: active[S],
+      viaEmblem: active[S].filter((t) => !without.has(t)),
+      // người giữ Ấn: tướng lên sớm nhất chưa có Tộc/Hệ của Ấn
+      emblemHolder:
+        seq
+          .slice(0, k + 1)
+          .map((x) => units[x.add])
+          .find((c) => !c.traits.includes(T))?.id ?? null,
+    });
+    done = hit.at(-1);
+    from = k + 1;
+  });
+  return steps;
+}
+
 const ladderComps = ladderAug
   ? [10, 9].flatMap((level) =>
       allEmblemTraits.map((T) => {
@@ -367,6 +454,7 @@ const ladderComps = ladderAug
           rarity: ladderAug.rarity ?? null,
           milestones: LADDER_MILESTONES,
           reached,
+          path: ladderPath(units, T),
           ...d,
           ...extras(units, null),
         };
@@ -394,7 +482,9 @@ writeFileSync(file, JSON.stringify(out, null, 1) + "\n");
 
 const name = (id) => set.champions.find((c) => c.id === id)?.name ?? id;
 const tname = (id) => traitById.get(id)?.name ?? id;
-console.log(`✔ ${traitComps.length} đội hình Tộc/Hệ, ${smeechComps.length + smeechByTrait.length} đội hình Smeech → ${file}`);
+console.log(
+  `✔ ${traitComps.length} đội hình Tộc/Hệ, ${smeechComps.length + smeechByTrait.length} đội hình Smeech → ${file}`,
+);
 for (const c of traitComps)
   console.log(
     `  [${c.rarity ?? "?"}] ${set.augments.find((a) => a.id === c.augment).name}: ${tname(c.trait)} ${c.target ?? "-"}${

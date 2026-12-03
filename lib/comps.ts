@@ -47,6 +47,15 @@ export interface LadderComp extends CompBase {
   rarity: 1 | 2 | 3 | null;
   milestones: number[];
   reached: number | null;
+  /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
+  path?: {
+    milestones: number[];
+    add: string[];
+    size: number;
+    active: string[];
+    viaEmblem: string[];
+    emblemHolder: string | null;
+  }[];
 }
 export interface CompsData {
   setId: string;
@@ -104,6 +113,15 @@ export interface CompView {
   quest: { text: string; done: boolean } | null;
   /** Tiến trình nhận thưởng theo mốc (Lõi Thứ Hạng Tộc Hệ). */
   milestones?: { value: number; reached: boolean; next: boolean }[];
+  /** Lộ trình kích mốc Tộc/Hệ (Lõi Thứ Hạng Tộc Hệ). */
+  path?: {
+    milestones: number[];
+    add: ChampMini[];
+    size: number;
+    /** Tướng đeo Ấn ở bước này (tướng lên sớm nhất chưa có Tộc/Hệ của Ấn). */
+    emblemHolder: string | null;
+    traits: { id: string; name: string; icon: string; isNew: boolean; viaEmblem: boolean }[];
+  }[];
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -187,7 +205,9 @@ export function buildCompViews(set: SetData, data: CompsData) {
       id: c.id,
       kind: "trait",
       title: a.name,
-      subtitle: c.target ? `Đạt mốc ${c.target} ${tName} (các mốc ${c.breakpoints.join(", ")})` : `Chưa đạt mốc ${tName} (các mốc ${c.breakpoints.join(", ")})`,
+      subtitle: c.target
+        ? `Đạt mốc ${c.target} ${tName} (các mốc ${c.breakpoints.join(", ")})`
+        : `Chưa đạt mốc ${tName} (các mốc ${c.breakpoints.join(", ")})`,
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: c.trait,
@@ -245,6 +265,24 @@ export function buildCompViews(set: SetData, data: CompsData) {
       },
       status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
       milestones: c.milestones.map((m) => ({ value: m, reached: m <= c.activeNonUnique, next: m === next })),
+      path: (c.path ?? []).map((st, i, all) => {
+        const before = new Set(i ? all[i - 1].active : []);
+        return {
+          milestones: st.milestones,
+          add: st.add.map(mini),
+          size: st.size,
+          emblemHolder: st.emblemHolder ? (champ.get(st.emblemHolder)?.name ?? null) : null,
+          traits: st.active
+            .map((id) => ({
+              id,
+              name: trait.get(id)?.name ?? id,
+              icon: trait.get(id)?.icon ?? "",
+              isNew: !before.has(id),
+              viaEmblem: st.viaEmblem.includes(id),
+            }))
+            .sort((a, b) => Number(b.isNew) - Number(a.isNew)),
+        };
+      }),
       ...b,
       emblems: b.emblems.map((e) => ({
         ...e,
