@@ -1,0 +1,2850 @@
+{
+ "setId": "19",
+ "generatedFrom": {
+  "patch": "ddragon-16.23.1",
+  "lang": "vi_vn"
+ },
+ "assumptions": {
+  "stars": 2,
+  "excludesUnlockables": true,
+  "smeech": "DA_Smeech19",
+  "smeechNeed": 9
+ },
+ "traitComps": [
+  {
+   "id": "trait-DA_Arcanist19",
+   "trait": "DA_Arcanist19",
+   "level": 10,
+   "augments": [
+    "DA_19_ArcanistCirclet",
+    "DA_19_ArcanistCrown"
+   ],
+   "target": 6,
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "poolMembers": 6,
+   "units": [
+    "DA_Yunara19",
+    "DA_Ziggs19",
+    "DA_Annie19",
+    "DA_Jax19",
+    "DA_Karthus19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Mel19",
+    "DA_Shyvana19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Arcanist19",
+     "holder": "DA_Vi19",
+     "item": "DA_Arcanist19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Arcanist19",
+     "count": 6,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_IonicSpark19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 27
+  },
+  {
+   "id": "trait-DA_Choreographer19",
+   "trait": "DA_Choreographer19",
+   "level": 10,
+   "augments": [
+    "DA_19_ChoreographerCirclet",
+    "DA_19_ChoreographerCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "poolMembers": 6,
+   "units": [
+    "DA_Neeko19",
+    "DA_Annie19",
+    "DA_RenataGlasc19",
+    "DA_Ekko19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Jhin19",
+    "DA_Mel19",
+    "DA_Yone19",
+    "DA_Nidalee19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Choreographer19",
+     "holder": "DA_Jhin19",
+     "item": "DA_Choreographer19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Choreographer19",
+     "count": 5,
+     "tier": 4
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 32
+  },
+  {
+   "id": "trait-DA_DemonVision19",
+   "trait": "DA_DemonVision19",
+   "level": 10,
+   "augments": [
+    "DA_19_DemonVisionCirclet",
+    "DA_19_DemonVisionCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    3,
+    4,
+    5,
+    7
+   ],
+   "poolMembers": 5,
+   "units": [
+    "DA_Olaf19",
+    "DA_Varus19",
+    "DA_Illaoi19",
+    "DA_Jax19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Locke19",
+    "DA_Mel19",
+    "DA_Yuumi19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_DemonVision19",
+     "holder": "DA_Vi19",
+     "item": "DA_DemonVision19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_DemonVision19",
+     "count": 5,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 11,
+   "totalCost": 29
+  },
+  {
+   "id": "trait-DA_Heartsteel19",
+   "trait": "DA_Heartsteel19",
+   "level": 10,
+   "augments": [
+    "DA_19_HeartsteelCirclet",
+    "DA_19_HeartsteelCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    1,
+    3,
+    5,
+    7
+   ],
+   "poolMembers": 5,
+   "units": [
+    "DA_Kayn19",
+    "DA_Ezreal19",
+    "DA_Gragas19",
+    "DA_Braum19",
+    "DA_KSante19",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_Yone19",
+    "DA_Yuumi19",
+    "DA_DrMundo19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Heartsteel19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Heartsteel19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 5,
+     "tier": 3
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 32
+  },
+  {
+   "id": "trait-DA_Hitmaker19",
+   "trait": "DA_Hitmaker19",
+   "level": 10,
+   "augments": [
+    "DA_19_HitmakerCirclet",
+    "DA_19_HitmakerCrown"
+   ],
+   "target": 4,
+   "breakpoints": [
+    2,
+    4
+   ],
+   "poolMembers": 4,
+   "units": [
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19",
+    "DA_Braum19",
+    "DA_KSante19",
+    "DA_Xayah19",
+    "DA_Yuumi19",
+    "DA_MissFortune19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Hitmaker19",
+     "holder": "DA_Rell19",
+     "item": "DA_Hitmaker19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 4,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 36
+  },
+  {
+   "id": "trait-DA_Illbeats19",
+   "trait": "DA_Illbeats19",
+   "level": 10,
+   "augments": [
+    "DA_19_IllBeatsCirclet",
+    "DA_19_IllBeatsCrown"
+   ],
+   "target": 4,
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "poolMembers": 4,
+   "units": [
+    "DA_Neeko19",
+    "DA_Illaoi19",
+    "DA_Braum19",
+    "DA_Ekko19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_Yuumi19",
+    "DA_DrMundo19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Illbeats19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_IllBeats19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Illbeats19",
+     "count": 4,
+     "tier": 3
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 11,
+   "totalCost": 32
+  },
+  {
+   "id": "trait-DA_IonicSpark19",
+   "trait": "DA_IonicSpark19",
+   "level": 10,
+   "augments": [
+    "DA_19_IonicSparkCirclet",
+    "DA_19_IonicSparkCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10
+   ],
+   "poolMembers": 7,
+   "units": [
+    "DA_Neeko19",
+    "DA_Annie19",
+    "DA_Gragas19",
+    "DA_Lucian19",
+    "DA_Lux19",
+    "DA_Briar19",
+    "DA_Galio19",
+    "DA_Mel19",
+    "DA_Shyvana19",
+    "DA_Yone19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_IonicSpark19",
+     "holder": "DA_Mel19",
+     "item": "DA_IonicSpark19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_IonicSpark19",
+     "count": 5,
+     "tier": 2
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 11,
+   "totalCost": 27
+  },
+  {
+   "id": "trait-DA_Jazz19",
+   "trait": "DA_Jazz19",
+   "level": 10,
+   "augments": [
+    "DA_19_JazzCirclet",
+    "DA_19_JazzCrown"
+   ],
+   "target": 4,
+   "breakpoints": [
+    2,
+    3,
+    4
+   ],
+   "poolMembers": 3,
+   "units": [
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19",
+    "DA_Braum19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Mel19",
+    "DA_Yuumi19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Jazz19",
+     "holder": "DA_Vi19",
+     "item": "DA_Jazz19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Jazz19",
+     "count": 4,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 11,
+   "totalCost": 32
+  },
+  {
+   "id": "trait-DA_KDA19",
+   "trait": "DA_KDA19",
+   "level": 10,
+   "augments": [
+    "DA_19_KDACirclet",
+    "DA_19_KDACrown"
+   ],
+   "target": 13,
+   "breakpoints": [
+    3,
+    5,
+    7,
+    10,
+    13,
+    15,
+    21
+   ],
+   "poolMembers": 6,
+   "units": [
+    "DA_Lillia19",
+    "DA_Neeko19",
+    "DA_Ezreal19",
+    "DA_Gragas19",
+    "DA_Ekko19",
+    "DA_Kaisa19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Nidalee19",
+    "DA_TwistedFate19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_KDA19",
+     "holder": "DA_Nidalee19",
+     "item": "DA_KDA19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 14,
+     "tier": 5
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Trickshot19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 8,
+   "totalCost": 30
+  },
+  {
+   "id": "trait-DA_Mosher19",
+   "trait": "DA_Mosher19",
+   "level": 10,
+   "augments": [
+    "DA_19_MosherCirclet",
+    "DA_19_MosherCrown"
+   ],
+   "target": 4,
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "poolMembers": 6,
+   "units": [
+    "DA_Katarina19",
+    "DA_Neeko19",
+    "DA_Annie19",
+    "DA_Ekko19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Jhin19",
+    "DA_Mel19",
+    "DA_Yone19",
+    "DA_Nidalee19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Mosher19",
+     "holder": "DA_Nidalee19",
+     "item": "DA_Mosher19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Mosher19",
+     "count": 4,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 31
+  },
+  {
+   "id": "trait-DA_Pentakill19",
+   "trait": "DA_Pentakill19",
+   "level": 10,
+   "augments": [
+    "DA_19_PentakillCirclet",
+    "DA_19_PentakillCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "poolMembers": 5,
+   "units": [
+    "DA_Olaf19",
+    "DA_Camille19",
+    "DA_Karthus19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yorick19",
+    "DA_DrMundo19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Pentakill19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Pentakill19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Pentakill19",
+     "count": 5,
+     "tier": 2
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_DemonVision19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 31
+  },
+  {
+   "id": "trait-DA_Renegade19",
+   "trait": "DA_Renegade19",
+   "level": 10,
+   "augments": [
+    "DA_19_RenegadeCirclet",
+    "DA_19_RenegadeCrown"
+   ],
+   "target": 4,
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "poolMembers": 3,
+   "units": [
+    "DA_Annie19",
+    "DA_Ezreal19",
+    "DA_Lucian19",
+    "DA_Lux19",
+    "DA_Qiyana19",
+    "DA_Ekko19",
+    "DA_Senna19",
+    "DA_Aurora19",
+    "DA_Graves19",
+    "DA_Mel19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Renegade19",
+     "holder": "DA_Mel19",
+     "item": "DA_Renegade19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Renegade19",
+     "count": 4,
+     "tier": 3
+    },
+    {
+     "trait": "DA_IonicSpark19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_TrueDamage19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 28
+  },
+  {
+   "id": "trait-DA_Swiftstriker19",
+   "trait": "DA_Swiftstriker19",
+   "level": 10,
+   "augments": [
+    "DA_19_SwiftstrikerCirclet",
+    "DA_19_SwiftstrikerCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    2,
+    3,
+    4,
+    5
+   ],
+   "poolMembers": 6,
+   "units": [
+    "DA_Olaf19",
+    "DA_Jax19",
+    "DA_Bard19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Locke19",
+    "DA_Mel19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Swiftstriker19",
+     "holder": "DA_Vi19",
+     "item": "DA_Swiftstriker19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 5,
+     "tier": 4
+    },
+    {
+     "trait": "DA_DemonVision19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 33
+  },
+  {
+   "id": "trait-DA_TrueDamage19",
+   "trait": "DA_TrueDamage19",
+   "level": 10,
+   "augments": [
+    "DA_19_TrueDamageCirclet",
+    "DA_19_TrueDamageCrown"
+   ],
+   "target": 5,
+   "breakpoints": [
+    3,
+    5
+   ],
+   "poolMembers": 4,
+   "units": [
+    "DA_Kennen19",
+    "DA_Neeko19",
+    "DA_Gragas19",
+    "DA_Lucian19",
+    "DA_Qiyana19",
+    "DA_Ekko19",
+    "DA_KSante19",
+    "DA_Senna19",
+    "DA_Aurora19",
+    "DA_Rell19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_TrueDamage19",
+     "holder": "DA_Rell19",
+     "item": "DA_TrueDamage19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_TrueDamage19",
+     "count": 5,
+     "tier": 2
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Renegade19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 26
+  },
+  {
+   "id": "trait-DA_Virtuosos19",
+   "trait": "DA_Virtuosos19",
+   "level": 10,
+   "augments": [
+    "DA_19_VirtuososCirclet",
+    "DA_19_VirtuososCrown"
+   ],
+   "target": 4,
+   "breakpoints": [
+    2,
+    4,
+    6
+   ],
+   "poolMembers": 4,
+   "units": [
+    "DA_Katarina19",
+    "DA_Neeko19",
+    "DA_Gragas19",
+    "DA_Nasus19",
+    "DA_Ekko19",
+    "DA_Jhin19",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Virtuosos19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Virtuosos19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 6,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 4,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 10,
+   "totalCost": 31
+  }
+ ],
+ "smeechComps": [
+  {
+   "id": "smeech-0",
+   "level": 9,
+   "emblemCount": 0,
+   "augments": [],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-1",
+   "level": 9,
+   "emblemCount": 1,
+   "augments": [
+    "DA_BranchingOut",
+    "DA_BranchingOutPlus",
+    "DA_Flexible",
+    "DA_LegionOfThrees",
+    "DA_TacticiansKitchen",
+    "DA_WeStickTogether"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Juggernaut19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Juggernaut19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 39,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-2",
+   "level": 9,
+   "emblemCount": 2,
+   "augments": [
+    "DA_SpreadingRoots",
+    "DA_SpreadingRootsPlus"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_TwistedFate19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Juggernaut19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Juggernaut19_Emblem"
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Heartsteel19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 40,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-3",
+   "level": 9,
+   "emblemCount": 3,
+   "augments": [
+    "DA_TheTraitTree",
+    "DA_TheTraitTreePlus"
+   ],
+   "units": [
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Shyvana19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Nunu19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Juggernaut19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Juggernaut19_Emblem"
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Bodyguard19_Emblem"
+    },
+    {
+     "trait": "DA_Mosher19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Mosher19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 41,
+   "unlocks": true
+  }
+ ],
+ "smeechByTrait": [
+  {
+   "id": "smeech-trait-DA_Arcanist19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Arcanist19",
+   "augments": [
+    "DA_19_ArcanistCirclet",
+    "DA_19_ArcanistCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_Yorick19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Arcanist19",
+     "holder": "DA_Zeri19",
+     "item": "DA_Arcanist19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 38,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Choreographer19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Choreographer19",
+   "augments": [
+    "DA_19_ChoreographerCirclet",
+    "DA_19_ChoreographerCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_Yorick19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Choreographer19",
+     "holder": "DA_Rell19",
+     "item": "DA_Choreographer19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 38,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_DemonVision19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_DemonVision19",
+   "augments": [
+    "DA_19_DemonVisionCirclet",
+    "DA_19_DemonVisionCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_DemonVision19",
+     "holder": "DA_Rell19",
+     "item": "DA_DemonVision19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Heartsteel19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Heartsteel19",
+   "augments": [
+    "DA_19_HeartsteelCirclet",
+    "DA_19_HeartsteelCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yorick19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Heartsteel19",
+     "holder": "DA_Rell19",
+     "item": "DA_Heartsteel19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 39,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Hitmaker19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Hitmaker19",
+   "augments": [
+    "DA_19_HitmakerCirclet",
+    "DA_19_HitmakerCrown"
+   ],
+   "units": [
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_DrMundo19",
+    "DA_MissFortune19",
+    "DA_Nidalee19",
+    "DA_Nunu19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Hitmaker19",
+     "holder": "DA_Nidalee19",
+     "item": "DA_Hitmaker19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 38,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Illbeats19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Illbeats19",
+   "augments": [
+    "DA_19_IllBeatsCirclet",
+    "DA_19_IllBeatsCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Braum19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Illbeats19",
+     "holder": "DA_Zeri19",
+     "item": "DA_IllBeats19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 38,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_IonicSpark19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_IonicSpark19",
+   "augments": [
+    "DA_19_IonicSparkCirclet",
+    "DA_19_IonicSparkCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_IonicSpark19",
+     "holder": "DA_Vi19",
+     "item": "DA_IonicSpark19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Jazz19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Jazz19",
+   "augments": [
+    "DA_19_JazzCirclet",
+    "DA_19_JazzCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Bard19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yorick19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Jazz19",
+     "holder": "DA_Rell19",
+     "item": "DA_Jazz19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_KDA19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_KDA19",
+   "augments": [
+    "DA_19_KDACirclet",
+    "DA_19_KDACrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_KDA19",
+     "holder": "DA_Zeri19",
+     "item": "DA_KDA19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 38,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Mosher19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Mosher19",
+   "augments": [
+    "DA_19_MosherCirclet",
+    "DA_19_MosherCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Mosher19",
+     "holder": "DA_Vi19",
+     "item": "DA_Mosher19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 39,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Pentakill19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Pentakill19",
+   "augments": [
+    "DA_19_PentakillCirclet",
+    "DA_19_PentakillCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_Yorick19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Pentakill19",
+     "holder": "DA_Nidalee19",
+     "item": "DA_Pentakill19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Pentakill19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Renegade19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Renegade19",
+   "augments": [
+    "DA_19_RenegadeCirclet",
+    "DA_19_RenegadeCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Renegade19",
+     "holder": "DA_Vi19",
+     "item": "DA_Renegade19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Swiftstriker19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Swiftstriker19",
+   "augments": [
+    "DA_19_SwiftstrikerCirclet",
+    "DA_19_SwiftstrikerCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_Yorick19",
+    "DA_DrMundo19",
+    "DA_Nidalee19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Swiftstriker19",
+     "holder": "DA_Rell19",
+     "item": "DA_Swiftstriker19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 38,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_TrueDamage19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_TrueDamage19",
+   "augments": [
+    "DA_19_TrueDamageCirclet",
+    "DA_19_TrueDamageCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_TrueDamage19",
+     "holder": "DA_Zeri19",
+     "item": "DA_TrueDamage19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  },
+  {
+   "id": "smeech-trait-DA_Virtuosos19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_Virtuosos19",
+   "augments": [
+    "DA_19_VirtuososCirclet",
+    "DA_19_VirtuososCrown"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Yone19",
+    "DA_DrMundo19",
+    "DA_Rell19",
+    "DA_Vi19",
+    "DA_Zeri19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_Virtuosos19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Virtuosos19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 37,
+   "unlocks": true
+  }
+ ]
+}

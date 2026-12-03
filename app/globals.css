@@ -57,6 +57,25 @@ h3 {
   letter-spacing: -0.01em;
 }
 
+/* Chiều rộng nội dung: 72rem, nới lên 88rem trên màn hình lớn (≥ 1536px). */
+@utility max-w-page {
+  max-width: 72rem;
+  @media (width >= 96rem) {
+    max-width: 88rem;
+  }
+}
+
+/* Lề ngang theo kích thước màn hình. */
+@utility px-page {
+  padding-inline: 1rem;
+  @media (width >= 40rem) {
+    padding-inline: 1.5rem;
+  }
+  @media (width >= 64rem) {
+    padding-inline: 2rem;
+  }
+}
+
 @layer components {
   /* Khung thẻ dùng chung. */
   .surface {

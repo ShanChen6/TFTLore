@@ -2,11 +2,13 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import AugmentBrowser, { type AugmentView } from "@/components/wiki/AugmentBrowser";
 import ChampionBrowser from "@/components/wiki/ChampionBrowser";
 import ItemCombiner from "@/components/wiki/ItemCombiner";
 import TraitList from "@/components/wiki/TraitList";
 import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
-import { coverChampionIcon, getSet, getSetIndex } from "@/lib/data";
+import { getSet, getSetIndex, setBanner } from "@/lib/data";
 import { formatTrait } from "@/lib/format";
 import { CURRENT_SET_ID } from "@/lib/site";
 import { formatDate } from "@/lib/ui";
@@ -36,7 +38,7 @@ export default async function SetPage({ params }: Props) {
   if (!set) notFound();
 
   const index = getSetIndex();
-  const cover = coverChampionIcon(set);
+  const banner = setBanner(set, setId);
   const pos = index.findIndex((s) => s.id === setId);
   const prev = index[pos - 1];
   const next = index[pos + 1];
@@ -71,29 +73,54 @@ export default async function SetPage({ params }: Props) {
     isUnique: i.isUnique,
   }));
 
+  const GROUP_ORDER = { trait: 0, emblem: 1, hero: 2, other: 3 } as const;
+  const traitNames = new Map(set.traits.map((t) => [t.id, t.name]));
+  const augments: AugmentView[] = (set.augments ?? [])
+    .map((a) => ({
+      id: a.id,
+      name: a.name,
+      description: a.description,
+      icon: a.icon,
+      group: a.group,
+      ...(a.trait ? { traitName: traitNames.get(a.trait) ?? a.trait } : {}),
+      ...(a.tier ? { tier: a.tier } : {}),
+      ...(a.emblems ? { emblems: a.emblems } : {}),
+    }))
+    .sort(
+      (a, b) =>
+        GROUP_ORDER[a.group] - GROUP_ORDER[b.group] ||
+        (a.traitName ?? "").localeCompare(b.traitName ?? "", "vi") ||
+        a.name.localeCompare(b.name, "vi"),
+    );
+
   const sections = [
     { id: "champions", label: "Tướng", count: champions.length },
     { id: "traits", label: "Tộc/Hệ", count: traits.length },
     { id: "items", label: "Trang bị", count: items.length },
+    ...(augments.length ? [{ id: "augments", label: "Lõi Nâng Cấp", count: augments.length }] : []),
   ];
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pb-24">
+    <div className="mx-auto max-w-page px-page pb-24">
       <header className="relative -mx-4 mb-2 overflow-hidden px-4 pt-8 pb-8 sm:rounded-b-3xl">
-        {cover && (
+        {banner && (
           <Image
-            src={cover}
+            src={banner.src}
             alt=""
             fill
             priority
-            sizes="1152px"
-            className="object-cover object-[center_20%] opacity-25 blur-[2px]"
+            sizes="100vw"
+            className={
+              banner.official
+                ? "object-cover object-center opacity-55"
+                : "object-cover object-[center_20%] opacity-25 blur-[2px]"
+            }
           />
         )}
         <div className="absolute inset-0 bg-gradient-to-b from-slate-950/40 via-slate-950/80 to-slate-950" />
         <div className="relative">
           <Link href="/#timeline" className="-ml-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm text-white/60 hover:text-white">
-            ← Dòng thời gian
+            <ArrowLeft aria-hidden className="mr-1 h-4 w-4" /> Dòng thời gian
           </Link>
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="chip font-display font-semibold text-amber-200">Mùa {setId}</span>
@@ -127,7 +154,7 @@ export default async function SetPage({ params }: Props) {
             </p>
           )}
           <Link href={`/builder?set=${set.setId}`} className="btn-primary mt-6">
-            Xếp đội hình {set.name} →
+            Xếp đội hình {set.name} <ArrowRight aria-hidden className="h-4 w-4" />
           </Link>
         </div>
       </header>
@@ -156,10 +183,24 @@ export default async function SetPage({ params }: Props) {
         <ItemCombiner setId={setId} items={items} />
       </section>
 
+      {augments.length > 0 && (
+        <section id="augments" className="mt-16 scroll-mt-32">
+          <div className="mb-5 flex flex-wrap items-end justify-between gap-3">
+            <h2 className="text-2xl font-bold sm:text-3xl">Lõi Nâng Cấp</h2>
+            {setId === CURRENT_SET_ID && (
+              <Link href="/comps" className="btn-ghost min-h-11">
+                Đội hình đề xuất theo Lõi <ArrowRight aria-hidden className="h-4 w-4" />
+              </Link>
+            )}
+          </div>
+          <AugmentBrowser augments={augments} />
+        </section>
+      )}
+
       <nav className="mt-20 grid gap-3 sm:grid-cols-2">
         {prev ? (
           <Link href={`/sets/${prev.id}`} className="surface surface-hover p-4">
-            <span className="text-xs text-white/50">← Mùa trước</span>
+            <span className="inline-flex items-center gap-1 text-xs text-white/50"><ArrowLeft aria-hidden className="h-3.5 w-3.5" /> Mùa trước</span>
             <span className="mt-0.5 block font-display font-semibold">{prev.name}</span>
           </Link>
         ) : (
@@ -167,7 +208,7 @@ export default async function SetPage({ params }: Props) {
         )}
         {next && (
           <Link href={`/sets/${next.id}`} className="surface surface-hover p-4 text-right">
-            <span className="text-xs text-white/50">Mùa sau →</span>
+            <span className="inline-flex items-center gap-1 text-xs text-white/50">Mùa sau <ArrowRight aria-hidden className="h-3.5 w-3.5" /></span>
             <span className="mt-0.5 block font-display font-semibold">{next.name}</span>
           </Link>
         )}

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { ActiveTrait, BuilderChampion, BuilderItem, BuilderTrait, Unit } from "@/lib/builder";
 import { MAX_STARS } from "@/lib/builder";
-import { LockIcon } from "../Icons";
+import { Lock as LockIcon, X } from "lucide-react";
 import { costColor, costLabel, TRAIT_STYLE } from "@/lib/ui";
 
 export function SynergyPanel({ traits }: { traits: ActiveTrait[] }) {
@@ -111,7 +111,7 @@ export function UnitPanel({
           aria-label="Bỏ chọn"
           className="-mt-1 -mr-1 flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-white/60 hover:bg-white/10 hover:text-white"
         >
-          ✕
+          <X aria-hidden className="h-5 w-5" />
         </button>
       </div>
 

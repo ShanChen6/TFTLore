@@ -133,12 +133,63 @@ function keepItem(id) {
   return true;
 }
 
+/** Mô tả Lõi: bỏ thẻ định dạng của Riot, giữ xuống dòng. */
+function augmentText(desc) {
+  return desc
+    .replace(/<br\s*\/?>/gi, "\n")
+    .replace(/<[^>]+>/g, "")
+    .replace(/[ \t]+/g, " ")
+    .replace(/ *\n */g, "\n")
+    .replace(/\n{3,}/g, "\n\n")
+    .trim();
+}
+
+/** Số Ấn ngẫu nhiên mà Lõi chung mang lại (đọc từ mô tả của Riot). */
+const EMBLEM_AUGMENTS = {
+  DA_BranchingOut: 1,
+  DA_BranchingOutPlus: 1,
+  DA_Flexible: 1,
+  DA_LegionOfThrees: 1,
+  DA_TacticiansKitchen: 1,
+  DA_WeStickTogether: 1,
+  DA_SpreadingRoots: 2,
+  DA_SpreadingRootsPlus: 2,
+  DA_TheTraitTree: 3,
+  DA_TheTraitTreePlus: 3,
+};
+
+/**
+ * Phân nhóm Lõi Nâng Cấp:
+ * - trait: Lõi gắn với một Tộc/Hệ (Vòng Tròn / Vương Miện cho 1 Ấn của tộc/hệ đó, Nhạc Hội Muôn Màu…)
+ * - emblem: Lõi chung cho Ấn ngẫu nhiên (emblems = số Ấn)
+ * - hero: Lõi riêng của một tướng
+ * - other: còn lại
+ */
+function classifyAugment(id, text, traitKey) {
+  const m = /^DA_19_(.+?)(Circlet|Crown|PrismaticTourPlus|PrismaticTour)$/.exec(id);
+  if (m) {
+    const trait = traitKey.get(m[1].toLowerCase());
+    const tier = { Circlet: "circlet", Crown: "crown", PrismaticTour: "prismatic", PrismaticTourPlus: "prismatic" }[m[2]];
+    const emblems = tier === "prismatic" ? 0 : 1;
+    return { group: "trait", ...(trait ? { trait } : {}), tier, ...(emblems ? { emblems } : {}) };
+  }
+  const t = /^DA_(?:Augment19_)?([A-Za-z]+?)19_/.exec(id);
+  if (t && traitKey.has(t[1].toLowerCase())) {
+    const emblems = /Nhận 1 Ấn/.test(text) ? 1 : 0;
+    return { group: "trait", trait: traitKey.get(t[1].toLowerCase()), ...(emblems ? { emblems } : {}) };
+  }
+  if (/HeroAugment$/.test(id)) return { group: "hero" };
+  if (EMBLEM_AUGMENTS[id]) return { group: "emblem", emblems: EMBLEM_AUGMENTS[id] };
+  return { group: "other" };
+}
+
 async function main() {
-  const [champions, traits, items, unlockables] = await Promise.all([
+  const [champions, traits, items, unlockables, augments] = await Promise.all([
     loadJson("tft-champion.json"),
     loadJson("tft-trait.json"),
     loadJson("tft-item.json"),
     loadJson("tft-unlockable.json"),
+    loadJson("tft-augments.json"),
   ]);
   const version = JSON.parse((await load(`data/${LANG}/tft-champion.json`)).toString("utf8")).version;
   const src = JSON.parse(await readFile(PREVIEW_FILE, "utf8"));
@@ -220,6 +271,19 @@ async function main() {
     });
   }
 
+  // ---- Lõi Nâng Cấp
+  const traitKey = new Map(outTraits.map((t) => [t.id.replace(/^DA_|19$/g, "").toLowerCase(), t.id]));
+  const outAugments = [];
+  for (const [id, dd] of Object.entries(augments)) {
+    outAugments.push({
+      id,
+      name: dd.name.trim(),
+      description: augmentText(dd.description),
+      icon: await saveImage("augment", dd.image.full, "augments", id, 64),
+      ...classifyAugment(id, augmentText(dd.description), traitKey),
+    });
+  }
+
   const used = new Set(outChampions.flatMap((c) => c.traits));
   const out = {
     setId: Number(SET_ID),
@@ -235,6 +299,7 @@ async function main() {
     traits: outTraits.filter((t) => used.has(t.id)).map((t) => ({ ...t, _name: undefined })),
     champions: outChampions,
     items: outItems,
+    augments: outAugments,
   };
   await writeFile(path.join(DATA_DIR, `set-${SET_ID}.json`), JSON.stringify(out, null, 2) + "\n");
 
@@ -254,6 +319,7 @@ async function main() {
   console.log(
     `✔ Mùa ${SET_ID} (Data Dragon ${version}): ${outChampions.length} tướng, ${out.traits.length} tộc/hệ, ` +
       `${outItems.length} trang bị (${outItems.filter((i) => i.components.length).length} có công thức), ` +
+      `${outAugments.length} Lõi Nâng Cấp, ` +
       `${Object.keys(unlocks).length} điều kiện mở khóa`,
   );
 }

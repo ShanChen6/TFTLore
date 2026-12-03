@@ -87,6 +87,26 @@ export interface SetData {
   traits: Trait[];
   champions: Champion[];
   items: Item[];
+  /** Lõi Nâng Cấp (hiện chỉ có Mùa 19, lấy từ Data Dragon). */
+  augments?: Augment[];
+}
+
+/**
+ * Lõi Nâng Cấp.
+ * - group "trait": gắn với một Tộc/Hệ (Vòng Tròn / Vương Miện cho 1 Ấn của Tộc/Hệ đó)
+ * - group "emblem": Lõi chung cho Ấn ngẫu nhiên, `emblems` = số Ấn
+ * - group "hero": Lõi riêng của một tướng
+ */
+export interface Augment {
+  id: string;
+  name: string;
+  /** Mô tả đã bỏ thẻ định dạng, giữ xuống dòng. */
+  description: string;
+  icon: string;
+  group: "trait" | "emblem" | "hero" | "other";
+  trait?: string;
+  tier?: "circlet" | "crown" | "prismatic";
+  emblems?: number;
 }
 
 /** Một mục trong data/sets/index.json (theo thứ tự thời gian). */

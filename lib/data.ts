@@ -1,5 +1,5 @@
 import "server-only";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
 import type { ChampionUnlock, SetData, SetIndexEntry } from "./types";
@@ -41,4 +41,15 @@ export function coverChampionIcon(set: SetData): string | null {
     return score(b.cost) - score(a.cost);
   });
   return sorted[0]?.icon ?? null;
+}
+
+/**
+ * Banner chính thức của mùa: đặt ảnh tại public/assets/banners/set-<id>.webp (khuyến nghị 1920×640).
+ * Chưa có banner thì dùng ảnh tướng đại diện làm nền tạm.
+ */
+export function setBanner(set: SetData, id: string): { src: string; official: boolean } | null {
+  const file = `/assets/banners/set-${id}.webp`;
+  if (existsSync(path.join(process.cwd(), "public", file))) return { src: file, official: true };
+  const cover = coverChampionIcon(set);
+  return cover ? { src: cover, official: false } : null;
 }

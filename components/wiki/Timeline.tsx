@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { coverChampionIcon, getSet, getSetIndex } from "@/lib/data";
+import { getSet, getSetIndex, setBanner } from "@/lib/data";
 import { CURRENT_SET_ID } from "@/lib/site";
 import { formatDate } from "@/lib/ui";
 
@@ -10,7 +10,7 @@ export default function Timeline() {
     return {
       ...entry,
       mechanic: set.mechanic,
-      cover: coverChampionIcon(set),
+      banner: setBanner(set, entry.id),
       champions: set.champions.length,
       traits: set.traits.length,
       year: entry.releaseDate?.slice(0, 4) ?? null,
@@ -58,13 +58,13 @@ export default function Timeline() {
                   s.current ? "border-fuchsia-400/50 ring-1 ring-fuchsia-400/20" : "border-white/[0.08] hover:border-amber-300/50"
                 }`}
               >
-                {s.cover && (
+                {s.banner && (
                   <Image
-                    src={s.cover}
+                    src={s.banner.src}
                     alt=""
                     fill
                     sizes="(min-width: 768px) 480px, 100vw"
-                    className="object-cover object-top opacity-35 transition duration-500 motion-safe:group-hover:scale-105 group-hover:opacity-50"
+                    className={`${s.banner.official ? "object-center opacity-45" : "object-top opacity-35"} object-cover transition duration-500 motion-safe:group-hover:scale-105 group-hover:opacity-50`}
                   />
                 )}
                 <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/20" />

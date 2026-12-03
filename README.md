@@ -15,7 +15,16 @@ Xem lộ trình chi tiết tại [docs/ROADMAP.md](docs/ROADMAP.md).
 
 Hệ thiết kế khai báo trong `app/globals.css` (`@theme`): nền đêm ánh tím, điểm nhấn vàng Hextech, dải màu "Kim Cương";
 font Be Vietnam Pro (nội dung) và Chakra Petch (tiêu đề) qua `next/font`. Các lớp dùng chung: `surface`, `eyebrow`,
-`btn-primary`, `btn-ghost`, `chip`, `text-prismatic`.
+`btn-primary`, `btn-ghost`, `chip`, `text-prismatic`, cùng hai tiện ích bố cục `max-w-page` (72rem, nới 88rem từ 1536px)
+và `px-page` (lề 16/24/32px theo màn hình).
+
+Bộ component dùng chung nằm ở `components/ui` (`Container`, `Button`/`ButtonLink`, `Chip`, `Card`, `SectionHeading`,
+`ChampionAvatar`, `Segmented`). Icon dùng thư viện [lucide-react](https://lucide.dev), không dùng emoji hay ký tự.
+Bố cục thích ứng điện thoại (menu gập), máy tính bảng, desktop và màn hình lớn (2xl).
+
+Logo nằm ở `public/brand` (`logo-mark.webp`, `logo-wordmark.webp`), dùng qua `components/Logo.tsx`
+(`variant="mark" | "wordmark"`). Favicon, icon Apple và ảnh chia sẻ: `app/icon.png`, `app/apple-icon.png`,
+`app/opengraph-image.png`.
 
 ## Phát triển
 
@@ -29,8 +38,9 @@ npm run dev
 | Đường dẫn | Nội dung |
 |---|---|
 | `/` | Hero giới thiệu mùa hiện hành (`CURRENT_SET_ID` trong `lib/site.ts`), tướng mở khóa, dòng thời gian toàn bộ các mùa |
-| `/sets/[setId]` | Chi tiết mùa (`1`, `3.5`, `18`…): danh sách tướng có bộ lọc và popup chi tiết, Tộc/Hệ kèm mốc kích hoạt, bảng ghép trang bị |
+| `/sets/[setId]` | Chi tiết mùa (`1`, `3.5`, `18`…): danh sách tướng có bộ lọc và popup chi tiết, Tộc/Hệ kèm mốc kích hoạt, bảng ghép trang bị, Lõi Nâng Cấp (Mùa 19) |
 | `/builder?set=<id>&code=<…>` | Team Builder đa mùa: bàn cờ lục giác (3×7 ở Mùa 1, 4×7 các mùa khác), kéo thả tướng/trang bị, tự tính Tộc/Hệ, chia sẻ bằng liên kết và xuất ảnh PNG |
+| `/comps` | Đội hình đề xuất của mùa hiện hành: theo Lõi Tộc/Hệ khi nhận Ấn ban đầu (cấp 10) và mở khóa Smeech với 0–3 Ấn |
 | `/nostalgia` | Kỷ Lục & Hoài Niệm: bảng vàng tướng xuất hiện nhiều mùa nhất, tiến hóa Tộc/Hệ kinh điển, Đại sảnh Danh vọng CKTG |
 | `/api/builder/[setId]` | JSON rút gọn cho Team Builder, sinh tĩnh lúc build |
 | `/api/sets/[setId]/details` | Chi tiết tướng & mô tả trang bị, chỉ tải khi mở popup (giảm dung lượng trang mùa) |
@@ -70,8 +80,22 @@ npm run assets:fetch    # tải icon, chuyển sang .webp và cập nhật đư�
   `data/preview/set-19.json`. Mùa này có `preview: true` (chưa có chỉ số/kỹ năng) và chưa được tính vào Kỷ Lục & Hoài Niệm.
   Khi CommunityDragon có dữ liệu: `npm run data:fetch -- 19 && npm run assets:fetch -- 19`.
 - Điều kiện mở khóa tướng lưu ở `data/unlocks.json` (theo mùa → apiName tướng, kèm `verified`, `source`) và
-  được gộp vào dữ liệu mùa lúc build. Trang mùa có bộ lọc 🔒 Mở khóa, huy hiệu trên thẻ tướng và ô điều kiện trong popup;
+  được gộp vào dữ liệu mùa lúc build. Trang mùa có bộ lọc Mở khóa, huy hiệu trên thẻ tướng và ô điều kiện trong popup;
   Team Builder đánh dấu tướng cần mở khóa và hiện điều kiện khi chọn tướng.
+
+### Lõi Nâng Cấp & đội hình đề xuất (Mùa 19)
+
+- `npm run data:ddragon` lấy thêm 345 Lõi Nâng Cấp (`augments` trong `set-19.json`, ảnh ở `public/assets/set19/augments`) và phân nhóm:
+  Tộc/Hệ (Vòng Tròn / Vương Miện cho 1 Ấn, Nhạc Hội Muôn Màu), Ấn ngẫu nhiên (số Ấn trong `emblems`), Tướng, Khác.
+- `npm run data:comps` (`scripts/build-comps.mjs`) sinh `data/comps/set-19.json`: leo đồi với hạt giống cố định nên kết quả ổn định.
+  Chỉ dùng tướng có sẵn trong cửa hàng, K/DA giả định tướng 2★, Ấn chỉ dùng cho Tộc/Hệ có trang bị Ấn. Chạy lại sau khi đổi
+  dữ liệu Tộc/Hệ hoặc mốc kích hoạt.
+
+### Banner các mùa
+
+Đặt banner chính thức tại `public/assets/banners/set-<id>.webp`, hoặc chuyển cả thư mục ảnh bằng
+`npm run assets:banners -- <thư-mục>` (tên file chứa số mùa, tự cắt 1920×640 WebP). Chưa có banner thì trang mùa và
+Dòng thời gian dùng ảnh tướng đại diện.
 
 ## Kỷ Lục & Hoài Niệm
 

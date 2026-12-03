@@ -6,7 +6,7 @@ import { useDialogFocus } from "../useDialogFocus";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
 import type { ChampionDetail, ChampionView, TraitView } from "./view";
-import { LockIcon } from "../Icons";
+import { Lock as LockIcon, X } from "lucide-react";
 import { costColor, costLabel, costShort } from "@/lib/ui";
 
 const normalize = (s: string) =>
@@ -200,7 +200,7 @@ function ChampionModal({
             aria-label="Đóng"
             className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-base hover:bg-black/90"
           >
-            ✕
+            <X aria-hidden className="h-5 w-5" />
           </button>
           <div className="absolute bottom-3 left-4">
             <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${costColor(champ.cost).bg}`}>

@@ -3,7 +3,7 @@ import { getSetIndex } from "@/lib/data";
 import { SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
-  const pages = ["", "/builder", "/nostalgia"].map((path) => ({
+  const pages = ["", "/builder", "/comps", "/nostalgia"].map((path) => ({
     url: `${SITE_URL}${path}`,
     changeFrequency: "weekly" as const,
     priority: path === "" ? 1 : 0.8,
