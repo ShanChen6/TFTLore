@@ -147,7 +147,7 @@ export function quickRecords(): RecordStat[] {
   return [
     { label: "Mùa giải", value: String(sets.length), detail: `${sets.filter((s) => !s.isMidSet).length} mùa chính + ${sets.filter((s) => s.isMidSet).length} mùa giữa kỳ` },
     { label: "Lượt tướng", value: String(totalChamps), detail: `${uniqueChamps} tướng khác nhau qua các mùa` },
-    { label: "Đông tướng nhất", value: String(mostChamps.champions.length), detail: `${mostChamps.name}${mostChamps.nameEn ? ` (${mostChamps.nameEn})` : ""}` },
+    { label: "Đông tướng nhất", value: String(mostChamps.champions.length), detail: mostChamps.name },
     { label: "Nhiều Tộc/Hệ nhất", value: String(mostTraits.traits.length), detail: mostTraits.name },
     {
       label: "Mốc Tộc/Hệ cao nhất",

@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Star } from "lucide-react";
+import { IconStar as Star } from "../ui/icons";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, Unit } from "@/lib/builder";
 
@@ -157,7 +157,7 @@ function BoardUnit({
           <Star
             key={i}
             aria-hidden
-            className={`h-3 w-3 ${unit.stars === 3 ? "fill-amber-300 text-amber-300" : unit.stars === 2 ? "fill-slate-200 text-slate-200" : "fill-amber-700 text-amber-700"}`}
+            className={`h-3 w-3 ${unit.stars === 3 ? "text-amber-300" : unit.stars === 2 ? "text-slate-200" : "text-amber-700"}`}
           />
         ))}
       </div>

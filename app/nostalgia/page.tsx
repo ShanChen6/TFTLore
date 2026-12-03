@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import { ArrowRight } from "lucide-react";
+import { IconArrowRight as ArrowRight } from "@/components/ui/icons";
 import Link from "next/link";
 import worlds from "@/data/worlds.json";
 import { getSet } from "@/lib/data";
@@ -201,7 +201,6 @@ export default function NostalgiaPage() {
               <div className="flex items-start justify-between gap-2">
                 <Link href={`/sets/${e.setId}`} className="text-xs text-white/50 hover:text-white">
                   {e.set?.name}
-                  {e.set?.nameEn ? ` · ${e.set.nameEn}` : ""}
                 </Link>
                 {!e.verified && (
                   <span className="shrink-0 rounded bg-amber-500/15 px-1.5 py-0.5 text-[10px] text-amber-300">

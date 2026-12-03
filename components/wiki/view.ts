@@ -43,3 +43,9 @@ export interface ItemView {
   components: string[];
   isUnique: boolean;
 }
+
+/** Ghép Ấn: Xẻng Vàng → Ấn Tộc, Chảo Vàng → Ấn Hệ; kèm các Ấn không ghép được. */
+export interface EmblemCraftingView {
+  tools: { tool: ItemView; label: string; recipes: { component: ItemView; emblem: ItemView }[] }[];
+  uncraftable: ItemView[];
+}

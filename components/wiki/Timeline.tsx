@@ -10,7 +10,7 @@ export default function Timeline() {
     return {
       ...entry,
       mechanic: set.mechanic,
-      banner: setBanner(set, entry.id),
+      banner: setBanner(set, entry.id, "sm"),
       champions: set.champions.length,
       traits: set.traits.length,
       year: entry.releaseDate?.slice(0, 4) ?? null,
@@ -59,18 +59,20 @@ export default function Timeline() {
                 }`}
               >
                 {s.banner && (
-                  <Image
-                    src={s.banner.src}
-                    alt=""
-                    fill
-                    sizes="(min-width: 768px) 480px, 100vw"
-                    className={`${s.banner.official ? "object-center opacity-45" : "object-top opacity-35"} object-cover transition duration-500 motion-safe:group-hover:scale-105 group-hover:opacity-50`}
-                  />
+                  <div className="relative aspect-[2/1] w-full overflow-hidden sm:aspect-[5/2]">
+                    <Image
+                      src={s.banner.src}
+                      alt={`Ảnh nền ${s.name}`}
+                      fill
+                      sizes="(min-width: 768px) 480px, 100vw"
+                      className={`${s.banner.official ? "object-center" : "object-top opacity-60 blur-[1px]"} object-cover transition duration-500 motion-safe:group-hover:scale-105`}
+                    />
+                    <div className="absolute inset-x-0 bottom-0 h-1/2 bg-gradient-to-t from-slate-900 to-transparent" />
+                  </div>
                 )}
-                <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/85 to-slate-950/20" />
-                <div className="relative p-5">
+                <div className="relative p-5 pt-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-white/60">
-                    <span className="font-mono">{formatDate(s.releaseDate)}</span>
+                    <span className="tabular-nums">{formatDate(s.releaseDate)}</span>
                     {s.isMidSet && (
                       <span className="rounded-full bg-fuchsia-500/20 px-2 py-0.5 text-fuchsia-200">Giữa mùa</span>
                     )}
@@ -82,7 +84,6 @@ export default function Timeline() {
                   </div>
                   <h3 className="mt-1.5 text-xl font-bold">
                     {s.name}
-                    {s.nameEn && <span className="ml-2 text-sm font-normal text-white/55">{s.nameEn}</span>}
                   </h3>
                   {s.mechanic && <p className="mt-2 line-clamp-2 text-sm text-white/70">{s.mechanic}</p>}
                   <p className="mt-3 flex gap-3 text-xs text-white/50">

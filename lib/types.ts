@@ -18,6 +18,8 @@ export interface Trait {
   breakpoints: TraitBreakpoint[];
   /** "stars": mốc tính theo tổng cấp sao của các tướng khác nhau (vd. K/DA Mùa 19), mặc định theo số tướng. */
   countBy?: "stars";
+  /** Mùa 19: "origin" = Tộc (ban nhạc, Ấn ghép từ Xẻng Vàng), "class" = Hệ (Ấn ghép từ Chảo Vàng), "unique" = độc nhất. */
+  kind?: "origin" | "class" | "unique";
 }
 
 export interface ChampionStats {
@@ -107,6 +109,8 @@ export interface Augment {
   trait?: string;
   tier?: "circlet" | "crown" | "prismatic";
   emblems?: number;
+  /** Bậc Lõi: 1 Bạc, 2 Vàng, 3 Kim Cương (không có = chưa rõ). */
+  rarity?: 1 | 2 | 3;
 }
 
 /** Một mục trong data/sets/index.json (theo thứ tự thời gian). */

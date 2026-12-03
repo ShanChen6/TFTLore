@@ -3,7 +3,7 @@
 import Image from "next/image";
 import type { ActiveTrait, BuilderChampion, BuilderItem, BuilderTrait, Unit } from "@/lib/builder";
 import { MAX_STARS } from "@/lib/builder";
-import { Lock as LockIcon, X } from "lucide-react";
+import { IconLock as LockIcon, IconClose as X } from "../ui/icons";
 import { costColor, costLabel, TRAIT_STYLE } from "@/lib/ui";
 
 export function SynergyPanel({ traits }: { traits: ActiveTrait[] }) {

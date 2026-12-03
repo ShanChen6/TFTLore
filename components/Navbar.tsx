@@ -3,18 +3,27 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { BookOpen, History, LayoutGrid, Menu, Sparkles, Swords, X, type LucideIcon } from "lucide-react";
+import {
+  IconBuilder,
+  IconClose,
+  IconComps,
+  IconCurrentSet,
+  IconMenu,
+  IconNostalgia,
+  IconSets,
+  type Icon,
+} from "./ui/icons";
 import Logo from "./Logo";
 import { CURRENT_SET_ID } from "@/lib/site";
 
 const CURRENT = `/sets/${CURRENT_SET_ID}`;
 
-const LINKS: { href: string; label: string; icon: LucideIcon; match: (p: string) => boolean; badge?: string }[] = [
-  { href: CURRENT, label: `Mùa ${CURRENT_SET_ID}`, icon: Sparkles, match: (p) => p === CURRENT, badge: "Mới" },
-  { href: "/#timeline", label: "Các mùa", icon: BookOpen, match: (p) => p.startsWith("/sets/") && p !== CURRENT },
-  { href: "/builder", label: "Xếp đội hình", icon: LayoutGrid, match: (p) => p.startsWith("/builder") },
-  { href: "/comps", label: "Đội hình đề xuất", icon: Swords, match: (p) => p.startsWith("/comps") },
-  { href: "/nostalgia", label: "Hoài niệm", icon: History, match: (p) => p.startsWith("/nostalgia") },
+const LINKS: { href: string; label: string; icon: Icon; match: (p: string) => boolean; badge?: string }[] = [
+  { href: CURRENT, label: `Mùa ${CURRENT_SET_ID}`, icon: IconCurrentSet, match: (p) => p === CURRENT, badge: "Mới" },
+  { href: "/#timeline", label: "Các mùa", icon: IconSets, match: (p) => p.startsWith("/sets/") && p !== CURRENT },
+  { href: "/builder", label: "Xếp đội hình", icon: IconBuilder, match: (p) => p.startsWith("/builder") },
+  { href: "/comps", label: "Đội hình đề xuất", icon: IconComps, match: (p) => p.startsWith("/comps") },
+  { href: "/nostalgia", label: "Hoài niệm", icon: IconNostalgia, match: (p) => p.startsWith("/nostalgia") },
 ];
 
 export default function Navbar() {
@@ -67,7 +76,7 @@ export default function Navbar() {
             aria-label={open ? "Đóng menu" : "Mở menu"}
             className="flex h-11 w-11 items-center justify-center rounded-full text-white/80 hover:bg-white/[0.08]"
           >
-            {open ? <X aria-hidden className="h-5 w-5" /> : <Menu aria-hidden className="h-5 w-5" />}
+            {open ? <IconClose aria-hidden className="h-5 w-5" /> : <IconMenu aria-hidden className="h-5 w-5" />}
           </button>
         </div>
       </nav>

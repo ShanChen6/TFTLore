@@ -2,7 +2,8 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { encodeBoard, type Unit } from "./builder";
-import type { SetData } from "./types";
+import type { SetData, TraitStyle } from "./types";
+import { thumb } from "./ui";
 
 /** Dữ liệu sinh bởi scripts/build-comps.mjs (data/comps/set-<id>.json). */
 export interface CompEmblem {
@@ -19,17 +20,32 @@ export interface CompBase {
   traits: { trait: string; count: number; tier: number }[];
   activeNonUnique: number;
   totalCost: number;
+  carry: string | null;
+  tank: string | null;
+  early: string[];
+  flex: string[];
+  positions: Record<string, number>;
 }
 export interface TraitComp extends CompBase {
   trait: string;
+  augment: string;
+  rarity: 1 | 2 | 3 | null;
+  given: string[];
   target: number | null;
   breakpoints: number[];
-  poolMembers: number;
+  quest: { target: number; done: boolean } | null;
 }
 export interface SmeechComp extends CompBase {
   emblemCount: number;
   trait?: string;
   unlocks: boolean;
+}
+export interface LadderComp extends CompBase {
+  emblemCount: number;
+  augment: string;
+  rarity: 1 | 2 | 3 | null;
+  milestones: number[];
+  reached: number | null;
 }
 export interface CompsData {
   setId: string;
@@ -37,6 +53,7 @@ export interface CompsData {
   traitComps: TraitComp[];
   smeechComps: SmeechComp[];
   smeechByTrait: SmeechComp[];
+  ladderComps?: LadderComp[];
 }
 
 export function getComps(setId: string): CompsData | null {
@@ -45,23 +62,180 @@ export function getComps(setId: string): CompsData | null {
   return JSON.parse(readFileSync(file, "utf8")) as CompsData;
 }
 
-/**
- * Liên kết mở đội hình trong Xếp đội hình: tướng rẻ ở hàng trước, tướng đắt ở hàng sau,
- * Ấn gắn sẵn lên tướng giữ.
- */
-export function builderHref(set: SetData, comp: CompBase): string {
-  const { rows, cols } = set.boardSize;
-  const cost = new Map(set.champions.map((c) => [c.id, c.cost]));
-  const order = comp.units.slice().sort((a, b) => (cost.get(a) ?? 0) - (cost.get(b) ?? 0));
-  const units: Unit[] = order.map((id, i) => {
-    const row = Math.min(rows - 1, Math.floor(i / cols));
-    const col = i % cols;
+// ---------------------------------------------------------------------------
+// Dữ liệu hiển thị (truyền xuống client)
+
+export interface ChampMini {
+  id: string;
+  name: string;
+  icon: string;
+  cost: number;
+  locked: boolean;
+}
+export interface CompView {
+  id: string;
+  kind: "trait" | "smeech" | "ladder";
+  title: string;
+  subtitle: string;
+  rarity: 1 | 2 | 3 | null;
+  traitId: string | null;
+  level: number;
+  /** Nhãn nhóm để lọc (tên Tộc/Hệ hoặc số Ấn). */
+  filterKey: string;
+  units: (ChampMini & { items: { icon: string; name: string }[]; carry: boolean; given: boolean })[];
+  traits: { id: string; name: string; icon: string; count: number; style: TraitStyle; highlight: boolean }[];
+  augments: { id: string; name: string; icon: string; description: string; rarity: 1 | 2 | 3 | null }[];
+  emblems: { name: string; icon: string; holder: string; recipe: string }[];
+  early: ChampMini[];
+  flex: ChampMini[];
+  board: { rows: number; cols: number; units: { pos: number; name: string; icon: string; cost: number; items: { icon: string; name: string }[]; highlight: boolean }[] };
+  quest: { text: string; done: boolean } | null;
+  status: { text: string; ok: boolean } | null;
+  href: string;
+}
+
+const SPATULA = "DA_Component_Spatula";
+const PAN = "DA_Component_FryingPan";
+
+export function buildCompViews(set: SetData, data: CompsData) {
+  const champ = new Map(set.champions.map((c) => [c.id, c]));
+  const trait = new Map(set.traits.map((t) => [t.id, t]));
+  const item = new Map(set.items.map((i) => [i.id, i]));
+  const aug = new Map((set.augments ?? []).map((a) => [a.id, a]));
+
+  const mini = (id: string): ChampMini => {
+    const c = champ.get(id)!;
+    return { id, name: c.name, icon: thumb(c.icon), cost: c.cost, locked: !!c.unlock };
+  };
+  const recipeOf = (itemId: string | null, traitId: string) => {
+    const it = itemId ? item.get(itemId) : undefined;
+    if (it?.components.length === 2) return it.components.map((c) => item.get(c)?.name ?? c).join(" + ");
+    const kind = trait.get(traitId)?.kind;
+    const tool = kind === "origin" ? item.get(SPATULA)?.name : kind === "class" ? item.get(PAN)?.name : null;
+    return tool ? `${tool} + 1 mảnh trang bị` : "Nhận từ Lõi Nâng Cấp";
+  };
+
+  const base = (c: CompBase, highlightTrait: string | null, given: string[] = []) => {
+    const itemsOf = (id: string) =>
+      c.emblems
+        .filter((e) => e.holder === id && e.item)
+        .map((e) => ({ icon: item.get(e.item!)!.icon, name: item.get(e.item!)!.name }));
+    const units = c.units
+      .map((id) => ({ ...mini(id), items: itemsOf(id), carry: id === c.carry, given: given.includes(id) }))
+      .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
     return {
-      champion: id,
-      pos: row * cols + col,
-      stars: 2,
-      items: comp.emblems.filter((e) => e.holder === id && e.item).map((e) => e.item!),
+      level: c.level,
+      units,
+      traits: c.traits.map((t) => {
+        const tr = trait.get(t.trait)!;
+        return {
+          id: t.trait,
+          name: tr.name,
+          icon: tr.icon,
+          count: t.count,
+          style: (tr.breakpoints[t.tier - 1]?.style ?? "bronze") as TraitStyle,
+          highlight: t.trait === highlightTrait,
+        };
+      }),
+      augments: c.augments
+        .map((id) => aug.get(id))
+        .filter((a) => !!a)
+        .map((a) => ({ id: a.id, name: a.name, icon: a.icon, description: a.description, rarity: a.rarity ?? null })),
+      emblems: c.emblems.map((e) => ({
+        name: e.item ? (item.get(e.item)?.name ?? `Ấn ${trait.get(e.trait)?.name}`) : `Ấn ${trait.get(e.trait)?.name}`,
+        icon: e.item ? (item.get(e.item)?.icon ?? trait.get(e.trait)!.icon) : trait.get(e.trait)!.icon,
+        holder: champ.get(e.holder)?.name ?? e.holder,
+        recipe: recipeOf(e.item, e.trait),
+      })),
+      early: c.early.map(mini),
+      flex: c.flex.map(mini),
+      board: {
+        rows: set.boardSize.rows,
+        cols: set.boardSize.cols,
+        units: Object.entries(c.positions).map(([id, pos]) => ({
+          pos,
+          name: champ.get(id)!.name,
+          icon: champ.get(id)!.icon,
+          cost: champ.get(id)!.cost,
+          items: itemsOf(id),
+          highlight: id === c.carry,
+        })),
+      },
+      href: builderHref(set, c),
+    };
+  };
+
+  const traitViews: CompView[] = data.traitComps.map((c) => {
+    const a = aug.get(c.augment)!;
+    const tName = trait.get(c.trait)!.name;
+    return {
+      id: c.id,
+      kind: "trait",
+      title: a.name,
+      subtitle: `${tName} ${c.target ?? "–"} · các mốc ${c.breakpoints.join(" / ")}`,
+      rarity: c.rarity,
+      traitId: c.trait,
+      filterKey: c.trait,
+      quest: c.quest ? { text: `Nhiệm vụ: đạt ${c.quest.target} ${c.trait === "DA_KDA19" ? "cấp sao" : ""} ${tName}`.replace(/\s+/g, " "), done: c.quest.done } : null,
+      status: null,
+      ...base(c, c.trait, c.given),
     };
   });
+
+  const need = data.assumptions.smeechNeed;
+  const smeechView = (c: SmeechComp, title: string, subtitle: string): CompView => ({
+    id: c.id,
+    kind: "smeech",
+    title,
+    subtitle,
+    rarity: null,
+    traitId: c.trait ?? null,
+    filterKey: c.trait ?? `emblem-${c.emblemCount}`,
+    quest: null,
+    status: { text: `${c.activeNonUnique}/${need} Tộc/Hệ`, ok: c.unlocks },
+    ...base(c, c.trait ?? null),
+  });
+  const smeechViews = data.smeechComps.map((c) =>
+    smeechView(
+      c,
+      c.emblemCount === 0 ? "Không cần Ấn" : `Với ${c.emblemCount} Ấn`,
+      c.emblemCount === 0 ? "Dùng được với mọi Lõi" : `Lõi cho ${c.emblemCount} Ấn ngẫu nhiên`,
+    ),
+  );
+  const smeechTraitViews = data.smeechByTrait.map((c) =>
+    smeechView(c, `Ấn ${trait.get(c.trait!)!.name}`, "Từ Vòng Tròn hoặc Vương Miện"),
+  );
+  const ladderViews: CompView[] = (data.ladderComps ?? []).map((c) => {
+    const b = base(c, null);
+    const next = c.milestones.find((m) => m > c.activeNonUnique);
+    return {
+      id: c.id,
+      kind: "ladder",
+      title: `Cấp ${c.level} · ${c.emblemCount} Ấn`,
+      subtitle: `${c.activeNonUnique} Tộc/Hệ không độc nhất được kích hoạt`,
+      rarity: c.rarity,
+      traitId: null,
+      filterKey: `ladder-${c.level}`,
+      quest: {
+        text: `Đạt mốc ${c.reached ?? "–"}${next ? `, thiếu ${next - c.activeNonUnique} Tộc/Hệ để lên mốc ${next}` : " (mốc cao nhất)"}`,
+        done: !next,
+      },
+      status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
+      ...b,
+      // Ấn đầu tiên là Ấn ngẫu nhiên Lõi tặng, các Ấn còn lại ghép bằng Xẻng/Chảo
+      emblems: b.emblems.map((e, i) => (i === 0 ? { ...e, recipe: `Lõi tặng (Ấn ngẫu nhiên). Ghép được: ${e.recipe}` } : e)),
+    };
+  });
+  return { traitViews, smeechViews, smeechTraitViews, ladderViews };
+}
+
+/** Liên kết mở đội hình trong Xếp đội hình, giữ vị trí bàn cờ mẫu và Ấn đã gắn. */
+export function builderHref(set: SetData, comp: CompBase): string {
+  const units: Unit[] = comp.units.map((id) => ({
+    champion: id,
+    pos: comp.positions[id],
+    stars: 2,
+    items: comp.emblems.filter((e) => e.holder === id && e.item).map((e) => e.item!),
+  }));
   return `/builder?set=${set.setId}&code=${encodeBoard(units)}`;
 }
