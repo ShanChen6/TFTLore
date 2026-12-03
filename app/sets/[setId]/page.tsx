@@ -13,6 +13,7 @@ import { buildCompViews, getComps } from "@/lib/comps";
 import TraitList from "@/components/wiki/TraitList";
 import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
+import type { SetData } from "@/lib/types";
 import { abilityHtml, formatTrait } from "@/lib/format";
 import { championSlugs } from "@/lib/champion-builds";
 import { augmentExtras, augmentSlugs } from "@/lib/augment-extra";
@@ -157,6 +158,36 @@ export default async function SetPage({ params }: Props) {
     .map((id) => set.champions.find((c) => c.id === id))
     .filter((c) => !!c)
     .map((c) => ({ id: c.id, name: c.name, icon: thumb(c.icon), condition: c.unlock?.condition ?? "" }));
+  // Dữ liệu tối thiểu để trình duyệt tự tính đội hình cho tổ hợp nhiều Ấn (lib/comp-engine.mjs trong Web Worker)
+  const planner = compsData
+    ? (() => {
+        const emblemItems = set.items.filter((i) => /_Emblem$/i.test(i.id));
+        const itemIds = new Set([
+          ...emblemItems.map((i) => i.id),
+          ...emblemItems.flatMap((i) => i.components),
+          "DA_Component_Spatula",
+          "DA_Component_FryingPan",
+        ]);
+        const lite: SetData = {
+          ...set,
+          champions: set.champions.map(
+            (c) =>
+              ({
+                id: c.id,
+                name: c.name,
+                cost: c.cost,
+                traits: c.traits,
+                icon: c.icon,
+                ...(c.unlock ? { unlock: c.unlock } : {}),
+              }) as SetData["champions"][number],
+          ),
+          traits: set.traits.map((t) => ({ ...t, description: "" })),
+          items: set.items.filter((i) => itemIds.has(i.id)).map((i) => ({ ...i, description: "", variables: {} })),
+          augments: (set.augments ?? []).filter((a) => a.group === "emblem" || /TraitLadder$/.test(a.id)),
+        };
+        return { set: JSON.parse(JSON.stringify(lite)) as SetData, assumptions: compsData.assumptions };
+      })()
+    : null;
   const smeech = compsData?.assumptions.smeech
     ? set.champions.find((c) => c.id === compsData.assumptions.smeech)
     : undefined;
@@ -275,6 +306,7 @@ export default async function SetPage({ params }: Props) {
                       unlockTargets={unlockTargets}
                       traitFilters={traitFilters}
                       smeechIcon={smeech?.icon ?? null}
+                      planner={planner}
                     />
                   </>
                 ),

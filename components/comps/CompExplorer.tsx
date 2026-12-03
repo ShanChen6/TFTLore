@@ -1,8 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useRef, useState } from "react";
-import type { ChampMini, CompView, LadderStage } from "@/lib/comps";
+import { useEffect, useMemo, useRef, useState } from "react";
+import {
+  compViewKit,
+  type ChampMini,
+  type CompsData,
+  type CompView,
+  type LadderComp,
+  type LadderStage,
+  type SmeechComp,
+} from "@/lib/comp-views";
+import type { SetData } from "@/lib/types";
 import { RARITY, TRAIT_STYLE } from "@/lib/ui";
 import { ButtonLink } from "../ui/Button";
 import Chip from "../ui/Chip";
@@ -18,6 +27,8 @@ import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 type Tab = "trait" | "ladder" | "smeech";
 type RarityFilter = "all" | "1" | "2" | "3";
 const PER_PAGE = 10;
+/** Số Ấn tối đa chọn cùng lúc (Lõi cho tối đa 3 Ấn ngẫu nhiên). */
+const MAX_EMBLEMS = 3;
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 
@@ -30,6 +41,7 @@ export default function CompExplorer({
   unlockTargets,
   traitFilters,
   smeechIcon,
+  planner,
 }: {
   traitViews: CompView[];
   smeechViews: CompView[];
@@ -39,6 +51,8 @@ export default function CompExplorer({
   unlockTargets: { id: string; name: string; icon: string; condition: string }[];
   traitFilters: { id: string; name: string; icon: string }[];
   smeechIcon: string | null;
+  /** Dữ liệu để tự tính đội hình cho tổ hợp nhiều Ấn trên trình duyệt. */
+  planner?: { set: SetData; assumptions: CompsData["assumptions"] } | null;
 }) {
   const [tab, setTab] = useState<Tab>("trait");
   const [rarity, setRarity] = useState<RarityFilter>("all");
@@ -58,32 +72,91 @@ export default function CompExplorer({
     top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const [open, setOpen] = useState<string | null>(traitViews[0]?.id ?? null);
-  // Lõi cho Ấn ngẫu nhiên (Thứ Hạng Tộc Hệ, Smeech): chọn Ấn ban đầu rồi xem một đội hình theo lộ trình
-  const [emblem, setEmblem] = useState<string | null>(null);
+  // Lõi cho Ấn ngẫu nhiên (Thứ Hạng Tộc Hệ, Smeech): chọn Ấn ban đầu (một hoặc nhiều) rồi xem đội hình theo lộ trình.
+  // null = chưa chọn, [] = không có Ấn (chỉ Smeech).
+  const [sel, setSel] = useState<string[] | null>(null);
   const [closed, setClosed] = useState<string | null>(null);
   const picker = tab === "ladder" || (tab === "smeech" && isSmeech);
   const emblemOptions = useMemo(() => {
     if (!picker) return [];
     const views = tab === "ladder" ? ladderViews : smeechTraitViews;
-    const opts = traitFilters
+    return traitFilters
       .map((t) => {
         const v = views.find((x) => x.traitId === t.id);
         return v ? { id: t.id, name: t.name, icon: v.emblems[0]?.icon ?? t.icon } : null;
       })
       .filter((o): o is { id: string; name: string; icon: string } => o !== null);
-    return tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0")
-      ? [{ id: "none", name: "Không có Ấn", icon: "" }, ...opts]
-      : opts;
-  }, [picker, tab, ladderViews, smeechTraitViews, smeechViews, traitFilters]);
-  const picked = emblemOptions.some((o) => o.id === emblem) ? emblem : null;
+  }, [picker, tab, ladderViews, smeechTraitViews, traitFilters]);
+  const allowNone = tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0");
+  const picked = useMemo(() => {
+    if (!picker || sel === null) return null;
+    if (!sel.length) return allowNone ? sel : null;
+    const ok = sel.filter((id) => emblemOptions.some((o) => o.id === id));
+    return ok.length ? ok : null;
+  }, [picker, sel, allowNone, emblemOptions]);
+  const toggleEmblem = (id: string) => {
+    const cur = sel ?? [];
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_EMBLEMS);
+    setSel(next.length ? next : null);
+    setClosed(null);
+  };
+
+  // Tổ hợp từ 2 Ấn: tính trong Web Worker (lib/comp-engine.mjs), lưu lại theo khóa tổ hợp
+  const comboKey = picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
+  const [combos, setCombos] = useState<Record<string, CompView>>({});
+  const worker = useRef<Worker | null>(null);
+  const kit = useMemo(() => (planner ? compViewKit(planner.set, planner.assumptions) : null), [planner]);
+  useEffect(() => () => worker.current?.terminate(), []);
+  useEffect(() => {
+    if (!comboKey || combos[comboKey] || !planner || !kit || !picked) return;
+    if (!worker.current) {
+      worker.current = new Worker(new URL("./plan.worker.ts", import.meta.url));
+    }
+    const w = worker.current;
+    const traits = [...picked].sort();
+    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    const kind = tab === "ladder" ? "ladder" : "smeech";
+    const onMessage = (e: MessageEvent<{ key: string; comp: Record<string, unknown> }>) => {
+      if (e.data.key !== comboKey) return;
+      const id = `combo-${comboKey}`;
+      let view: CompView;
+      if (kind === "smeech") {
+        const augments = (planner.set.augments ?? [])
+          .filter((a) => a.group === "emblem" && a.emblems === traits.length)
+          .map((a) => a.id);
+        view = kit.smeechView(
+          { ...(e.data.comp as unknown as SmeechComp), id, augments },
+          `Ấn ${names.join(" + ")}`,
+          `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
+        );
+      } else {
+        const ladder = (planner.set.augments ?? []).find((a) => /TraitLadder$/.test(a.id));
+        view = {
+          ...kit.ladderView({
+            ...(e.data.comp as unknown as LadderComp),
+            id,
+            augment: ladder?.id ?? "",
+            augments: ladder ? [ladder.id] : [],
+            rarity: ladder?.rarity ?? null,
+          }),
+          title: `Ấn ${names.join(" + ")}`,
+        };
+      }
+      setCombos((prev) => ({ ...prev, [comboKey]: view }));
+    };
+    w.addEventListener("message", onMessage);
+    w.postMessage({ key: comboKey, set: planner.set, kind, traits, level: Number(level) });
+    return () => w.removeEventListener("message", onMessage);
+  }, [comboKey, combos, planner, kit, picked, tab, level, emblemOptions]);
 
   const list = useMemo(() => {
     if (picker) {
       if (!picked) return [];
-      if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked);
-      return picked === "none"
+      if (comboKey) return combos[comboKey] ? [combos[comboKey]] : [];
+      if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
+      return !picked.length
         ? smeechViews.filter((v) => v.id === "smeech-0")
-        : smeechTraitViews.filter((v) => v.traitId === picked);
+        : smeechTraitViews.filter((v) => v.traitId === picked[0]);
     }
     const nq = norm(q.trim());
     const match = (v: CompView) =>
@@ -97,6 +170,8 @@ export default function CompExplorer({
   }, [
     picker,
     picked,
+    comboKey,
+    combos,
     tab,
     rarity,
     trait,
@@ -233,10 +308,15 @@ export default function CompExplorer({
           <EmblemPicker
             options={emblemOptions}
             value={picked}
-            onChange={(id) => {
-              setEmblem(id);
-              setClosed(null);
-            }}
+            onToggle={toggleEmblem}
+            onNone={
+              allowNone
+                ? () => {
+                    setSel([]);
+                    setClosed(null);
+                  }
+                : undefined
+            }
           />
         )}
         {tab === "trait" && (
@@ -261,6 +341,17 @@ export default function CompExplorer({
         !picked ? (
           <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
             Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
+          </p>
+        ) : comboKey && !combos[comboKey] ? (
+          <p
+            role="status"
+            className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
+          >
+            <span
+              aria-hidden
+              className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+            />
+            Đang tính đội hình cho {picked.length} Ấn đã chọn…
           </p>
         ) : (
           <ul className="mt-4 space-y-3">
@@ -300,50 +391,69 @@ export default function CompExplorer({
   );
 }
 
-/** Chọn Ấn ban đầu: lưới icon Ấn, chọn một Ấn để xem đội hình theo lộ trình. */
+/** Chọn Ấn ban đầu: lưới icon Ấn, chọn một hoặc nhiều Ấn (tối đa 3) để xem đội hình theo lộ trình. */
 function EmblemPicker({
   options,
   value,
-  onChange,
+  onToggle,
+  onNone,
 }: {
   options: { id: string; name: string; icon: string }[];
-  value: string | null;
-  onChange: (id: string) => void;
+  value: string[] | null;
+  onToggle: (id: string) => void;
+  /** Có = hiện ô "Không có Ấn". */
+  onNone?: () => void;
 }) {
+  const none = value !== null && value.length === 0;
+  const btn = (active: boolean) =>
+    `relative flex min-h-11 flex-col items-center gap-1 rounded-md border px-1 py-2 text-center text-xs transition ${
+      active
+        ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+        : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+    }`;
   return (
     <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
-      <p className="mb-2 text-sm font-semibold text-white/80">Ấn ban đầu</p>
+      <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
+        <span className="font-semibold text-white/80">Ấn ban đầu</span>
+        <span className="text-xs text-white/55">
+          {value?.length
+            ? `Đã chọn ${value.length}/${MAX_EMBLEMS}: ${value.map((id) => options.find((o) => o.id === id)?.name ?? id).join(", ")}`
+            : `Chọn 1 đến ${MAX_EMBLEMS} Ấn, bấm lại để bỏ chọn`}
+        </span>
+      </p>
       <div
-        role="radiogroup"
+        role="group"
         aria-label="Chọn Ấn ban đầu"
         className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5"
       >
+        {onNone && (
+          <button type="button" aria-pressed={none} onClick={onNone} className={btn(none)}>
+            <span
+              aria-hidden
+              className="flex h-8 w-8 items-center justify-center rounded-sm border border-dashed border-white/25 text-white/50"
+            >
+              –
+            </span>
+            <span className="line-clamp-2 leading-tight">Không có Ấn</span>
+          </button>
+        )}
         {options.map((o) => {
-          const active = o.id === value;
+          const i = value?.indexOf(o.id) ?? -1;
           return (
             <button
               key={o.id}
               type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(o.id)}
-              className={`flex min-h-11 flex-col items-center gap-1 rounded-md border px-1 py-2 text-center text-xs transition ${
-                active
-                  ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
-                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-              }`}
+              aria-pressed={i >= 0}
+              onClick={() => onToggle(o.id)}
+              className={btn(i >= 0)}
             >
-              {o.icon ? (
-                <Image src={o.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-sm" />
-              ) : (
-                <span
-                  aria-hidden
-                  className="flex h-8 w-8 items-center justify-center rounded-sm border border-dashed border-white/25 text-white/50"
-                >
-                  –
+              <Image src={o.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-sm" />
+              <span className="line-clamp-2 leading-tight">{o.name}</span>
+              {i >= 0 && (value?.length ?? 0) > 1 && (
+                <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-sm bg-amber-300 px-0.5 text-[10px] font-bold text-slate-950">
+                  {i + 1}
                 </span>
               )}
-              <span className="line-clamp-2 leading-tight">{o.name}</span>
             </button>
           );
         })}
