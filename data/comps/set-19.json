@@ -16,7 +16,7 @@
    "trait": "DA_Arcanist19",
    "level": 10,
    "augment": "DA_19_ArcanistCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_ArcanistCirclet"
    ],
@@ -133,7 +133,7 @@
    "trait": "DA_Arcanist19",
    "level": 10,
    "augment": "DA_19_ArcanistCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_ArcanistCrown"
    ],
@@ -245,7 +245,7 @@
    "trait": "DA_Choreographer19",
    "level": 10,
    "augment": "DA_19_ChoreographerCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_ChoreographerCirclet"
    ],
@@ -364,7 +364,7 @@
    "trait": "DA_Choreographer19",
    "level": 10,
    "augment": "DA_19_ChoreographerCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_ChoreographerCrown"
    ],
@@ -483,7 +483,7 @@
    "trait": "DA_DemonVision19",
    "level": 10,
    "augment": "DA_19_DemonVisionCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_DemonVisionCirclet"
    ],
@@ -590,7 +590,7 @@
    "trait": "DA_DemonVision19",
    "level": 10,
    "augment": "DA_19_DemonVisionCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_DemonVisionCrown"
    ],
@@ -697,7 +697,7 @@
    "trait": "DA_Heartsteel19",
    "level": 10,
    "augment": "DA_19_HeartsteelCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_HeartsteelCirclet"
    ],
@@ -814,7 +814,7 @@
    "trait": "DA_Heartsteel19",
    "level": 10,
    "augment": "DA_19_HeartsteelCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_HeartsteelCrown"
    ],
@@ -1032,7 +1032,7 @@
    "trait": "DA_Hitmaker19",
    "level": 10,
    "augment": "DA_19_HitmakerCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_HitmakerCirclet"
    ],
@@ -1154,7 +1154,7 @@
    "trait": "DA_Hitmaker19",
    "level": 10,
    "augment": "DA_19_HitmakerCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_HitmakerCrown"
    ],
@@ -1276,7 +1276,7 @@
    "trait": "DA_Illbeats19",
    "level": 10,
    "augment": "DA_19_IllBeatsCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_IllBeatsCirclet"
    ],
@@ -1397,7 +1397,7 @@
    "trait": "DA_Illbeats19",
    "level": 10,
    "augment": "DA_19_IllBeatsCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_IllBeatsCrown"
    ],
@@ -1518,7 +1518,7 @@
    "trait": "DA_IonicSpark19",
    "level": 10,
    "augment": "DA_19_IonicSparkCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_IonicSparkCirclet"
    ],
@@ -1605,7 +1605,7 @@
    "trait": "DA_IonicSpark19",
    "level": 10,
    "augment": "DA_19_IonicSparkCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_IonicSparkCrown"
    ],
@@ -1760,7 +1760,7 @@
    "trait": "DA_Jazz19",
    "level": 10,
    "augment": "DA_19_JazzCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_JazzCirclet"
    ],
@@ -1879,7 +1879,7 @@
    "trait": "DA_Jazz19",
    "level": 10,
    "augment": "DA_19_JazzCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_JazzCrown"
    ],
@@ -1998,7 +1998,7 @@
    "trait": "DA_KDA19",
    "level": 10,
    "augment": "DA_19_KDACirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_KDACirclet"
    ],
@@ -2103,7 +2103,7 @@
    "trait": "DA_KDA19",
    "level": 10,
    "augment": "DA_19_KDACrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_KDACrown"
    ],
@@ -2302,7 +2302,7 @@
    "trait": "DA_Mosher19",
    "level": 10,
    "augment": "DA_19_MosherCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_MosherCirclet"
    ],
@@ -2409,7 +2409,7 @@
    "trait": "DA_Mosher19",
    "level": 10,
    "augment": "DA_19_MosherCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_MosherCrown"
    ],
@@ -2521,7 +2521,7 @@
    "trait": "DA_Pentakill19",
    "level": 10,
    "augment": "DA_19_PentakillCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_PentakillCirclet"
    ],
@@ -2632,7 +2632,7 @@
    "trait": "DA_Pentakill19",
    "level": 10,
    "augment": "DA_19_PentakillCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_PentakillCrown"
    ],
@@ -2835,7 +2835,7 @@
    "trait": "DA_Renegade19",
    "level": 10,
    "augment": "DA_19_RenegadeCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_RenegadeCirclet"
    ],
@@ -2948,7 +2948,7 @@
    "trait": "DA_Renegade19",
    "level": 10,
    "augment": "DA_19_RenegadeCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_RenegadeCrown"
    ],
@@ -3061,7 +3061,7 @@
    "trait": "DA_Swiftstriker19",
    "level": 10,
    "augment": "DA_19_SwiftstrikerCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_SwiftstrikerCirclet"
    ],
@@ -3180,7 +3180,7 @@
    "trait": "DA_Swiftstriker19",
    "level": 10,
    "augment": "DA_19_SwiftstrikerCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_SwiftstrikerCrown"
    ],
@@ -3299,7 +3299,7 @@
    "trait": "DA_TrueDamage19",
    "level": 10,
    "augment": "DA_19_TrueDamageCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_TrueDamageCirclet"
    ],
@@ -3420,7 +3420,7 @@
    "trait": "DA_TrueDamage19",
    "level": 10,
    "augment": "DA_19_TrueDamageCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_TrueDamageCrown"
    ],
@@ -3643,7 +3643,7 @@
    "trait": "DA_Virtuosos19",
    "level": 10,
    "augment": "DA_19_VirtuososCirclet",
-   "rarity": 1,
+   "rarity": 3,
    "augments": [
     "DA_19_VirtuososCirclet"
    ],
@@ -3753,7 +3753,7 @@
    "trait": "DA_Virtuosos19",
    "level": 10,
    "augment": "DA_19_VirtuososCrown",
-   "rarity": 2,
+   "rarity": 3,
    "augments": [
     "DA_19_VirtuososCrown"
    ],
@@ -3865,7 +3865,7 @@
    "trait": "DA_Choreographer19",
    "level": 10,
    "augment": "DA_Choreographer19_DanceParty",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_Choreographer19_DanceParty"
    ],
@@ -3970,7 +3970,7 @@
    "trait": "DA_DemonVision19",
    "level": 10,
    "augment": "DA_DemonVision19_Deathbringer",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_DemonVision19_Deathbringer"
    ],
@@ -4061,7 +4061,7 @@
    "trait": "DA_DemonVision19",
    "level": 10,
    "augment": "DA_DemonVision19_RockAllNite",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_DemonVision19_RockAllNite"
    ],
@@ -4152,7 +4152,7 @@
    "trait": "DA_GlitterBomb19",
    "level": 10,
    "augment": "DA_Glitterbomb19_RerollExe",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_Glitterbomb19_RerollExe"
    ],
@@ -4256,7 +4256,7 @@
    "trait": "DA_Heavenscale19",
    "level": 10,
    "augment": "DA_Heavenscale19_TheImmortalJourney",
-   "rarity": null,
+   "rarity": 3,
    "augments": [
     "DA_Heavenscale19_TheImmortalJourney"
    ],
@@ -4359,7 +4359,7 @@
    "trait": "DA_IonicSpark19",
    "level": 10,
    "augment": "DA_IonicSpark19_ForeverBurningBrighter",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_IonicSpark19_ForeverBurningBrighter"
    ],
@@ -4430,7 +4430,7 @@
    "trait": "DA_IonicSpark19",
    "level": 10,
    "augment": "DA_IonicSpark19_LightUpTheSky",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_IonicSpark19_LightUpTheSky"
    ],
@@ -4501,7 +4501,7 @@
    "trait": "DA_IonicSpark19",
    "level": 10,
    "augment": "DA_IonicSpark19_OurHeartsAligned",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_IonicSpark19_OurHeartsAligned"
    ],
@@ -4572,7 +4572,7 @@
    "trait": "DA_Jazz19",
    "level": 10,
    "augment": "DA_Jazz19_DigOnThis",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_Jazz19_DigOnThis"
    ],
@@ -4686,7 +4686,7 @@
    "trait": "DA_KDA19",
    "level": 10,
    "augment": "DA_KDA19_RunningWild",
-   "rarity": 1,
+   "rarity": 2,
    "augments": [
     "DA_KDA19_RunningWild"
    ],
@@ -4872,7 +4872,7 @@
    "trait": "DA_Pentakill19",
    "level": 10,
    "augment": "DA_Pentakill19_GatheringStorm",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_Pentakill19_GatheringStorm"
    ],
@@ -4967,7 +4967,7 @@
    "trait": "DA_Renegade19",
    "level": 10,
    "augment": "DA_Renegade19_HighRolling",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_Renegade19_HighRolling"
    ],
@@ -5068,7 +5068,7 @@
    "trait": "DA_Swiftstriker19",
    "level": 10,
    "augment": "DA_Swiftstriker19_DeathByAThousandCuts",
-   "rarity": null,
+   "rarity": 2,
    "augments": [
     "DA_Swiftstriker19_DeathByAThousandCuts"
    ],
@@ -5172,7 +5172,7 @@
    "trait": "DA_TrueDamage19",
    "level": 10,
    "augment": "DA_TrueDamage19_PainIntoPassion",
-   "rarity": null,
+   "rarity": 3,
    "augments": [
     "DA_TrueDamage19_PainIntoPassion"
    ],

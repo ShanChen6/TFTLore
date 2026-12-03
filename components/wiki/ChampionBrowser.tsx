@@ -148,7 +148,7 @@ function ChampionCard({
   const statsReady = hasStats(champ.stats);
   const mana = champ.stats?.mana.max != null ? `${champ.stats.mana.initial ?? 0}/${champ.stats.mana.max}` : null;
   return (
-    <article className="cut flex h-full flex-col overflow-hidden border border-white/10 bg-slate-900/80 shadow-lg shadow-black/30">
+    <article className="relative rounded-2xl flex h-full flex-col overflow-hidden border border-white/10 bg-slate-900/80 shadow-lg shadow-black/30">
       <Link
         href={champ.href}
         className="group relative block h-40 overflow-hidden"

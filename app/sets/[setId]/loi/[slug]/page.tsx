@@ -41,25 +41,25 @@ const RARITY_LABEL = { 1: "Bạc", 2: "Vàng", 3: "Kim Cương" } as const;
 
 const TONE: Record<number, { card: string; ribbon: string; hex: string; title: string }> = {
   0: {
-    card: "[--cut-line:rgb(255_255_255/0.1)] border-white/10 from-white/[0.04]",
+    card: "border-white/10 from-white/[0.04]",
     ribbon: "bg-white/20 text-white",
     hex: "bg-white/10",
     title: "text-white",
   },
   1: {
-    card: "[--cut-line:rgb(203_213_225/0.3)] border-slate-300/30 from-slate-300/[0.1]",
+    card: "border-slate-300/30 from-slate-300/[0.1]",
     ribbon: "bg-slate-300 text-slate-900",
     hex: "bg-gradient-to-b from-slate-300/50 to-slate-600/40",
     title: "text-slate-100",
   },
   2: {
-    card: "[--cut-line:rgb(243_201_105/0.4)] border-amber-300/40 from-amber-300/[0.12]",
+    card: "border-amber-300/40 from-amber-300/[0.12]",
     ribbon: "bg-amber-300 text-amber-950",
     hex: "bg-gradient-to-b from-amber-300/60 to-amber-700/40",
     title: "text-amber-200",
   },
   3: {
-    card: "[--cut-line:rgb(240_171_252/0.4)] border-fuchsia-300/40 from-fuchsia-400/[0.12]",
+    card: "border-fuchsia-300/40 from-fuchsia-400/[0.12]",
     ribbon: "bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-200 text-slate-950",
     hex: "bg-gradient-to-b from-fuchsia-300/60 to-sky-600/40",
     title: "text-fuchsia-200",
@@ -118,7 +118,7 @@ export default async function AugmentPage({ params }: Props) {
         </ol>
       </nav>
 
-      <section className={`cut mt-4 overflow-hidden border bg-gradient-to-br to-slate-950 p-5 sm:p-8 ${tone.card}`}>
+      <section className={`relative rounded-2xl mt-4 overflow-hidden border bg-gradient-to-br to-slate-950 p-5 sm:p-8 ${tone.card}`}>
         {aug.rarity && (
           <span
             className={`absolute top-0 right-6 rounded-b-lg px-3 py-1 text-xs font-bold tracking-wider uppercase ${tone.ribbon}`}

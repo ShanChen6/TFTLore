@@ -89,7 +89,7 @@ export default async function ChampionPage({ params }: Props) {
       </nav>
 
       {/* Phần đầu: ảnh tướng, Tộc/Hệ, kỹ năng */}
-      <section className="cut mt-4 overflow-hidden border border-white/10 bg-slate-950">
+      <section className="relative rounded-2xl mt-4 overflow-hidden border border-white/10 bg-slate-950">
         {champ.splash && (
           <div className="absolute inset-y-0 right-0 w-full md:w-3/5">
             <Image

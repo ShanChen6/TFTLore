@@ -105,7 +105,11 @@ const slug = (s) =>
     .replace(/[̀-ͯ]/g, "")
     .replace(/đ/gi, "d")
     .replace(/[^A-Za-z0-9]/g, "");
-const stripTags = (s) => s.replace(/<[^>]+>/g, "").replace(/\s+/g, " ").trim();
+const stripTags = (s) =>
+  s
+    .replace(/<[^>]+>/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
 
 async function load(rel) {
   if (LOCAL) return readFile(path.join(LOCAL, rel));
@@ -123,7 +127,11 @@ async function saveImage(group, file, kind, id, width) {
   const img = sharp(buf).resize({ width, withoutEnlargement: true }).webp({ quality: 82 });
   await img.toFile(path.join(dir, `${id}.webp`));
   // Ảnh tướng cần thêm bản "-sm" (lib/ui.ts thumb()).
-  if (kind === "champions") await sharp(buf).resize({ width: 128 }).webp({ quality: 80 }).toFile(path.join(dir, `${id}-sm.webp`));
+  if (kind === "champions")
+    await sharp(buf)
+      .resize({ width: 128 })
+      .webp({ quality: 80 })
+      .toFile(path.join(dir, `${id}-sm.webp`));
   return `${ASSET_URL}/${kind}/${id}.webp`;
 }
 
@@ -132,14 +140,21 @@ async function saveSplash(id) {
   try {
     const buf = await load(`img/champion/${id}_Splash.png`);
     const dir = path.join(ASSET_DIR, "champions");
-    await sharp(buf).webp({ quality: 85 }).toFile(path.join(dir, `${id}-splash.webp`));
+    await sharp(buf)
+      .webp({ quality: 85 })
+      .toFile(path.join(dir, `${id}-splash.webp`));
     return { splash: `${ASSET_URL}/champions/${id}-splash.webp` };
   } catch {
     return {};
   }
 }
 
-const nums = (s) => (s ? String(s).split("/").map((x) => Number(String(x).replace(/[^\d.]/g, ""))) : null);
+const nums = (s) =>
+  s
+    ? String(s)
+        .split("/")
+        .map((x) => Number(String(x).replace(/[^\d.]/g, "")))
+    : null;
 
 /** Chỉ số từ dữ liệu thu thập: "700/1260/2268" theo 1/2/3 sao. */
 function crawledStats(c) {
@@ -184,14 +199,23 @@ async function saveEmblemIcon(traitId, id) {
   // Icon chính thức nhập tay (data/preview/emblems/<id>.png) nếu có
   const manual = path.resolve(`data/preview/emblems/${id}.png`);
   if (existsSync(manual)) {
-    await sharp(manual).resize({ width: 96, withoutEnlargement: true }).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
+    await sharp(manual)
+      .resize({ width: 96, withoutEnlargement: true })
+      .webp({ quality: 85 })
+      .toFile(path.join(dir, `${id}.webp`));
     return `${ASSET_URL}/items/${id}.webp`;
   }
-  const glyph = await sharp(await load(`img/trait/${traitId}.png`)).resize(60, 60, { fit: "contain", background: "#0000" }).png().toBuffer();
+  const glyph = await sharp(await load(`img/trait/${traitId}.png`))
+    .resize(60, 60, { fit: "contain", background: "#0000" })
+    .png()
+    .toBuffer();
   const bg = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a12"/><stop offset="1" stop-color="#14100a"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><rect x="4" y="4" width="88" height="88" rx="10" fill="none" stroke="#c8a24a" stroke-width="4"/></svg>`,
   );
-  await sharp(bg).composite([{ input: glyph, gravity: "center" }]).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
+  await sharp(bg)
+    .composite([{ input: glyph, gravity: "center" }])
+    .webp({ quality: 85 })
+    .toFile(path.join(dir, `${id}.webp`));
   return `${ASSET_URL}/items/${id}.webp`;
 }
 
@@ -200,7 +224,11 @@ async function saveEmblemIcon(traitId, id) {
  * icon vàng kim bão hòa → Vàng; nhiều sắc độ (cầu vồng) → Kim Cương; tím bạc đơn sắc → Bạc.
  */
 async function tierFromIcon(file) {
-  const { data, info } = await sharp(await load(`img/augment/${file}`)).resize(48, 48).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info } = await sharp(await load(`img/augment/${file}`))
+    .resize(48, 48)
+    .ensureAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true });
   const hues = [];
   let satSum = 0;
   for (let i = 0; i < data.length; i += info.channels) {
@@ -275,7 +303,9 @@ async function cutoutAugment(src) {
     if (i >= w) stack.push(i - w);
     if (i < w * (h - 1)) stack.push(i + w);
   }
-  return sharp(data, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+  return sharp(data, { raw: { width: w, height: h, channels: 4 } })
+    .png()
+    .toBuffer();
 }
 
 async function saveTintedAugment(file, id, tier) {
@@ -295,7 +325,10 @@ async function saveTintedAugment(file, id, tier) {
   const dir = path.join(ASSET_DIR, "augments");
   await mkdir(dir, { recursive: true });
   if (!tier || !colored || pastel / colored < 0.5) {
-    await sharp(src).resize({ width: 128, withoutEnlargement: true }).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
+    await sharp(src)
+      .resize({ width: 128, withoutEnlargement: true })
+      .webp({ quality: 85 })
+      .toFile(path.join(dir, `${id}.webp`));
     return versioned(dir, id);
   }
   await sharp(src)
@@ -311,7 +344,10 @@ async function saveTintedAugment(file, id, tier) {
 async function versioned(dir, id) {
   const { createHash } = await import("node:crypto");
   const { readFile } = await import("node:fs/promises");
-  const hash = createHash("sha1").update(await readFile(path.join(dir, `${id}.webp`))).digest("hex").slice(0, 8);
+  const hash = createHash("sha1")
+    .update(await readFile(path.join(dir, `${id}.webp`)))
+    .digest("hex")
+    .slice(0, 8);
   return `${ASSET_URL}/augments/${id}.webp?v=${hash}`;
 }
 
@@ -319,7 +355,9 @@ async function versioned(dir, id) {
 function keepItem(id) {
   // vật phẩm riêng của Tộc/Hệ Mùa 19: Bùa/Encore của Ionic Spark, Cuộn của Cổ Phong
   if (/^DA_(IonicSpark19|Heavenscale19)_(?!Emblem|PrismaticQuest)/.test(id)) return true;
-  if (/Consumable|PrismaticQuest|Chest|Masterwork|Reforger|Salvager|CHANGEME|UniqueItem|Encore|Heavenscale19_/i.test(id))
+  if (
+    /Consumable|PrismaticQuest|Chest|Masterwork|Reforger|Salvager|CHANGEME|UniqueItem|Encore|Heavenscale19_/i.test(id)
+  )
     return false;
   return true;
 }
@@ -360,7 +398,9 @@ function classifyAugment(id, text, traitKey) {
   const m = /^DA_19_(.+?)(Circlet|Crown|PrismaticTourPlus|PrismaticTour)$/.exec(id);
   if (m) {
     const trait = traitKey.get(m[1].toLowerCase());
-    const tier = { Circlet: "circlet", Crown: "crown", PrismaticTour: "prismatic", PrismaticTourPlus: "prismatic" }[m[2]];
+    const tier = { Circlet: "circlet", Crown: "crown", PrismaticTour: "prismatic", PrismaticTourPlus: "prismatic" }[
+      m[2]
+    ];
     const emblems = tier === "prismatic" ? 0 : 1;
     return { group: "trait", ...(trait ? { trait } : {}), tier, ...(emblems ? { emblems } : {}) };
   }
@@ -407,7 +447,10 @@ function augmentTier(id, name, idx) {
   if (/Circlet$/.test(id)) return 1;
   if (/Crown$/.test(id)) return 2;
   if (/PrismaticTour(Plus)?$/.test(id)) return 3;
-  const key = id.replace(/^DA_(19_|Augment19_)?/, "").replace(/\+/g, "plus").toLowerCase();
+  const key = id
+    .replace(/^DA_(19_|Augment19_)?/, "")
+    .replace(/\+/g, "plus")
+    .toLowerCase();
   const hit = idx.get(key) ?? idx.get(`name:${name.trim().toLowerCase()}`);
   if (hit) return hit.tier;
   const roman = / (I{1,3})\+?$/.exec(name.trim());
@@ -512,7 +555,8 @@ async function main() {
     });
   }
   const missing = Object.keys(champions).filter((id) => !seen.has(id));
-  if (missing.length) throw new Error(`Tướng có trong Data Dragon nhưng thiếu Tộc/Hệ trong file nhập tay: ${missing.join(", ")}`);
+  if (missing.length)
+    throw new Error(`Tướng có trong Data Dragon nhưng thiếu Tộc/Hệ trong file nhập tay: ${missing.join(", ")}`);
 
   // ---- Trang bị (công thức ghép lấy từ mùa cùng hệ DA_)
   const recipeSet = JSON.parse(await readFile(path.join(DATA_DIR, `set-${RECIPE_SET}.json`), "utf8"));
@@ -549,9 +593,17 @@ async function main() {
   // ---- Lõi Nâng Cấp
   const traitKey = new Map(outTraits.map((t) => [t.id.replace(/^DA_|19$/g, "").toLowerCase(), t.id]));
   const tierIdx = await loadTierIndex();
+  // Bậc chuẩn theo doihinhtft.vn (khớp theo apiName), ưu tiên hơn suy luận từ CDragon và màu icon.
+  const crawledTier = new Map();
+  const augFile = path.join("data", "preview", `doihinhtft-augments-${SET_ID}.json`);
+  if (existsSync(augFile)) {
+    const TIER = { Bạc: 1, Vàng: 2, "Kim Cương": 3 };
+    for (const a of JSON.parse(await readFile(augFile, "utf8")).augments)
+      if (a.extra?.apiName && TIER[a.tier]) crawledTier.set(a.extra.apiName, TIER[a.tier]);
+  }
   const outAugments = [];
   for (const [id, dd] of Object.entries(augments)) {
-    const tier = augmentTier(id, dd.name, tierIdx) ?? (await tierFromIcon(dd.image.full));
+    const tier = crawledTier.get(id) ?? augmentTier(id, dd.name, tierIdx) ?? (await tierFromIcon(dd.image.full));
     outAugments.push({
       id,
       name: dd.name.trim(),
@@ -584,7 +636,14 @@ async function main() {
   // Mục lục: thêm/cập nhật mùa này.
   const indexFile = path.join(DATA_DIR, "index.json");
   const index = JSON.parse(await readFile(indexFile, "utf8"));
-  const entry = { id: SET_ID, name: out.name, nameEn: out.nameEn, releaseDate: out.releaseDate, isMidSet: false, preview: true };
+  const entry = {
+    id: SET_ID,
+    name: out.name,
+    nameEn: out.nameEn,
+    releaseDate: out.releaseDate,
+    isMidSet: false,
+    preview: true,
+  };
   const pos = index.findIndex((e) => e.id === SET_ID);
   if (pos >= 0) index[pos] = entry;
   else index.push(entry);
