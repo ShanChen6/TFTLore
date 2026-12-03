@@ -614,6 +614,20 @@ async function main() {
     });
   }
 
+  // Lõi trùng tên: bản thường và bản nâng cấp khác bậc (vd Cộng Mệt Nghỉ!) thêm số La Mã I, II theo bậc;
+  // các biến thể cùng bậc (vd Hộp Mù, Hộp Mù+, Hộp Mù++) thêm dấu + theo id.
+  const sameName = Map.groupBy(outAugments, (a) => a.name);
+  for (const group of sameName.values()) {
+    if (group.length < 2) continue;
+    if (new Set(group.map((a) => a.rarity)).size === 1 && group.every((a) => /^[^+]*?(Plus)*$/.test(a.id))) {
+      for (const a of group) a.name += "+".repeat((a.id.match(/Plus/g) ?? []).length);
+      continue;
+    }
+    group
+      .sort((x, y) => (x.rarity ?? 0) - (y.rarity ?? 0) || x.id.length - y.id.length || x.id.localeCompare(y.id))
+      .forEach((a, i) => (a.name = `${a.name} ${["I", "II", "III", "IV", "V"][i]}`));
+  }
+
   const used = new Set(outChampions.flatMap((c) => c.traits));
   const out = {
     setId: Number(SET_ID),

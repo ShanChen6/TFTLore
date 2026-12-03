@@ -7704,7 +7704,7 @@
     },
     {
       "id": "DA_Cloning",
-      "name": "Nhân Bản",
+      "name": "Nhân Bản II",
       "description": "Sau mỗi giao tranh người chơi, nhận 1 bản sao của một tướng ngẫu nhiên trên bàn đấu của bạn.\r\n\r\nNếu bạn có ít hơn 3 tướng khác nhau, bạn có thể nhận vàng thay vì tướng.",
       "icon": "/assets/set19/augments/DA_Cloning.webp?v=9f700778",
       "rarity": 3,
@@ -8943,7 +8943,7 @@
     },
     {
       "id": "DA_Replication",
-      "name": "Nhân Bản",
+      "name": "Nhân Bản I",
       "description": "Chọn 1 trong 3 trang bị thành phần. Trong 2 vòng đấu tiếp theo, nhận 1 bản sao của trang bị thành phần đó.",
       "icon": "/assets/set19/augments/DA_Replication.webp?v=d0dc3beb",
       "rarity": 2,
@@ -9365,7 +9365,7 @@
     },
     {
       "id": "DA_TonsOfStatsI",
-      "name": "Cộng Mệt Nghỉ!",
+      "name": "Cộng Mệt Nghỉ! I",
       "description": "Đội của bạn nhận thêm 44 Máu, 4% Sức Mạnh Công Kích, 4% Sức Mạnh Phép Thuật, 4 Giáp, 4 Kháng Phép, 4% Tốc Độ Đánh và 4 Năng Lượng.",
       "icon": "/assets/set19/augments/DA_TonsOfStatsI.webp?v=3350cef1",
       "rarity": 2,
@@ -9373,7 +9373,7 @@
     },
     {
       "id": "DA_TonsOfStatsII",
-      "name": "Cộng Mệt Nghỉ!",
+      "name": "Cộng Mệt Nghỉ! II",
       "description": "Đội của bạn nhận thêm 88 Máu, 8% Sức Mạnh Công Kích, 8% Sức Mạnh Phép Thuật, 8 Giáp, 8 Kháng Phép, 8% Tốc Độ Đánh và 8 Năng Lượng.",
       "icon": "/assets/set19/augments/DA_TonsOfStatsII.webp?v=71abe0c8",
       "rarity": 3,
@@ -9494,7 +9494,7 @@
     },
     {
       "id": "DA_VIPAccessPlus",
-      "name": "Hộp Mù",
+      "name": "Hộp Mù+",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 8 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccessPlus.webp?v=64518427",
       "rarity": 1,
@@ -9502,7 +9502,7 @@
     },
     {
       "id": "DA_VIPAccessPlusPlus",
-      "name": "Hộp Mù",
+      "name": "Hộp Mù++",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 14 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccessPlusPlus.webp?v=64518427",
       "rarity": 1,
