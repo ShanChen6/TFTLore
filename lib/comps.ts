@@ -48,7 +48,7 @@ export interface LadderComp extends CompBase {
   milestones: number[];
   reached: number | null;
   /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
-  path?: {
+  path?: ({
     level: number;
     units: string[];
     add: string[];
@@ -58,7 +58,7 @@ export interface LadderComp extends CompBase {
     viaEmblem: string[];
     emblemHolder: string | null;
     alternatives: Record<string, string[]>;
-  }[];
+  } & Omit<CompBase, "units" | "level" | "id" | "augments">)[];
 }
 export interface CompsData {
   setId: string;
@@ -84,6 +84,21 @@ export interface ChampMini {
   icon: string;
   cost: number;
   locked: boolean;
+}
+/** Đội hình đề xuất ở một cấp trong lộ trình Thứ Hạng Tộc Hệ. */
+export interface LadderStage {
+  level: number;
+  /** Mốc đạt thêm ở cấp này; reached = mốc cao nhất đang giữ. */
+  milestones: number[];
+  reached: number | null;
+  add: (ChampMini & { alternatives: ChampMini[] })[];
+  remove: ChampMini[];
+  emblemHolder: string | null;
+  /** Phần đội hình thay đổi theo cấp, ghi đè lên CompView khi hiển thị. */
+  view: Pick<
+    CompView,
+    "level" | "units" | "traits" | "emblems" | "board" | "early" | "flex" | "href" | "subtitle" | "quest" | "status"
+  >;
 }
 export interface CompView {
   id: string;
@@ -116,19 +131,8 @@ export interface CompView {
   quest: { text: string; done: boolean } | null;
   /** Tiến trình nhận thưởng theo mốc (Lõi Thứ Hạng Tộc Hệ). */
   milestones?: { value: number; reached: boolean; next: boolean }[];
-  /** Lộ trình kích mốc Tộc/Hệ (Lõi Thứ Hạng Tộc Hệ). */
-  path?: {
-    level: number;
-    /** Mốc đạt thêm ở cấp này; reached = mốc cao nhất đang giữ. */
-    milestones: number[];
-    reached: number | null;
-    add: (ChampMini & { alternatives: ChampMini[] })[];
-    remove: ChampMini[];
-    size: number;
-    /** Tướng đeo Ấn, chỉ ghi khi đổi người giữ so với cấp trước. */
-    emblemHolder: string | null;
-    traits: { id: string; name: string; icon: string; isNew: boolean; viaEmblem: boolean }[];
-  }[];
+  /** Lộ trình theo cấp (Lõi Thứ Hạng Tộc Hệ): chọn cấp nào thì hiển thị đội hình cấp đó. */
+  path?: LadderStage[];
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -255,6 +259,49 @@ export function buildCompViews(set: SetData, data: CompsData) {
   const smeechTraitViews = data.smeechByTrait.map((c) =>
     smeechView(c, `Ấn ${trait.get(c.trait!)!.name}`, "1 Ấn từ Lõi Tộc/Hệ, Lõi Ấn ngẫu nhiên hoặc ghép"),
   );
+  const ladderRecipe = (e: CompView["emblems"][number]) => ({
+    ...e,
+    recipe: `Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ (công thức: ${e.recipe})`,
+  });
+  const ladderText = (c: LadderComp, count: number) => {
+    const reached = c.milestones.filter((m) => m <= count).pop() ?? null;
+    const next = c.milestones.find((m) => m > count);
+    return {
+      reached,
+      next,
+      quest: {
+        text: `${reached ? `Đạt mốc ${reached}` : "Chưa đạt mốc nào"}${next ? `, thiếu ${next - count} Tộc/Hệ để lên mốc ${next}` : " (mốc cao nhất)"}`,
+        done: !next,
+      },
+      status: { text: `Mốc ${reached ?? "–"}`, ok: (reached ?? 0) >= 10 },
+    };
+  };
+  const stage = (c: LadderComp, st: NonNullable<LadderComp["path"]>[number]): LadderStage => {
+    const comp = { ...c, ...st, level: st.level };
+    const b = base(comp, c.trait);
+    const t = ladderText(c, st.activeNonUnique);
+    return {
+      level: st.level,
+      milestones: st.milestones,
+      reached: t.reached,
+      add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
+      remove: st.remove.map(mini),
+      emblemHolder: st.emblemHolder ? (champ.get(st.emblemHolder)?.name ?? null) : null,
+      view: {
+        level: st.level,
+        units: b.units,
+        traits: b.traits,
+        emblems: b.emblems.map(ladderRecipe),
+        board: b.board,
+        early: b.early,
+        flex: b.flex,
+        href: b.href,
+        subtitle: `Cấp ${st.level}, kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
+        quest: t.quest,
+        status: t.status,
+      },
+    };
+  };
   const ladderViews: CompView[] = (data.ladderComps ?? []).map((c) => {
     const b = base(c, c.trait);
     const next = c.milestones.find((m) => m > c.activeNonUnique);
@@ -272,29 +319,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
       },
       status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
       milestones: c.milestones.map((m) => ({ value: m, reached: m <= c.activeNonUnique, next: m === next })),
-      path: (c.path ?? []).map((st, i, all) => {
-        const before = new Set(i ? all[i - 1].active : []);
-        const reachedNow = c.milestones.filter((m) => m <= st.active.length).pop() ?? null;
-        const holder = st.emblemHolder !== (i ? all[i - 1].emblemHolder : null) ? st.emblemHolder : null;
-        return {
-          level: st.level,
-          milestones: st.milestones,
-          reached: reachedNow,
-          add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
-          remove: st.remove.map(mini),
-          size: st.units.length,
-          emblemHolder: holder ? (champ.get(holder)?.name ?? null) : null,
-          traits: st.active
-            .map((id) => ({
-              id,
-              name: trait.get(id)?.name ?? id,
-              icon: trait.get(id)?.icon ?? "",
-              isNew: !before.has(id),
-              viaEmblem: st.viaEmblem.includes(id),
-            }))
-            .sort((a, b) => Number(b.isNew) - Number(a.isNew)),
-        };
-      }),
+      path: (c.path ?? []).map((st) => stage(c, st)),
       ...b,
       emblems: b.emblems.map((e) => ({
         ...e,
