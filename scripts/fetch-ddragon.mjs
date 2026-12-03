@@ -296,7 +296,7 @@ async function saveTintedAugment(file, id, tier) {
   await mkdir(dir, { recursive: true });
   if (!tier || !colored || pastel / colored < 0.5) {
     await sharp(src).resize({ width: 128, withoutEnlargement: true }).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
-    return `${ASSET_URL}/augments/${id}.webp`;
+    return versioned(dir, id);
   }
   await sharp(src)
     .resize({ width: 128, withoutEnlargement: true })
@@ -304,7 +304,15 @@ async function saveTintedAugment(file, id, tier) {
     .linear(1.2, 6)
     .webp({ quality: 82 })
     .toFile(path.join(dir, `${id}.webp`));
-  return `${ASSET_URL}/augments/${id}.webp`;
+  return versioned(dir, id);
+}
+
+/** Gắn mã băm nội dung vào URL icon Lõi: ảnh đổi thì URL đổi, trình duyệt và CDN không dùng lại bản cũ trong cache. */
+async function versioned(dir, id) {
+  const { createHash } = await import("node:crypto");
+  const { readFile } = await import("node:fs/promises");
+  const hash = createHash("sha1").update(await readFile(path.join(dir, `${id}.webp`))).digest("hex").slice(0, 8);
+  return `${ASSET_URL}/augments/${id}.webp?v=${hash}`;
 }
 
 /** Trang bị thuộc Mùa 19 hiển thị trên trang (bỏ vật phẩm tiêu hao, rương, nhiệm vụ…). */
