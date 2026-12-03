@@ -41,8 +41,11 @@ export default function Navbar() {
 
   return (
     <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-slate-950/80 backdrop-blur-xl">
-      <nav aria-label="Điều hướng chính" className="mx-auto flex max-w-page items-center justify-between gap-3 px-page py-1">
-        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-full" aria-label="TFTLore – Trang chủ">
+      <nav
+        aria-label="Điều hướng chính"
+        className="mx-auto flex max-w-page items-center justify-between gap-3 px-page py-1"
+      >
+        <Link href="/" className="flex min-h-11 items-center gap-2 rounded-sm" aria-label="TFTLore – Trang chủ">
           <Logo variant="wordmark" height={30} priority />
         </Link>
 
@@ -59,12 +62,12 @@ export default function Navbar() {
         <div className="flex items-center gap-1 lg:hidden">
           <Link
             href={CURRENT}
-            className={`flex min-h-11 items-center gap-1.5 rounded-full px-3 text-sm ${
+            className={`flex min-h-11 items-center gap-1.5 rounded-sm px-3 text-sm ${
               pathname === CURRENT ? "bg-white/10 text-white" : "text-white/75 hover:bg-white/[0.06]"
             }`}
           >
             Mùa {CURRENT_SET_ID}
-            <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400 px-1.5 text-[10px] font-bold leading-4 text-slate-950">
+            <span className="rounded-sm bg-gradient-to-r from-fuchsia-500 to-amber-400 px-1.5 text-[10px] font-bold leading-4 text-slate-950">
               Mới
             </span>
           </Link>
@@ -96,20 +99,28 @@ export default function Navbar() {
   );
 }
 
-function NavLink({ link: l, active, block = false }: { link: (typeof LINKS)[number]; active: boolean; block?: boolean }) {
+function NavLink({
+  link: l,
+  active,
+  block = false,
+}: {
+  link: (typeof LINKS)[number];
+  active: boolean;
+  block?: boolean;
+}) {
   const Icon = l.icon;
   return (
     <Link
       href={l.href}
       aria-current={active ? "page" : undefined}
-      className={`relative flex min-h-11 items-center gap-2 rounded-full px-3 transition ${block ? "text-base" : ""} ${
+      className={`relative flex min-h-11 items-center gap-2 rounded-sm px-3 transition ${block ? "text-base" : ""} ${
         active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
       }`}
     >
       <Icon aria-hidden className={`h-4 w-4 ${active ? "text-amber-300" : "text-white/50"}`} />
       {l.label}
       {l.badge && (
-        <span className="rounded-full bg-gradient-to-r from-fuchsia-500 to-amber-400 px-1.5 text-[10px] font-bold leading-4 text-slate-950">
+        <span className="rounded-sm bg-gradient-to-r from-fuchsia-500 to-amber-400 px-1.5 text-[10px] font-bold leading-4 text-slate-950">
           {l.badge}
         </span>
       )}

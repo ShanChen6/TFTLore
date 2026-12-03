@@ -164,16 +164,24 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
     [cells, notify, setUnits],
   );
 
-  const moveUnit = useCallback((from: number, to: number) => {
-    if (from === to) return;
-    setUnits((prev) => prev.map((u) => (u.pos === from ? { ...u, pos: to } : u.pos === to ? { ...u, pos: from } : u)));
-    setSelectedPos((s) => (s === from ? to : s === to ? from : s));
-  }, [setUnits]);
+  const moveUnit = useCallback(
+    (from: number, to: number) => {
+      if (from === to) return;
+      setUnits((prev) =>
+        prev.map((u) => (u.pos === from ? { ...u, pos: to } : u.pos === to ? { ...u, pos: from } : u)),
+      );
+      setSelectedPos((s) => (s === from ? to : s === to ? from : s));
+    },
+    [setUnits],
+  );
 
-  const removeUnit = useCallback((pos: number) => {
-    setUnits((prev) => prev.filter((u) => u.pos !== pos));
-    setSelectedPos((s) => (s === pos ? null : s));
-  }, [setUnits]);
+  const removeUnit = useCallback(
+    (pos: number) => {
+      setUnits((prev) => prev.filter((u) => u.pos !== pos));
+      setSelectedPos((s) => (s === pos ? null : s));
+    },
+    [setUnits],
+  );
 
   const equip = useCallback(
     (pos: number, itemId: string) => {
@@ -286,7 +294,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
           {units.length} tướng trên bàn cờ {data ? `${data.rows}×${data.cols}` : "…"}
         </span>
         <div className="ml-auto flex flex-wrap items-center gap-2">
-          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3.5 text-sm sm:min-h-9">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-sm border border-white/15 px-3.5 text-sm sm:min-h-9">
             <input
               type="checkbox"
               checked={showNames}
@@ -295,7 +303,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             />
             Hiện tên tướng
           </label>
-          <div className="flex rounded-full border border-white/15">
+          <div className="flex rounded-sm border border-white/15">
             <IconButton onClick={undo} disabled={!hist.past.length} label="Hoàn tác (Ctrl+Z)">
               <IconUndo className="h-4 w-4" />
             </IconButton>
@@ -364,7 +372,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                     return a ? (
                       <span
                         key={id}
-                        className="flex items-center gap-1.5 rounded-full bg-white/5 py-0.5 pr-2.5 pl-0.5 text-xs"
+                        className="flex items-center gap-1.5 rounded-sm bg-white/5 py-0.5 pr-2.5 pl-0.5 text-xs"
                       >
                         <Image src={a.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
                         {a.name}
@@ -380,7 +388,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                     .map((t) => (
                       <span
                         key={t.trait.id}
-                        className="flex items-center gap-1 rounded-full bg-white/5 px-2 py-0.5 text-xs"
+                        className="flex items-center gap-1 rounded-sm bg-white/5 px-2 py-0.5 text-xs"
                       >
                         <span className="font-mono font-bold">{t.count}</span> {t.trait.name}
                       </span>
@@ -447,7 +455,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         <div
           role="status"
           data-toast
-          className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-slate-800 py-2 pr-2 pl-4 text-sm shadow-lg"
+          className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-sm border border-white/10 bg-slate-800 py-2 pr-2 pl-4 text-sm shadow-lg"
         >
           <span>{toast.msg}</span>
           {toast.action && (
@@ -457,7 +465,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 toast.action!.run();
                 setToast(null);
               }}
-              className="min-h-11 shrink-0 rounded-full px-3 font-semibold text-amber-300 hover:bg-white/10"
+              className="min-h-11 shrink-0 rounded-sm px-3 font-semibold text-amber-300 hover:bg-white/10"
             >
               {toast.action.label}
             </button>
@@ -482,7 +490,7 @@ function ToolbarButton({
       onClick={onClick}
       disabled={disabled}
       title={disabled ? "Thêm tướng lên bàn cờ trước" : undefined}
-      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-sm border border-white/15 px-3.5 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
     >
       {children}
     </button>
@@ -507,7 +515,7 @@ function IconButton({
       disabled={disabled}
       aria-label={label}
       title={label}
-      className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
+      className="flex min-h-11 min-w-11 items-center justify-center rounded-sm text-white/80 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
     >
       {children}
     </button>

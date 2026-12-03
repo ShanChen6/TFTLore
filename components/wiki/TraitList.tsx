@@ -11,8 +11,7 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
   const sorted = [...traits].sort(
     (a, b) =>
       Number(a.breakpoints.length === 1 && a.breakpoints[0].count === 1) -
-        Number(b.breakpoints.length === 1 && b.breakpoints[0].count === 1) ||
-      a.name.localeCompare(b.name, "vi"),
+        Number(b.breakpoints.length === 1 && b.breakpoints[0].count === 1) || a.name.localeCompare(b.name, "vi"),
   );
 
   return (

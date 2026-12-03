@@ -229,7 +229,7 @@ function TraitPill({
         onClick();
         centerInScroller(e.currentTarget);
       }}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition ${
+      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-sm transition ${
         active
           ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
           : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25"
@@ -367,7 +367,7 @@ function MilestoneTrack({
           <span
             role="listitem"
             key={m.value}
-            className={`flex flex-1 items-center justify-center rounded-full font-semibold tabular-nums ${
+            className={`flex flex-1 items-center justify-center rounded-sm font-semibold tabular-nums ${
               compact ? "h-5 min-w-6 text-[10px]" : "h-7 min-w-7 text-xs"
             } ${
               m.reached
@@ -383,6 +383,96 @@ function MilestoneTrack({
         ))}
       </span>
     </span>
+  );
+}
+
+/** Lộ trình theo cấp: tướng có trong shop ở từng cấp, tính cả Ấn nhận từ Lõi ở vòng 2-1. */
+function LadderPath({ path, emblem }: { path: NonNullable<CompView["path"]>; emblem?: CompView["emblems"][number] }) {
+  return (
+    <div>
+      <p className="mb-3 flex items-start gap-2 rounded-lg bg-amber-300/10 px-3 py-2 text-xs leading-relaxed text-amber-100">
+        {emblem && <Image src={emblem.icon} alt="" width={20} height={20} className="h-5 w-5 shrink-0 rounded-sm" />}
+        <span>
+          Chọn Lõi ở vòng 2-1 (cấp 3){emblem && <>, nhận ngay {emblem.name}</>}. Mỗi cấp chỉ dùng tướng có tỉ lệ ra
+          trong shop ở cấp đó. Lộ trình ưu tiên giữ tướng đi thẳng lên đội hình cuối, nên có lúc chấp nhận chưa kích mốc
+          ở đầu trận. Hết tướng thì dùng phương án thay thế, số Tộc/Hệ giữ nguyên.
+        </span>
+      </p>
+      <ol className="space-y-2">
+        {path.map((st) => (
+          <li key={st.level} className="flex gap-3 rounded-lg bg-white/[0.03] p-2.5">
+            <span className="flex w-16 shrink-0 flex-col items-center justify-center gap-1 rounded-md bg-white/[0.05] py-1.5 ring-1 ring-white/10">
+              <span className="text-[10px] font-semibold text-white/55 uppercase">Cấp</span>
+              <span className="text-lg leading-none font-extrabold tabular-nums">{st.level}</span>
+              <span
+                className={`rounded-sm px-1.5 text-[10px] font-bold tabular-nums ${
+                  st.milestones.length
+                    ? "bg-gradient-to-r from-amber-300 to-amber-400 text-slate-950"
+                    : "bg-white/[0.06] text-white/50"
+                }`}
+                title={st.milestones.length ? `Đạt mốc ${st.milestones.join(", ")}` : "Chưa lên mốc mới"}
+              >
+                {st.milestones.length
+                  ? `Mốc ${st.milestones.join(", ")}`
+                  : st.reached
+                    ? `Giữ ${st.reached}`
+                    : "Chưa kích"}
+              </span>
+            </span>
+            <div className="min-w-0 flex-1 space-y-1.5">
+              <div className="flex flex-wrap items-center gap-1.5">
+                <span className="text-xs font-semibold text-emerald-300">Thêm</span>
+                {st.add.map((c) => (
+                  <HexPortrait key={c.id} name={c.name} icon={c.icon} cost={c.cost} size={32} locked={c.locked} />
+                ))}
+                <span className="text-xs text-white/75">{st.add.map((c) => c.name).join(", ")}</span>
+                <span className="ml-auto text-[11px] text-white/45">{st.size} tướng trên bàn</span>
+              </div>
+              {st.remove.length > 0 && (
+                <p className="text-xs text-rose-200/80">
+                  <span className="font-semibold">Bán</span> {st.remove.map((c) => c.name).join(", ")}
+                </p>
+              )}
+              {st.emblemHolder && emblem && (
+                <p className="text-xs text-amber-200/90">
+                  Đeo {emblem.name} cho <b>{st.emblemHolder}</b>
+                </p>
+              )}
+              {st.add.some((c) => c.alternatives.length) && (
+                <ul className="space-y-0.5 text-[11px] text-white/55">
+                  {st.add
+                    .filter((c) => c.alternatives.length)
+                    .map((c) => (
+                      <li key={c.id}>
+                        Thay {c.name} bằng:{" "}
+                        <span className="text-white/75">
+                          {c.alternatives.map((a) => `${a.name} (${a.cost})`).join(", ")}
+                        </span>
+                      </li>
+                    ))}
+                </ul>
+              )}
+              <ul className="flex flex-wrap gap-1">
+                {st.traits.map((t) => (
+                  <li
+                    key={t.id}
+                    className={`inline-flex items-center gap-1 rounded-sm px-1.5 py-0.5 text-[11px] ${
+                      t.isNew
+                        ? "bg-amber-300/15 font-semibold text-amber-100 ring-1 ring-amber-300/40"
+                        : "bg-white/[0.05] text-white/55"
+                    }`}
+                  >
+                    {t.icon && <Image src={t.icon} alt="" width={12} height={12} className="h-3 w-3" />}
+                    {t.name}
+                    {t.viaEmblem && <span className="text-amber-300">(Ấn)</span>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
   );
 }
 
@@ -428,7 +518,7 @@ function CompDetail({ v }: { v: CompView }) {
                 </li>
               ))}
             </ul>
-            {v.milestones && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
+            {v.milestones && !v.path?.length && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
             {v.quest && (
               <p
                 className={`mt-3 rounded-lg px-3 py-2 text-xs ${v.quest.done ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-300/10 text-amber-100"}`}
@@ -441,6 +531,11 @@ function CompDetail({ v }: { v: CompView }) {
                     : " (cần nâng sao hoặc thêm Ấn để đạt)"}
               </p>
             )}
+          </Panel>
+        )}
+        {v.path && v.path.length > 0 && (
+          <Panel title="Lộ trình kích mốc Tộc/Hệ" className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
+            <LadderPath path={v.path} emblem={v.emblems[0]} />
           </Panel>
         )}
         <Panel title="Tướng đầu trận">

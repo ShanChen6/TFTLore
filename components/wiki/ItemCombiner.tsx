@@ -275,7 +275,7 @@ function ComponentDetail({
             <li key={other.id}>
               <button
                 onClick={() => onPick(result.id)}
-                className="flex min-h-11 w-full items-center gap-2 rounded-full p-1 pr-3 text-left text-sm hover:bg-white/5"
+                className="flex min-h-11 w-full items-center gap-2 rounded-sm p-1 pr-3 text-left text-sm hover:bg-white/5"
               >
                 <Image src={component.icon} alt="" width={24} height={24} className="rounded-lg" />
                 <span className="text-white/55">+</span>

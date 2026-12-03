@@ -47,6 +47,18 @@ export interface LadderComp extends CompBase {
   rarity: 1 | 2 | 3 | null;
   milestones: number[];
   reached: number | null;
+  /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
+  path?: {
+    level: number;
+    units: string[];
+    add: string[];
+    remove: string[];
+    milestones: number[];
+    active: string[];
+    viaEmblem: string[];
+    emblemHolder: string | null;
+    alternatives: Record<string, string[]>;
+  }[];
 }
 export interface CompsData {
   setId: string;
@@ -104,6 +116,19 @@ export interface CompView {
   quest: { text: string; done: boolean } | null;
   /** Tiến trình nhận thưởng theo mốc (Lõi Thứ Hạng Tộc Hệ). */
   milestones?: { value: number; reached: boolean; next: boolean }[];
+  /** Lộ trình kích mốc Tộc/Hệ (Lõi Thứ Hạng Tộc Hệ). */
+  path?: {
+    level: number;
+    /** Mốc đạt thêm ở cấp này; reached = mốc cao nhất đang giữ. */
+    milestones: number[];
+    reached: number | null;
+    add: (ChampMini & { alternatives: ChampMini[] })[];
+    remove: ChampMini[];
+    size: number;
+    /** Tướng đeo Ấn, chỉ ghi khi đổi người giữ so với cấp trước. */
+    emblemHolder: string | null;
+    traits: { id: string; name: string; icon: string; isNew: boolean; viaEmblem: boolean }[];
+  }[];
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -187,7 +212,9 @@ export function buildCompViews(set: SetData, data: CompsData) {
       id: c.id,
       kind: "trait",
       title: a.name,
-      subtitle: c.target ? `Đạt mốc ${c.target} ${tName} (các mốc ${c.breakpoints.join(", ")})` : `Chưa đạt mốc ${tName} (các mốc ${c.breakpoints.join(", ")})`,
+      subtitle: c.target
+        ? `Đạt mốc ${c.target} ${tName} (các mốc ${c.breakpoints.join(", ")})`
+        : `Chưa đạt mốc ${tName} (các mốc ${c.breakpoints.join(", ")})`,
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: c.trait,
@@ -245,6 +272,29 @@ export function buildCompViews(set: SetData, data: CompsData) {
       },
       status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
       milestones: c.milestones.map((m) => ({ value: m, reached: m <= c.activeNonUnique, next: m === next })),
+      path: (c.path ?? []).map((st, i, all) => {
+        const before = new Set(i ? all[i - 1].active : []);
+        const reachedNow = c.milestones.filter((m) => m <= st.active.length).pop() ?? null;
+        const holder = st.emblemHolder !== (i ? all[i - 1].emblemHolder : null) ? st.emblemHolder : null;
+        return {
+          level: st.level,
+          milestones: st.milestones,
+          reached: reachedNow,
+          add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
+          remove: st.remove.map(mini),
+          size: st.units.length,
+          emblemHolder: holder ? (champ.get(holder)?.name ?? null) : null,
+          traits: st.active
+            .map((id) => ({
+              id,
+              name: trait.get(id)?.name ?? id,
+              icon: trait.get(id)?.icon ?? "",
+              isNew: !before.has(id),
+              viaEmblem: st.viaEmblem.includes(id),
+            }))
+            .sort((a, b) => Number(b.isNew) - Number(a.isNew)),
+        };
+      }),
       ...b,
       emblems: b.emblems.map((e) => ({
         ...e,

@@ -235,7 +235,7 @@ function Pill({
         onClick();
         centerInScroller(e.currentTarget);
       }}
-      className={`flex min-h-11 shrink-0 items-center gap-1 rounded-full border px-3 text-xs transition sm:min-h-8 ${
+      className={`flex min-h-11 shrink-0 items-center gap-1 rounded-sm border px-3 text-xs transition sm:min-h-8 ${
         on ? "border-amber-300/60 bg-amber-300/15 text-amber-100" : `border-white/10 hover:border-white/30 ${className}`
       }`}
     >

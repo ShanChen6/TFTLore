@@ -89,7 +89,7 @@ export default async function ChampionPage({ params }: Props) {
       </nav>
 
       {/* Phần đầu: ảnh tướng, Tộc/Hệ, kỹ năng */}
-      <section className="relative mt-4 overflow-hidden rounded-2xl border border-white/10 bg-slate-950">
+      <section className="relative rounded-2xl mt-4 overflow-hidden border border-white/10 bg-slate-950">
         {champ.splash && (
           <div className="absolute inset-y-0 right-0 w-full md:w-3/5">
             <Image
@@ -131,7 +131,7 @@ export default async function ChampionPage({ params }: Props) {
                 <li key={id}>
                   <Link
                     href={`/sets/${setId}#traits`}
-                    className="inline-flex min-h-9 items-center gap-1.5 rounded-full bg-white/[0.07] px-3 text-sm ring-1 ring-white/10 hover:ring-amber-300/60"
+                    className="inline-flex min-h-9 items-center gap-1.5 rounded-sm bg-white/[0.07] px-3 text-sm ring-1 ring-white/10 hover:ring-amber-300/60"
                   >
                     {t?.icon && <Image src={t.icon} alt="" width={16} height={16} className="h-4 w-4" />}
                     {t?.name ?? id}

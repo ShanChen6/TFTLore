@@ -34,8 +34,8 @@ export default function NostalgiaPage() {
       <p className="eyebrow">2019 – nay</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Kỷ Lục & Hoài Niệm</h1>
       <p className="mt-2 max-w-2xl text-white/60">
-        Nhìn lại hành trình Đấu Trường Chân Lý từ 2019: những gương mặt quen thuộc, các Tộc/Hệ kinh điển và
-        những nhà vô địch thế giới.
+        Nhìn lại hành trình Đấu Trường Chân Lý từ 2019: những gương mặt quen thuộc, các Tộc/Hệ kinh điển và những nhà vô
+        địch thế giới.
       </p>
 
       <nav className="mt-6 flex flex-wrap gap-2 text-sm">
@@ -44,7 +44,7 @@ export default function NostalgiaPage() {
           ["#toc-he", "Tiến hóa Tộc/Hệ"],
           ["#cktg", "Đại sảnh CKTG"],
         ].map(([href, label]) => (
-          <a key={href} href={href} className="rounded-full border border-white/15 px-3 py-1 hover:border-amber-300">
+          <a key={href} href={href} className="rounded-sm border border-white/15 px-3 py-1 hover:border-amber-300">
             {label}
           </a>
         ))}
@@ -65,15 +65,21 @@ export default function NostalgiaPage() {
       <section id="bang-vang" className="mt-16 scroll-mt-20">
         <h2 className="text-2xl font-bold">Bảng vàng lịch sử</h2>
         <p className="mt-1 text-sm text-white/60">
-          Những vị tướng góp mặt ở nhiều mùa chính nhất. Mỗi ô là một mùa, màu thể hiện giá tiền; bấm để xem
-          chi tiết kỹ năng và Tộc/Hệ qua từng mùa.
+          Những vị tướng góp mặt ở nhiều mùa chính nhất. Mỗi ô là một mùa, màu thể hiện giá tiền; bấm để xem chi tiết kỹ
+          năng và Tộc/Hệ qua từng mùa.
         </p>
         <ul className="mt-6 grid gap-3 md:grid-cols-2">
           {champions.map((c, rank) => (
             <li key={c.key} className="surface p-4">
               <div className="flex items-center gap-3">
                 <span className="w-6 text-center font-mono text-lg font-bold text-white/55">{rank + 1}</span>
-                <Image src={thumb(c.icon)} alt="" width={48} height={48} className="h-12 w-12 rounded-lg object-cover" />
+                <Image
+                  src={thumb(c.icon)}
+                  alt=""
+                  width={48}
+                  height={48}
+                  className="h-12 w-12 rounded-lg object-cover"
+                />
                 <div>
                   <h3 className="text-lg font-semibold">{c.name}</h3>
                   <p className="text-xs text-white/50">
@@ -141,10 +147,7 @@ export default function NostalgiaPage() {
               </h3>
               <ol className="mt-3 flex snap-x gap-3 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]">
                 {t.appearances.map((a) => (
-                  <li
-                    key={`${a.setId}-${a.name}`}
-                    className="w-60 shrink-0 snap-start surface p-3"
-                  >
+                  <li key={`${a.setId}-${a.name}`} className="w-60 shrink-0 snap-start surface p-3">
                     <Link href={`/sets/${a.setId}#traits`} className="text-xs text-white/50 hover:text-white">
                       {a.setName}
                     </Link>
@@ -192,8 +195,8 @@ export default function NostalgiaPage() {
       <section id="cktg" className="mt-16 scroll-mt-20">
         <h2 className="text-2xl font-bold">Đại sảnh Danh vọng CKTG</h2>
         <p className="mt-1 text-sm text-white/60">
-          Các nhà vô địch Chung Kết Thế Giới Đấu Trường Chân Lý. Thông tin đang được đối chiếu với nguồn chính
-          thức, mục “Cần xác minh” có thể chưa chính xác.
+          Các nhà vô địch Chung Kết Thế Giới Đấu Trường Chân Lý. Thông tin đang được đối chiếu với nguồn chính thức, mục
+          “Cần xác minh” có thể chưa chính xác.
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {hall.map((e) => (
@@ -219,7 +222,7 @@ export default function NostalgiaPage() {
                 {e.comp ? (
                   <Link
                     href={`/builder?set=${e.setId}&code=${e.comp}`}
-                    className="inline-block rounded-full border border-amber-300/50 px-3.5 py-1.5 text-sm text-amber-200 hover:bg-amber-300/10"
+                    className="inline-block rounded-sm border border-amber-300/50 px-3.5 py-1.5 text-sm text-amber-200 hover:bg-amber-300/10"
                   >
                     Xem đội hình vô địch <ArrowRight aria-hidden className="inline h-4 w-4" />
                   </Link>

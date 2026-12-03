@@ -118,9 +118,7 @@ export default async function AugmentPage({ params }: Props) {
         </ol>
       </nav>
 
-      <section
-        className={`relative mt-4 overflow-hidden rounded-2xl border bg-gradient-to-br to-slate-950 p-5 sm:p-8 ${tone.card}`}
-      >
+      <section className={`relative rounded-2xl mt-4 overflow-hidden border bg-gradient-to-br to-slate-950 p-5 sm:p-8 ${tone.card}`}>
         {aug.rarity && (
           <span
             className={`absolute top-0 right-6 rounded-b-lg px-3 py-1 text-xs font-bold tracking-wider uppercase ${tone.ribbon}`}
@@ -141,14 +139,14 @@ export default async function AugmentPage({ params }: Props) {
               {trait && (
                 <Link
                   href={`/sets/${setId}#traits`}
-                  className="inline-flex items-center gap-1 rounded-full bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10 hover:ring-amber-300/60"
+                  className="inline-flex items-center gap-1 rounded-sm bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10 hover:ring-amber-300/60"
                 >
                   {trait.icon && <Image src={trait.icon} alt="" width={14} height={14} className="h-3.5 w-3.5" />}
                   {trait.name}
                 </Link>
               )}
               {aug.emblems ? (
-                <span className="rounded-full bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10">+{aug.emblems} Ấn</span>
+                <span className="rounded-sm bg-white/[0.07] px-2.5 py-1 ring-1 ring-white/10">+{aug.emblems} Ấn</span>
               ) : null}
             </div>
           </div>
@@ -189,7 +187,7 @@ export default async function AugmentPage({ params }: Props) {
                       <h3 className="min-w-0 flex-1 font-semibold">{c.name}</h3>
                       <Link
                         href={`/builder?set=${setId}&code=${code}&aug=${encodeURIComponent(aug.id)}`}
-                        className="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/15 px-3 text-xs font-semibold text-amber-200 hover:border-amber-300"
+                        className="inline-flex min-h-9 items-center gap-1.5 rounded-sm border border-white/15 px-3 text-xs font-semibold text-amber-200 hover:border-amber-300"
                       >
                         <IconBuilder aria-hidden className="h-3.5 w-3.5" /> Mở trong Xếp đội hình
                       </Link>

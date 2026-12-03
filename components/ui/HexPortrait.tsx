@@ -44,11 +44,21 @@ export default function HexPortrait({
       {items.length > 0 && (
         <span className="-mt-2 flex gap-px">
           {items.map((it, i) => (
-            <Image key={i} src={it.icon} alt={it.name} title={it.name} width={18} height={18} className="h-[18px] w-[18px] rounded-sm ring-1 ring-slate-950" />
+            <Image
+              key={i}
+              src={it.icon}
+              alt={it.name}
+              title={it.name}
+              width={18}
+              height={18}
+              className="h-[18px] w-[18px] rounded-sm ring-1 ring-slate-950"
+            />
           ))}
         </span>
       )}
-      {showName && <span className="mt-1 w-full truncate text-center text-[11px] leading-tight text-white/70">{name}</span>}
+      {showName && (
+        <span className="mt-1 w-full truncate text-center text-[11px] leading-tight text-white/70">{name}</span>
+      )}
     </span>
   );
 }
