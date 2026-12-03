@@ -510,7 +510,7 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
       </p>
       {stage.flex && stage.flex.length > 0 && (
         <p className="rounded-md bg-fuchsia-400/10 px-2 py-1.5 text-fuchsia-100">
-          Ô linh hoạt cho tướng Collab của trận: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
+          {stage.flexLabel ?? "Ô linh hoạt"}: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
         </p>
       )}
       {stage.add.length > 0 && (

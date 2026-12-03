@@ -43,6 +43,7 @@ export type PathStep = {
   note?: string;
   /** Ô linh hoạt (Sona: thay bằng tướng Collab của trận). */
   flexSlots?: string[];
+  flexLabel?: string;
   units: string[];
   add: string[];
   remove: string[];
@@ -114,6 +115,7 @@ export interface LadderStage {
   note?: string;
   /** Ô linh hoạt cho tướng Collab của trận (Sona). */
   flex?: ChampMini[];
+  flexLabel?: string;
   /** Phần đội hình thay đổi theo cấp, ghi đè lên CompView khi hiển thị. */
   view: Pick<
     CompView,
@@ -272,6 +274,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
       add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
       remove: st.remove.map(mini),
       flex: st.flexSlots?.map(mini),
+      flexLabel: st.flexLabel,
       emblemHolder: null,
       view: {
         level: st.level,

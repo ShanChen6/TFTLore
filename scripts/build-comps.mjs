@@ -324,7 +324,8 @@ const smeechScore = (k, fixedTrait) => (units) => {
 };
 function smeechComp(k, fixedTrait = null) {
   const units = search({
-    size: LEVEL_SMEECH,
+    // lõi 8 tướng đủ 9 Tộc/Hệ: ô thứ 9 của cấp 9 để trống cho tướng mạnh, rồi cho Smeech
+    size: LEVEL_SMEECH - 1,
     score: smeechScore(k, fixedTrait),
     seed: hash(`smeech-${k}-${fixedTrait ?? ""}`),
     restarts: 150,
@@ -591,36 +592,48 @@ function unlockStep({ units, prev = [], emblems = [], label, level, note, carry 
 }
 const champObjs = (ids) => ids.map((id) => champById.get(id));
 
-// Smeech: bàn mở khóa (cấp 9, 9 Tộc/Hệ) → thêm Smeech ở cấp 9 → cấp 10
+// Smeech: lõi 8 tướng đủ 9 Tộc/Hệ + 1 ô tự do ở cấp 9 → Smeech vào ô tự do → cấp 10
 for (const c of [...smeechComps, ...smeechByTrait]) {
   if (!smeech) break;
-  const u0 = champObjs(c.units);
+  const core = champObjs(c.units);
+  const coreEm = c.emblems;
+  // ô thứ 9: tướng mạnh nhất thêm vào lõi (không cần cho điều kiện mở khóa)
+  const u0 = boardFor({ size: 9, forced: core, emblems: coreEm, seed: `${c.id}-free` });
+  const free = u0.find((x) => !core.includes(x));
   // Smeech mang Jazz: đội hình tối ưu kích hoạt ít nhất mốc đầu của Jazz (2) sau khi mở khóa
   const jazz = { focus: "DA_Jazz19", focusCap: 1 };
-  const u1 = boardFor({ size: 9, forced: [smeech], keep: u0, emblems: c.emblems, seed: `${c.id}-s9`, ...jazz });
-  const u2 = boardFor({ size: 10, forced: [smeech], keep: u1, emblems: c.emblems, seed: `${c.id}-s10`, ...jazz });
+  const direct = [...core, smeech];
+  const jazzOk = (u) => tierOf("DA_Jazz19", traitCounts(u, reassign(u, coreEm)).get("DA_Jazz19") ?? 0) > 0;
+  const u1 = jazzOk(direct)
+    ? direct
+    : boardFor({ size: 9, forced: [smeech], keep: core, emblems: coreEm, seed: `${c.id}-s9`, ...jazz });
+  const u2 = boardFor({ size: 10, forced: [smeech], keep: u1, emblems: coreEm, seed: `${c.id}-s10`, ...jazz });
+  const coreNames = core.map((x) => x.name).join(", ");
   c.path = [
     unlockStep({
       units: u0,
-      emblems: c.emblems,
+      emblems: coreEm,
       level: 9,
       label: "Mở khóa",
-      note: "Kích 9 Tộc/Hệ không độc nhất trong giao tranh ở cấp 9.",
+      note: `Cấp 9: 8 tướng lõi (${coreNames}) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.`,
     }),
     unlockStep({
       units: u1,
       prev: u0,
-      emblems: c.emblems,
+      emblems: coreEm,
       level: 9,
       label: "Có Smeech",
-      note: "Smeech xuất hiện trong shop: thay bàn cờ để Smeech làm chủ lực, giữ ít nhất 2 Jazz.",
+      note:
+        u1 === direct
+          ? `Smeech xuất hiện: cho vào ô tự do thay ${free?.name ?? "tướng thứ 9"}, không phải bán tướng lõi. Đủ 2 Jazz.`
+          : "Smeech xuất hiện: cho vào ô tự do và đổi thêm tướng để giữ ít nhất 2 Jazz.",
       carry: smeech.id,
       target: smeech.id,
     }),
     unlockStep({
       units: u2,
       prev: u1,
-      emblems: c.emblems,
+      emblems: coreEm,
       level: 10,
       label: "Cấp 10",
       note: "Lên cấp 10, thêm 1 tướng mạnh.",
@@ -628,6 +641,11 @@ for (const c of [...smeechComps, ...smeechByTrait]) {
       target: smeech.id,
     }),
   ];
+  if (free) {
+    c.path[0].flexSlots = [free.id];
+    c.path[0].flexLabel = "Ô tự do, nhường cho Smeech khi mở khóa";
+  }
+  c.core = core.map((x) => x.id);
 }
 
 const rakan = champById.get("DA_Rakan19");
@@ -738,6 +756,7 @@ if (sona) {
     }),
   ];
   path[0].flexSlots = flexSlots;
+  path[0].flexLabel = "Ô linh hoạt cho tướng Collab của trận";
   unlockComps.push({ id: key, target: sona.id, focus: null, augments: [], ...path.at(-1), level: 10, path });
 }
 
