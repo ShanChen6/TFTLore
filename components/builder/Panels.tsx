@@ -2,7 +2,6 @@
 
 import Image from "next/image";
 import type { ActiveTrait, BuilderChampion, BuilderItem, BuilderTrait, Unit } from "@/lib/builder";
-import { MAX_STARS } from "@/lib/builder";
 import { IconLock as LockIcon, IconClose as X } from "../ui/icons";
 import { costColor, costLabel, TRAIT_STYLE } from "@/lib/ui";
 
@@ -61,7 +60,6 @@ export function UnitPanel({
   champ,
   traitById,
   itemById,
-  onStars,
   onRemoveItem,
   onRemove,
   onClose,
@@ -70,7 +68,6 @@ export function UnitPanel({
   champ: BuilderChampion;
   traitById: Map<string, BuilderTrait>;
   itemById: Map<string, BuilderItem>;
-  onStars: (stars: number) => void;
   onRemoveItem: (index: number) => void;
   onRemove: () => void;
   onClose: () => void;
@@ -93,20 +90,6 @@ export function UnitPanel({
               <LockIcon className="-mt-0.5 h-3.5 w-3.5" /> Mở khóa: {champ.unlock}
             </p>
           )}
-          <div className="mt-1.5 flex gap-1" role="group" aria-label="Cấp sao">
-            {Array.from({ length: MAX_STARS }, (_, i) => i + 1).map((s) => (
-              <button
-                key={s}
-                onClick={() => onStars(s)}
-                aria-pressed={unit.stars === s}
-                className={`min-h-11 min-w-11 rounded-sm px-2 text-sm sm:min-h-8 ${
-                  unit.stars === s ? "bg-amber-300 text-slate-900" : "bg-white/10 hover:bg-white/20"
-                }`}
-              >
-                {s}★
-              </button>
-            ))}
-          </div>
         </div>
         <button
           onClick={onClose}

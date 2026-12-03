@@ -417,9 +417,6 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 champ={champById.get(selectedUnit.champion)!}
                 traitById={traitById}
                 itemById={itemById}
-                onStars={(stars) =>
-                  setUnits((prev) => prev.map((u) => (u.pos === selectedUnit.pos ? { ...u, stars } : u)))
-                }
                 onRemoveItem={(index) =>
                   setUnits((prev) =>
                     prev.map((u) =>
