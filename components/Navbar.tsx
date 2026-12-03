@@ -34,10 +34,7 @@ export default function Navbar() {
     <header className="sticky top-0 z-30 border-b border-white/[0.07] bg-slate-950/80 backdrop-blur-xl">
       <nav aria-label="Điều hướng chính" className="mx-auto flex max-w-page items-center justify-between gap-3 px-page py-1">
         <Link href="/" className="flex min-h-11 items-center gap-2 rounded-full" aria-label="TFTLore – Trang chủ">
-          <Logo className="h-8 w-8" />
-          <span className="font-display text-lg font-bold tracking-tight">
-            TFT<span className="text-amber-300">Lore</span>
-          </span>
+          <Logo variant="wordmark" height={30} priority />
         </Link>
 
         {/* Từ máy tính bảng ngang trở lên: thanh liên kết đầy đủ */}

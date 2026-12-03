@@ -22,6 +22,10 @@ Bộ component dùng chung nằm ở `components/ui` (`Container`, `Button`/`But
 `ChampionAvatar`, `Segmented`). Icon dùng thư viện [lucide-react](https://lucide.dev), không dùng emoji hay ký tự.
 Bố cục thích ứng điện thoại (menu gập), máy tính bảng, desktop và màn hình lớn (2xl).
 
+Logo nằm ở `public/brand` (`logo-mark.webp`, `logo-wordmark.webp`), dùng qua `components/Logo.tsx`
+(`variant="mark" | "wordmark"`). Favicon, icon Apple và ảnh chia sẻ: `app/icon.png`, `app/apple-icon.png`,
+`app/opengraph-image.png`.
+
 ## Phát triển
 
 ```bash

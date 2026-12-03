@@ -3,14 +3,11 @@ import Logo from "./Logo";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-white/[0.07] bg-slate-950/60 px-page py-10 text-xs text-white/55">
-      <div className="mx-auto max-w-page space-y-4">
+    <footer className="border-t border-white/[0.07] bg-slate-950/60 py-10 text-xs text-white/55">
+      <div className="mx-auto max-w-page space-y-4 px-page">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <Link href="/" className="flex items-center gap-2 text-white">
-            <Logo className="h-7 w-7" />
-            <span className="font-display text-base font-bold">
-              TFT<span className="text-amber-300">Lore</span>
-            </span>
+            <Logo variant="wordmark" height={28} />
           </Link>
           <nav className="flex flex-wrap gap-4 text-sm text-white/70">
             <Link href="/#timeline" className="hover:text-white">
