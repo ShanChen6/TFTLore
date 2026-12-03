@@ -30,7 +30,7 @@ export default function Segmented<T extends string>({
               onChange(o.value);
               centerInScroller(e.currentTarget);
             }}
-            className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition ${
+            className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-3.5 text-sm transition ${
               active
                 ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
                 : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:text-white"

@@ -171,7 +171,7 @@ export default async function SetPage({ params }: Props) {
         <div className="relative">
           <Link
             href="/#timeline"
-            className="-ml-2 inline-flex min-h-11 items-center rounded-full px-2 text-sm text-white/60 hover:text-white"
+            className="-ml-2 inline-flex min-h-11 items-center rounded-sm px-2 text-sm text-white/60 hover:text-white"
           >
             <ArrowLeft aria-hidden className="mr-1 h-4 w-4" /> Dòng thời gian
           </Link>

@@ -168,7 +168,7 @@ function BoardUnit({
         ))}
       </div>
       {showName && (
-        <span className="pointer-events-none absolute top-1/2 left-1/2 max-w-[110%] -translate-x-1/2 truncate rounded-full bg-black/75 px-1.5 text-[10px] leading-4 font-semibold text-white">
+        <span className="pointer-events-none absolute top-1/2 left-1/2 max-w-[110%] -translate-x-1/2 truncate rounded-sm bg-black/75 px-1.5 text-[10px] leading-4 font-semibold text-white">
           {champ.name}
         </span>
       )}

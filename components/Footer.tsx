@@ -28,13 +28,13 @@ export default function Footer() {
         {/* Văn bản bắt buộc theo "Legal Jibber Jabber" của Riot Games (giữ nguyên bản tiếng Anh). */}
         <p lang="en">
           TFTLore isn&apos;t endorsed by Riot Games and doesn&apos;t reflect the views or opinions of Riot Games or
-          anyone officially involved in producing or managing Riot Games properties. Riot Games, and all
-          associated properties are trademarks or registered trademarks of Riot Games, Inc.
+          anyone officially involved in producing or managing Riot Games properties. Riot Games, and all associated
+          properties are trademarks or registered trademarks of Riot Games, Inc.
         </p>
         <p>
-          TFTLore không được Riot Games chứng thực và không phản ánh quan điểm của Riot Games hay bất kỳ ai
-          tham gia chính thức vào việc sản xuất hoặc quản lý các tài sản của Riot Games. Riot Games và mọi tài
-          sản liên quan là thương hiệu hoặc thương hiệu đã đăng ký của Riot Games, Inc.
+          TFTLore không được Riot Games chứng thực và không phản ánh quan điểm của Riot Games hay bất kỳ ai tham gia
+          chính thức vào việc sản xuất hoặc quản lý các tài sản của Riot Games. Riot Games và mọi tài sản liên quan là
+          thương hiệu hoặc thương hiệu đã đăng ký của Riot Games, Inc.
         </p>
       </div>
     </footer>

@@ -229,7 +229,7 @@ function TraitPill({
         onClick();
         centerInScroller(e.currentTarget);
       }}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition ${
+      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-sm transition ${
         active
           ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
           : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25"
@@ -367,7 +367,7 @@ function MilestoneTrack({
           <span
             role="listitem"
             key={m.value}
-            className={`flex flex-1 items-center justify-center rounded-full font-semibold tabular-nums ${
+            className={`flex flex-1 items-center justify-center rounded-sm font-semibold tabular-nums ${
               compact ? "h-5 min-w-6 text-[10px]" : "h-7 min-w-7 text-xs"
             } ${
               m.reached

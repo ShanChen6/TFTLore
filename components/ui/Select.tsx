@@ -96,7 +96,7 @@ export default function Select<T extends string>({
         aria-activedescendant={open ? `${id}-${active}` : undefined}
         onClick={() => (open ? setOpen(false) : openList())}
         onKeyDown={onKey}
-        className={`flex w-full items-center justify-between gap-2 rounded-full border bg-white/[0.04] pr-3 pl-3.5 text-left text-sm transition hover:border-white/25 focus-visible:border-amber-300/50 focus-visible:outline-none ${
+        className={`flex w-full items-center justify-between gap-2 rounded-sm border bg-white/[0.04] pr-3 pl-3.5 text-left text-sm transition hover:border-white/25 focus-visible:border-amber-300/50 focus-visible:outline-none ${
           open ? "border-amber-300/50" : "border-white/10"
         } ${size === "sm" ? "min-h-11 sm:min-h-9" : "min-h-11"}`}
       >

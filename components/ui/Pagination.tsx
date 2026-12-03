@@ -33,7 +33,7 @@ export default function Pagination({
 }) {
   if (total <= 1) return null;
   const btn =
-    "inline-flex h-11 min-w-11 items-center justify-center rounded-full border text-sm tabular-nums transition sm:h-9 sm:min-w-9";
+    "inline-flex h-11 min-w-11 items-center justify-center rounded-sm border text-sm tabular-nums transition sm:h-9 sm:min-w-9";
   const idle = "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25 hover:text-white";
   return (
     <nav aria-label={label} className={`flex flex-wrap items-center justify-center gap-1 ${className}`}>

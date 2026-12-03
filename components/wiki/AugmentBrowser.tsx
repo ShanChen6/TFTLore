@@ -47,21 +47,26 @@ const PAGE = 24;
 
 /** Màu thẻ theo bậc Lõi: viền, nền, dải bậc, ô lục giác và tên. 0 = chưa rõ bậc. */
 const CARD_TONE: Record<number, { card: string; ribbon: string; hex: string; title: string }> = {
-  0: { card: "border-white/10 from-white/[0.04]", ribbon: "", hex: "bg-white/10", title: "text-white" },
+  0: {
+    card: "[--cut-line:rgb(255_255_255/0.1)] border-white/10 from-white/[0.04]",
+    ribbon: "",
+    hex: "bg-white/10",
+    title: "text-white",
+  },
   1: {
-    card: "border-slate-300/30 from-slate-300/[0.08]",
+    card: "[--cut-line:rgb(203_213_225/0.3)] border-slate-300/30 from-slate-300/[0.08]",
     ribbon: "bg-slate-300 text-slate-900",
     hex: "bg-gradient-to-b from-slate-300/50 to-slate-600/40",
     title: "text-slate-100",
   },
   2: {
-    card: "border-amber-300/40 from-amber-300/[0.09]",
+    card: "[--cut-line:rgb(243_201_105/0.4)] border-amber-300/40 from-amber-300/[0.09]",
     ribbon: "bg-amber-300 text-amber-950",
     hex: "bg-gradient-to-b from-amber-300/60 to-amber-700/40",
     title: "text-amber-200",
   },
   3: {
-    card: "border-fuchsia-300/40 from-fuchsia-400/[0.1]",
+    card: "[--cut-line:rgb(240_171_252/0.4)] border-fuchsia-300/40 from-fuchsia-400/[0.1]",
     ribbon: "bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-200 text-slate-950",
     hex: "bg-gradient-to-b from-fuchsia-300/60 to-sky-600/40",
     title: "text-fuchsia-200",
@@ -135,7 +140,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
                 setPageRaw(1);
                 centerInScroller(e.currentTarget);
               }}
-              className={`flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border px-5 text-sm font-semibold transition ${
+              className={`flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-sm border px-5 text-sm font-semibold transition ${
                 on
                   ? r === "all"
                     ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
@@ -184,7 +189,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
                 setStage(v);
                 setPageRaw(1);
               }}
-              className={`min-h-11 rounded-full border px-3.5 text-xs font-semibold transition sm:min-h-8 ${
+              className={`min-h-11 rounded-sm border px-3.5 text-xs font-semibold transition sm:min-h-8 ${
                 stage === v
                   ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
                   : "border-white/10 text-white/70 hover:border-white/30"
@@ -207,7 +212,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
             return (
               <li
                 key={a.id}
-                className={`relative flex flex-col overflow-hidden rounded-2xl border bg-gradient-to-br to-slate-950/90 p-4 pt-5 ${tone.card}`}
+                className={`cut flex flex-col overflow-hidden border bg-gradient-to-br to-slate-950/90 p-4 pt-5 ${tone.card}`}
               >
                 {a.rarity && (
                   <span

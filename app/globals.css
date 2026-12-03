@@ -16,6 +16,15 @@
   --color-amber-200: #fbe3a4;
   --color-amber-300: #f3c969;
   --color-amber-400: #e6b04a;
+
+  /* Góc vuông kiểu giao diện game: thu nhỏ toàn bộ thang bo góc (rounded-full giữ nguyên cho chấm tròn, ảnh đại diện). */
+  --radius-xs: 1px;
+  --radius-sm: 2px;
+  --radius-md: 2px;
+  --radius-lg: 3px;
+  --radius-xl: 3px;
+  --radius-2xl: 4px;
+  --radius-3xl: 4px;
 }
 
 body {
@@ -92,14 +101,57 @@ h3 {
     @apply bg-gradient-to-r from-cyan-200 via-fuchsia-300 to-amber-200 bg-clip-text text-transparent;
   }
   .btn-primary {
-    @apply inline-flex items-center gap-2 rounded-full bg-amber-300 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200;
+    @apply inline-flex items-center gap-2 rounded-sm bg-amber-300 px-5 py-2.5 text-sm font-semibold text-slate-950 shadow-lg shadow-amber-500/20 transition hover:bg-amber-200;
   }
   .btn-ghost {
-    @apply inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white/90 transition hover:border-white/35 hover:bg-white/[0.08];
+    @apply inline-flex items-center gap-2 rounded-sm border border-white/15 bg-white/[0.04] px-5 py-2.5 text-sm font-medium text-white/90 transition hover:border-white/35 hover:bg-white/[0.08];
   }
   .chip {
-    @apply inline-flex items-center gap-1.5 rounded-full border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-white/75;
+    @apply inline-flex items-center gap-1.5 rounded-sm border border-white/10 bg-white/[0.05] px-2.5 py-1 text-xs text-white/75;
   }
+}
+
+/* Thẻ vát góc trên trái và dưới phải kiểu giao diện game. --cut: độ vát, --cut-line: màu đường viền chéo
+   (đặt trùng màu viền thẻ). Dùng ::before để vẽ cạnh chéo nên ::after vẫn dùng được cho lớp phủ liên kết. */
+.cut {
+  --cut: 14px;
+  --cut-line: rgb(255 255 255 / 0.12);
+  position: relative;
+  clip-path: polygon(
+    var(--cut) 0,
+    100% 0,
+    100% calc(100% - var(--cut)),
+    calc(100% - var(--cut)) 100%,
+    0 100%,
+    0 var(--cut)
+  );
+}
+.cut::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    linear-gradient(
+        135deg,
+        transparent 50%,
+        var(--cut-line) 50%,
+        var(--cut-line) calc(50% + 1.5px),
+        transparent calc(50% + 1.5px)
+      )
+      top left / var(--cut) var(--cut) no-repeat,
+    linear-gradient(
+        135deg,
+        transparent calc(50% - 1.5px),
+        var(--cut-line) calc(50% - 1.5px),
+        var(--cut-line) 50%,
+        transparent 50%
+      )
+      bottom right / var(--cut) var(--cut) no-repeat;
+}
+.cut-sm {
+  --cut: 8px;
 }
 
 /* Khung lục giác dùng cho icon Tộc/Hệ và bàn cờ. */

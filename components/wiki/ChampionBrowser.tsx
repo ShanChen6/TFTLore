@@ -20,13 +20,7 @@ const roleColor = (role: string) =>
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 
-export default function ChampionBrowser({
-  champions,
-  traits,
-}: {
-  champions: ChampionView[];
-  traits: TraitView[];
-}) {
+export default function ChampionBrowser({ champions, traits }: { champions: ChampionView[]; traits: TraitView[] }) {
   const [cost, setCost] = useState<number | null>(null);
   const [trait, setTrait] = useState<string>("");
   const [query, setQuery] = useState("");
@@ -130,7 +124,7 @@ function FilterButton({
         centerInScroller(e.currentTarget);
       }}
       aria-pressed={active}
-      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition sm:min-h-9 ${
+      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-3.5 py-1.5 text-sm transition sm:min-h-9 ${
         active ? "border-amber-300 bg-amber-300/15 text-amber-100" : "border-white/15 hover:border-white/40"
       }`}
     >
@@ -154,7 +148,7 @@ function ChampionCard({
   const statsReady = hasStats(champ.stats);
   const mana = champ.stats?.mana.max != null ? `${champ.stats.mana.initial ?? 0}/${champ.stats.mana.max}` : null;
   return (
-    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-lg shadow-black/30">
+    <article className="cut flex h-full flex-col overflow-hidden border border-white/10 bg-slate-900/80 shadow-lg shadow-black/30">
       <Link
         href={champ.href}
         className="group relative block h-40 overflow-hidden"
@@ -176,7 +170,7 @@ function ChampionCard({
         </div>
         {champ.unlock && (
           <span
-            className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-fuchsia-700/90 px-2 py-0.5 text-[11px] font-semibold"
+            className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-sm bg-fuchsia-700/90 px-2 py-0.5 text-[11px] font-semibold"
             title={`Cần mở khóa: ${champ.unlock.condition}`}
           >
             <LockIcon aria-hidden className="h-3 w-3" /> Mở khóa
@@ -188,7 +182,7 @@ function ChampionCard({
             return (
               <li
                 key={id}
-                className="inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-2 py-0.5 text-[11px] text-white/90 ring-1 ring-white/10"
+                className="inline-flex items-center gap-1 rounded-sm bg-slate-950/80 px-2 py-0.5 text-[11px] text-white/90 ring-1 ring-white/10"
               >
                 {t?.icon && <Image src={t.icon} alt="" width={12} height={12} className="h-3 w-3" />}
                 {t?.name ?? id}
@@ -197,7 +191,7 @@ function ChampionCard({
           })}
         </ul>
         <span
-          className={`absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2 py-0.5 text-xs font-bold ring-1 ring-white/10 ${costColor(champ.cost).text}`}
+          className={`absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-sm bg-slate-950/85 px-2 py-0.5 text-xs font-bold ring-1 ring-white/10 ${costColor(champ.cost).text}`}
           title={costLabel(champ.cost)}
         >
           <IconGold aria-hidden className="h-3.5 w-3.5" /> {costShort(champ.cost)}
@@ -207,7 +201,7 @@ function ChampionCard({
       <div
         role="tablist"
         aria-label={`Thông tin ${champ.name}`}
-        className="mx-3 mt-3 grid grid-cols-2 gap-1 rounded-full bg-white/[0.05] p-1"
+        className="mx-3 mt-3 grid grid-cols-2 gap-1 rounded-sm bg-white/[0.05] p-1"
       >
         {(
           [
@@ -221,7 +215,7 @@ function ChampionCard({
             role="tab"
             aria-selected={tab === k}
             onClick={() => setTab(k)}
-            className={`min-h-9 rounded-full text-sm font-medium transition ${
+            className={`min-h-9 rounded-sm text-sm font-medium transition ${
               tab === k ? "bg-amber-300/15 text-amber-100 ring-1 ring-amber-300/50" : "text-white/60 hover:text-white"
             }`}
           >
@@ -263,7 +257,7 @@ function ChampionCard({
       <div className="flex justify-end px-3 pb-3">
         <Link
           href={champ.href}
-          className="inline-flex min-h-9 items-center gap-1 rounded-full border border-white/15 px-3.5 text-xs font-semibold text-amber-200 transition hover:border-amber-300"
+          className="inline-flex min-h-9 items-center gap-1 rounded-sm border border-white/15 px-3.5 text-xs font-semibold text-amber-200 transition hover:border-amber-300"
         >
           Chi tiết <ArrowRight aria-hidden className="h-3.5 w-3.5" />
         </Link>

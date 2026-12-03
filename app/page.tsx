@@ -87,9 +87,7 @@ export default function Home() {
                   <span className="inline-block h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-emerald-400" />
                   Mùa hiện hành, ra mắt {formatDate(current.releaseDate)}
                 </span>
-                <span className="mt-0.5 block font-display text-lg leading-snug font-semibold">
-                  {current.name}
-                </span>
+                <span className="mt-0.5 block font-display text-lg leading-snug font-semibold">{current.name}</span>
                 <span className="block text-xs text-white/55">
                   {current.champions.length} tướng, {current.traits.length} Tộc/Hệ và {unlockables.length} tướng mở khóa
                 </span>
@@ -130,7 +128,7 @@ export default function Home() {
                     {c.name}
                   </span>
                   {c.unlock && (
-                    <span className="absolute top-1.5 left-1.5 flex items-center gap-1 rounded-full bg-fuchsia-700/90 px-1.5 py-0.5 text-[10px] font-semibold">
+                    <span className="absolute top-1.5 left-1.5 flex items-center gap-1 rounded-sm bg-fuchsia-700/90 px-1.5 py-0.5 text-[10px] font-semibold">
                       <LockIcon className="h-3 w-3" />
                       <span className="sr-only sm:not-sr-only">Mở khóa</span>
                     </span>
@@ -166,7 +164,9 @@ export default function Home() {
                 </span>
                 <h2 className="mt-4 text-lg font-semibold">{f.title}</h2>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-white/60">{f.text}</p>
-                <span className="mt-4 text-sm text-amber-300 transition motion-safe:group-hover:translate-x-1">Khám phá <ArrowRight aria-hidden className="inline h-4 w-4" /></span>
+                <span className="mt-4 text-sm text-amber-300 transition motion-safe:group-hover:translate-x-1">
+                  Khám phá <ArrowRight aria-hidden className="inline h-4 w-4" />
+                </span>
               </Link>
             </li>
           ))}

@@ -33,6 +33,14 @@ export default function Logo({
     );
   }
   return (
-    <Image src="/brand/logo-mark.webp" alt="" aria-hidden width={height} height={height} priority={priority} className={className} />
+    <Image
+      src="/brand/logo-mark.webp"
+      alt=""
+      aria-hidden
+      width={height}
+      height={height}
+      priority={priority}
+      className={className}
+    />
   );
 }

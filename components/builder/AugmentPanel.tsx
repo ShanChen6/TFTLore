@@ -121,7 +121,7 @@ export default function AugmentPanel({
                 role="radio"
                 aria-checked={rarity === r}
                 onClick={() => setRarity(r)}
-                className={`min-h-11 rounded-full border px-3 text-xs transition sm:min-h-8 ${
+                className={`min-h-11 rounded-sm border px-3 text-xs transition sm:min-h-8 ${
                   rarity === r
                     ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
                     : `border-white/10 hover:border-white/30 ${r ? RARITY[r].text : ""}`

@@ -80,7 +80,7 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
                 tabIndex={on ? 0 : -1}
                 onClick={() => select(t.id)}
                 onKeyDown={(e) => onKey(e, i)}
-                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-4 text-sm transition ${
+                className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-4 text-sm transition ${
                   on
                     ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
                     : "border-transparent text-white/75 hover:bg-white/[0.07] hover:text-white"

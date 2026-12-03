@@ -7,7 +7,7 @@ const VARIANT: Record<Variant, string> = {
   primary: "btn-primary",
   ghost: "btn-ghost",
   subtle:
-    "inline-flex items-center gap-2 rounded-full px-3 py-2 text-sm text-white/75 transition hover:bg-white/[0.07] hover:text-white",
+    "inline-flex items-center gap-2 rounded-sm px-3 py-2 text-sm text-white/75 transition hover:bg-white/[0.07] hover:text-white",
 };
 
 type Common = {
