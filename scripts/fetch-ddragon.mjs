@@ -13,6 +13,7 @@
 // Nếu môi trường đi qua proxy, chạy kèm NODE_USE_ENV_PROXY=1.
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import sharp from "sharp";
 
@@ -127,12 +128,18 @@ async function saveImage(group, file, kind, id, width) {
 }
 
 async function saveEmblemIcon(traitId, id) {
+  const dir = path.join(ASSET_DIR, "items");
+  await mkdir(dir, { recursive: true });
+  // Icon chính thức nhập tay (data/preview/emblems/<id>.png) nếu có
+  const manual = path.resolve(`data/preview/emblems/${id}.png`);
+  if (existsSync(manual)) {
+    await sharp(manual).resize({ width: 96, withoutEnlargement: true }).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
+    return `${ASSET_URL}/items/${id}.webp`;
+  }
   const glyph = await sharp(await load(`img/trait/${traitId}.png`)).resize(60, 60, { fit: "contain", background: "#0000" }).png().toBuffer();
   const bg = Buffer.from(
     `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a12"/><stop offset="1" stop-color="#14100a"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><rect x="4" y="4" width="88" height="88" rx="10" fill="none" stroke="#c8a24a" stroke-width="4"/></svg>`,
   );
-  const dir = path.join(ASSET_DIR, "items");
-  await mkdir(dir, { recursive: true });
   await sharp(bg).composite([{ input: glyph, gravity: "center" }]).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
   return `${ASSET_URL}/items/${id}.webp`;
 }
