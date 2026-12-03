@@ -26,6 +26,8 @@ export default function CompExplorer({
   smeechViews,
   smeechTraitViews,
   ladderViews,
+  unlockViews,
+  unlockTargets,
   traitFilters,
   smeechIcon,
 }: {
@@ -33,6 +35,8 @@ export default function CompExplorer({
   smeechViews: CompView[];
   smeechTraitViews: CompView[];
   ladderViews: CompView[];
+  unlockViews: CompView[];
+  unlockTargets: { id: string; name: string; icon: string; condition: string }[];
   traitFilters: { id: string; name: string; icon: string }[];
   smeechIcon: string | null;
 }) {
@@ -41,8 +45,11 @@ export default function CompExplorer({
   const [trait, setTrait] = useState<string>("all");
   const [q, setQ] = useState("");
   const [level, setLevel] = useState<"10" | "9">("10");
+  const [target, setTarget] = useState<string>(unlockTargets[0]?.id ?? "");
+  const isSmeech = target === unlockTargets[0]?.id && smeechViews.length > 0;
+  const targetInfo = unlockTargets.find((t) => t.id === target);
   // trang hiện tại gắn với bộ lọc: đổi bộ lọc thì tự về trang 1
-  const filterKey = [tab, rarity, trait, q, level].join("|");
+  const filterKey = [tab, rarity, trait, q, level, target].join("|");
   const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
   const page = pageState.key === filterKey ? pageState.page : 1;
   const top = useRef<HTMLParagraphElement>(null);
@@ -62,8 +69,9 @@ export default function CompExplorer({
         ));
     if (tab === "trait") return traitViews.filter((v) => (rarity === "all" || String(v.rarity) === rarity) && match(v));
     if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && match(v));
+    if (!isSmeech) return unlockViews.filter((v) => v.filterKey === target && match(v));
     return [...smeechViews, ...smeechTraitViews].filter(match);
-  }, [tab, rarity, trait, q, traitViews, smeechViews, smeechTraitViews, ladderViews]);
+  }, [tab, rarity, trait, q, traitViews, smeechViews, smeechTraitViews, ladderViews, unlockViews, isSmeech, target]);
 
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
 
@@ -99,10 +107,10 @@ export default function CompExplorer({
                   {smeechIcon && (
                     <Image src={smeechIcon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
                   )}
-                  Mở khóa Smeech
+                  Tướng mở khóa
                 </span>
               ),
-              count: smeechViews.length + smeechTraitViews.length,
+              count: smeechViews.length + smeechTraitViews.length + unlockViews.length,
             },
           ]}
         />
@@ -142,7 +150,35 @@ export default function CompExplorer({
               </p>
             </div>
           ) : (
-            <p className="text-sm text-white/60">Cấp 9, trong giao tranh kích hoạt đủ 9 Tộc/Hệ không phải độc nhất.</p>
+            <div className="flex min-w-0 flex-col gap-2">
+              <Segmented
+                label="Tướng mở khóa"
+                value={target}
+                onChange={(t) => {
+                  setTarget(t);
+                  setTrait("all");
+                }}
+                options={unlockTargets.map((t) => ({
+                  value: t.id,
+                  label: (
+                    <span className="inline-flex items-center gap-1.5">
+                      <Image src={t.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
+                      {t.name}
+                    </span>
+                  ),
+                  count:
+                    t.id === unlockTargets[0]?.id && smeechViews.length
+                      ? smeechViews.length + smeechTraitViews.length
+                      : unlockViews.filter((v) => v.filterKey === t.id).length,
+                }))}
+              />
+              {targetInfo?.condition && (
+                <p className="text-sm text-white/60">
+                  Điều kiện mở khóa: {targetInfo.condition} Chọn bước trên thanh để xem đội hình trước và sau khi mở
+                  khóa.
+                </p>
+              )}
+            </div>
           )}
           <SearchInput
             label="Tìm đội hình"
@@ -152,7 +188,7 @@ export default function CompExplorer({
             className="lg:w-72"
           />
         </div>
-        {
+        {(tab !== "smeech" || isSmeech) && (
           <div
             role="radiogroup"
             aria-label={tab === "trait" ? "Lọc theo Tộc/Hệ" : "Lọc theo Ấn"}
@@ -179,7 +215,7 @@ export default function CompExplorer({
                 />
               ))}
           </div>
-        }
+        )}
       </div>
 
       <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
@@ -242,8 +278,8 @@ function TraitPill({
 }
 
 function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
-  const [lv, setLv] = useState(view.level);
-  const stage = view.path?.find((s) => s.level === lv);
+  const [si, setSi] = useState(view.defaultStage ?? (view.path ? view.path.length - 1 : 0));
+  const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó
   const v: CompView = stage ? { ...view, ...stage.view } : view;
   const main = v.augments[0];
@@ -276,6 +312,8 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
               height={44}
               className={`h-10 w-10 rounded-lg sm:h-11 sm:w-11 ${r ? RARITY[r].frame : ""}`}
             />
+          ) : v.targetIcon ? (
+            <Image src={v.targetIcon} alt="" width={44} height={44} className="h-10 w-10 rounded-lg sm:h-11 sm:w-11" />
           ) : v.kind === "smeech" ? (
             <IconComps aria-hidden className="h-7 w-7 text-rose-300" />
           ) : null}
@@ -341,7 +379,7 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
       </button>
 
       {view.path && view.path.length > 0 && (
-        <LevelBar stages={view.path} value={lv} onChange={setLv} className="px-3 pb-3 sm:px-4 sm:pb-4" />
+        <LevelBar stages={view.path} value={si} onChange={setSi} className="px-3 pb-3 sm:px-4 sm:pb-4" />
       )}
       {open && <CompDetail v={v} stage={stage} />}
     </article>
@@ -408,15 +446,15 @@ function LevelBar({
   return (
     <div className={className}>
       <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-1">
-        {stages.map((s) => {
-          const active = s.level === value;
+        {stages.map((s, i) => {
+          const active = i === value;
           return (
             <button
-              key={s.level}
+              key={i}
               type="button"
               role="radio"
               aria-checked={active}
-              onClick={() => onChange(s.level)}
+              onClick={() => onChange(i)}
               title={s.milestones.length ? `Cấp ${s.level}: đạt mốc ${s.milestones.join(", ")}` : `Cấp ${s.level}`}
               className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
                 active
@@ -428,10 +466,12 @@ function LevelBar({
               <span className="text-sm leading-tight font-bold tabular-nums">{s.level}</span>
               <span
                 className={`mt-0.5 rounded-sm px-1 text-[10px] leading-4 font-semibold tabular-nums ${
-                  s.milestones.length ? "bg-amber-300 text-slate-950" : "text-white/40"
-                }`}
+                  s.milestones.length || s.label ? "bg-amber-300 text-slate-950" : "text-white/40"
+                } ${s.label ? "max-w-full truncate" : ""}`}
               >
-                {s.reached ? (
+                {s.label ? (
+                  s.label
+                ) : s.reached ? (
                   <>
                     <span className="hidden sm:inline">Mốc </span>
                     {s.reached}
@@ -448,12 +488,16 @@ function LevelBar({
   );
 }
 
+const stageSize = (st: LadderStage) => st.view.units.length;
+
 /** Việc cần làm khi lên cấp đã chọn: tướng thêm, tướng bán, người đeo Ấn và phương án thay thế. */
 function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView["emblems"][number] }) {
   return (
     <div className="space-y-2 text-xs">
       <p className="text-white/60">
-        {stage.milestones.length ? (
+        {stage.note ? (
+          <>{stage.note}</>
+        ) : stage.milestones.length ? (
           <>
             Đạt <b className="text-amber-200">mốc {stage.milestones.join(", ")}</b>.
           </>
@@ -461,12 +505,19 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
           <>Giữ mốc {stage.reached}, chuẩn bị tướng cho cấp sau.</>
         ) : (
           <>Chưa kích mốc, ưu tiên giữ tướng cho cấp sau.</>
-        )}{" "}
-        Chỉ dùng tướng có tỉ lệ ra trong shop ở cấp này.
+        )}
+        {!stage.label && " Chỉ dùng tướng có tỉ lệ ra trong shop ở cấp này."}
       </p>
+      {stage.flex && stage.flex.length > 0 && (
+        <p className="rounded-md bg-fuchsia-400/10 px-2 py-1.5 text-fuchsia-100">
+          Ô linh hoạt cho tướng Collab của trận: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
+        </p>
+      )}
       {stage.add.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
-          <span className="font-semibold text-emerald-300">Thêm</span>
+          <span className="font-semibold text-emerald-300">
+            {stage.remove.length === 0 && stage.add.length === stageSize(stage) ? "Đội hình" : "Thêm"}
+          </span>
           {stage.add.map((c) => (
             <HexPortrait key={c.id} name={c.name} icon={c.icon} cost={c.cost} size={32} locked={c.locked} />
           ))}
@@ -558,7 +609,10 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           </Panel>
         )}
         {stage && (
-          <Panel title={`Lên cấp ${stage.level}`} className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
+          <Panel
+            title={stage.label ? `${stage.label}, cấp ${stage.level}` : `Lên cấp ${stage.level}`}
+            className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
+          >
             <StageDetail stage={stage} emblem={v.emblems[0]} />
           </Panel>
         )}

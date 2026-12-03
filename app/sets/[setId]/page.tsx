@@ -17,7 +17,7 @@ import { abilityHtml, formatTrait } from "@/lib/format";
 import { championSlugs } from "@/lib/champion-builds";
 import { augmentExtras, augmentSlugs } from "@/lib/augment-extra";
 import { CURRENT_SET_ID } from "@/lib/site";
-import { formatDate } from "@/lib/ui";
+import { formatDate, thumb } from "@/lib/ui";
 
 type Props = { params: Promise<{ setId: string }> };
 
@@ -134,7 +134,8 @@ export default async function SetPage({ params }: Props) {
       compViews.traitViews.length +
       compViews.ladderViews.length +
       compViews.smeechViews.length +
-      compViews.smeechTraitViews.length;
+      compViews.smeechTraitViews.length +
+      compViews.unlockViews.length;
     sections.push({ id: "comps", label: "Đội hình", count: n });
   }
   const usedTraits = new Set(
@@ -146,6 +147,16 @@ export default async function SetPage({ params }: Props) {
     .filter((t) => usedTraits.has(t.id))
     .map((t) => ({ id: t.id, name: t.name, icon: t.icon }))
     .sort((a, b) => a.name.localeCompare(b.name, "vi"));
+  // Tướng mở khóa có đội hình: Smeech trước, rồi các tướng khác theo thứ tự trong dữ liệu
+  const unlockTargets = [
+    ...new Set([
+      ...(compsData?.assumptions.smeech ? [compsData.assumptions.smeech] : []),
+      ...(compsData?.unlockComps ?? []).map((c) => c.target),
+    ]),
+  ]
+    .map((id) => set.champions.find((c) => c.id === id))
+    .filter((c) => !!c)
+    .map((c) => ({ id: c.id, name: c.name, icon: thumb(c.icon), condition: c.unlock?.condition ?? "" }));
   const smeech = compsData?.assumptions.smeech
     ? set.champions.find((c) => c.id === compsData.assumptions.smeech)
     : undefined;
@@ -260,6 +271,8 @@ export default async function SetPage({ params }: Props) {
                       smeechViews={compViews.smeechViews}
                       smeechTraitViews={compViews.smeechTraitViews}
                       ladderViews={compViews.ladderViews}
+                      unlockViews={compViews.unlockViews}
+                      unlockTargets={unlockTargets}
                       traitFilters={traitFilters}
                       smeechIcon={smeech?.icon ?? null}
                     />

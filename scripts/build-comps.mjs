@@ -505,6 +505,238 @@ const ladderComps = ladderAug
     )
   : [];
 
+// ---------- 4. Tướng mở khóa: đội hình trước và sau khi mở khóa Smeech, Rakan, Baron Nashor, Sona.
+const champById = new Map(set.champions.map((c) => [c.id, c]));
+const tierSum = (units, emblems = []) =>
+  activeTraits(traitCounts(units, emblems)).reduce((s, [t, c]) => s + tierOf(t, c), 0);
+/** Giữ các Ấn (theo Tộc/Hệ), đổi người đeo nếu tướng cũ không còn trên bàn. */
+function reassign(units, emblems) {
+  const load = new Map();
+  return emblems
+    .map((e) => {
+      const ok = (c) => !c.traits.includes(e.trait) && (load.get(c.id) ?? 0) < 3;
+      const h =
+        units.find((c) => c.id === e.holder && ok(c)) ??
+        units.filter(ok).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
+      if (!h) return null;
+      load.set(h.id, (load.get(h.id) ?? 0) + 1);
+      return { trait: e.trait, holder: h.id };
+    })
+    .filter(Boolean);
+}
+/** Bàn cờ mạnh nhất có các tướng bắt buộc, ưu tiên giữ tướng của bước trước (focus: Tộc/Hệ cần đẩy cao). */
+function boardFor({ size, forced = [], keep = [], emblems = [], seed, focus = null }) {
+  const keepIds = new Set(keep.map((c) => c.id));
+  return search({
+    size,
+    forced,
+    prefer: keep.filter((c) => !forced.includes(c)),
+    seed: hash(seed),
+    restarts: 80,
+    steps: 700,
+    score: (u) => {
+      const em = reassign(u, emblems);
+      const f = focus ? tierOf(focus, traitCounts(u, em).get(focus) ?? 0) : 0;
+      // sức mạnh = tổng bậc Tộc/Hệ + giá tướng (tướng đắt mạnh hơn) + giữ tướng của bước trước
+      const cost = u.reduce((a, c) => a + Math.min(c.cost, 5), 0);
+      return [f, tierSum(u, em) + 0.3 * cost + 1.2 * u.filter((c) => keepIds.has(c.id)).length, cost];
+    },
+  });
+}
+/** Một bước trong lộ trình mở khóa (cùng dạng với bước của Thứ Hạng Tộc Hệ). */
+function unlockStep({ units, prev = [], emblems = [], label, level, note, carry = null, target = null }) {
+  const em = reassign(units, emblems);
+  const ids = new Set(units.map((c) => c.id));
+  const prevIds = new Set(prev.map((c) => c.id));
+  const d = describe(units, em);
+  const score = tierSum(units, em);
+  const add = units.filter((c) => !prevIds.has(c.id));
+  const ex = extras(units, null);
+  if (carry && ids.has(carry)) Object.assign(ex, { carry, positions: placeUnits(units, carry) });
+  return {
+    level,
+    label,
+    note,
+    milestones: [],
+    active: d.traits.map((t) => t.trait),
+    viaEmblem: [],
+    emblemHolder: null,
+    remove: prev.filter((c) => !ids.has(c.id)).map((c) => c.id),
+    add: add.map((c) => c.id),
+    // phương án thay thế: tướng có trong shop, giữ nguyên tổng bậc Tộc/Hệ
+    alternatives: Object.fromEntries(
+      add
+        .filter((c) => c.id !== target && pool.includes(c))
+        .map((c) => [
+          c.id,
+          pool
+            .filter((x) => !ids.has(x.id) && !prevIds.has(x.id) && x.cost <= c.cost)
+            .filter(
+              (x) =>
+                tierSum(
+                  units.map((y) => (y === c ? x : y)),
+                  em,
+                ) >= score,
+            )
+            .sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))
+            .slice(0, 3)
+            .map((x) => x.id),
+        ]),
+    ),
+    ...d,
+    ...ex,
+  };
+}
+const champObjs = (ids) => ids.map((id) => champById.get(id));
+
+// Smeech: bàn mở khóa (cấp 9, 9 Tộc/Hệ) → thêm Smeech ở cấp 9 → cấp 10
+for (const c of [...smeechComps, ...smeechByTrait]) {
+  if (!smeech) break;
+  const u0 = champObjs(c.units);
+  const u1 = boardFor({ size: 9, forced: [smeech], keep: u0, emblems: c.emblems, seed: `${c.id}-s9` });
+  const u2 = boardFor({ size: 10, forced: [smeech], keep: u1, emblems: c.emblems, seed: `${c.id}-s10` });
+  c.path = [
+    unlockStep({
+      units: u0,
+      emblems: c.emblems,
+      level: 9,
+      label: "Mở khóa",
+      note: "Kích 9 Tộc/Hệ không độc nhất trong giao tranh ở cấp 9.",
+    }),
+    unlockStep({
+      units: u1,
+      prev: u0,
+      emblems: c.emblems,
+      level: 9,
+      label: "Có Smeech",
+      note: "Smeech xuất hiện trong shop: thay bàn cờ để Smeech làm chủ lực.",
+      carry: smeech.id,
+      target: smeech.id,
+    }),
+    unlockStep({
+      units: u2,
+      prev: u1,
+      emblems: c.emblems,
+      level: 10,
+      label: "Cấp 10",
+      note: "Lên cấp 10, thêm 1 tướng mạnh.",
+      carry: smeech.id,
+      target: smeech.id,
+    }),
+  ];
+}
+
+const rakan = champById.get("DA_Rakan19");
+const baron = champById.get("DA_BaronNashor19");
+const malz = champById.get("DA_Malzahar19");
+const sona = champById.get("DA_Sona19");
+const unlockComps = [];
+
+// Rakan: chuỗi thắng 4 rồi chuỗi thua 3 ở cấp 8+ (không yêu cầu bàn cờ). Hai hướng: Biên Đạo và bàn mạnh nhất.
+if (rakan)
+  for (const focus of ["DA_Choreographer19", null]) {
+    const key = `unlock-rakan-${focus ?? "best"}`;
+    const final9 = boardFor({ size: 9, forced: [rakan], focus, seed: `${key}-9` });
+    const pre8 = boardFor({ size: 8, keep: final9.filter((c) => c !== rakan), focus, seed: `${key}-8` });
+    const with8 = boardFor({ size: 8, forced: [rakan], keep: pre8, focus, seed: `${key}-8r` });
+    const nine = boardFor({ size: 9, forced: [rakan], keep: with8, focus, seed: `${key}-9r` });
+    const ten = boardFor({ size: 10, forced: [rakan], keep: nine, focus, seed: `${key}-10` });
+    const path = [
+      unlockStep({
+        units: pre8,
+        level: 8,
+        label: "Mở khóa",
+        note: "Ở cấp 8 trở lên: thắng 4 giao tranh liên tiếp và thua 3 giao tranh liên tiếp.",
+      }),
+      unlockStep({
+        units: with8,
+        prev: pre8,
+        level: 8,
+        label: "Có Rakan",
+        note: "Rakan xuất hiện trong shop.",
+        target: rakan.id,
+        carry: rakan.id,
+      }),
+      unlockStep({
+        units: nine,
+        prev: with8,
+        level: 9,
+        label: "Cấp 9",
+        note: "Lên cấp 9.",
+        target: rakan.id,
+        carry: rakan.id,
+      }),
+      unlockStep({
+        units: ten,
+        prev: nine,
+        level: 10,
+        label: "Cấp 10",
+        note: "Lên cấp 10.",
+        target: rakan.id,
+        carry: rakan.id,
+      }),
+    ];
+    unlockComps.push({ id: key, target: rakan.id, focus, augments: [], ...path.at(-1), level: 10, path });
+  }
+
+// Baron Nashor: Malzahar chủ lực (gây 60000 sát thương) + gom đủ 5 thành viên nhóm nhạc Baron.
+if (baron && malz)
+  for (const focus of [malz.traits.find((t) => !isUnique(t)) ?? null, null]) {
+    const key = `unlock-baron-${focus ?? "best"}`;
+    const m7 = boardFor({ size: 7, forced: [malz], focus, seed: `${key}-7` });
+    const m8 = boardFor({ size: 8, forced: [malz], keep: m7, focus, seed: `${key}-8` });
+    const b9 = boardFor({ size: 9, forced: [malz, baron], keep: m8, focus, seed: `${key}-9` });
+    const b10 = boardFor({ size: 10, forced: [malz, baron], keep: b9, focus, seed: `${key}-10` });
+    const note = "Gom đủ 5 thành viên nhóm nhạc Baron và gây 60000 sát thương bằng Malzahar mạnh nhất.";
+    const path = [
+      unlockStep({ units: m7, level: 7, label: "Cấp 7", note: `Malzahar làm chủ lực. ${note}`, carry: malz.id }),
+      unlockStep({ units: m8, prev: m7, level: 8, label: "Mở khóa", note, carry: malz.id }),
+      unlockStep({
+        units: b9,
+        prev: m8,
+        level: 9,
+        label: "Có Baron",
+        note: "Baron Nashor xuất hiện trong shop.",
+        target: baron.id,
+      }),
+      unlockStep({ units: b10, prev: b9, level: 10, label: "Cấp 10", note: "Lên cấp 10.", target: baron.id }),
+    ];
+    unlockComps.push({ id: key, target: baron.id, focus, augments: [], ...path.at(-1), level: 10, path });
+  }
+
+// Sona: cấp 10, tướng Collab được truyền cảm hứng 20 lần. Tướng Collab mỗi trận khác nhau nên chừa 3 ô linh hoạt.
+if (sona) {
+  const key = "unlock-sona";
+  const ten = boardFor({ size: 10, seed: `${key}-10` });
+  // 3 ô ít đóng góp Tộc/Hệ nhất → để trống cho tướng Collab của trận
+  const base = tierSum(ten);
+  const flexSlots = ten
+    .map((c) => ({ c, loss: base - tierSum(ten.filter((x) => x !== c)) }))
+    .sort((a, b) => a.loss - b.loss || a.c.cost - b.c.cost)
+    .slice(0, 3)
+    .map((x) => x.c.id);
+  const withSona = boardFor({ size: 10, forced: [sona], keep: ten, seed: `${key}-sona` });
+  const path = [
+    unlockStep({
+      units: ten,
+      level: 10,
+      label: "Mở khóa",
+      note: `Cấp 10. Tướng Collab mỗi trận khác nhau: thay ${flexSlots.map((id) => champById.get(id).name).join(", ")} bằng tướng Collab của trận để chúng được truyền cảm hứng đủ 20 lần.`,
+    }),
+    unlockStep({
+      units: withSona,
+      prev: ten,
+      level: 10,
+      label: "Có Sona",
+      note: "Sona xuất hiện trong shop.",
+      target: sona.id,
+      carry: sona.id,
+    }),
+  ];
+  path[0].flexSlots = flexSlots;
+  unlockComps.push({ id: key, target: sona.id, focus: null, augments: [], ...path.at(-1), level: 10, path });
+}
+
 const out = {
   setId,
   generatedFrom: set.source,
@@ -518,6 +750,7 @@ const out = {
   smeechComps,
   smeechByTrait,
   ladderComps,
+  unlockComps,
 };
 const file = join(ROOT, `data/comps/set-${setId}.json`);
 mkdirSync(dirname(file), { recursive: true });

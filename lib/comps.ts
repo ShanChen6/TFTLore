@@ -35,10 +35,35 @@ export interface TraitComp extends CompBase {
   breakpoints: number[];
   quest: { target: number; done: boolean } | null;
 }
+/** Một bước trong lộ trình (theo cấp hoặc theo mốc mở khóa tướng). */
+export type PathStep = {
+  level: number;
+  /** Nhãn của bước (lộ trình mở khóa), vd "Mở khóa", "Có Smeech". */
+  label?: string;
+  note?: string;
+  /** Ô linh hoạt (Sona: thay bằng tướng Collab của trận). */
+  flexSlots?: string[];
+  units: string[];
+  add: string[];
+  remove: string[];
+  milestones: number[];
+  active: string[];
+  viaEmblem: string[];
+  emblemHolder: string | null;
+  alternatives: Record<string, string[]>;
+} & Omit<CompBase, "units" | "level" | "id" | "augments">;
 export interface SmeechComp extends CompBase {
   emblemCount: number;
   trait?: string;
   unlocks: boolean;
+  /** Mở khóa → có Smeech ở cấp 9 → cấp 10. */
+  path?: PathStep[];
+}
+/** Đội hình mở khóa và dùng tướng đặc biệt (Rakan, Baron Nashor, Sona). */
+export interface UnlockComp extends CompBase {
+  target: string;
+  focus: string | null;
+  path: PathStep[];
 }
 export interface LadderComp extends CompBase {
   trait: string;
@@ -48,17 +73,7 @@ export interface LadderComp extends CompBase {
   milestones: number[];
   reached: number | null;
   /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
-  path?: ({
-    level: number;
-    units: string[];
-    add: string[];
-    remove: string[];
-    milestones: number[];
-    active: string[];
-    viaEmblem: string[];
-    emblemHolder: string | null;
-    alternatives: Record<string, string[]>;
-  } & Omit<CompBase, "units" | "level" | "id" | "augments">)[];
+  path?: PathStep[];
 }
 export interface CompsData {
   setId: string;
@@ -67,6 +82,7 @@ export interface CompsData {
   smeechComps: SmeechComp[];
   smeechByTrait: SmeechComp[];
   ladderComps?: LadderComp[];
+  unlockComps?: UnlockComp[];
 }
 
 export function getComps(setId: string): CompsData | null {
@@ -94,6 +110,10 @@ export interface LadderStage {
   add: (ChampMini & { alternatives: ChampMini[] })[];
   remove: ChampMini[];
   emblemHolder: string | null;
+  label?: string;
+  note?: string;
+  /** Ô linh hoạt cho tướng Collab của trận (Sona). */
+  flex?: ChampMini[];
   /** Phần đội hình thay đổi theo cấp, ghi đè lên CompView khi hiển thị. */
   view: Pick<
     CompView,
@@ -102,7 +122,7 @@ export interface LadderStage {
 }
 export interface CompView {
   id: string;
-  kind: "trait" | "smeech" | "ladder";
+  kind: "trait" | "smeech" | "ladder" | "unlock";
   title: string;
   subtitle: string;
   rarity: 1 | 2 | 3 | null;
@@ -133,6 +153,10 @@ export interface CompView {
   milestones?: { value: number; reached: boolean; next: boolean }[];
   /** Lộ trình theo cấp (Lõi Thứ Hạng Tộc Hệ): chọn cấp nào thì hiển thị đội hình cấp đó. */
   path?: LadderStage[];
+  /** Bước hiển thị mặc định trong lộ trình. */
+  defaultStage?: number;
+  /** Ảnh tướng cần mở khóa (tab Tướng mở khóa). */
+  targetIcon?: string;
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -237,6 +261,33 @@ export function buildCompViews(set: SetData, data: CompsData) {
   });
 
   const need = data.assumptions.smeechNeed;
+  const unlockStage = (c: CompBase, st: PathStep, highlight: string | null): LadderStage => {
+    const b = base({ ...c, ...st, level: st.level }, highlight);
+    return {
+      level: st.level,
+      label: st.label,
+      note: st.note,
+      milestones: [],
+      reached: null,
+      add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
+      remove: st.remove.map(mini),
+      flex: st.flexSlots?.map(mini),
+      emblemHolder: null,
+      view: {
+        level: st.level,
+        units: b.units,
+        traits: b.traits,
+        emblems: b.emblems,
+        board: b.board,
+        early: b.early,
+        flex: b.flex,
+        href: b.href,
+        subtitle: `${st.label ?? `Cấp ${st.level}`}: cấp ${st.level}, kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
+        quest: st.note ? { text: st.note, done: false } : null,
+        status: { text: st.label ?? `Cấp ${st.level}`, ok: true },
+      },
+    };
+  };
   const smeechView = (c: SmeechComp, title: string, subtitle: string): CompView => ({
     id: c.id,
     kind: "smeech",
@@ -248,6 +299,9 @@ export function buildCompViews(set: SetData, data: CompsData) {
     quest: null,
     status: { text: `${c.activeNonUnique}/${need} Tộc/Hệ`, ok: c.unlocks },
     ...base(c, c.trait ?? null),
+    path: c.path?.map((st) => unlockStage(c, st, c.trait ?? null)),
+    defaultStage: 0,
+    targetIcon: data.assumptions.smeech ? thumb(champ.get(data.assumptions.smeech)!.icon) : undefined,
   });
   const smeechViews = data.smeechComps.map((c) =>
     smeechView(
@@ -327,7 +381,26 @@ export function buildCompViews(set: SetData, data: CompsData) {
       })),
     };
   });
-  return { traitViews, smeechViews, smeechTraitViews, ladderViews };
+  const unlockViews: CompView[] = (data.unlockComps ?? []).map((c) => {
+    const t = champ.get(c.target)!;
+    const b = base(c, c.focus);
+    return {
+      id: c.id,
+      kind: "unlock",
+      title: c.focus ? `${t.name}: ${trait.get(c.focus)?.name ?? c.focus}` : `${t.name}: bàn mạnh nhất`,
+      subtitle: t.unlock?.condition ?? "",
+      rarity: null,
+      traitId: c.focus,
+      filterKey: c.target,
+      quest: null,
+      status: null,
+      ...b,
+      path: c.path.map((st) => unlockStage(c, st, c.focus)),
+      defaultStage: c.path.length - 1,
+      targetIcon: thumb(t.icon),
+    };
+  });
+  return { traitViews, smeechViews, smeechTraitViews, ladderViews, unlockViews };
 }
 
 /** Liên kết mở đội hình trong Xếp đội hình, giữ vị trí bàn cờ mẫu và Ấn đã gắn. */
