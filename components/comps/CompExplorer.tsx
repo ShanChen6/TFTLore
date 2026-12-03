@@ -510,7 +510,7 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
       </p>
       {stage.flex && stage.flex.length > 0 && (
         <p className="rounded-md bg-fuchsia-400/10 px-2 py-1.5 text-fuchsia-100">
-          Ô linh hoạt cho tướng Collab của trận: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
+          {stage.flexLabel ?? "Ô linh hoạt"}: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
         </p>
       )}
       {stage.add.length > 0 && (
@@ -599,7 +599,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                 className={`mt-3 rounded-lg px-3 py-2 text-xs ${v.quest.done ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-300/10 text-amber-100"}`}
               >
                 {v.quest.text}
-                {v.kind === "ladder"
+                {v.kind === "ladder" || stage
                   ? ""
                   : v.quest.done
                     ? " (đội hình này đạt được)"
