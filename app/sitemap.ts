@@ -1,6 +1,8 @@
 import type { MetadataRoute } from "next";
-import { getSetIndex } from "@/lib/data";
-import { SITE_URL } from "@/lib/site";
+import { augmentSlugs } from "@/lib/augment-extra";
+import { championSlugs } from "@/lib/champion-builds";
+import { getSet, getSetIndex } from "@/lib/data";
+import { CURRENT_SET_ID, SITE_URL } from "@/lib/site";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const pages = ["", "/builder", "/nostalgia"].map((path) => ({
@@ -13,5 +15,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
     changeFrequency: "monthly" as const,
     priority: 0.7,
   }));
-  return [...pages, ...sets];
+  const current = getSet(CURRENT_SET_ID);
+  const champions = current
+    ? [...championSlugs(current).values()].map((slug) => ({
+        url: `${SITE_URL}/sets/${CURRENT_SET_ID}/tuong/${slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.6,
+      }))
+    : [];
+  const augments = current?.augments
+    ? [...augmentSlugs(current.augments).values()].map((slug) => ({
+        url: `${SITE_URL}/sets/${CURRENT_SET_ID}/loi/${slug}`,
+        changeFrequency: "weekly" as const,
+        priority: 0.5,
+      }))
+    : [];
+  return [...pages, ...sets, ...champions, ...augments];
 }

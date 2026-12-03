@@ -12,6 +12,11 @@ export interface ChampionView {
   role?: string;
   /** Có = tướng cần mở khóa trong trận. */
   unlock?: { condition: string; verified: boolean; source?: string };
+  /** Đường dẫn trang chi tiết tướng. */
+  href: string;
+  splash?: string;
+  ability?: { name: string; html: string };
+  stats?: ChampionStats;
 }
 
 /** Chi tiết tướng, chỉ tải khi mở popup (từ /api/sets/<id>/details). */
