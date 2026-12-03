@@ -22,7 +22,7 @@ const LINKS: { href: string; label: string; icon: Icon; match: (p: string) => bo
   { href: CURRENT, label: `Mùa ${CURRENT_SET_ID}`, icon: IconCurrentSet, match: (p) => p === CURRENT, badge: "Mới" },
   { href: "/#timeline", label: "Các mùa", icon: IconSets, match: (p) => p.startsWith("/sets/") && p !== CURRENT },
   { href: "/builder", label: "Xếp đội hình", icon: IconBuilder, match: (p) => p.startsWith("/builder") },
-  { href: "/comps", label: "Đội hình đề xuất", icon: IconComps, match: (p) => p.startsWith("/comps") },
+  { href: `/sets/${CURRENT_SET_ID}#comps`, label: "Đội hình đề xuất", icon: IconComps, match: () => false },
   { href: "/nostalgia", label: "Hoài niệm", icon: IconNostalgia, match: (p) => p.startsWith("/nostalgia") },
 ];
 

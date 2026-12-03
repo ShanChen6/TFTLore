@@ -78,13 +78,15 @@ export function UnitPanel({
   return (
     <div className="rounded-2xl border border-amber-300/40 bg-slate-900 p-3">
       <div className="flex items-start gap-3">
-        <span className={`relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 ${costColor(champ.cost).border}`}>
+        <span
+          className={`relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 ${costColor(champ.cost).border}`}
+        >
           <Image src={champ.icon} alt="" fill sizes="56px" className="object-cover" />
         </span>
         <div className="min-w-0 flex-1">
           <p className="font-semibold">{champ.name}</p>
           <p className="truncate text-xs text-white/50">
-            {costLabel(champ.cost)} · {champ.traits.map((t) => traitById.get(t)?.name ?? t).join(" · ")}
+            {costLabel(champ.cost)}, {champ.traits.map((t) => traitById.get(t)?.name ?? t).join(", ")}
           </p>
           {champ.unlock && (
             <p className="mt-1 text-xs text-fuchsia-200">

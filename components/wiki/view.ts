@@ -8,6 +8,8 @@ export interface ChampionView {
   cost: number;
   icon: string;
   traits: string[];
+  /** Vai trò (Đỡ Đòn Phép…), nếu có. */
+  role?: string;
   /** Có = tướng cần mở khóa trong trận. */
   unlock?: { condition: string; verified: boolean; source?: string };
 }

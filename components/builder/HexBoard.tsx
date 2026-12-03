@@ -26,6 +26,7 @@ export default function HexBoard({
   onSelect,
   onRemove,
   onMove,
+  showNames = false,
 }: {
   rows: number;
   cols: number;
@@ -36,6 +37,8 @@ export default function HexBoard({
   onSelect: (pos: number | null) => void;
   onRemove: (pos: number) => void;
   onMove: (from: number, to: number) => void;
+  /** Hiện tên tướng dưới mỗi ô. */
+  showNames?: boolean;
 }) {
   const unitAt = new Map(units.map((u) => [u.pos, u]));
   return (
@@ -60,6 +63,7 @@ export default function HexBoard({
                     selected={selectedPos === pos}
                     onSelect={() => onSelect(selectedPos === pos ? null : pos)}
                     onRemove={() => onRemove(pos)}
+                    showName={showNames}
                   />
                 )}
               </HexCell>
@@ -111,11 +115,13 @@ function BoardUnit({
   selected,
   onSelect,
   onRemove,
+  showName,
 }: {
   unit: Unit;
   champ: BuilderChampion;
   itemById: Map<string, BuilderItem>;
   selected: boolean;
+  showName?: boolean;
   onSelect: () => void;
   onRemove: () => void;
 }) {
@@ -143,11 +149,11 @@ function BoardUnit({
         e.preventDefault();
         onRemove();
       }}
-      title={`${champ.name} – bấm để chọn, kéo để đổi chỗ, chuột phải hoặc phím Delete để xóa`}
+      title={`${champ.name}: bấm để chọn, kéo để đổi chỗ, chuột phải hoặc phím Delete để xóa`}
       aria-label={`${champ.name}, ${unit.stars} sao${unit.items.length ? `, ${unit.items.length} trang bị` : ""}`}
       className={`absolute inset-0 cursor-grab touch-none ${isDragging ? "opacity-30" : ""}`}
     >
-      <div className={`hex absolute inset-0 ${selected ? "bg-white" : COST_BG[champ.cost] ?? "bg-rose-400"}`} />
+      <div className={`hex absolute inset-0 ${selected ? "bg-white" : (COST_BG[champ.cost] ?? "bg-rose-400")}`} />
       <div className="hex absolute inset-[3px] overflow-hidden bg-slate-900">
         <Image src={champ.icon} alt="" fill sizes="80px" className="object-cover" draggable={false} />
       </div>
@@ -161,6 +167,11 @@ function BoardUnit({
           />
         ))}
       </div>
+      {showName && (
+        <span className="pointer-events-none absolute top-1/2 left-1/2 max-w-[110%] -translate-x-1/2 truncate rounded-full bg-black/75 px-1.5 text-[10px] leading-4 font-semibold text-white">
+          {champ.name}
+        </span>
+      )}
       {/* trang bị */}
       {unit.items.length > 0 && (
         <div className="absolute -bottom-1 left-1/2 flex -translate-x-1/2 gap-px">

@@ -145,6 +145,33 @@ async function saveEmblemIcon(traitId, id) {
 }
 
 /**
+ * Đoán bậc Lõi từ màu icon khi không có dữ liệu bậc (đúng ~95% trên các Lõi đã biết bậc):
+ * icon vàng kim bão hòa → Vàng; nhiều sắc độ (cầu vồng) → Kim Cương; tím bạc đơn sắc → Bạc.
+ */
+async function tierFromIcon(file) {
+  const { data, info } = await sharp(await load(`img/augment/${file}`)).resize(48, 48).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const hues = [];
+  let satSum = 0;
+  for (let i = 0; i < data.length; i += info.channels) {
+    const [r, g, b, a] = [data[i] / 255, data[i + 1] / 255, data[i + 2] / 255, data[i + 3]];
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    const sat = max ? (max - min) / max : 0;
+    if (a < 128 || sat < 0.2 || max < 0.35) continue;
+    const d = max - min;
+    let h = max === r ? ((g - b) / d) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+    h = (h < 0 ? h + 6 : h) / 6;
+    hues.push(h);
+    satSum += sat;
+  }
+  if (hues.length < 5) return null;
+  if (satSum / hues.length > 0.5) return 2;
+  const mean = hues.reduce((x, y) => x + y, 0) / hues.length;
+  const sd = Math.sqrt(hues.reduce((x, y) => x + (y - mean) ** 2, 0) / hues.length);
+  return sd > 0.04 ? 3 : 1;
+}
+
+/**
  * Data Dragon dùng chung hình màu tím ánh kim (giống Lõi Kim Cương) cho Vòng Tròn và Vương Miện.
  * Lõi Bạc/Vàng có hình màu tím được nhuộm bạc/vàng cho khớp với bậc.
  */
@@ -189,6 +216,8 @@ async function saveTintedAugment(file, id, tier) {
 
 /** Trang bị thuộc Mùa 19 hiển thị trên trang (bỏ vật phẩm tiêu hao, rương, nhiệm vụ…). */
 function keepItem(id) {
+  // vật phẩm riêng của Tộc/Hệ Mùa 19: Bùa/Encore của Ionic Spark, Cuộn của Cổ Phong
+  if (/^DA_(IonicSpark19|Heavenscale19)_(?!Emblem|PrismaticQuest)/.test(id)) return true;
   if (/Consumable|PrismaticQuest|Chest|Masterwork|Reforger|Salvager|CHANGEME|UniqueItem|Encore|Heavenscale19_/i.test(id))
     return false;
   return true;
@@ -341,7 +370,9 @@ async function main() {
     unlocks[id] = { condition, verified: true, source: `Riot Data Dragon (TFT_DDragon, bản ${version})` };
   }
 
-  // ---- Tướng
+  // ---- Tướng (chỉ số nhập tay ở data/preview/stats-19.json khi Data Dragon chưa có)
+  const statsFile = path.resolve(`data/preview/stats-${SET_ID}.json`);
+  const manualStats = existsSync(statsFile) ? JSON.parse(await readFile(statsFile, "utf8")).champions : {};
   const seen = new Set();
   const outChampions = [];
   for (const [name, , traitNames, idOverride] of src.champions) {
@@ -355,8 +386,18 @@ async function main() {
       name: dd.name,
       cost: dd.cost,
       traits: traitNames.map((t) => traitIdOf.get(t)),
-      stats: { hp: null, mana: { initial: null, max: null }, armor: null, mr: null, ad: null, as: null, range: null },
-      ability: { name: "", description: "", icon: "", variables: {} },
+      ...(manualStats[id]?.role ? { role: manualStats[id].role } : {}),
+      stats: {
+        hp: null,
+        mana: manualStats[id]?.mana ?? { initial: null, max: null },
+        armor: manualStats[id]?.armor ?? null,
+        mr: manualStats[id]?.mr ?? null,
+        ad: manualStats[id]?.ad?.[0] ?? null,
+        ...(manualStats[id]?.ad ? { adByStar: manualStats[id].ad } : {}),
+        as: manualStats[id]?.as ?? null,
+        range: manualStats[id]?.range ?? null,
+      },
+      ability: { name: manualStats[id]?.ability ?? "", description: "", icon: "", variables: {} },
       icon: await saveImage("champion", dd.image.icon, "champions", id, 256),
     });
   }
@@ -400,7 +441,7 @@ async function main() {
   const tierIdx = await loadTierIndex();
   const outAugments = [];
   for (const [id, dd] of Object.entries(augments)) {
-    const tier = augmentTier(id, dd.name, tierIdx);
+    const tier = augmentTier(id, dd.name, tierIdx) ?? (await tierFromIcon(dd.image.full));
     outAugments.push({
       id,
       name: dd.name.trim(),

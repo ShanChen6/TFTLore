@@ -17,7 +17,24 @@ import {
   GiRoundStar,
   GiTrophyCup,
 } from "react-icons/gi";
-import { TbArrowLeft, TbArrowRight, TbChevronDown, TbChevronLeft, TbChevronRight, TbCheck, TbInfoCircle, TbMenu2, TbSearch, TbX } from "react-icons/tb";
+import {
+  TbArrowBackUp,
+  TbArrowForwardUp,
+  TbArrowLeft,
+  TbArrowRight,
+  TbChevronDown,
+  TbChevronLeft,
+  TbChevronRight,
+  TbCheck,
+  TbCopy,
+  TbInfoCircle,
+  TbMenu2,
+  TbPhotoDown,
+  TbPlus,
+  TbSearch,
+  TbTrash,
+  TbX,
+} from "react-icons/tb";
 
 export type Icon = IconType;
 
@@ -44,3 +61,9 @@ export const IconClose = TbX;
 export const IconInfo = TbInfoCircle;
 export const IconMenu = TbMenu2;
 export const IconSearch = TbSearch;
+export const IconUndo = TbArrowBackUp;
+export const IconRedo = TbArrowForwardUp;
+export const IconCopy = TbCopy;
+export const IconImageDown = TbPhotoDown;
+export const IconTrash = TbTrash;
+export const IconPlus = TbPlus;

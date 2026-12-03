@@ -87,6 +87,15 @@ export function buildBuilderData(set: SetData, id: string): BuilderData {
       ...(t.countBy ? { countBy: t.countBy } : {}),
     })),
     items,
+    augments: (set.augments ?? [])
+      .map((a) => ({
+        id: a.id,
+        name: a.name,
+        icon: a.icon,
+        description: a.description,
+        ...(a.rarity ? { rarity: a.rarity } : {}),
+      }))
+      .sort((a, b) => (a.rarity ?? 9) - (b.rarity ?? 9) || a.name.localeCompare(b.name, "vi")),
   };
 }
 

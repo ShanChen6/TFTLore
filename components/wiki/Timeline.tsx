@@ -72,6 +72,7 @@ export default function Timeline() {
                 )}
                 <div className="relative p-5 pt-3">
                   <div className="flex flex-wrap items-center gap-2 text-xs text-white/60">
+                    <span className="rounded-full border border-amber-300/40 px-2 py-0.5 font-semibold text-amber-200">Mùa {s.id}</span>
                     <span className="tabular-nums">{formatDate(s.releaseDate)}</span>
                     {s.isMidSet && (
                       <span className="rounded-full bg-fuchsia-500/20 px-2 py-0.5 text-fuchsia-200">Giữa mùa</span>

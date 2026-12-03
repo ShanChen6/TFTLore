@@ -152,7 +152,7 @@ export function quickRecords(): RecordStat[] {
     {
       label: "Mốc Tộc/Hệ cao nhất",
       value: String(deepest.t.breakpoints[deepest.t.breakpoints.length - 1].count),
-      detail: `${deepest.t.name} – ${deepest.s.name}`,
+      detail: `${deepest.t.name} (${deepest.s.name})`,
     },
   ];
 }

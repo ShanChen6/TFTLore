@@ -25,6 +25,8 @@ const pairKey = (a: string, b: string) => [a, b].sort().join("+");
 
 function groupOf(item: ItemView): string {
   const id = item.id.toLowerCase();
+  if (id.includes("ionicspark19_")) return "Vật phẩm Ionic Spark (Bùa và Encore)";
+  if (id.includes("heavenscale19_")) return "Cuộn Cổ Phong";
   if (id.includes("emblem") || item.name.startsWith("Ấn "))
     return "Ấn độc nhất (không ghép được, nhận qua Lõi Nâng Cấp hoặc phần thưởng)";
   if (id.includes("radiant")) return "Ánh Sáng";

@@ -1078,20 +1078,26 @@
         "DA_IonicSpark19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 60,
+          "max": 120
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Kén Nhện",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1106,20 +1112,26 @@
         "DA_Pentakill19",
         "DA_Trickshot19"
       ],
+      "role": "Đặc Thù Hỗn Hợp",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 3
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 25,
+        "mr": 25,
+        "ad": 40,
+        "adByStar": [
+          40,
+          60,
+          90
+        ],
+        "as": 0.7,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Làm Việc Chăm Chỉ",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1134,20 +1146,26 @@
         "DA_Virtuosos19",
         "DA_Mosher19"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Khúc Sonata Lưỡi Kiếm",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1162,20 +1180,26 @@
         "DA_Heartsteel19",
         "DA_Mosher19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 42,
+        "adByStar": [
+          42,
+          63,
+          95
+        ],
+        "as": 0.75,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Bóng Đêm Huyền Bí",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1190,20 +1214,26 @@
         "DA_TrueDamage19",
         "DA_Bodyguard19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 0
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "as": 0.65,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Điện Giật",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1218,20 +1248,26 @@
         "DA_GlitterBomb19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 90
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 65,
+        "adByStar": [
+          65,
+          98,
+          146
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Khuấy Động Nào!",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1246,20 +1282,26 @@
         "DA_KDA19",
         "DA_Bodyguard19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Chúng Tôi Yêu K/DA",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1275,20 +1317,26 @@
         "DA_Encore19",
         "DA_Prodigy19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 25,
+        "mr": 25,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.7,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Câu Lạc Bộ Người Hâm Mộ K/DA",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1304,20 +1352,26 @@
         "DA_DemonVision19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 0
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 60,
+        "adByStar": [
+          60,
+          90,
+          135
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Ragnarok Và Rock",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1332,20 +1386,26 @@
         "DA_Heartsteel19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 90
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Sống Cuộc Đời Mình",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1360,20 +1420,26 @@
         "DA_OceanSong19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 90
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 65,
+        "adByStar": [
+          65,
+          98,
+          146
+        ],
+        "as": 0.65,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Âm Dội Du Dương",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1388,20 +1454,26 @@
         "DA_DemonVision19",
         "DA_Encore19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 70
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 25,
+        "mr": 25,
+        "ad": 35,
+        "adByStar": [
+          35,
+          53,
+          79
+        ],
+        "as": 0.7,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Một Ngàn Mũi Tên",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1416,20 +1488,26 @@
         "DA_IonicSpark19",
         "DA_Swiftstriker19"
       ],
+      "role": "Xạ Thủ Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 50,
+          "max": 80
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 25,
+        "mr": 25,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.7,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Kết Linh Thiếu Nữ",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1445,20 +1523,26 @@
         "DA_Arcanist19",
         "DA_Swiftstriker19"
       ],
+      "role": "Xạ Thủ Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 25,
+        "mr": 25,
+        "ad": 10,
+        "adByStar": [
+          10,
+          15,
+          23
+        ],
+        "as": 0.7,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Bom Lấp Lánh",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1473,20 +1557,26 @@
         "DA_OceanSong19",
         "DA_Arcanist19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 15,
+          "max": 90
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 25,
+        "mr": 25,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.7,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Nghịch Bóng",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1502,20 +1592,26 @@
         "DA_Arcanist19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 80
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Chính Ta Đã Nhóm Lửa",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1530,20 +1626,26 @@
         "DA_OceanSong19",
         "DA_Swiftstriker19"
       ],
+      "role": "Xạ Thủ Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 60
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.75,
+        "range": 5
       },
       "ability": {
-        "name": "",
+        "name": "Cảm Hứng Liên Xạ",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1558,20 +1660,26 @@
         "DA_DemonVision19",
         "DA_Mosher19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "as": 0.8,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Bắn Móc Xuyên Tim",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1586,20 +1694,26 @@
         "DA_Heartsteel19",
         "DA_Encore19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 35
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 40,
+        "adByStar": [
+          40,
+          60,
+          90
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Cắn Răng Chịu Đựng",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1614,20 +1728,26 @@
         "DA_KDA19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 80
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.55,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Cuồng Nhiệt Cùng Người Hâm Mộ",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1642,20 +1762,26 @@
         "DA_Illbeats19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 30,
+          "max": 90
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.65,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Tiền Bản Quyền Siêu Hit",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1671,20 +1797,26 @@
         "DA_Bodyguard19",
         "DA_Swiftstriker19"
       ],
+      "role": "Đấu Sĩ Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 15,
+        "adByStar": [
+          15,
+          23,
+          34
+        ],
+        "as": 0.75,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Nghiền Nát Tức Thì",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1699,20 +1831,26 @@
         "DA_Pentakill19",
         "DA_Arcanist19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 10,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Khúc Cầu Hồn",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1728,20 +1866,26 @@
         "DA_Hitmaker19",
         "DA_Encore19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 20
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Truy Cùng Diệt Tận",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1756,20 +1900,26 @@
         "DA_GlitterBomb19",
         "DA_Choreographer19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 35,
+        "adByStar": [
+          35,
+          53,
+          79
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Cô Nàng Khuấy Động",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1784,20 +1934,26 @@
         "DA_IonicSpark19",
         "DA_Prodigy19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Tia Lux Lux!",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1812,20 +1968,26 @@
         "DA_Virtuosos19",
         "DA_Bodyguard19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 25,
+          "max": 75
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Hộ Thần Nghệ Thuật",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1840,20 +2002,26 @@
         "DA_TrueDamage19",
         "DA_Renegade19"
       ],
+      "role": "Đấu Sĩ Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 40
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "as": 0.8,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Danh Sách Nhạc Ngẫu Nhiên",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1868,20 +2036,26 @@
         "DA_Virtuosos19",
         "DA_Choreographer19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 45
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Nhịp Điệu Thù Địch",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1896,20 +2070,26 @@
         "DA_OceanSong19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 60,
+          "max": 110
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.65,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Cá Sấu Rock",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1925,20 +2105,26 @@
         "DA_Renegade19",
         "DA_Trickshot19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 60
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 42,
+        "adByStar": [
+          42,
+          63,
+          95
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Đạn Và Hoa Hồng",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1952,20 +2138,26 @@
       "traits": [
         "DA_Seraphine19_IndieTrait"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Buổi Phát Trực Tiếp Nổi Bật",
         "description": "",
         "icon": "",
         "variables": {}
@@ -1980,20 +2172,26 @@
         "DA_GlitterBomb19",
         "DA_Hitmaker19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 55
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 30,
+        "mr": 30,
+        "ad": 45,
+        "adByStar": [
+          45,
+          68,
+          101
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Kẻ Lắc Lư",
         "description": "",
         "icon": "",
         "variables": {}
@@ -2007,20 +2205,26 @@
       "traits": [
         "DA_Amumu19_UniqueTrait"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 60,
+          "max": 120
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.65,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "U Sầu Và Cô Đơn",
         "description": "",
         "icon": "",
         "variables": {}
@@ -2035,20 +2239,26 @@
         "DA_Jazz19",
         "DA_Swiftstriker19"
       ],
+      "role": "Xạ Thủ Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 80
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "as": 0.75,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Rung Chuông Cùng Tôi Nào",
         "description": "",
         "icon": "",
         "variables": {}
@@ -2063,20 +2273,26 @@
         "DA_Illbeats19",
         "DA_Juggernaut19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 75,
+          "max": 135
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "as": 0.6,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Cú Nện Dồn Nhịp",
         "description": "",
         "icon": "",
         "variables": {}
@@ -2091,20 +2307,26 @@
         "DA_IonicSpark19",
         "DA_Mosher19"
       ],
+      "role": "Sát Thủ Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 30
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 50,
+        "mr": 50,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "as": 0.8,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Đột Kích Ăn Vặt",
         "description": "",
         "icon": "",
         "variables": {}
@@ -2119,6 +2341,7 @@
         "DA_Illbeats19",
         "DA_Trickshot19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
         "hp": null,
         "mana": {
@@ -4450,6 +4673,24 @@
       "variables": {}
     },
     {
+      "id": "DA_Heavenscale19_DangerousItem",
+      "name": "Cuộn Quái Thú",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Heavenscale19_DangerousItem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_Heavenscale19_HeavenlyPrayer",
+      "name": "Cuộn Thỉnh Nguyện Thiên Giới",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_Heavenscale19_HeavenlyPrayer.webp",
+      "variables": {}
+    },
+    {
       "id": "DA_HextechGunblade",
       "name": "Kiếm Súng Hextech",
       "components": [
@@ -4537,6 +4778,105 @@
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_IonicSpark19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_GreaterEncore",
+      "name": "Encore",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_GreaterEncore.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_LargeAPConsumable",
+      "name": "Ô Mix Lớn",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_LargeAPConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_LargeASConsumable",
+      "name": "Chip Cá Mập Lớn",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_LargeASConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_LargeCritConsumable",
+      "name": "Túi Mù Purritos Lớn",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_LargeCritConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_LargeHPConsumable",
+      "name": "Cần Tây XÉ SỢI Lớn",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_LargeHPConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_LesserEncore",
+      "name": "Encore Nhỏ",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_LesserEncore.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_SmallADConsumable",
+      "name": "Bùa Bất Khuất",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_SmallADConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_SmallAPConsumable",
+      "name": "Bùa Cuồng Nhiệt",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_SmallAPConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_SmallASConsumable",
+      "name": "Bùa Sung Mãn",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_SmallASConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_SmallCritConsumable",
+      "name": "Bùa May Mắn",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_SmallCritConsumable.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_IonicSpark19_SmallHPConsumable",
+      "name": "Bùa Hân Hoan",
+      "components": [],
+      "description": "",
+      "isUnique": false,
+      "icon": "/assets/set19/items/DA_IonicSpark19_SmallHPConsumable.webp",
       "variables": {}
     },
     {
@@ -5183,6 +5523,7 @@
       "name": "Hướng Tới Đỉnh Cao",
       "description": "2 lần đầu tiên bạn mua 1 tướng 5 vàng có thể mở khóa riêng biệt, nhận 1 trang bị khuyên dùng cho tướng đó.",
       "icon": "/assets/set19/augments/DA_19_AimHigh.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5534,6 +5875,7 @@
       "name": "Mô Hình Đa Cấp Độ",
       "description": "Sau khi giao đấu với một người chơi chưa nằm trong Mô Hình Đa Cấp Độ, đánh cắp 3 vàng từ họ và cho họ một bản sao yếu hơn của nâng cấp này.\r\n\r\nBắt Đầu Vòng Đấu: Nhận 1 vàng với mỗi người chơi trong Mô Hình, hoặc 10 vàng nếu tất cả người chơi đều trong Mô Hình",
       "icon": "/assets/set19/augments/DA_19_PyramidScheme.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5541,6 +5883,7 @@
       "name": "Bộ Sưu Tập Hiếm",
       "description": "Đội của bạn nhận 40 Máu và 3% Tốc Độ Đánh với mỗi tướng có thể mở khóa khác nhau được triển khai.",
       "icon": "/assets/set19/augments/DA_19_RareCollection.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5678,6 +6021,7 @@
       "name": "Tibbers! Tôi Không Thể Nhìn Thấy Sân Khấu",
       "description": "Nhận 1 Annie và mở khóa Tibbers. Annie mạnh nhất của bạn trở thành một Thuật Sư Phép và sẽ nhảy lên Tibbers mạnh nhất của bạn khi bắt đầu giao tranh.",
       "icon": "/assets/set19/augments/DA_Annie19_HeroAugment.webp",
+      "rarity": 2,
       "group": "hero"
     },
     {
@@ -5693,6 +6037,7 @@
       "name": "Vũ Trang Và Hào Phóng",
       "description": "Nhận 1 Kiếm Súng Hextech. Hiệu ứng hồi máu cho đồng minh của các Kiếm Súng giờ cũng áp dụng lên mục tiêu thứ hai với 75% hiệu quả.",
       "icon": "/assets/set19/augments/DA_ArmedAndGenerous.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5700,6 +6045,7 @@
       "name": "Giá Treo Giáp",
       "description": "Nhận 1 Hình Nhân mang Găng Đạo Tặc. Nó luôn xuất hiện trang bị Đỡ Đòn.",
       "icon": "/assets/set19/augments/DA_ArmorStand.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5715,6 +6061,7 @@
       "name": "Màn Solo Đỉnh Cao",
       "description": "Các Bias Heartsteel của bạn nhận thêm 150% mọi hiệu ứng thưởng Heartsteel đang kích hoạt. Nhận 1 Sett, 1 Kayn và 1 Ezreal.",
       "icon": "/assets/set19/augments/DA_Augment19_Heartsteel_BigSolo.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5722,6 +6069,7 @@
       "name": "Biệt Đội Nhỏ",
       "description": "Khi triển khai ít hơn 3 tướng Heartsteel, tăng các chỉ số cộng thêm của họ thêm 125%. Nhận 1 Sett và 1 Ezreal.",
       "icon": "/assets/set19/augments/DA_Augment19_Heartsteel_SmallSquad.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5729,6 +6077,7 @@
       "name": "Tiến Trình Quản Lý",
       "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 50% tỉ lệ nhận 1 vàng.\r\n\r\nSau khi thu được 35 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
       "icon": "/assets/set19/augments/DA_Augment19_Manager_ManagementTrack.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5736,6 +6085,7 @@
       "name": "Tiến Trình Quản Lý+",
       "description": "Nhận 1 Ấn Quản Lý và 1 Leona. Khi tướng nhận hiệu ứng thưởng từ Quản Lý, có 50% tỉ lệ nhận 1 vàng.\r\n\r\nSau khi thu được 25 vàng từ tộc/hệ Quản Lý, nhận 1 Dr. Mundo và 1 Giáp Máu Warmog.",
       "icon": "/assets/set19/augments/DA_Augment19_Manager_ManagementTrackPlus.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -5743,6 +6093,7 @@
       "name": "Quản Lý Cổ Đông",
       "description": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Sau 4 vòng đấu, nhận 1 Leona và 2 tướng Phi Thường.",
       "icon": "/assets/set19/augments/DA_Augment19_Manager_StakeholderMeeting.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5750,6 +6101,7 @@
       "name": "Quản Lý Cổ Đông+",
       "description": "Nhận thêm 2 ô Quản Lý. Tướng Quản Lý đặt ở ô Quản Lý nhận thêm 10% Máu tối đa và thêm 50% hiệu ứng thưởng từ ô. Nhận 1 Leona và 2 tướng Phi Thường.",
       "icon": "/assets/set19/augments/DA_Augment19_Manager_StakeholderMeetingLate.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5821,6 +6173,7 @@
       "name": "Ban Nhạc Đại Chiến",
       "description": "Nếu bạn có 2 Ban Nhạc đang kích hoạt trở lên, đội của bạn nhận 18% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật.",
       "icon": "/assets/set19/augments/DA_BattleOfTheBands.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -5900,6 +6253,7 @@
       "name": "Hộp Tăng Cường",
       "description": "Ngay bây giờ và vào thời điểm bắt đầu của 2 vòng tiếp theo, nhận 1 gói tướng. (Đảm bảo có ít nhất một tướng dạng ba chiều!)",
       "icon": "/assets/set19/augments/DA_BoosterBox.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6045,6 +6399,7 @@
       "name": "Thuật Sư Tập Sự",
       "description": "Nhận 1 Nước Mắt Nữ Thần. Sau 3 giao tranh người chơi, nhận 1 Gậy Quá Khổ.",
       "icon": "/assets/set19/augments/DA_CasterApprentice.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6076,6 +6431,7 @@
       "name": "Cốc Sức Mạnh",
       "description": "Nhận 1 Cốc Sức Mạnh, trang bị này cho chủ sở hữu và đồng minh trong phạm vi 2 ô cùng hàng 25% Sức Mạnh Phép Thuật và 1 Hồi Năng Lượng.",
       "icon": "/assets/set19/augments/DA_ChaliceOfPowerAugment.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6107,6 +6463,7 @@
       "name": "Tiếp Tế Tướng",
       "description": "Nhận ngay 3 tướng 2 vàng và thêm 3 tướng nữa cùng bậc giá sau 5 vòng. Sau mỗi lần thả vật phẩm, tăng thời gian chờ giữa các vòng và số lượng tướng thêm 1.",
       "icon": "/assets/set19/augments/DA_ChampionAirdrop.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6114,6 +6471,7 @@
       "name": "Mã Gian Lận",
       "description": "Ngay bây giờ và khi bắt đầu mỗi vòng đấu, nhận được một mã gian lận mới. Lần đầu tiên bạn thực hiện chính xác chuỗi hành động đó, nhận một phần thưởng.",
       "icon": "/assets/set19/augments/DA_CheatCode.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6137,6 +6495,7 @@
       "name": "Đại Tiệc Khiêu Vũ",
       "description": "Khi bạn thắng giao tranh, mỗi tướng sống sót có 5% tỉ lệ rơi ra 1 vàng. Tỉ lệ này tăng thêm 15% với mỗi tướng Biên Đạo bạn đang triển khai. Nhận 2 tướng Biên Đạo.",
       "icon": "/assets/set19/augments/DA_Choreographer19_DanceParty.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Choreographer19"
     },
@@ -6145,6 +6504,7 @@
       "name": "Lưu Danh Nhà Hát",
       "description": "3 đồng minh đầu tiên bị hạ gục trong mỗi giao tranh sẽ hóa thành tượng. Khi các bức tượng bị phá hủy, chúng Mê Hoặc kẻ địch liền kề trong 4 giây. Nhận 1 Katarina và 1 Renata Glasc.",
       "icon": "/assets/set19/augments/DA_Classical19_CombatAugment.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6240,6 +6600,7 @@
       "name": "Ngọc Chí Mạng+",
       "description": "Nhận 14 vàng. Đội của bạn nhận 1% Tỉ Lệ Chí Mạng.",
       "icon": "/assets/set19/augments/DA_CritQuintessence.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6279,6 +6640,7 @@
       "name": "Song Ca Kỳ Lạ",
       "description": "Đồng minh bắt đầu giao tranh tách biệt theo cặp nhận 3% Chống Chịu và 5% Khuếch Đại Sát Thương.",
       "icon": "/assets/set19/augments/DA_DangerousDuet.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6318,6 +6680,7 @@
       "name": "Tử Thần",
       "description": "Sau mỗi 2 mạng hạ gục của các tướng Rock hoặc Thần Tượng Hỏa Ngục, hắn nhận vĩnh viễn 15 Máu cùng 2% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Nhận 1 Varus, 1 Olaf và 1 Camille.",
       "icon": "/assets/set19/augments/DA_DemonVision19_Deathbringer.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_DemonVision19"
     },
@@ -6326,6 +6689,7 @@
       "name": "Rock Xuyên Màn Đêm",
       "description": "Các tướng Rock nhận 10% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Mỗi 2 giây Thần Tượng Hỏa Ngục tồn tại, họ nhận thêm 1%. Nhận 1 Varus, 1 Olaf và 1 Camille.",
       "icon": "/assets/set19/augments/DA_DemonVision19_RockAllNite.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_DemonVision19"
     },
@@ -6358,6 +6722,7 @@
       "name": "Ưu Đãi Nhân Bản",
       "description": "Nhận 3 Máy Sao Chép Tướng. Bạn không thể nâng tướng lên 3 sao nữa.",
       "icon": "/assets/set19/augments/DA_DuplicatorDeal.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -6389,6 +6754,7 @@
       "name": "Vết Cắn",
       "description": "Nhận 1 Elise. Elise mạnh nhất của bạn trở thành một Sát Thủ Phép với cú cắn có thể tái thi triển lên kẻ địch thấp Máu mỗi khi hạ gục mục tiêu.",
       "icon": "/assets/set19/augments/DA_Elise19_HeroAugment.webp",
+      "rarity": 1,
       "group": "hero"
     },
     {
@@ -6460,6 +6826,7 @@
       "name": "Đấu Sĩ Tập Sự",
       "description": "Nhận Găng Đấu Tập. Sau 3 giao tranh người chơi, nhận 1 Giáp Lưới.",
       "icon": "/assets/set19/augments/DA_FighterApprentice.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6467,6 +6834,7 @@
       "name": "Phi Đội Đấu Sĩ",
       "description": "Tướng Đấu Sĩ và Sát Thủ của bạn di chuyển nhanh hơn và nhận 10% Tốc Độ Đánh. Các hiệu ứng thưởng này được nhân đôi khi còn dưới 50% Máu.",
       "icon": "/assets/set19/augments/DA_FighterFlight.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6531,6 +6899,7 @@
       "name": "Nhịp 4/4",
       "description": "Nhận 4 vàng, 4 Máu Người Chơi, và 4 lượt đổi ngay bây giờ, cùng 1 tướng 4 vàng ngẫu nhiên trong 4 vòng đấu.",
       "icon": "/assets/set19/augments/DA_FourFourTime.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6594,6 +6963,7 @@
       "name": "reroll.exe",
       "description": "Khi bắt đầu mỗi giai đoạn, bao gồm cả giai đoạn này, nhận 2 lượt đổi miễn phí, cộng thêm 1 cho mỗi 250 Hyperpop Phấn Khích bạn có. Nhận 1 Ziggs 2 sao.",
       "icon": "/assets/set19/augments/DA_Glitterbomb19_RerollExe.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_GlitterBomb19"
     },
@@ -6658,6 +7028,7 @@
       "name": "May Mắn Nhân Bốn",
       "description": "Mở một cửa hàng gồm các tướng 4 vàng 2 sao. Bạn chỉ có thể mua 1. Nhận 16 vàng.",
       "icon": "/assets/set19/augments/DA_GoodFOURtune.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -6713,6 +7084,7 @@
       "name": "Hành Trình Bất Tử",
       "description": "Nhận 1 Xayah, 1 Ngọn Giáo Shojin và 10 vàng.",
       "icon": "/assets/set19/augments/DA_Heavenscale19_TheImmortalJourney.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_Heavenscale19"
     },
@@ -6809,6 +7181,7 @@
       "name": "Mãi Mãi Cháy Sáng",
       "description": "Các tướng Ionic Spark của bạn nhận 5% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật, tăng vĩnh viễn thêm 1% với mỗi 50 món quà từ người hâm mộ. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "icon": "/assets/set19/augments/DA_IonicSpark19_ForeverBurningBrighter.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_IonicSpark19"
     },
@@ -6817,6 +7190,7 @@
       "name": "Thắp Sáng Bầu Trời",
       "description": "Sau mỗi 3 giây, 3 kẻ địch có Máu cao nhất chịu sát thương phép bằng 5% Máu tối đa + 1% với mỗi tướng Ionic Spark bạn đang triển khai. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "icon": "/assets/set19/augments/DA_IonicSpark19_LightUpTheSky.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_IonicSpark19"
     },
@@ -6825,6 +7199,7 @@
       "name": "Trái Tim Hòa Nhịp",
       "description": "Mỗi khi các tướng Ionic Spark tiêu hao tổng cộng 650 Năng Lượng, họ nhận được Lá Chắn bằng 10% Máu tối đa trong 6 giây. Nhận 1 Elise, 1 Yunara và 1 Annie.",
       "icon": "/assets/set19/augments/DA_IonicSpark19_OurHeartsAligned.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_IonicSpark19"
     },
@@ -6857,6 +7232,7 @@
       "name": "Tận Hưởng Nào",
       "description": "Các tướng Jazz của bạn nhận thêm 150% Máu và Khuếch Đại Sát Thương từ tộc/hệ Jazz. Nhận 1 Lucian và 1 Galio.",
       "icon": "/assets/set19/augments/DA_Jazz19_DigOnThis.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Jazz19"
     },
@@ -6899,6 +7275,7 @@
       "name": "Anh Chàng Sấm Sét",
       "description": "Nhận 1 Kennen. Kennen mạnh nhất của bạn trở thành Sát Thủ Phép, vĩnh viễn cộng thêm Sát Thương Chuẩn vào Kỹ Năng của mình khi hạ gục kẻ địch.",
       "icon": "/assets/set19/augments/DA_Kennen19_HeroAugment.webp",
+      "rarity": 1,
       "group": "hero"
     },
     {
@@ -6922,6 +7299,7 @@
       "name": "Tải Xuống Tri Thức",
       "description": "Nhận 20 XP.",
       "icon": "/assets/set19/augments/DA_KnowledgeDownload.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -6970,6 +7348,7 @@
       "name": "Nhảy Múa Tung Tăng",
       "description": "Nhận 1 Lillia. Lillia mạnh nhất của bạn trở thành Đấu Sĩ Phép, tung tăng khắp bàn đấu và gây sát thương phép cộng dồn theo thời gian.",
       "icon": "/assets/set19/augments/DA_Lillia19_HeroAugment.webp",
+      "rarity": 1,
       "group": "hero"
     },
     {
@@ -7009,6 +7388,7 @@
       "name": "Khoa Học Điên Rồ",
       "description": "Mỗi đồng minh ngẫu nhiên trở thành khổng lồ hoặc tí hon.\r\n\r\nĐơn vị khổng lồ nhận 12% Máu tối đa cũng như 20% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật. Đơn vị tí hon nhận 11% Chống Chịu và 20% Tốc Độ Đánh",
       "icon": "/assets/set19/augments/DA_MadScience.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7040,6 +7420,7 @@
       "name": "Xạ Thủ Tập Sự",
       "description": "Nhận 1 Cung Gỗ. Sau 3 giao tranh người chơi, nhận 1 Kiếm B.F.",
       "icon": "/assets/set19/augments/DA_MarksmanApprentice.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7119,6 +7500,7 @@
       "name": "Kho Báu Được Khai Quật",
       "description": "Sau giao tranh người chơi, mỗi tướng Beach Pop khác nhau được cường hóa bởi một nhạc cụ Beach Pop có tỉ lệ tìm thấy báu vật! Nhận 1 Taric, 1 Zoe và 1 Renekton.",
       "icon": "/assets/set19/augments/DA_Oceansong19_EconAugment.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_OceanSong19"
     },
@@ -7127,6 +7509,7 @@
       "name": "Rìu Khúc Tột Đỉnh",
       "description": "Nhận 1 Olaf. Olaf mạnh nhất của bạn trở thành Xạ Thủ Vật Lý đánh xa với Kỹ Năng đơn mục tiêu và mạnh dần lên sau mỗi lần tung chiêu.",
       "icon": "/assets/set19/augments/DA_Olaf19_HeroAugment.webp",
+      "rarity": 1,
       "group": "hero"
     },
     {
@@ -7134,6 +7517,7 @@
       "name": "Hình Nhân Hiến Tế",
       "description": "Nhận 1 Hình Nhân với 60% Chống Chịu. Khi nó còn sống, mọi sát thương các tướng của bạn phải gánh chịu sẽ được chuyển hướng sang hình nhân.",
       "icon": "/assets/set19/augments/DA_Omelas.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7245,6 +7629,7 @@
       "name": "Cuồng Phong Tích Tụ",
       "description": "Các tướng Pentakill của bạn nhận vĩnh viễn 8 Máu mỗi khi tộc/hệ Pentakill hành quyết một kẻ địch. Nhận 1 Olaf, 1 Gnar và 1 Karthus.",
       "icon": "/assets/set19/augments/DA_Pentakill19_GatheringStorm.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Pentakill19"
     },
@@ -7261,6 +7646,7 @@
       "name": "Piñata",
       "description": "Nhận 1 Hình Nhân mang 3 Đai Khổng Lồ. Các hình nhân của bạn sẽ rơi ra 1 vàng với mỗi 700 sát thương gánh chịu.",
       "icon": "/assets/set19/augments/DA_Pinata.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7340,6 +7726,7 @@
       "name": "Khiên Băng Randuin",
       "description": "Nhận 1 Khiên Băng Randuin, trang bị trao 33 Giáp & Kháng Phép cho chủ sở hữu và đồng minh trong phạm vi 1 ô.",
       "icon": "/assets/set19/augments/DA_RanduinsOmenAugment.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7355,6 +7742,7 @@
       "name": "Đặt Cược Rủi Ro",
       "description": "Khi tướng Ngoại Đạo tiêu diệt kẻ địch, có cơ hội rớt ra báu vật, xác suất tăng theo Tỉ Lệ Chí Mạng. Giá trị của báu vật cũng có thể chí mạng, cho ra báu vật còn giá trị hơn. Nhận 1 Qiyana.",
       "icon": "/assets/set19/augments/DA_Renegade19_HighRolling.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Renegade19"
     },
@@ -7363,6 +7751,7 @@
       "name": "Cứu Hộ Sẵn Sàng",
       "description": "Nhận 1 Renekton. Renekton mạnh nhất của bạn trở thành một Đấu Sĩ Vật Lý, bắt đầu giao tranh bằng cách tắm nắng và sẽ lao vào hành động khi một đồng minh gặp nguy hiểm.",
       "icon": "/assets/set19/augments/DA_Renekton19_HeroAugment.webp",
+      "rarity": 2,
       "group": "hero"
     },
     {
@@ -7402,6 +7791,7 @@
       "name": "Tiền Bản Quyền",
       "description": "Nhận 1 Vương Miện Chiến Thuật và 2 vàng. Mỗi vòng đấu cho đến hết trận, nhận 2 vàng.",
       "icon": "/assets/set19/augments/DA_Royalties.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7433,6 +7823,7 @@
       "name": "Cú Chốt",
       "description": "Nhận 1 Sett. Sett mạnh nhất của bạn trở thành Đấu Sĩ Vật Lý với một cú đấm có thể hành quyết kẻ địch, hất bay chúng đi.",
       "icon": "/assets/set19/augments/DA_Sett19_HeroAugment.webp",
+      "rarity": 1,
       "group": "hero"
     },
     {
@@ -7602,6 +7993,7 @@
       "name": "Ngôi Sao Tâm Điểm",
       "description": "Nhận 1 tướng không phải Đỡ Đòn 1 vàng 2 sao và 1 Ấn của một trong các tộc/hệ của tướng đó. Tại Vòng 3-1, nhận thêm 6 bản sao của tướng đó.",
       "icon": "/assets/set19/augments/DA_StarOfTheShow.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7609,6 +8001,7 @@
       "name": "Bội Thu Chỉ Số",
       "description": "Ngay lập tức và sau mỗi 5 vòng, nhận 2 vật phẩm tiêu thụ tăng chỉ số.",
       "icon": "/assets/set19/augments/DA_StatsOnStats.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7624,6 +8017,7 @@
       "name": "Giữ Nhịp",
       "description": "Sau khi thắng giao tranh người chơi, nhận một lượt đổi Cửa Hàng miễn phí.",
       "icon": "/assets/set19/augments/DA_Steamroll.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7631,6 +8025,7 @@
       "name": "Quy Phục Đấu Trường",
       "description": "2 hàng đầu của bạn và đối thủ là Đấu Trường. Đồng minh nhận 3% Sức Mạnh Công Kích và Sức Mạnh Phép Thuật cho mỗi giây họ ở trong Đấu Trường.",
       "icon": "/assets/set19/augments/DA_SubmitToThePit.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7646,6 +8041,7 @@
       "name": "Ngàn Nhát Cắt",
       "description": "Sau 250 và 1000 đòn đánh của tướng Tốc Kích, nhận 1 Gói Trang Bị Hoàn Chỉnh và 12 Vàng. Nhận 1 Ziggs và 1 Yunara.",
       "icon": "/assets/set19/augments/DA_Swiftstriker19_DeathByAThousandCuts.webp",
+      "rarity": 2,
       "group": "trait",
       "trait": "DA_Swiftstriker19"
     },
@@ -7687,6 +8083,7 @@
       "name": "Đỡ Đòn Tập Sự",
       "description": "Nhận 1 Đai Khổng Lồ. Sau 3 giao tranh người chơi, nhận 1 Áo Choàng Bạc.",
       "icon": "/assets/set19/augments/DA_TankApprentice.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7702,6 +8099,7 @@
       "name": "Espresso",
       "description": "Nhận 1 Cung Gỗ. Đội của bạn nhận thêm 10% Tốc Độ Đánh. Sau 12 giây giao tranh, tăng lượng này lên 30%.",
       "icon": "/assets/set19/augments/DA_ThatsThatEspresso.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7709,6 +8107,7 @@
       "name": "Cực Bốc",
       "description": "Sau 12 giây giao tranh, đội của bạn hồi máu bằng 12% Máu tối đa và kẻ địch chịu sát thương chuẩn bằng 8% Máu tối đa.",
       "icon": "/assets/set19/augments/DA_TheDrop.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7758,6 +8157,7 @@
       "name": "Nhịp 3/4",
       "description": "Nhận 3 vàng, 3 Máu Người Chơi, và 3 lượt đổi ngay bây giờ, cùng 1 tướng 3 vàng ngẫu nhiên trong 4 vòng đấu.",
       "icon": "/assets/set19/augments/DA_ThreeFourTime.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7765,6 +8165,7 @@
       "name": "Đi Trước 3 Bước",
       "description": "Trong 3 lần thua giao tranh với người chơi tiếp theo, nhận 1 tướng 5 vàng và 2 trang bị thành phần.\r\n\r\nTactician's Crown Thần Không Gian, 2026",
       "icon": "/assets/set19/augments/DA_ThreeStepsAhead.webp",
+      "rarity": 3,
       "group": "other"
     },
     {
@@ -7820,6 +8221,7 @@
       "name": "Đau Thương Hóa Đam Mê",
       "description": "Ở Mặt A, tướng True Damage nhận 1% Tốc Độ Đánh và 10 Máu cho mỗi 30 Hào Nhoáng thu thập được. Ở Mặt B, nhận 3 Vàng sau khi thua giao tranh.\r\n\r\nNhận 1 Kennen, 1 Qiyana và 1 Senna.",
       "icon": "/assets/set19/augments/DA_TrueDamage19_PainIntoPassion.webp",
+      "rarity": 3,
       "group": "trait",
       "trait": "DA_TrueDamage19"
     },
@@ -7844,6 +8246,7 @@
       "name": "U.R.F",
       "description": "Nhận 1 Xẻng Vàng. Xẻng Vàng và Chảo Vàng nhận thêm 20% Tốc Độ Đánh và 3 Hồi Năng Lượng.",
       "icon": "/assets/set19/augments/DA_URF.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7883,6 +8286,7 @@
       "name": "Hộp Mù",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 5 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccess.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7906,6 +8310,7 @@
       "name": "Hộp Mù",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 8 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccessPlus.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7913,6 +8318,7 @@
       "name": "Hộp Mù",
       "description": "Nhận 1 Nâng Cấp Vàng ngẫu nhiên, nhưng mất 14 vàng.",
       "icon": "/assets/set19/augments/DA_VIPAccessPlusPlus.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7945,6 +8351,7 @@
       "name": "World Tour",
       "description": "Sau mỗi 7 giao tranh người chơi, nhận 1 gói trang bị hoàn chỉnh.",
       "icon": "/assets/set19/augments/DA_WorldTour.webp",
+      "rarity": 1,
       "group": "other"
     },
     {
@@ -7984,6 +8391,7 @@
       "name": "Tụ Bão Zeke",
       "description": "Nhận 1 Tụ Bão Zeke, trang bị cho chủ sở hữu và các đồng minh trong phạm vi 2 ô cùng hàng 33% Tốc Độ Đánh.",
       "icon": "/assets/set19/augments/DA_ZekesHeraldAugment.webp",
+      "rarity": 2,
       "group": "other"
     },
     {
@@ -7991,6 +8399,7 @@
       "name": "Thông Đạo Zz'rot",
       "description": "Nhận 1 Thông Đạo Zz'rot, một trang bị triệu hồi 1 Bọ Hư Không lớn.",
       "icon": "/assets/set19/augments/DA_ZZRotAugment.webp",
+      "rarity": 2,
       "group": "other"
     }
   ]

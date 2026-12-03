@@ -77,7 +77,7 @@ export default function NostalgiaPage() {
                 <div>
                   <h3 className="text-lg font-semibold">{c.name}</h3>
                   <p className="text-xs text-white/50">
-                    {c.mainSets} mùa chính · {c.appearances.length} lần xuất hiện
+                    {c.mainSets} mùa chính, {c.appearances.length} lần xuất hiện
                   </p>
                 </div>
               </div>
@@ -86,7 +86,7 @@ export default function NostalgiaPage() {
                   <li key={a.setId}>
                     <Link
                       href={`/sets/${a.setId}`}
-                      title={`${a.setName}: ${a.cost} vàng – ${a.abilityName}`}
+                      title={`${a.setName}: ${a.cost} vàng, kỹ năng ${a.abilityName}`}
                       className={`flex h-7 min-w-9 flex-col items-center justify-center rounded border px-1 text-[10px] leading-none ${costColor(a.cost).border}`}
                     >
                       <span className="text-white/50">M{a.setId}</span>
@@ -137,7 +137,7 @@ export default function NostalgiaPage() {
           {traits.map((t) => (
             <div key={t.title}>
               <h3 className="text-lg font-semibold">
-                {t.title} <span className="text-sm font-normal text-white/55">· {t.appearances.length} mùa</span>
+                {t.title} <span className="chip ml-1 align-middle font-normal">{t.appearances.length} mùa</span>
               </h3>
               <ol className="mt-3 flex snap-x gap-3 overflow-x-auto pb-2 [mask-image:linear-gradient(to_right,black_calc(100%-3rem),transparent)]">
                 {t.appearances.map((a) => (
@@ -193,7 +193,7 @@ export default function NostalgiaPage() {
         <h2 className="text-2xl font-bold">Đại sảnh Danh vọng CKTG</h2>
         <p className="mt-1 text-sm text-white/60">
           Các nhà vô địch Chung Kết Thế Giới Đấu Trường Chân Lý. Thông tin đang được đối chiếu với nguồn chính
-          thức – mục “Cần xác minh” có thể chưa chính xác.
+          thức, mục “Cần xác minh” có thể chưa chính xác.
         </p>
         <ul className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
           {hall.map((e) => (
@@ -209,7 +209,7 @@ export default function NostalgiaPage() {
                 )}
               </div>
               <p className="mt-1 text-sm text-white/70">
-                {e.event ?? `CKTG ${e.set?.name ?? ""}`} · {e.year}
+                {e.event ?? `CKTG ${e.set?.name ?? ""}`} ({e.year})
               </p>
               <p className="mt-3 text-2xl font-extrabold">
                 {e.champion ?? <span className="text-base font-normal text-white/55">Đang cập nhật</span>}

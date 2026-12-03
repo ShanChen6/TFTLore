@@ -17,15 +17,10 @@ import {
 import BuilderSkeleton from "./BuilderSkeleton";
 import HexBoard from "./HexBoard";
 import { SynergyPanel, UnitPanel } from "./Panels";
+import AugmentPanel, { AUGMENT_SLOTS } from "./AugmentPanel";
+import { IconCopy, IconImageDown, IconRedo, IconTrash, IconUndo } from "../ui/icons";
 import { ChampionPool, ItemPool } from "./Pools";
-import {
-  canEquip,
-  computeTraits,
-  decodeBoard,
-  encodeBoard,
-  type BuilderData,
-  type Unit,
-} from "@/lib/builder";
+import { canEquip, computeTraits, decodeBoard, encodeBoard, type BuilderData, type Unit } from "@/lib/builder";
 import type { SetIndexEntry } from "@/lib/types";
 
 type Toast = { msg: string; action?: { label: string; run: () => void } };
@@ -36,11 +31,44 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const params = useSearchParams();
   const initialSet = sets.some((s) => s.id === params.get("set")) ? params.get("set")! : sets[sets.length - 1].id;
   const initialCode = useRef(params.get("code"));
+  const initialAug = useRef(params.get("aug"));
 
   const [setId, setSetId] = useState(initialSet);
   const [data, setData] = useState<BuilderData | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [units, setUnits] = useState<Unit[]>([]);
+  // Lịch sử bàn cờ cho Hoàn tác / Làm lại
+  const [hist, setHist] = useState<{ past: Unit[][]; present: Unit[]; future: Unit[][] }>({
+    past: [],
+    present: [],
+    future: [],
+  });
+  const units = hist.present;
+  const setUnits = useCallback((u: Unit[] | ((prev: Unit[]) => Unit[])) => {
+    setHist((h) => {
+      const next = typeof u === "function" ? u(h.present) : u;
+      if (next === h.present) return h;
+      return { past: [...h.past.slice(-49), h.present], present: next, future: [] };
+    });
+  }, []);
+  const resetUnits = useCallback((u: Unit[]) => setHist({ past: [], present: u, future: [] }), []);
+  const undo = useCallback(
+    () =>
+      setHist((h) =>
+        h.past.length
+          ? { past: h.past.slice(0, -1), present: h.past[h.past.length - 1], future: [h.present, ...h.future] }
+          : h,
+      ),
+    [],
+  );
+  const redo = useCallback(
+    () =>
+      setHist((h) =>
+        h.future.length ? { past: [...h.past, h.present], present: h.future[0], future: h.future.slice(1) } : h,
+      ),
+    [],
+  );
+  const [augs, setAugs] = useState<string[]>(Array(AUGMENT_SLOTS).fill(""));
+  const [showNames, setShowNames] = useState(false);
   const [selectedPos, setSelectedPos] = useState<number | null>(null);
   const [toast, setToast] = useState<Toast | null>(null);
   const [drag, setDrag] = useState<DragInfo>(null);
@@ -60,23 +88,47 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         if (cancelled) return;
         setData(d);
         // Chỉ khôi phục đội hình từ URL ở lần tải đầu tiên.
-        setUnits(initialCode.current ? decodeBoard(initialCode.current, d) : []);
+        resetUnits(initialCode.current ? decodeBoard(initialCode.current, d) : []);
+        const known = new Set(d.augments.map((a) => a.id));
+        const fromUrl = (initialAug.current ?? "").split(",").filter((id) => known.has(id));
+        setAugs(Array.from({ length: AUGMENT_SLOTS }, (_, i) => fromUrl[i] ?? ""));
         initialCode.current = null;
+        initialAug.current = null;
         setSelectedPos(null);
       })
       .catch(() => !cancelled && setError("Không tải được dữ liệu mùa này."));
     return () => {
       cancelled = true;
     };
-  }, [setId]);
+  }, [setId, resetUnits]);
 
   // ---- đồng bộ URL (không cần database) ----------------------------------
   const code = useMemo(() => encodeBoard(units), [units]);
   useEffect(() => {
     if (!data) return;
-    const url = `/builder?set=${encodeURIComponent(setId)}${code ? `&code=${code}` : ""}`;
+    const aug = augs.filter(Boolean).join(",");
+    const url = `/builder?set=${encodeURIComponent(setId)}${code ? `&code=${code}` : ""}${aug ? `&aug=${encodeURIComponent(aug)}` : ""}`;
     window.history.replaceState(null, "", url);
-  }, [setId, code, data]);
+  }, [setId, code, augs, data]);
+
+  // Ctrl/Cmd + Z để hoàn tác, Ctrl/Cmd + Shift + Z hoặc Ctrl + Y để làm lại
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      const t = e.target as HTMLElement | null;
+      if (t && (t.tagName === "INPUT" || t.tagName === "TEXTAREA" || t.isContentEditable)) return;
+      if (!(e.ctrlKey || e.metaKey)) return;
+      const k = e.key.toLowerCase();
+      if (k === "z" && !e.shiftKey) {
+        e.preventDefault();
+        undo();
+      } else if ((k === "z" && e.shiftKey) || k === "y") {
+        e.preventDefault();
+        redo();
+      }
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [undo, redo]);
 
   // ---- tra cứu nhanh ----------------------------------------------------
   const champById = useMemo(() => new Map(data?.champions.map((c) => [c.id, c])), [data]);
@@ -109,21 +161,19 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         return [...next, { champion, pos: target, stars: 1, items: [] }];
       });
     },
-    [cells, notify],
+    [cells, notify, setUnits],
   );
 
   const moveUnit = useCallback((from: number, to: number) => {
     if (from === to) return;
-    setUnits((prev) =>
-      prev.map((u) => (u.pos === from ? { ...u, pos: to } : u.pos === to ? { ...u, pos: from } : u)),
-    );
+    setUnits((prev) => prev.map((u) => (u.pos === from ? { ...u, pos: to } : u.pos === to ? { ...u, pos: from } : u)));
     setSelectedPos((s) => (s === from ? to : s === to ? from : s));
-  }, []);
+  }, [setUnits]);
 
   const removeUnit = useCallback((pos: number) => {
     setUnits((prev) => prev.filter((u) => u.pos !== pos));
     setSelectedPos((s) => (s === pos ? null : s));
-  }, []);
+  }, [setUnits]);
 
   const equip = useCallback(
     (pos: number, itemId: string) => {
@@ -135,7 +185,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
       if (reason) return notify(reason);
       setUnits((prev) => prev.map((u) => (u.pos === pos ? { ...u, items: [...u.items, itemId] } : u)));
     },
-    [data, itemById, units, notify],
+    [data, itemById, units, notify, setUnits],
   );
 
   // ---- kéo thả -------------------------------------------------------------
@@ -174,7 +224,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
       await navigator.clipboard.writeText(window.location.href);
       notify("Đã sao chép liên kết đội hình.");
     } catch {
-      notify("Không sao chép được – hãy copy trực tiếp từ thanh địa chỉ.");
+      notify("Không sao chép được, hãy copy trực tiếp từ thanh địa chỉ.");
     }
   };
 
@@ -201,7 +251,9 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const changeSet = (id: string) => {
     const prevSet = setId;
     const prevCode = code;
-    setUnits([]);
+    const prevAug = augs.filter(Boolean).join(",");
+    resetUnits([]);
+    setAugs(Array(AUGMENT_SLOTS).fill(""));
     setSetId(id);
     // Không chặn bằng hộp thoại: đổi mùa ngay và cho phép hoàn tác.
     if (prevCode) {
@@ -209,6 +261,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         label: "Hoàn tác",
         run: () => {
           initialCode.current = prevCode;
+          initialAug.current = prevAug;
           setSetId(prevSet);
         },
       });
@@ -222,16 +275,39 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
     <DndContext sensors={sensors} onDragStart={onDragStart} onDragEnd={onDragEnd} onDragCancel={() => setDrag(null)}>
       {/* thanh công cụ */}
       <div className="flex flex-wrap items-center gap-2">
-        <Select value={setId} onChange={changeSet} label="Chọn mùa" className="max-w-full" options={sets.map((s) => ({ value: s.id, label: s.name }))} />
+        <Select
+          value={setId}
+          onChange={changeSet}
+          label="Chọn mùa"
+          className="max-w-full"
+          options={sets.map((s) => ({ value: s.id, label: `Mùa ${s.id}: ${s.name}` }))}
+        />
         <span className="text-sm text-white/50">
-          {units.length} tướng · bàn cờ {data ? `${data.rows}×${data.cols}` : "…"}
+          {units.length} tướng trên bàn cờ {data ? `${data.rows}×${data.cols}` : "…"}
         </span>
-        <div className="ml-auto flex flex-wrap gap-2">
+        <div className="ml-auto flex flex-wrap items-center gap-2">
+          <label className="flex min-h-11 cursor-pointer items-center gap-2 rounded-full border border-white/15 px-3.5 text-sm sm:min-h-9">
+            <input
+              type="checkbox"
+              checked={showNames}
+              onChange={(e) => setShowNames(e.target.checked)}
+              className="h-4 w-4 accent-amber-300"
+            />
+            Hiện tên tướng
+          </label>
+          <div className="flex rounded-full border border-white/15">
+            <IconButton onClick={undo} disabled={!hist.past.length} label="Hoàn tác (Ctrl+Z)">
+              <IconUndo className="h-4 w-4" />
+            </IconButton>
+            <IconButton onClick={redo} disabled={!hist.future.length} label="Làm lại (Ctrl+Y)">
+              <IconRedo className="h-4 w-4" />
+            </IconButton>
+          </div>
           <ToolbarButton onClick={copyLink} disabled={!units.length}>
-            Sao chép liên kết
+            <IconCopy aria-hidden className="h-4 w-4" /> Sao chép liên kết
           </ToolbarButton>
           <ToolbarButton onClick={exportPng} disabled={!units.length}>
-            Xuất ảnh PNG
+            <IconImageDown aria-hidden className="h-4 w-4" /> Xuất ảnh PNG
           </ToolbarButton>
           <ToolbarButton
             onClick={() => {
@@ -240,7 +316,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             }}
             disabled={!units.length}
           >
-            Xóa hết
+            <IconTrash aria-hidden className="h-4 w-4" /> Xóa hết
           </ToolbarButton>
         </div>
       </div>
@@ -249,14 +325,17 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
       {!data && !error && <BuilderSkeleton label={`Đang tải dữ liệu ${currentSet?.name ?? ""}…`} />}
 
       {data && (
-        <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_280px]">
-          <div className="min-w-0 space-y-4">
+        <div className="mt-4 grid gap-4 lg:grid-cols-[1fr_300px] xl:grid-cols-[260px_1fr_300px]">
+          <aside className="surface order-2 p-3 lg:sticky lg:top-20 lg:self-start xl:order-none">
+            <h2 className="mb-2 font-semibold">Tộc/Hệ</h2>
+            <SynergyPanel traits={traits} />
+          </aside>
+
+          <div className="order-1 min-w-0 space-y-4 xl:order-none">
             {/* vùng xuất ảnh: bàn cờ + tộc/hệ đang kích hoạt */}
             <div ref={exportRef} className="rounded-2xl border border-white/[0.08] bg-slate-950 p-3 sm:p-4">
               <div className="mb-3 flex items-baseline justify-between gap-2">
-                <p className="font-semibold">
-                  {data.name}
-                </p>
+                <p className="font-semibold">{data.name}</p>
                 <span className="text-xs text-amber-300/80">TFTLore</span>
               </div>
               <p data-no-export className="mb-2 text-center text-xs text-white/60" aria-live="polite">
@@ -276,13 +355,33 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 onSelect={setSelectedPos}
                 onRemove={removeUnit}
                 onMove={moveUnit}
+                showNames={showNames}
               />
+              {augs.some(Boolean) && (
+                <div className="mt-4 flex flex-wrap gap-1.5">
+                  {augs.filter(Boolean).map((id) => {
+                    const a = data.augments.find((x) => x.id === id);
+                    return a ? (
+                      <span
+                        key={id}
+                        className="flex items-center gap-1.5 rounded-full bg-white/5 py-0.5 pr-2.5 pl-0.5 text-xs"
+                      >
+                        <Image src={a.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
+                        {a.name}
+                      </span>
+                    ) : null;
+                  })}
+                </div>
+              )}
               {traits.some((t) => t.style) && (
                 <div className="mt-4 flex flex-wrap gap-1.5">
                   {traits
                     .filter((t) => t.style)
                     .map((t) => (
-                      <span key={t.trait.id} className="flex items-center gap-1 rounded bg-white/5 px-1.5 py-0.5 text-xs">
+                      <span
+                        key={t.trait.id}
+                        className="flex items-center gap-1 rounded-full bg-white/5 px-2 py-0.5 text-xs"
+                      >
                         <span className="font-mono font-bold">{t.count}</span> {t.trait.name}
                       </span>
                     ))}
@@ -311,7 +410,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
               />
             )}
 
-            <div className="grid gap-4 xl:grid-cols-[3fr_2fr]">
+            <div className="grid gap-4 2xl:grid-cols-[3fr_2fr]">
               <ChampionPool champions={data.champions} traits={data.traits} onPick={(id) => placeChampion(id)} />
               <ItemPool
                 items={data.items}
@@ -322,9 +421,12 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             </div>
           </div>
 
-          <aside className="surface p-3 lg:sticky lg:top-20 lg:self-start">
-            <h2 className="mb-2 font-semibold">Tộc/Hệ</h2>
-            <SynergyPanel traits={traits} />
+          <aside className="surface order-3 p-3 lg:sticky lg:top-20 lg:self-start xl:order-none">
+            <h2 className="mb-1 font-semibold">Lõi Nâng Cấp</h2>
+            <p className="mb-3 text-xs text-white/55">
+              Ba Lõi chọn ở giai đoạn 2-1, 3-2 và 4-2. Được lưu vào liên kết chia sẻ.
+            </p>
+            <AugmentPanel augments={data.augments} value={augs} onChange={setAugs} />
           </aside>
         </div>
       )}
@@ -380,7 +482,32 @@ function ToolbarButton({
       onClick={onClick}
       disabled={disabled}
       title={disabled ? "Thêm tướng lên bàn cờ trước" : undefined}
-      className="min-h-11 rounded-full border border-white/15 px-3.5 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
+      className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/15 px-3.5 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
+    >
+      {children}
+    </button>
+  );
+}
+
+function IconButton({
+  onClick,
+  disabled,
+  label,
+  children,
+}: {
+  onClick: () => void;
+  disabled?: boolean;
+  label: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      disabled={disabled}
+      aria-label={label}
+      title={label}
+      className="flex min-h-11 min-w-11 items-center justify-center rounded-full text-white/80 transition hover:bg-white/10 hover:text-white disabled:cursor-not-allowed disabled:opacity-35 sm:min-h-9 sm:min-w-9"
     >
       {children}
     </button>
