@@ -8,8 +8,13 @@ import { useDialogFocus } from "../useDialogFocus";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
 import type { ChampionDetail, ChampionView, TraitView } from "./view";
+import { centerInScroller } from "../ui/centerInScroller";
 import { IconLock as LockIcon, IconClose as X } from "../ui/icons";
 import { costColor, costLabel, costShort } from "@/lib/ui";
+
+/** Màu theo kiểu sát thương của vai trò: Phép = xanh lam, Vật Lý = cam, Hỗn Hợp = tím. */
+const roleColor = (role: string) =>
+  /Phép/.test(role) ? "text-sky-300" : /Vật Lý/.test(role) ? "text-orange-300" : "text-fuchsia-300";
 
 const normalize = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
@@ -47,7 +52,7 @@ export default function ChampionBrowser({
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <div className="flex flex-wrap gap-1.5" role="group" aria-label="Lọc theo giá">
+        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Lọc theo giá">
           <FilterButton active={cost === null} onClick={() => setCost(null)}>
             Tất cả
           </FilterButton>
@@ -113,8 +118,9 @@ export default function ChampionBrowser({
               </div>
               <div className="px-1.5 py-1">
                 <p className="truncate text-sm font-semibold">{c.name}</p>
+                {c.role && <p className={`truncate text-[11px] font-medium ${roleColor(c.role)}`}>{c.role}</p>}
                 <p className="truncate text-xs text-white/50">
-                  {c.traits.map((t) => traitById.get(t)?.name ?? t).join(" · ")}
+                  {c.traits.map((t) => traitById.get(t)?.name ?? t).join(", ")}
                 </p>
               </div>
             </button>
@@ -140,7 +146,10 @@ function FilterButton({
 }) {
   return (
     <button
-      onClick={onClick}
+      onClick={(e) => {
+        onClick();
+        centerInScroller(e.currentTarget);
+      }}
       aria-pressed={active}
       className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition sm:min-h-9 ${
         active ? "border-amber-300 bg-amber-300/15 text-amber-100" : "border-white/15 hover:border-white/40"
@@ -195,6 +204,7 @@ function ChampionModal({
               {costLabel(champ.cost)}
             </span>
             <h3 className="mt-1 text-2xl font-bold">{champ.name}</h3>
+            {champ.role && <p className={`text-sm font-medium ${roleColor(champ.role)}`}>{champ.role}</p>}
             <div className="mt-1 flex flex-wrap gap-1.5">
               {champ.traits.map((id) => {
                 const t = traitById.get(id);
@@ -254,33 +264,39 @@ function ChampionDetailBody({ detail }: { detail: ChampionDetail }) {
     );
   }
   const stats: [string, string | number | null][] = [
-    ["Máu", s.hp],
+    ...(s.hp != null ? [["Máu", s.hp] as [string, number]] : []),
     ["Năng lượng", s.mana.max == null ? null : `${s.mana.initial ?? 0}/${s.mana.max}`],
     ["Giáp", s.armor],
     ["Kháng phép", s.mr],
-    ["Sát thương", s.ad],
+    ["Sát thương", s.adByStar ? s.adByStar.join("/") : s.ad],
     ["Tốc độ đánh", s.as],
     ["Tầm đánh", s.range],
   ];
   return (
     <>
-      <dl className="grid grid-cols-4 gap-2 text-center sm:grid-cols-7">
+      <dl className="grid grid-cols-3 gap-2 text-center sm:grid-cols-4">
         {stats.map(([label, value]) => (
           <div key={label} className="rounded-lg bg-white/5 px-1 py-2">
             <dt className="text-xs text-white/50">{label}</dt>
-            <dd className="font-mono text-sm">{value ?? "–"}</dd>
+            <dd className="font-mono text-sm">{value ?? "Chưa có"}</dd>
           </div>
         ))}
       </dl>
 
       <div>
         <h4 className="font-semibold text-amber-200">{detail.ability.name || "Kỹ năng"}</h4>
-        <p className="mt-1 text-sm leading-relaxed text-white/80">
-          <HtmlText html={detail.ability.html} />
-        </p>
-        <p className="mt-1 text-xs text-white/55">
-          Giá trị dạng a / b / c tương ứng 1★ / 2★ / 3★. Dấu “?” là giá trị được tính trong trận.
-        </p>
+        {detail.ability.html ? (
+          <>
+            <p className="mt-1 text-sm leading-relaxed text-white/80">
+              <HtmlText html={detail.ability.html} />
+            </p>
+            <p className="mt-1 text-xs text-white/55">
+              Giá trị dạng a / b / c tương ứng 1★ / 2★ / 3★. Dấu “?” là giá trị được tính trong trận.
+            </p>
+          </>
+        ) : (
+          <p className="mt-1 text-sm text-white/55">Mô tả kỹ năng đang được cập nhật.</p>
+        )}
       </div>
 
       {detail.ability.variables.length > 0 && (

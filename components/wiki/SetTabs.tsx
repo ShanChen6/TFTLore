@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import { centerInScroller } from "../ui/centerInScroller";
 
 export interface SetTab {
   id: string;
@@ -20,15 +21,30 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
   useEffect(() => {
     const fromHash = () => {
       const id = window.location.hash.slice(1);
-      if (tabs.some((t) => t.id === id)) setActive(id);
+      if (tabs.some((t) => t.id === id)) {
+        setActive(id);
+        requestAnimationFrame(() => centerInScroller(document.getElementById(`tab-${id}`)));
+      }
     };
     fromHash();
+    // Link của Next đổi #hash bằng pushState nên không phát hashchange: bắt cú bấm vào liên kết cùng trang
+    const onClick = (e: MouseEvent) => {
+      const a = (e.target as HTMLElement | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
+      if (a && a.pathname === window.location.pathname) setTimeout(fromHash, 0);
+    };
     window.addEventListener("hashchange", fromHash);
-    return () => window.removeEventListener("hashchange", fromHash);
+    window.addEventListener("popstate", fromHash);
+    document.addEventListener("click", onClick);
+    return () => {
+      window.removeEventListener("hashchange", fromHash);
+      window.removeEventListener("popstate", fromHash);
+      document.removeEventListener("click", onClick);
+    };
   }, [tabs]);
 
   const select = (id: string) => {
     setActive(id);
+    centerInScroller(document.getElementById(`tab-${id}`));
     history.replaceState(null, "", `#${id}`);
     // nếu thanh tab đã dính trên đầu thì đưa nội dung về đầu tab mới
     const top = bar.current?.getBoundingClientRect().top ?? 0;

@@ -11,6 +11,7 @@ import RarityBadge from "../ui/RarityBadge";
 import SearchInput from "../ui/SearchInput";
 import MiniBoard from "../ui/MiniBoard";
 import Pagination from "../ui/Pagination";
+import { centerInScroller } from "../ui/centerInScroller";
 import Segmented from "../ui/Segmented";
 import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 
@@ -224,7 +225,10 @@ function TraitPill({
       type="button"
       role="radio"
       aria-checked={active}
-      onClick={onClick}
+      onClick={(e) => {
+        onClick();
+        centerInScroller(e.currentTarget);
+      }}
       className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3 text-sm transition ${
         active
           ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
@@ -291,6 +295,7 @@ function CompRow({ view: v, open, onToggle }: { view: CompView; open: boolean; o
               <TraitBadge key={t.id} t={t} />
             ))}
           </span>
+          {v.milestones && <MilestoneTrack milestones={v.milestones} compact className="mt-2" />}
         </span>
 
         {/* Chân dung lục giác (màn hình rộng) */}
@@ -336,6 +341,51 @@ function CompRow({ view: v, open, onToggle }: { view: CompView; open: boolean; o
   );
 }
 
+/** Tiến trình nhận thưởng theo mốc: ô sáng = đã nhận, ô viền = mốc kế tiếp. */
+function MilestoneTrack({
+  milestones,
+  compact = false,
+  className = "",
+}: {
+  milestones: NonNullable<CompView["milestones"]>;
+  compact?: boolean;
+  className?: string;
+}) {
+  const reached = milestones.filter((m) => m.reached).length;
+  return (
+    <span className={`block ${className}`}>
+      {!compact && (
+        <span className="mb-1.5 flex items-baseline justify-between text-xs text-white/60">
+          <span className="font-semibold text-white/80">Tiến trình nhận thưởng</span>
+          <span>
+            {reached}/{milestones.length} phần thưởng
+          </span>
+        </span>
+      )}
+      <span role="list" className="flex gap-1" aria-label={`Đã nhận ${reached} trên ${milestones.length} phần thưởng`}>
+        {milestones.map((m) => (
+          <span
+            role="listitem"
+            key={m.value}
+            className={`flex flex-1 items-center justify-center rounded-full font-semibold tabular-nums ${
+              compact ? "h-5 min-w-6 text-[10px]" : "h-7 min-w-7 text-xs"
+            } ${
+              m.reached
+                ? "bg-gradient-to-r from-amber-300 to-amber-400 text-slate-950"
+                : m.next
+                  ? "border border-dashed border-amber-300/70 text-amber-200"
+                  : "bg-white/[0.06] text-white/45"
+            }`}
+            title={m.reached ? `Đã đạt mốc ${m.value}` : m.next ? `Mốc kế tiếp: ${m.value}` : `Mốc ${m.value}`}
+          >
+            {m.value}
+          </span>
+        ))}
+      </span>
+    </span>
+  );
+}
+
 function TraitBadge({ t }: { t: CompView["traits"][number] }) {
   return (
     <span
@@ -378,6 +428,7 @@ function CompDetail({ v }: { v: CompView }) {
                 </li>
               ))}
             </ul>
+            {v.milestones && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
             {v.quest && (
               <p
                 className={`mt-3 rounded-lg px-3 py-2 text-xs ${v.quest.done ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-300/10 text-amber-100"}`}

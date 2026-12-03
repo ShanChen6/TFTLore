@@ -7,6 +7,7 @@ import Chip from "../ui/Chip";
 import RarityBadge from "../ui/RarityBadge";
 import SearchInput from "../ui/SearchInput";
 import Segmented from "../ui/Segmented";
+import { centerInScroller } from "../ui/centerInScroller";
 import { RARITY } from "@/lib/ui";
 
 export interface AugmentView {
@@ -21,7 +22,7 @@ export interface AugmentView {
   rarity?: 1 | 2 | 3;
 }
 
-type RarityFilter = "all" | "1" | "2" | "3" | "none";
+type RarityFilter = "all" | "1" | "2" | "3";
 type Filter = "all" | AugmentView["group"];
 
 const GROUPS: { value: Filter; label: string }[] = [
@@ -50,73 +51,89 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
   };
 
   const counts = useMemo(() => {
-    const c: Record<string, number> = { all: augments.length };
-    for (const a of augments) c[a.group] = (c[a.group] ?? 0) + 1;
+    const c: Record<string, number> = { all: 0 };
+    for (const a of augments) {
+      if (rarity !== "all" && String(a.rarity) !== rarity) continue;
+      c.all++;
+      c[a.group] = (c[a.group] ?? 0) + 1;
+    }
     return c;
-  }, [augments]);
+  }, [augments, rarity]);
   const rarityCounts = useMemo(() => {
     const c: Record<string, number> = { all: 0 };
     for (const a of augments) {
-      if (group !== "all" && a.group !== group) continue;
       c.all++;
       const k = a.rarity ? String(a.rarity) : "none";
       c[k] = (c[k] ?? 0) + 1;
     }
     return c;
-  }, [augments, group]);
+  }, [augments]);
 
   const list = useMemo(() => {
     const nq = norm(q.trim());
     return augments.filter(
       (a) =>
         (group === "all" || a.group === group) &&
-        (rarity === "all" || (rarity === "none" ? !a.rarity : String(a.rarity) === rarity)) &&
+        (rarity === "all" || String(a.rarity) === rarity) &&
         (!nq || norm(`${a.name} ${a.description} ${a.traitName ?? ""}`).includes(nq)),
     );
   }, [augments, group, rarity, q]);
 
   return (
     <div ref={top} className="scroll-mt-32">
-      <div className="flex flex-col gap-3">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <Segmented
-            label="Nhóm Lõi Nâng Cấp"
-            value={group}
-            onChange={(v) => {
-              setGroup(v);
-              setPageRaw(1);
-            }}
-            options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
-          />
-          <SearchInput
-            label="Tìm Lõi Nâng Cấp"
-            value={q}
-            onChange={(v) => {
-              setQ(v);
-              setPageRaw(1);
-            }}
-            placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
-            className="lg:w-72"
-          />
-        </div>
+      <div role="radiogroup" aria-label="Bậc Lõi Nâng Cấp" className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0">
+        {(["all", "1", "2", "3"] as const).map((r) => {
+          const on = rarity === r;
+          const tone = r === "all" ? null : RARITY[Number(r) as 1 | 2 | 3];
+          return (
+            <button
+              key={r}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={(e) => {
+                setRarity(r);
+                setPageRaw(1);
+                centerInScroller(e.currentTarget);
+              }}
+              className={`flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-full border px-5 text-sm font-semibold transition ${
+                on
+                  ? r === "all"
+                    ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
+                    : `${tone!.chip} ring-1 ring-current`
+                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25"
+              }`}
+            >
+              <span className={on || r === "all" ? "" : tone!.text}>{r === "all" ? "Tất cả các bậc" : `Lõi ${tone!.label}`}</span>
+              <span className="font-normal opacity-70">{rarityCounts[r] ?? 0}</span>
+            </button>
+          );
+        })}
+      </div>
+      <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
         <Segmented
-          label="Bậc Lõi Nâng Cấp"
-          value={rarity}
+          label="Nhóm Lõi Nâng Cấp"
+          value={group}
           onChange={(v) => {
-            setRarity(v);
+            setGroup(v);
             setPageRaw(1);
           }}
-          options={[
-            { value: "all" as RarityFilter, label: "Mọi bậc", count: rarityCounts.all },
-            ...([1, 2, 3] as const).map((r) => ({
-              value: String(r) as RarityFilter,
-              label: <span className={RARITY[r].text}>{RARITY[r].label}</span>,
-              count: rarityCounts[String(r)] ?? 0,
-            })),
-            { value: "none" as RarityFilter, label: "Chưa rõ bậc", count: rarityCounts.none ?? 0 },
-          ]}
+          options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
+        />
+        <SearchInput
+          label="Tìm Lõi Nâng Cấp"
+          value={q}
+          onChange={(v) => {
+            setQ(v);
+            setPageRaw(1);
+          }}
+          placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
+          className="lg:w-72"
         />
       </div>
+      <p className="mt-2 text-xs text-white/45">
+        Bậc của các Lõi chưa có trong dữ liệu Riot được suy ra từ màu icon và có thể sai lệch.
+      </p>
 
       {list.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">

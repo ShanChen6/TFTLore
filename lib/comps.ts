@@ -102,6 +102,8 @@ export interface CompView {
     }[];
   };
   quest: { text: string; done: boolean } | null;
+  /** Tiến trình nhận thưởng theo mốc (Lõi Thứ Hạng Tộc Hệ). */
+  milestones?: { value: number; reached: boolean; next: boolean }[];
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -185,7 +187,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
       id: c.id,
       kind: "trait",
       title: a.name,
-      subtitle: `${tName} ${c.target ?? "–"} · các mốc ${c.breakpoints.join(" / ")}`,
+      subtitle: c.target ? `Đạt mốc ${c.target} ${tName} (các mốc ${c.breakpoints.join(", ")})` : `Chưa đạt mốc ${tName} (các mốc ${c.breakpoints.join(", ")})`,
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: c.trait,
@@ -233,7 +235,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
       id: c.id,
       kind: "ladder",
       title: `Ấn ${trait.get(c.trait)?.name ?? c.trait}`,
-      subtitle: `Cấp ${c.level} · ${c.activeNonUnique} Tộc/Hệ không độc nhất được kích hoạt`,
+      subtitle: `Cấp ${c.level}, kích hoạt ${c.activeNonUnique} Tộc/Hệ không độc nhất`,
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: `ladder-${c.level}`,
@@ -242,6 +244,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
         done: !next,
       },
       status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
+      milestones: c.milestones.map((m) => ({ value: m, reached: m <= c.activeNonUnique, next: m === next })),
       ...b,
       emblems: b.emblems.map((e) => ({
         ...e,

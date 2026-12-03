@@ -85,13 +85,13 @@ export default function Home() {
               <span className="min-w-0 flex-1">
                 <span className="flex items-center gap-2 text-xs text-white/60">
                   <span className="inline-block h-1.5 w-1.5 motion-safe:animate-pulse rounded-full bg-emerald-400" />
-                  Mùa hiện hành · {formatDate(current.releaseDate)}
+                  Mùa hiện hành, ra mắt {formatDate(current.releaseDate)}
                 </span>
                 <span className="mt-0.5 block font-display text-lg leading-snug font-semibold">
                   {current.name}
                 </span>
                 <span className="block text-xs text-white/55">
-                  {current.champions.length} tướng · {current.traits.length} Tộc/Hệ · {unlockables.length} tướng mở khóa
+                  {current.champions.length} tướng, {current.traits.length} Tộc/Hệ và {unlockables.length} tướng mở khóa
                 </span>
               </span>
               <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-amber-300" />
@@ -101,7 +101,7 @@ export default function Home() {
               <ButtonLink href={`/builder?set=${current.setId}`} icon={IconBuilder}>
                 Xếp đội hình Mùa {current.setId}
               </ButtonLink>
-              <ButtonLink href="/comps" variant="ghost" icon={IconComps}>
+              <ButtonLink href={`/sets/${current.setId}#comps`} variant="ghost" icon={IconComps}>
                 Đội hình đề xuất
               </ButtonLink>
             </div>

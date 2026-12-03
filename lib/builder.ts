@@ -38,6 +38,15 @@ export interface BuilderItem {
   trait?: string;
 }
 
+export interface BuilderAugment {
+  id: string;
+  name: string;
+  icon: string;
+  description: string;
+  /** 1 Bạc, 2 Vàng, 3 Kim Cương (không có = chưa rõ). */
+  rarity?: 1 | 2 | 3;
+}
+
 export interface BuilderData {
   id: string;
   name: string;
@@ -47,6 +56,7 @@ export interface BuilderData {
   champions: BuilderChampion[];
   traits: BuilderTrait[];
   items: BuilderItem[];
+  augments: BuilderAugment[];
 }
 
 // ---------------------------------------------------------------------------
@@ -118,8 +128,7 @@ export function computeTraits(units: Unit[], data: BuilderData): ActiveTrait[] {
   for (const [id, byChamp] of contributors) {
     const trait = traitById.get(id);
     if (!trait) continue;
-    const count =
-      trait.countBy === "stars" ? [...byChamp.values()].reduce((sum, s) => sum + s, 0) : byChamp.size;
+    const count = trait.countBy === "stars" ? [...byChamp.values()].reduce((sum, s) => sum + s, 0) : byChamp.size;
     let level = -1;
     trait.breakpoints.forEach((b, i) => {
       if (count >= b.count) level = i;
@@ -154,8 +163,7 @@ export function canEquip(unit: Unit, item: BuilderItem, data: BuilderData): stri
     const traitName = data.traits.find((t) => t.id === item.trait)?.name ?? "";
     if (champ?.traits.includes(item.trait)) return `Tướng đã có Tộc/Hệ ${traitName}.`;
     const itemById = new Map(data.items.map((i) => [i.id, i]));
-    if (unit.items.some((id) => itemById.get(id)?.trait === item.trait))
-      return `Tướng đã mang Ấn ${traitName}.`;
+    if (unit.items.some((id) => itemById.get(id)?.trait === item.trait)) return `Tướng đã mang Ấn ${traitName}.`;
   }
   return null;
 }

@@ -1,5 +1,7 @@
 "use client";
 
+import { centerInScroller } from "./centerInScroller";
+
 /** Nhóm nút chọn một (bộ lọc dạng tab). */
 export default function Segmented<T extends string>({
   label,
@@ -24,7 +26,10 @@ export default function Segmented<T extends string>({
             type="button"
             role="radio"
             aria-checked={active}
-            onClick={() => onChange(o.value)}
+            onClick={(e) => {
+              onChange(o.value);
+              centerInScroller(e.currentTarget);
+            }}
             className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 text-sm transition ${
               active
                 ? "border-amber-300/60 bg-amber-300/15 text-amber-100"

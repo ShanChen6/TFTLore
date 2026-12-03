@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Logo from "./Logo";
+import { CURRENT_SET_ID } from "@/lib/site";
 
 export default function Footer() {
   return (
@@ -16,7 +17,7 @@ export default function Footer() {
             <Link href="/builder" className="hover:text-white">
               Xếp đội hình
             </Link>
-            <Link href="/comps" className="hover:text-white">
+            <Link href={`/sets/${CURRENT_SET_ID}#comps`} className="hover:text-white">
               Đội hình đề xuất
             </Link>
             <Link href="/nostalgia" className="hover:text-white">

@@ -28,6 +28,8 @@ export interface ChampionStats {
   armor: number | null;
   mr: number | null;
   ad: number | null;
+  /** Sát thương đòn đánh theo 1/2/3 sao (nếu có). */
+  adByStar?: number[];
   as: number | null;
   range: number | null;
 }
@@ -48,6 +50,8 @@ export interface Champion {
   /** Giá tướng; 0 = chưa rõ (dữ liệu sơ bộ). */
   cost: number;
   traits: string[];
+  /** Vai trò (Đỡ Đòn Phép, Thuật Sư Vật Lý…), nếu có. */
+  role?: string;
   stats: ChampionStats;
   ability: {
     name: string;

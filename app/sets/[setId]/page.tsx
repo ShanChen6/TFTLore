@@ -3,11 +3,13 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, Chip } from "@/components/ui";
-import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconBuilder, IconComps } from "@/components/ui/icons";
+import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconBuilder, IconInfo } from "@/components/ui/icons";
 import AugmentBrowser, { type AugmentView } from "@/components/wiki/AugmentBrowser";
 import ChampionBrowser from "@/components/wiki/ChampionBrowser";
 import ItemCombiner from "@/components/wiki/ItemCombiner";
 import SetTabs from "@/components/wiki/SetTabs";
+import CompExplorer from "@/components/comps/CompExplorer";
+import { buildCompViews, getComps } from "@/lib/comps";
 import TraitList from "@/components/wiki/TraitList";
 import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
@@ -51,6 +53,7 @@ export default async function SetPage({ params }: Props) {
     cost: c.cost,
     icon: c.icon,
     traits: c.traits,
+    ...(c.role ? { role: c.role } : {}),
     ...(c.unlock ? { unlock: c.unlock } : {}),
   }));
 
@@ -103,6 +106,22 @@ export default async function SetPage({ params }: Props) {
     { id: "items", label: "Trang bị", count: items.length },
     ...(augments.length ? [{ id: "augments", label: "Lõi Nâng Cấp", count: augments.length }] : []),
   ];
+
+  // Tab Đội hình đề xuất (chỉ mùa có dữ liệu data/comps/set-<id>.json)
+  const compsData = getComps(setId);
+  const compViews = compsData ? buildCompViews(set, compsData) : null;
+  if (compViews) {
+    const n = compViews.traitViews.length + compViews.ladderViews.length + compViews.smeechViews.length + compViews.smeechTraitViews.length;
+    sections.push({ id: "comps", label: "Đội hình", count: n });
+  }
+  const usedTraits = new Set(
+    compViews ? [...compViews.traitViews, ...compViews.smeechTraitViews, ...compViews.ladderViews].map((v) => v.traitId) : [],
+  );
+  const traitFilters = set.traits
+    .filter((t) => usedTraits.has(t.id))
+    .map((t) => ({ id: t.id, name: t.name, icon: t.icon }))
+    .sort((a, b) => a.name.localeCompare(b.name, "vi"));
+  const smeech = compsData?.assumptions.smeech ? set.champions.find((c) => c.id === compsData.assumptions.smeech) : undefined;
 
   return (
     <div className="mx-auto max-w-page px-page pb-24">
@@ -158,11 +177,6 @@ export default async function SetPage({ params }: Props) {
               <ButtonLink href={`/builder?set=${set.setId}`} icon={IconBuilder}>
                 Xếp đội hình
               </ButtonLink>
-              {setId === CURRENT_SET_ID && augments.length > 0 && (
-                <ButtonLink href="/comps" variant="ghost" icon={IconComps}>
-                  Đội hình đề xuất
-                </ButtonLink>
-              )}
             </div>
           </div>
         </div>
@@ -195,6 +209,32 @@ export default async function SetPage({ params }: Props) {
               <AugmentBrowser augments={augments} />
             </>
           ),
+          ...(compViews && compsData
+            ? {
+                comps: (
+                  <>
+                    <h2 className="sr-only">Đội hình đề xuất</h2>
+                    <aside className="mb-6 flex gap-3 rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-sm leading-relaxed text-sky-50/90">
+                      <IconInfo aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" />
+                      <p>
+                        Đội hình được tính tự động từ Tộc/Hệ và mốc kích hoạt: ưu tiên mốc cao nhất của Tộc/Hệ chính, sau
+                        đó kích hoạt thêm nhiều Tộc/Hệ phụ. Tướng mà Lõi tặng được đưa sẵn vào đội hình, Tộc/Hệ tính theo
+                        cấp sao giả định mọi tướng đạt {compsData.assumptions.stars} sao. Đây là gợi ý về Tộc/Hệ, chưa phản
+                        ánh sức mạnh theo meta.
+                      </p>
+                    </aside>
+                    <CompExplorer
+                      traitViews={compViews.traitViews}
+                      smeechViews={compViews.smeechViews}
+                      smeechTraitViews={compViews.smeechTraitViews}
+                      ladderViews={compViews.ladderViews}
+                      traitFilters={traitFilters}
+                      smeechIcon={smeech?.icon ?? null}
+                    />
+                  </>
+                ),
+              }
+            : {}),
         }}
       />
 
@@ -202,7 +242,7 @@ export default async function SetPage({ params }: Props) {
         {prev ? (
           <Link href={`/sets/${prev.id}`} className="surface surface-hover p-4">
             <span className="inline-flex items-center gap-1 text-xs text-white/50"><ArrowLeft aria-hidden className="h-3.5 w-3.5" /> Mùa trước</span>
-            <span className="mt-0.5 block font-display font-semibold">{prev.name}</span>
+            <span className="mt-0.5 block font-display font-semibold">Mùa {prev.id}: {prev.name}</span>
           </Link>
         ) : (
           <span />
@@ -210,7 +250,7 @@ export default async function SetPage({ params }: Props) {
         {next && (
           <Link href={`/sets/${next.id}`} className="surface surface-hover p-4 text-right">
             <span className="inline-flex items-center gap-1 text-xs text-white/50">Mùa sau <ArrowRight aria-hidden className="h-3.5 w-3.5" /></span>
-            <span className="mt-0.5 block font-display font-semibold">{next.name}</span>
+            <span className="mt-0.5 block font-display font-semibold">Mùa {next.id}: {next.name}</span>
           </Link>
         )}
       </nav>
