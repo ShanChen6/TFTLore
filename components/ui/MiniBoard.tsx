@@ -23,7 +23,7 @@ export default function MiniBoard({
   cols,
   units,
   minCell = 36,
-  maxCell = 84,
+  maxCell = 116,
 }: {
   rows: number;
   cols: number;

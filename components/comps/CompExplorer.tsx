@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   compViewKit,
@@ -13,7 +14,6 @@ import {
 } from "@/lib/comp-views";
 import type { SetData } from "@/lib/types";
 import { RARITY, TRAIT_STYLE } from "@/lib/ui";
-import { ButtonLink } from "../ui/Button";
 import Chip from "../ui/Chip";
 import HexPortrait from "../ui/HexPortrait";
 import RarityBadge from "../ui/RarityBadge";
@@ -891,19 +891,26 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           </Panel>
         )}
       </div>
-      <Panel title="Bàn cờ mẫu">
+      <Panel title="Bàn cờ mẫu" className="relative">
+        {/* nút mở Xếp đội hình ở góc để bàn cờ chiếm trọn khung */}
+        <Link
+          href={v.href}
+          title="Mở trong Xếp đội hình"
+          className="absolute top-2 right-2 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-amber-300/40 bg-amber-300/10 px-2.5 text-xs font-semibold text-amber-100 transition hover:border-amber-300/70 hover:bg-amber-300/20"
+        >
+          <IconBuilder aria-hidden className="h-4 w-4" />
+          <span className="hidden sm:inline">Xếp đội hình</span>
+          <span className="sr-only sm:hidden">Mở trong Xếp đội hình</span>
+        </Link>
         <MiniBoard rows={v.board.rows} cols={v.board.cols} units={v.board.units} />
-        <p className="mt-2 text-center text-xs text-white/45">Hàng trên là hàng đầu. Ô sáng là tướng chủ lực.</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <ButtonLink href={v.href} icon={IconBuilder}>
-            Mở trong Xếp đội hình
-          </ButtonLink>
-        </div>
-        {v.units.some((u) => u.locked) && (
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-amber-100/80">
-            <IconLock aria-hidden className="h-3.5 w-3.5" /> Có tướng cần mở khóa trong trận
-          </p>
-        )}
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-white/45">
+          <span>Hàng trên là hàng đầu. Ô sáng là tướng chủ lực.</span>
+          {v.units.some((u) => u.locked) && (
+            <span className="inline-flex items-center gap-1 text-amber-100/80">
+              <IconLock aria-hidden className="h-3.5 w-3.5" /> Có tướng cần mở khóa trong trận
+            </span>
+          )}
+        </p>
       </Panel>
     </div>
   );
