@@ -5469,21 +5469,21 @@
     "DA_Leona19",
     "DA_DrMundo19",
     "DA_Nidalee19",
+    "DA_Nunu19",
     "DA_Rell19",
-    "DA_TwistedFate19",
     "DA_Vi19",
     "DA_Zeri19"
    ],
    "emblems": [
     {
+     "trait": "DA_Frontman19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Frontman19_Emblem"
+    },
+    {
      "trait": "DA_Juggernaut19",
      "holder": "DA_DrMundo19",
      "item": "DA_Juggernaut19_Emblem"
-    },
-    {
-     "trait": "DA_Heartsteel19",
-     "holder": "DA_DrMundo19",
-     "item": "DA_Heartsteel19_Emblem"
     }
    ],
    "traits": [
@@ -5508,6 +5508,11 @@
      "tier": 1
     },
     {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
      "trait": "DA_Juggernaut19",
      "count": 2,
      "tier": 1
@@ -5523,11 +5528,6 @@
      "tier": 1
     },
     {
-     "trait": "DA_Heartsteel19",
-     "count": 1,
-     "tier": 1
-    },
-    {
      "trait": "DA_RnB19",
      "count": 1,
      "tier": 1
@@ -5536,21 +5536,21 @@
    "activeNonUnique": 9,
    "totalCost": 40,
    "carry": "DA_DrMundo19",
-   "tank": "DA_Vi19",
+   "tank": "DA_Nunu19",
    "early": [
     "DA_Jax19"
    ],
    "flex": [],
    "positions": {
-    "DA_Vi19": 3,
-    "DA_Leona19": 2,
-    "DA_Jax19": 4,
+    "DA_Nunu19": 3,
+    "DA_Vi19": 2,
+    "DA_Leona19": 4,
+    "DA_Jax19": 1,
     "DA_DrMundo19": 21,
     "DA_Nidalee19": 27,
     "DA_Rell19": 22,
-    "DA_TwistedFate19": 26,
-    "DA_Zeri19": 23,
-    "DA_19_Ahri": 25
+    "DA_Zeri19": 26,
+    "DA_19_Ahri": 23
    },
    "unlocks": true
   },
@@ -7237,37 +7237,32 @@
    ],
    "reached": 10,
    "units": [
+    "DA_Ziggs19",
     "DA_Jax19",
-    "DA_Karthus19",
     "DA_Viego19",
     "DA_19_Ahri",
     "DA_Leona19",
     "DA_Mel19",
     "DA_Yone19",
-    "DA_Yorick19",
+    "DA_DrMundo19",
     "DA_Vi19"
    ],
    "emblems": [
     {
-     "trait": "DA_Manager19",
-     "holder": "DA_Vi19",
-     "item": "DA_Manager19_Emblem"
+     "trait": "DA_Juggernaut19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Juggernaut19_Emblem"
     },
     {
-     "trait": "DA_Swiftstriker19",
-     "holder": "DA_Vi19",
-     "item": "DA_Swiftstriker19_Emblem"
+     "trait": "DA_GlitterBomb19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_GlitterBomb19_Emblem"
     }
    ],
    "traits": [
     {
      "trait": "DA_KDA19",
      "count": 4,
-     "tier": 1
-    },
-    {
-     "trait": "DA_Pentakill19",
-     "count": 3,
      "tier": 1
     },
     {
@@ -7287,6 +7282,11 @@
     },
     {
      "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_GlitterBomb19",
      "count": 2,
      "tier": 1
     },
@@ -7323,24 +7323,24 @@
    ],
    "activeNonUnique": 12,
    "totalCost": 32,
-   "carry": "DA_19_Ahri",
+   "carry": "DA_DrMundo19",
    "tank": "DA_Vi19",
    "early": [
+    "DA_Ziggs19",
     "DA_Jax19",
-    "DA_Karthus19",
     "DA_Viego19"
    ],
    "flex": [],
    "positions": {
     "DA_Vi19": 3,
     "DA_Leona19": 2,
-    "DA_Yorick19": 4,
-    "DA_Jax19": 1,
-    "DA_19_Ahri": 21,
-    "DA_Mel19": 27,
-    "DA_Yone19": 22,
-    "DA_Viego19": 26,
-    "DA_Karthus19": 23
+    "DA_Jax19": 4,
+    "DA_DrMundo19": 21,
+    "DA_19_Ahri": 27,
+    "DA_Mel19": 22,
+    "DA_Yone19": 26,
+    "DA_Viego19": 23,
+    "DA_Ziggs19": 25
    }
   },
   {
@@ -7366,37 +7366,42 @@
    ],
    "reached": 13,
    "units": [
-    "DA_Neeko19",
+    "DA_Ziggs19",
     "DA_Jax19",
-    "DA_Lucian19",
-    "DA_Bard19",
-    "DA_Ekko19",
+    "DA_Viego19",
+    "DA_19_Ahri",
     "DA_Leona19",
     "DA_Mel19",
-    "DA_DrMundo19",
+    "DA_Yone19",
+    "DA_Yorick19",
     "DA_Vi19"
    ],
    "emblems": [
     {
-     "trait": "DA_Arcanist19",
-     "holder": "DA_DrMundo19",
-     "item": "DA_Arcanist19_Emblem"
+     "trait": "DA_Pentakill19",
+     "holder": "DA_Vi19",
+     "item": "DA_Pentakill19_Emblem"
     },
     {
-     "trait": "DA_Hitmaker19",
-     "holder": "DA_DrMundo19",
-     "item": "DA_Hitmaker19_Emblem"
+     "trait": "DA_Manager19",
+     "holder": "DA_Vi19",
+     "item": "DA_Manager19_Emblem"
     },
     {
-     "trait": "DA_Heartsteel19",
-     "holder": "DA_DrMundo19",
-     "item": "DA_Heartsteel19_Emblem"
+     "trait": "DA_GlitterBomb19",
+     "holder": "DA_Vi19",
+     "item": "DA_GlitterBomb19_Emblem"
     }
    ],
    "traits": [
     {
      "trait": "DA_KDA19",
      "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Pentakill19",
+     "count": 3,
      "tier": 1
     },
     {
@@ -7410,22 +7415,17 @@
      "tier": 1
     },
     {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
      "trait": "DA_EDM19",
      "count": 2,
      "tier": 1
     },
     {
-     "trait": "DA_Encore19",
-     "count": 2,
-     "tier": 1
-    },
-    {
-     "trait": "DA_Hitmaker19",
-     "count": 2,
-     "tier": 1
-    },
-    {
-     "trait": "DA_Jazz19",
+     "trait": "DA_GlitterBomb19",
      "count": 2,
      "tier": 1
     },
@@ -7440,7 +7440,7 @@
      "tier": 1
     },
     {
-     "trait": "DA_Prodigy19",
+     "trait": "DA_Mosher19",
      "count": 2,
      "tier": 1
     },
@@ -7461,26 +7461,25 @@
     }
    ],
    "activeNonUnique": 13,
-   "totalCost": 29,
-   "carry": "DA_DrMundo19",
+   "totalCost": 31,
+   "carry": "DA_19_Ahri",
    "tank": "DA_Vi19",
    "early": [
-    "DA_Neeko19",
-    "DA_Lucian19",
+    "DA_Ziggs19",
     "DA_Jax19",
-    "DA_Ekko19"
+    "DA_Viego19"
    ],
    "flex": [],
    "positions": {
     "DA_Vi19": 3,
     "DA_Leona19": 2,
-    "DA_Ekko19": 4,
+    "DA_Yorick19": 4,
     "DA_Jax19": 1,
-    "DA_DrMundo19": 21,
+    "DA_19_Ahri": 21,
     "DA_Mel19": 27,
-    "DA_Bard19": 22,
-    "DA_Lucian19": 26,
-    "DA_Neeko19": 23
+    "DA_Yone19": 22,
+    "DA_Viego19": 26,
+    "DA_Ziggs19": 23
    }
   },
   {
@@ -7632,27 +7631,27 @@
    ],
    "reached": 13,
    "units": [
-    "DA_Neeko19",
+    "DA_Ziggs19",
     "DA_Jax19",
-    "DA_Lucian19",
-    "DA_Bard19",
-    "DA_Ekko19",
+    "DA_Braum19",
+    "DA_Viego19",
+    "DA_19_Ahri",
     "DA_Leona19",
+    "DA_Mel19",
     "DA_Yone19",
     "DA_DrMundo19",
-    "DA_Rell19",
     "DA_Vi19"
    ],
    "emblems": [
     {
-     "trait": "DA_Mosher19",
+     "trait": "DA_Illbeats19",
      "holder": "DA_DrMundo19",
-     "item": "DA_Mosher19_Emblem"
+     "item": "DA_IllBeats19_Emblem"
     },
     {
-     "trait": "DA_Hitmaker19",
+     "trait": "DA_GlitterBomb19",
      "holder": "DA_DrMundo19",
-     "item": "DA_Hitmaker19_Emblem"
+     "item": "DA_GlitterBomb19_Emblem"
     }
    ],
    "traits": [
@@ -7662,7 +7661,17 @@
      "tier": 1
     },
     {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
      "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
      "count": 2,
      "tier": 1
     },
@@ -7672,17 +7681,12 @@
      "tier": 1
     },
     {
-     "trait": "DA_Encore19",
+     "trait": "DA_GlitterBomb19",
      "count": 2,
      "tier": 1
     },
     {
-     "trait": "DA_Hitmaker19",
-     "count": 2,
-     "tier": 1
-    },
-    {
-     "trait": "DA_Jazz19",
+     "trait": "DA_Illbeats19",
      "count": 2,
      "tier": 1
     },
@@ -7698,11 +7702,6 @@
     },
     {
      "trait": "DA_Mosher19",
-     "count": 2,
-     "tier": 1
-    },
-    {
-     "trait": "DA_Prodigy19",
      "count": 2,
      "tier": 1
     },
@@ -7723,27 +7722,27 @@
     }
    ],
    "activeNonUnique": 13,
-   "totalCost": 34,
+   "totalCost": 35,
    "carry": "DA_DrMundo19",
    "tank": "DA_Vi19",
    "early": [
-    "DA_Neeko19",
+    "DA_Ziggs19",
     "DA_Jax19",
-    "DA_Lucian19",
-    "DA_Ekko19"
+    "DA_Braum19",
+    "DA_Viego19"
    ],
    "flex": [],
    "positions": {
     "DA_Vi19": 3,
     "DA_Leona19": 2,
-    "DA_Ekko19": 4,
+    "DA_Braum19": 4,
     "DA_Jax19": 1,
     "DA_DrMundo19": 21,
-    "DA_Rell19": 27,
-    "DA_Yone19": 22,
-    "DA_Bard19": 26,
-    "DA_Lucian19": 23,
-    "DA_Neeko19": 25
+    "DA_19_Ahri": 27,
+    "DA_Mel19": 22,
+    "DA_Yone19": 26,
+    "DA_Viego19": 23,
+    "DA_Ziggs19": 25
    }
   },
   {

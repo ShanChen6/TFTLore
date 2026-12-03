@@ -126,6 +126,17 @@ async function saveImage(group, file, kind, id, width) {
   return `${ASSET_URL}/${kind}/${id}.webp`;
 }
 
+async function saveEmblemIcon(traitId, id) {
+  const glyph = await sharp(await load(`img/trait/${traitId}.png`)).resize(60, 60, { fit: "contain", background: "#0000" }).png().toBuffer();
+  const bg = Buffer.from(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b2a12"/><stop offset="1" stop-color="#14100a"/></linearGradient></defs><rect width="96" height="96" fill="url(#g)"/><rect x="4" y="4" width="88" height="88" rx="10" fill="none" stroke="#c8a24a" stroke-width="4"/></svg>`,
+  );
+  const dir = path.join(ASSET_DIR, "items");
+  await mkdir(dir, { recursive: true });
+  await sharp(bg).composite([{ input: glyph, gravity: "center" }]).webp({ quality: 85 }).toFile(path.join(dir, `${id}.webp`));
+  return `${ASSET_URL}/items/${id}.webp`;
+}
+
 /** Trang bị thuộc Mùa 19 hiển thị trên trang (bỏ vật phẩm tiêu hao, rương, nhiệm vụ…). */
 function keepItem(id) {
   if (/Consumable|PrismaticQuest|Chest|Masterwork|Reforger|Salvager|CHANGEME|UniqueItem|Encore|Heavenscale19_/i.test(id))
@@ -316,6 +327,20 @@ async function main() {
       description: "",
       isUnique: /_Emblem$|Artifact/i.test(id),
       icon: await saveImage("item", dd.image.full, "items", id, 96),
+      variables: {},
+    });
+  }
+
+  // Ấn có trong game nhưng Data Dragon chưa có: dựng icon tạm từ icon Tộc/Hệ trên nền Ấn
+  for (const [id, ex] of Object.entries(src.extraEmblems ?? {})) {
+    if (outItems.some((i) => i.id === id)) continue;
+    outItems.push({
+      id,
+      name: ex.name,
+      components: src.emblemRecipes?.[id] ?? [],
+      description: "",
+      isUnique: true,
+      icon: await saveEmblemIcon(ex.trait, id),
       variables: {},
     });
   }

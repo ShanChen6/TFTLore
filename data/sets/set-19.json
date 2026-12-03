@@ -5138,6 +5138,27 @@
       "isUnique": false,
       "icon": "/assets/set19/items/DA_ZZRotPortal.webp",
       "variables": {}
+    },
+    {
+      "id": "DA_Prodigy19_Emblem",
+      "name": "Ấn Phi Thường",
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_TearOfTheGoddess"
+      ],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_Prodigy19_Emblem.webp",
+      "variables": {}
+    },
+    {
+      "id": "DA_GlitterBomb19_Emblem",
+      "name": "Ấn Hyperpop",
+      "components": [],
+      "description": "",
+      "isUnique": true,
+      "icon": "/assets/set19/items/DA_GlitterBomb19_Emblem.webp",
+      "variables": {}
     }
   ],
   "augments": [
