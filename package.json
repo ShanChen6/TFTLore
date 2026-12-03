@@ -9,11 +9,14 @@
     "lint": "eslint",
     "data:fetch": "node scripts/fetch-cdragon.mjs",
     "data:ddragon": "node scripts/fetch-ddragon.mjs",
-    "assets:fetch": "node scripts/fetch-assets.mjs"
+    "assets:fetch": "node scripts/fetch-assets.mjs",
+    "data:comps": "node scripts/build-comps.mjs",
+    "assets:banners": "node scripts/import-banners.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",
     "html-to-image": "^1.11.13",
+    "lucide-react": "^1.86.0",
     "lz-string": "^1.5.0",
     "next": "15.5.29",
     "react": "19.1.0",
