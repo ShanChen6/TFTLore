@@ -1102,7 +1102,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Elise19.webp"
+      "icon": "/assets/set19/champions/DA_Elise19.webp",
+      "splash": "/assets/set19/champions/DA_Elise19-splash.webp"
     },
     {
       "id": "DA_Gnar19",
@@ -1136,7 +1137,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Gnar19.webp"
+      "icon": "/assets/set19/champions/DA_Gnar19.webp",
+      "splash": "/assets/set19/champions/DA_Gnar19-splash.webp"
     },
     {
       "id": "DA_Katarina19",
@@ -1148,7 +1150,12 @@
       ],
       "role": "Đấu Sĩ Phép",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
           "initial": 0,
           "max": 40
@@ -1161,7 +1168,10 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
@@ -1170,7 +1180,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Katarina19.webp"
+      "icon": "/assets/set19/champions/DA_Katarina19.webp",
+      "splash": "/assets/set19/champions/DA_Katarina19-splash.webp"
     },
     {
       "id": "DA_Kayn19",
@@ -1182,7 +1193,12 @@
       ],
       "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
           "initial": 0,
           "max": 30
@@ -1195,16 +1211,20 @@
           63,
           95
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Bóng Đêm Huyền Bí",
-        "description": "",
+        "description": "Lướt tới và chém, gây <physicalDamage>130/200/315</physicalDamage> sát thương vật lý lên những kẻ địch trên một đường thẳng dài 2 ô.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Khi còn 70% Máu, biến thành Sát Thủ Bóng Đêm, tạm thời không thể bị chọn làm mục tiêu và gây thêm 35% sát thương phép đến hết giao tranh.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Kayn19.webp"
+      "icon": "/assets/set19/champions/DA_Kayn19.webp",
+      "splash": "/assets/set19/champions/DA_Kayn19-splash.webp"
     },
     {
       "id": "DA_Kennen19",
@@ -1216,7 +1236,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 0,
           "max": 0
@@ -1229,7 +1254,10 @@
           68,
           101
         ],
+        "ap": 100,
         "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
@@ -1238,7 +1266,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Kennen19.webp"
+      "icon": "/assets/set19/champions/DA_Kennen19.webp",
+      "splash": "/assets/set19/champions/DA_Kennen19-splash.webp"
     },
     {
       "id": "DA_Kobuko19",
@@ -1250,7 +1279,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 40,
           "max": 90
@@ -1263,16 +1297,20 @@
           98,
           146
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Khuấy Động Nào!",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Kobuko mạnh nhất của bạn nhận Máu cộng thêm bằng 100% lượng Phấn Khích Hyperpop của bạn.\n\n<tftbold>Kích Hoạt:</tftbold> Tăng Cường Sức Mạnh trong 8 giây, hồi <tftbonus>57/67/92</tftbonus> máu mỗi giây.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Kobuko19.webp"
+      "icon": "/assets/set19/champions/DA_Kobuko19.webp",
+      "splash": "/assets/set19/champions/DA_Kobuko19-splash.webp"
     },
     {
       "id": "DA_Lillia19",
@@ -1284,7 +1322,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 40,
           "max": 100
@@ -1297,7 +1340,10 @@
           68,
           101
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
@@ -1306,7 +1352,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Lillia19.webp"
+      "icon": "/assets/set19/champions/DA_Lillia19.webp",
+      "splash": "/assets/set19/champions/DA_Lillia19-splash.webp"
     },
     {
       "id": "DA_Neeko19",
@@ -1341,7 +1388,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Neeko19.webp"
+      "icon": "/assets/set19/champions/DA_Neeko19.webp",
+      "splash": "/assets/set19/champions/DA_Neeko19-splash.webp"
     },
     {
       "id": "DA_Olaf19",
@@ -1376,7 +1424,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Olaf19.webp"
+      "icon": "/assets/set19/champions/DA_Olaf19.webp",
+      "splash": "/assets/set19/champions/DA_Olaf19-splash.webp"
     },
     {
       "id": "DA_Sett19",
@@ -1388,7 +1437,12 @@
       ],
       "role": "Đỡ Đòn Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 30,
           "max": 90
@@ -1401,16 +1455,20 @@
           68,
           101
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Sống Cuộc Đời Mình",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Nhận thêm 30% Máu tối đa từ mọi nguồn.\n\n<tftbold>Kích Hoạt:</tftbold> Hồi <tftbonus>228/238/248</tftbonus> Máu. Tấn công mục tiêu 2 lần, mỗi lần gây 49 sát thương vật lý.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Cứ mỗi 4 giây, hồi 4% Máu tối đa, tăng tối đa 100% dựa trên lượng Máu đã mất.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Sett19.webp"
+      "icon": "/assets/set19/champions/DA_Sett19.webp",
+      "splash": "/assets/set19/champions/DA_Sett19-splash.webp"
     },
     {
       "id": "DA_Taric19",
@@ -1422,7 +1480,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 700,
+        "hpByStar": [
+          700,
+          1260,
+          2268
+        ],
         "mana": {
           "initial": 30,
           "max": 90
@@ -1435,16 +1498,20 @@
           98,
           146
         ],
+        "ap": 100,
         "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Âm Dội Du Dương",
-        "description": "",
+        "description": "Tạo cho Taric và một đồng minh bị thương ở gần <tftbonus>275/350/500</tftbonus> Lá Chắn trong 4 giây.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Taric19.webp"
+      "icon": "/assets/set19/champions/DA_Taric19.webp",
+      "splash": "/assets/set19/champions/DA_Taric19-splash.webp"
     },
     {
       "id": "DA_Varus19",
@@ -1478,7 +1545,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Varus19.webp"
+      "icon": "/assets/set19/champions/DA_Varus19.webp",
+      "splash": "/assets/set19/champions/DA_Varus19-splash.webp"
     },
     {
       "id": "DA_Yunara19",
@@ -1490,7 +1558,12 @@
       ],
       "role": "Xạ Thủ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 500,
+        "hpByStar": [
+          500,
+          900,
+          1620
+        ],
         "mana": {
           "initial": 50,
           "max": 80
@@ -1503,16 +1576,20 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Kết Linh Thiếu Nữ",
-        "description": "",
+        "description": "Cho đến hết giao tranh, đòn đánh bắn thêm một quả cầu gây <physicalDamage>16/25/37</physicalDamage> sát thương vật lý.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Yunara19.webp"
+      "icon": "/assets/set19/champions/DA_Yunara19.webp",
+      "splash": "/assets/set19/champions/DA_Yunara19-splash.webp"
     },
     {
       "id": "DA_Ziggs19",
@@ -1547,7 +1624,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Ziggs19.webp"
+      "icon": "/assets/set19/champions/DA_Ziggs19.webp",
+      "splash": "/assets/set19/champions/DA_Ziggs19-splash.webp"
     },
     {
       "id": "DA_Zoe19",
@@ -1559,7 +1637,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 500,
+        "hpByStar": [
+          500,
+          900,
+          1620
+        ],
         "mana": {
           "initial": 15,
           "max": 90
@@ -1572,7 +1655,10 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.7,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
@@ -1581,7 +1667,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Zoe19.webp"
+      "icon": "/assets/set19/champions/DA_Zoe19.webp",
+      "splash": "/assets/set19/champions/DA_Zoe19-splash.webp"
     },
     {
       "id": "DA_Annie19",
@@ -1594,7 +1681,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          2916
+        ],
         "mana": {
           "initial": 20,
           "max": 80
@@ -1607,16 +1699,20 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Chính Ta Đã Nhóm Lửa",
-        "description": "",
+        "description": "Nhận <tftbonus>350/425/600</tftbonus> Lá Chắn trong 4 giây. Phóng ra một vùng lửa hình nón, gây <magicDamage>80/120/180</magicDamage> sát thương phép lên kẻ địch. Thiêu Đốt 1% và gây Vết Thương Sâu lên chúng trong 4 giây.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Annie19.webp"
+      "icon": "/assets/set19/champions/DA_Annie19.webp",
+      "splash": "/assets/set19/champions/DA_Annie19-splash.webp"
     },
     {
       "id": "DA_Ashe19",
@@ -1650,7 +1746,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Ashe19.webp"
+      "icon": "/assets/set19/champions/DA_Ashe19.webp",
+      "splash": "/assets/set19/champions/DA_Ashe19-splash.webp"
     },
     {
       "id": "DA_Camille19",
@@ -1662,7 +1759,12 @@
       ],
       "role": "Đấu Sĩ Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 750,
+        "hpByStar": [
+          750,
+          1350,
+          2430
+        ],
         "mana": {
           "initial": 0,
           "max": 40
@@ -1675,16 +1777,20 @@
           68,
           101
         ],
+        "ap": 100,
         "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Bắn Móc Xuyên Tim",
-        "description": "",
+        "description": "<tftbold>Nội Tại:</tftbold> Khi mục tiêu bị hạ gục, bắn móc tới mục tiêu tiếp theo và gây <physicalDamage>90/135/210</physicalDamage> sát thương vật lý lên chúng.\n\n<tftbold>Kích Hoạt:</tftbold> Tung một cú đá quét, gây <physicalDamage>260/390/600</physicalDamage> sát thương vật lý trong phạm vi hình nón.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Camille19.webp"
+      "icon": "/assets/set19/champions/DA_Camille19.webp",
+      "splash": "/assets/set19/champions/DA_Camille19-splash.webp"
     },
     {
       "id": "DA_Ezreal19",
@@ -1696,7 +1802,12 @@
       ],
       "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 35
@@ -1709,7 +1820,10 @@
           60,
           90
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
@@ -1718,7 +1832,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Ezreal19.webp"
+      "icon": "/assets/set19/champions/DA_Ezreal19.webp",
+      "splash": "/assets/set19/champions/DA_Ezreal19-splash.webp"
     },
     {
       "id": "DA_Gragas19",
@@ -1752,7 +1867,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Gragas19.webp"
+      "icon": "/assets/set19/champions/DA_Gragas19.webp",
+      "splash": "/assets/set19/champions/DA_Gragas19-splash.webp"
     },
     {
       "id": "DA_Illaoi19",
@@ -1764,7 +1880,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 950,
+        "hpByStar": [
+          950,
+          1710,
+          3078
+        ],
         "mana": {
           "initial": 30,
           "max": 90
@@ -1777,16 +1898,20 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.65,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
         "name": "Tiền Bản Quyền Siêu Hit",
-        "description": "",
+        "description": "<tftbold>Kích Hoạt:</tftbold> Hồi <tftbonus>275/325/475</tftbonus> Máu và gây <magicDamage>120/180/270</magicDamage> sát thương phép trên một đường thẳng dài 2 ô.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Illaoi19.webp"
+      "icon": "/assets/set19/champions/DA_Illaoi19.webp",
+      "splash": "/assets/set19/champions/DA_Illaoi19-splash.webp"
     },
     {
       "id": "DA_Jax19",
@@ -1821,7 +1946,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Jax19.webp"
+      "icon": "/assets/set19/champions/DA_Jax19.webp",
+      "splash": "/assets/set19/champions/DA_Jax19-splash.webp"
     },
     {
       "id": "DA_Karthus19",
@@ -1833,7 +1959,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 10,
           "max": 50
@@ -1846,7 +1977,10 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
@@ -1855,7 +1989,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Karthus19.webp"
+      "icon": "/assets/set19/champions/DA_Karthus19.webp",
+      "splash": "/assets/set19/champions/DA_Karthus19-splash.webp"
     },
     {
       "id": "DA_Lucian19",
@@ -1890,7 +2025,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Lucian19.webp"
+      "icon": "/assets/set19/champions/DA_Lucian19.webp",
+      "splash": "/assets/set19/champions/DA_Lucian19-splash.webp"
     },
     {
       "id": "DA_Lulu19",
@@ -1924,7 +2060,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Lulu19.webp"
+      "icon": "/assets/set19/champions/DA_Lulu19.webp",
+      "splash": "/assets/set19/champions/DA_Lulu19-splash.webp"
     },
     {
       "id": "DA_Lux19",
@@ -1936,7 +2073,12 @@
       ],
       "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 40
@@ -1949,16 +2091,20 @@
           45,
           68
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
         "name": "Tia Lux Lux!",
-        "description": "",
+        "description": "Tung một lăng kính lên không trung, sau đó bắn một tia sáng vào nó. Tia sáng phân tách, gây <magicDamage>330/500/800</magicDamage> sát thương phép lên mục tiêu, và <tftbonus>170/255/425</tftbonus> sát thương lên một kẻ địch khác ở gần. Với mỗi kẻ bị hạ gục, nhận 8 Năng Lượng.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Lux19.webp"
+      "icon": "/assets/set19/champions/DA_Lux19.webp",
+      "splash": "/assets/set19/champions/DA_Lux19-splash.webp"
     },
     {
       "id": "DA_Nasus19",
@@ -1970,7 +2116,12 @@
       ],
       "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 950,
+        "hpByStar": [
+          950,
+          1710,
+          3078
+        ],
         "mana": {
           "initial": 25,
           "max": 75
@@ -1983,7 +2134,10 @@
           75,
           113
         ],
+        "ap": 100,
         "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
         "range": 1
       },
       "ability": {
@@ -1992,7 +2146,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Nasus19.webp"
+      "icon": "/assets/set19/champions/DA_Nasus19.webp",
+      "splash": "/assets/set19/champions/DA_Nasus19-splash.webp"
     },
     {
       "id": "DA_Qiyana19",
@@ -2026,7 +2181,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Qiyana19.webp"
+      "icon": "/assets/set19/champions/DA_Qiyana19.webp",
+      "splash": "/assets/set19/champions/DA_Qiyana19-splash.webp"
     },
     {
       "id": "DA_RenataGlasc19",
@@ -2060,7 +2216,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_RenataGlasc19.webp"
+      "icon": "/assets/set19/champions/DA_RenataGlasc19.webp",
+      "splash": "/assets/set19/champions/DA_RenataGlasc19-splash.webp"
     },
     {
       "id": "DA_Renekton19",
@@ -2094,7 +2251,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Renekton19.webp"
+      "icon": "/assets/set19/champions/DA_Renekton19.webp",
+      "splash": "/assets/set19/champions/DA_Renekton19-splash.webp"
     },
     {
       "id": "DA_Samira19",
@@ -2129,7 +2287,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Samira19.webp"
+      "icon": "/assets/set19/champions/DA_Samira19.webp",
+      "splash": "/assets/set19/champions/DA_Samira19-splash.webp"
     },
     {
       "id": "DA_Seraphine19_Indie",
@@ -2162,7 +2321,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Seraphine19_Indie.webp"
+      "icon": "/assets/set19/champions/DA_Seraphine19_Indie.webp",
+      "splash": "/assets/set19/champions/DA_Seraphine19_Indie-splash.webp"
     },
     {
       "id": "DA_Tristana19",
@@ -2174,7 +2334,12 @@
       ],
       "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 550,
+        "hpByStar": [
+          550,
+          990,
+          1782
+        ],
         "mana": {
           "initial": 0,
           "max": 55
@@ -2187,7 +2352,10 @@
           68,
           101
         ],
+        "ap": 100,
         "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
         "range": 4
       },
       "ability": {
@@ -2196,7 +2364,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Tristana19.webp"
+      "icon": "/assets/set19/champions/DA_Tristana19.webp",
+      "splash": "/assets/set19/champions/DA_Tristana19-splash.webp"
     },
     {
       "id": "DA_Amumu19",
@@ -2229,7 +2398,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Amumu19.webp"
+      "icon": "/assets/set19/champions/DA_Amumu19.webp",
+      "splash": "/assets/set19/champions/DA_Amumu19-splash.webp"
     },
     {
       "id": "DA_Bard19",
@@ -2263,7 +2433,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Bard19.webp"
+      "icon": "/assets/set19/champions/DA_Bard19.webp",
+      "splash": "/assets/set19/champions/DA_Bard19-splash.webp"
     },
     {
       "id": "DA_Braum19",
@@ -2297,7 +2468,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Braum19.webp"
+      "icon": "/assets/set19/champions/DA_Braum19.webp",
+      "splash": "/assets/set19/champions/DA_Braum19-splash.webp"
     },
     {
       "id": "DA_Briar19",
@@ -2331,7 +2503,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Briar19.webp"
+      "icon": "/assets/set19/champions/DA_Briar19.webp",
+      "splash": "/assets/set19/champions/DA_Briar19-splash.webp"
     },
     {
       "id": "DA_Draven19",
@@ -2360,7 +2533,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Draven19.webp"
+      "icon": "/assets/set19/champions/DA_Draven19.webp",
+      "splash": "/assets/set19/champions/DA_Draven19-splash.webp"
     },
     {
       "id": "DA_Ekko19",
@@ -2389,7 +2563,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Ekko19.webp"
+      "icon": "/assets/set19/champions/DA_Ekko19.webp",
+      "splash": "/assets/set19/champions/DA_Ekko19-splash.webp"
     },
     {
       "id": "DA_Evelynn19",
@@ -2417,7 +2592,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Evelynn19.webp"
+      "icon": "/assets/set19/champions/DA_Evelynn19.webp",
+      "splash": "/assets/set19/champions/DA_Evelynn19-splash.webp"
     },
     {
       "id": "DA_Galio19",
@@ -2445,7 +2621,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Galio19.webp"
+      "icon": "/assets/set19/champions/DA_Galio19.webp",
+      "splash": "/assets/set19/champions/DA_Galio19-splash.webp"
     },
     {
       "id": "DA_KSante19",
@@ -2473,7 +2650,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_KSante19.webp"
+      "icon": "/assets/set19/champions/DA_KSante19.webp",
+      "splash": "/assets/set19/champions/DA_KSante19-splash.webp"
     },
     {
       "id": "DA_Kaisa19",
@@ -2501,7 +2679,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Kaisa19.webp"
+      "icon": "/assets/set19/champions/DA_Kaisa19.webp",
+      "splash": "/assets/set19/champions/DA_Kaisa19-splash.webp"
     },
     {
       "id": "DA_Malzahar19",
@@ -2529,7 +2708,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Malzahar19.webp"
+      "icon": "/assets/set19/champions/DA_Malzahar19.webp",
+      "splash": "/assets/set19/champions/DA_Malzahar19-splash.webp"
     },
     {
       "id": "DA_Senna19",
@@ -2539,25 +2719,40 @@
         "DA_TrueDamage19",
         "DA_Hitmaker19"
       ],
+      "role": "Thuật Sư Vật Lý",
       "stats": {
-        "hp": null,
+        "hp": 650,
+        "hpByStar": [
+          650,
+          1170,
+          2106
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 20
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 35,
+        "mr": 35,
+        "ad": 55,
+        "adByStar": [
+          55,
+          83,
+          124
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Âm Vang Hủy Diệt",
         "description": "",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Senna19.webp"
+      "icon": "/assets/set19/champions/DA_Senna19.webp",
+      "splash": "/assets/set19/champions/DA_Senna19-splash.webp"
     },
     {
       "id": "DA_Swain19",
@@ -2586,7 +2781,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Swain19.webp"
+      "icon": "/assets/set19/champions/DA_Swain19.webp",
+      "splash": "/assets/set19/champions/DA_Swain19-splash.webp"
     },
     {
       "id": "DA_Syndra19",
@@ -2614,7 +2810,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Syndra19.webp"
+      "icon": "/assets/set19/champions/DA_Syndra19.webp",
+      "splash": "/assets/set19/champions/DA_Syndra19-splash.webp"
     },
     {
       "id": "DA_Tibbers19",
@@ -2642,7 +2839,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Tibbers19.webp"
+      "icon": "/assets/set19/champions/DA_Tibbers19.webp",
+      "splash": "/assets/set19/champions/DA_Tibbers19-splash.webp"
     },
     {
       "id": "DA_Viego19",
@@ -2671,7 +2869,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Viego19.webp"
+      "icon": "/assets/set19/champions/DA_Viego19.webp",
+      "splash": "/assets/set19/champions/DA_Viego19-splash.webp"
     },
     {
       "id": "DA_19_Ahri",
@@ -2699,7 +2898,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_19_Ahri.webp"
+      "icon": "/assets/set19/champions/DA_19_Ahri.webp",
+      "splash": "/assets/set19/champions/DA_19_Ahri-splash.webp"
     },
     {
       "id": "DA_Alistar19",
@@ -2726,7 +2926,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Alistar19.webp"
+      "icon": "/assets/set19/champions/DA_Alistar19.webp",
+      "splash": "/assets/set19/champions/DA_Alistar19-splash.webp"
     },
     {
       "id": "DA_Alune19",
@@ -2737,25 +2938,40 @@
         "DA_Manager19",
         "DA_Prodigy19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 800,
+        "hpByStar": [
+          800,
+          1440,
+          3592
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 20,
+          "max": 65
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 30,
+        "adByStar": [
+          30,
+          45,
+          68
+        ],
+        "ap": 100,
+        "as": 0.75,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Tiêu Điểm",
+        "description": "Gọi một ánh đèn rọi xuống mục tiêu, gây <magicDamage>315/475/2250</magicDamage> sát thương phép. Tất cả kẻ địch trong phạm vi 2 ô xung quanh chúng chịu <magicDamage>340/510/2500</magicDamage> sát thương phép chia đều. Nếu mục tiêu bị hạ gục, chia đều sát thương vượt trội lên 2 kẻ địch gần nhất.\n\n<tftbold>Nâng Cấp Heartsteel:</tftbold> Bắn ra 5 tia năng lượng vào mục tiêu, gây <magicDamage>30/45/72</magicDamage> sát thương phép.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Alune19.webp"
+      "icon": "/assets/set19/champions/DA_Alune19.webp",
+      "splash": "/assets/set19/champions/DA_Alune19-splash.webp"
     },
     {
       "id": "DA_Aurora19",
@@ -2783,7 +2999,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Aurora19.webp"
+      "icon": "/assets/set19/champions/DA_Aurora19.webp",
+      "splash": "/assets/set19/champions/DA_Aurora19-splash.webp"
     },
     {
       "id": "DA_Garen19",
@@ -2811,7 +3028,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Garen19.webp"
+      "icon": "/assets/set19/champions/DA_Garen19.webp",
+      "splash": "/assets/set19/champions/DA_Garen19-splash.webp"
     },
     {
       "id": "DA_Graves19",
@@ -2839,7 +3057,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Graves19.webp"
+      "icon": "/assets/set19/champions/DA_Graves19.webp",
+      "splash": "/assets/set19/champions/DA_Graves19-splash.webp"
     },
     {
       "id": "DA_Jhin19",
@@ -2867,7 +3086,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Jhin19.webp"
+      "icon": "/assets/set19/champions/DA_Jhin19.webp",
+      "splash": "/assets/set19/champions/DA_Jhin19-splash.webp"
     },
     {
       "id": "DA_Jinx19",
@@ -2895,7 +3115,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Jinx19.webp"
+      "icon": "/assets/set19/champions/DA_Jinx19.webp",
+      "splash": "/assets/set19/champions/DA_Jinx19-splash.webp"
     },
     {
       "id": "DA_Kayle19",
@@ -2905,25 +3126,40 @@
         "DA_Pentakill19",
         "DA_Swiftstriker19"
       ],
+      "role": "Xạ Thủ Phép",
       "stats": {
-        "hp": null,
+        "hp": 850,
+        "hpByStar": [
+          850,
+          1530,
+          3754
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 50
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 40,
+        "mr": 40,
+        "ad": 10,
+        "adByStar": [
+          10,
+          15,
+          23
+        ],
+        "ap": 100,
+        "as": 0.8,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
-        "description": "",
+        "name": "Bậc Thang Tới Địa Ngục",
+        "description": "<tftbold>Nội Tại:</tftbold> Đòn đánh gây thêm <magicDamage>40/60/500</magicDamage> sát thương phép.",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Kayle19.webp"
+      "icon": "/assets/set19/champions/DA_Kayle19.webp",
+      "splash": "/assets/set19/champions/DA_Kayle19-splash.webp"
     },
     {
       "id": "DA_Leona19",
@@ -2952,7 +3188,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Leona19.webp"
+      "icon": "/assets/set19/champions/DA_Leona19.webp",
+      "splash": "/assets/set19/champions/DA_Leona19-splash.webp"
     },
     {
       "id": "DA_Locke19",
@@ -2980,7 +3217,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Locke19.webp"
+      "icon": "/assets/set19/champions/DA_Locke19.webp",
+      "splash": "/assets/set19/champions/DA_Locke19-splash.webp"
     },
     {
       "id": "DA_Mel19",
@@ -3008,7 +3246,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Mel19.webp"
+      "icon": "/assets/set19/champions/DA_Mel19.webp",
+      "splash": "/assets/set19/champions/DA_Mel19-splash.webp"
     },
     {
       "id": "DA_Shyvana19",
@@ -3036,7 +3275,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Shyvana19.webp"
+      "icon": "/assets/set19/champions/DA_Shyvana19.webp",
+      "splash": "/assets/set19/champions/DA_Shyvana19-splash.webp"
     },
     {
       "id": "DA_Thresh19",
@@ -3046,25 +3286,40 @@
         "DA_Virtuosos19",
         "DA_Frontman19"
       ],
+      "role": "Đỡ Đòn Phép",
       "stats": {
-        "hp": null,
+        "hp": 1200,
+        "hpByStar": [
+          1200,
+          2160,
+          4888
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 40,
+          "max": 100
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 60,
+        "mr": 60,
+        "ad": 50,
+        "adByStar": [
+          50,
+          75,
+          113
+        ],
+        "ap": 100,
+        "as": 0.6,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 1
       },
       "ability": {
-        "name": "",
+        "name": "Con Đường Tăm Tối (Điệp Khúc)",
         "description": "",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Thresh19.webp"
+      "icon": "/assets/set19/champions/DA_Thresh19.webp",
+      "splash": "/assets/set19/champions/DA_Thresh19-splash.webp"
     },
     {
       "id": "DA_Vayne19",
@@ -3092,7 +3347,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Vayne19.webp"
+      "icon": "/assets/set19/champions/DA_Vayne19.webp",
+      "splash": "/assets/set19/champions/DA_Vayne19-splash.webp"
     },
     {
       "id": "DA_Wukong19",
@@ -3119,7 +3375,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Wukong19.webp"
+      "icon": "/assets/set19/champions/DA_Wukong19.webp",
+      "splash": "/assets/set19/champions/DA_Wukong19-splash.webp"
     },
     {
       "id": "DA_Xayah19",
@@ -3147,7 +3404,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Xayah19.webp"
+      "icon": "/assets/set19/champions/DA_Xayah19.webp",
+      "splash": "/assets/set19/champions/DA_Xayah19-splash.webp"
     },
     {
       "id": "DA_Yasuo19",
@@ -3175,7 +3433,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Yasuo19.webp"
+      "icon": "/assets/set19/champions/DA_Yasuo19.webp",
+      "splash": "/assets/set19/champions/DA_Yasuo19-splash.webp"
     },
     {
       "id": "DA_Yone19",
@@ -3203,7 +3462,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Yone19.webp"
+      "icon": "/assets/set19/champions/DA_Yone19.webp",
+      "splash": "/assets/set19/champions/DA_Yone19-splash.webp"
     },
     {
       "id": "DA_Yorick19",
@@ -3231,7 +3491,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Yorick19.webp"
+      "icon": "/assets/set19/champions/DA_Yorick19.webp",
+      "splash": "/assets/set19/champions/DA_Yorick19-splash.webp"
     },
     {
       "id": "DA_Yuumi19",
@@ -3259,7 +3520,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Yuumi19.webp"
+      "icon": "/assets/set19/champions/DA_Yuumi19.webp",
+      "splash": "/assets/set19/champions/DA_Yuumi19-splash.webp"
     },
     {
       "id": "DA_Zac19",
@@ -3287,7 +3549,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Zac19.webp"
+      "icon": "/assets/set19/champions/DA_Zac19.webp",
+      "splash": "/assets/set19/champions/DA_Zac19-splash.webp"
     },
     {
       "id": "DA_AkaliKDA19",
@@ -3314,7 +3577,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_AkaliKDA19.webp"
+      "icon": "/assets/set19/champions/DA_AkaliKDA19.webp",
+      "splash": "/assets/set19/champions/DA_AkaliKDA19-splash.webp"
     },
     {
       "id": "DA_Akali_TrueDamage19",
@@ -3342,7 +3606,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Akali_TrueDamage19.webp"
+      "icon": "/assets/set19/champions/DA_Akali_TrueDamage19.webp",
+      "splash": "/assets/set19/champions/DA_Akali_TrueDamage19-splash.webp"
     },
     {
       "id": "DA_Aphelios19",
@@ -3369,7 +3634,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Aphelios19.webp"
+      "icon": "/assets/set19/champions/DA_Aphelios19.webp",
+      "splash": "/assets/set19/champions/DA_Aphelios19-splash.webp"
     },
     {
       "id": "DA_DrMundo19",
@@ -3397,7 +3663,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_DrMundo19.webp"
+      "icon": "/assets/set19/champions/DA_DrMundo19.webp",
+      "splash": "/assets/set19/champions/DA_DrMundo19-splash.webp"
     },
     {
       "id": "DA_Gwen19",
@@ -3425,7 +3692,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Gwen19.webp"
+      "icon": "/assets/set19/champions/DA_Gwen19.webp",
+      "splash": "/assets/set19/champions/DA_Gwen19-splash.webp"
     },
     {
       "id": "DA_Janna19",
@@ -3436,25 +3704,40 @@
         "DA_Heavenscale19",
         "DA_Prodigy19"
       ],
+      "role": "Thuật Sư Phép",
       "stats": {
-        "hp": null,
+        "hp": 900,
+        "hpByStar": [
+          900,
+          1620,
+          6916
+        ],
         "mana": {
-          "initial": null,
-          "max": null
+          "initial": 0,
+          "max": 45
         },
-        "armor": null,
-        "mr": null,
-        "ad": null,
-        "as": null,
-        "range": null
+        "armor": 45,
+        "mr": 45,
+        "ad": 35,
+        "adByStar": [
+          35,
+          53,
+          79
+        ],
+        "ap": 100,
+        "as": 0.85,
+        "crit": 25,
+        "critDmg": 140,
+        "range": 4
       },
       "ability": {
-        "name": "",
+        "name": "Thánh Ca Cuồng Phong Thiên Giới",
         "description": "",
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Janna19.webp"
+      "icon": "/assets/set19/champions/DA_Janna19.webp",
+      "splash": "/assets/set19/champions/DA_Janna19-splash.webp"
     },
     {
       "id": "DA_LeeSin19",
@@ -3481,7 +3764,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_LeeSin19.webp"
+      "icon": "/assets/set19/champions/DA_LeeSin19.webp",
+      "splash": "/assets/set19/champions/DA_LeeSin19-splash.webp"
     },
     {
       "id": "DA_MissFortune19",
@@ -3509,7 +3793,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_MissFortune19.webp"
+      "icon": "/assets/set19/champions/DA_MissFortune19.webp",
+      "splash": "/assets/set19/champions/DA_MissFortune19-splash.webp"
     },
     {
       "id": "DA_Mordekaiser19",
@@ -3536,7 +3821,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Mordekaiser19.webp"
+      "icon": "/assets/set19/champions/DA_Mordekaiser19.webp",
+      "splash": "/assets/set19/champions/DA_Mordekaiser19-splash.webp"
     },
     {
       "id": "DA_Nidalee19",
@@ -3564,7 +3850,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Nidalee19.webp"
+      "icon": "/assets/set19/champions/DA_Nidalee19.webp",
+      "splash": "/assets/set19/champions/DA_Nidalee19-splash.webp"
     },
     {
       "id": "DA_Nunu19",
@@ -3592,7 +3879,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Nunu19.webp"
+      "icon": "/assets/set19/champions/DA_Nunu19.webp",
+      "splash": "/assets/set19/champions/DA_Nunu19-splash.webp"
     },
     {
       "id": "DA_Pyke19",
@@ -3620,7 +3908,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Pyke19.webp"
+      "icon": "/assets/set19/champions/DA_Pyke19.webp",
+      "splash": "/assets/set19/champions/DA_Pyke19-splash.webp"
     },
     {
       "id": "DA_Rell19",
@@ -3648,7 +3937,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Rell19.webp"
+      "icon": "/assets/set19/champions/DA_Rell19.webp",
+      "splash": "/assets/set19/champions/DA_Rell19-splash.webp"
     },
     {
       "id": "DA_Taliyah19",
@@ -3676,7 +3966,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Taliyah19.webp"
+      "icon": "/assets/set19/champions/DA_Taliyah19.webp",
+      "splash": "/assets/set19/champions/DA_Taliyah19-splash.webp"
     },
     {
       "id": "DA_Teemo19",
@@ -3704,7 +3995,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Teemo19.webp"
+      "icon": "/assets/set19/champions/DA_Teemo19.webp",
+      "splash": "/assets/set19/champions/DA_Teemo19-splash.webp"
     },
     {
       "id": "DA_TwistedFate19",
@@ -3732,7 +4024,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_TwistedFate19.webp"
+      "icon": "/assets/set19/champions/DA_TwistedFate19.webp",
+      "splash": "/assets/set19/champions/DA_TwistedFate19-splash.webp"
     },
     {
       "id": "DA_Vi19",
@@ -3760,7 +4053,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Vi19.webp"
+      "icon": "/assets/set19/champions/DA_Vi19.webp",
+      "splash": "/assets/set19/champions/DA_Vi19-splash.webp"
     },
     {
       "id": "DA_Vladimir19",
@@ -3788,7 +4082,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Vladimir19.webp"
+      "icon": "/assets/set19/champions/DA_Vladimir19.webp",
+      "splash": "/assets/set19/champions/DA_Vladimir19-splash.webp"
     },
     {
       "id": "DA_Zeri19",
@@ -3816,7 +4111,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Zeri19.webp"
+      "icon": "/assets/set19/champions/DA_Zeri19.webp",
+      "splash": "/assets/set19/champions/DA_Zeri19-splash.webp"
     },
     {
       "id": "DA_BaronNashor19",
@@ -3843,7 +4139,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_BaronNashor19.webp"
+      "icon": "/assets/set19/champions/DA_BaronNashor19.webp",
+      "splash": "/assets/set19/champions/DA_BaronNashor19-splash.webp"
     },
     {
       "id": "DA_Rakan19",
@@ -3871,7 +4168,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Rakan19.webp"
+      "icon": "/assets/set19/champions/DA_Rakan19.webp",
+      "splash": "/assets/set19/champions/DA_Rakan19-splash.webp"
     },
     {
       "id": "DA_Smeech19",
@@ -3899,7 +4197,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Smeech19.webp"
+      "icon": "/assets/set19/champions/DA_Smeech19.webp",
+      "splash": "/assets/set19/champions/DA_Smeech19-splash.webp"
     },
     {
       "id": "DA_Sona19",
@@ -3927,7 +4226,8 @@
         "icon": "",
         "variables": {}
       },
-      "icon": "/assets/set19/champions/DA_Sona19.webp"
+      "icon": "/assets/set19/champions/DA_Sona19.webp",
+      "splash": "/assets/set19/champions/DA_Sona19-splash.webp"
     }
   ],
   "items": [

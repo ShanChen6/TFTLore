@@ -1,0 +1,3297 @@
+{
+ "_note": "Dữ liệu thu thập từ doihinhtft.vn (12/2026): chỉ số, vai trò, đề xuất trang bị. Mô tả kỹ năng chỉ giữ đoạn chép nguyên văn.",
+ "champions": {
+  "DA_Kobuko19": {
+   "id": "DA_Kobuko19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kobuko/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Khuấy Động Nào!",
+    "mana": "40/90",
+    "desc": [
+     "Nội Tại: Kobuko mạnh nhất của bạn nhận Máu cộng thêm bằng 100% lượng Phấn Khích Hyperpop của bạn.",
+     "Kích Hoạt: Tăng Cường Sức Mạnh trong 8 giây, hồi 57/67/92 máu mỗi giây."
+    ]
+   },
+   "stats": {
+    "hp": "700/1260/2268",
+    "ad": "65/98/146",
+    "ap": "100",
+    "armor": "40",
+    "mr": "40",
+    "as": "0.6",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": "Có Ziggs 2 sao được trang bị 1 món.",
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.52,
+      "top1": "21.8%",
+      "games": "6.693"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.62,
+      "top1": "19.9%",
+      "games": "9.644"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "S",
+      "avp": 3.35,
+      "top1": "23.7%",
+      "games": "755"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.49,
+      "top1": "20.3%",
+      "games": "1.775"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.53,
+      "top1": "19.8%",
+      "games": "1.554"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.7,
+      "top1": "17.6%",
+      "games": "6.464"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Găng Hư Không",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "B",
+      "avp": 3.14,
+      "top1": "22.6%",
+      "games": "115"
+     },
+     {
+      "items": [
+       "Bất Khuất",
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "B",
+      "avp": 3.11,
+      "top1": "27.4%",
+      "games": "95"
+     },
+     {
+      "items": [
+       "Bất Khuất",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 3.44,
+      "top1": "17.5%",
+      "games": "126"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "C",
+      "avp": 3.77,
+      "top1": "23.4%",
+      "games": "231"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 4.03,
+      "top1": "15.6%",
+      "games": "533"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "C",
+      "avp": 4.02,
+      "top1": "17.7%",
+      "games": "498"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Ấn Vệ Sĩ",
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "D",
+      "avp": 2.83,
+      "top1": "33.3%",
+      "games": "12"
+     },
+     {
+      "items": [
+       "Ấn Biên Đạo",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 2.86,
+      "top1": "42.9%",
+      "games": "14"
+     }
+    ]
+   }
+  },
+  "DA_Taric19": {
+   "id": "DA_Taric19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/taric/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Âm Dội Du Dương",
+    "mana": "30/90",
+    "desc": [
+     "Tạo cho Taric và một đồng minh bị thương ở gần 275/350/500 Lá Chắn trong 4 giây."
+    ]
+   },
+   "stats": {
+    "hp": "700/1260/2268",
+    "ad": "65/98/146",
+    "ap": "100",
+    "armor": "40",
+    "mr": "40",
+    "as": "0.65",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Giáp Vai Nguyệt Thần",
+       "Lời Thề Hộ Vệ"
+      ],
+      "tier": "S",
+      "avp": 3.79,
+      "top1": "6.7%",
+      "games": "357"
+     },
+     {
+      "items": [
+       "Giáp Vai Nguyệt Thần",
+       "Lời Thề Hộ Vệ",
+       "Áo Choàng Lửa"
+      ],
+      "tier": "S",
+      "avp": 3.57,
+      "top1": "21.6%",
+      "games": "51"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Giáp Vai Nguyệt Thần",
+       "Áo Choàng Lửa"
+      ],
+      "tier": "S",
+      "avp": 3.04,
+      "top1": "22.2%",
+      "games": "27"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Lời Thề Hộ Vệ",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.62,
+      "top1": "12.0%",
+      "games": "50"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Lời Thề Hộ Vệ",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.97,
+      "top1": "11.9%",
+      "games": "67"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "A",
+      "avp": 4.24,
+      "top1": "5.2%",
+      "games": "97"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 4.48,
+      "top1": "9.5%",
+      "games": "21"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 4.68,
+      "top1": "4.5%",
+      "games": "22"
+     }
+    ],
+    "emblem": []
+   }
+  },
+  "DA_Illaoi19": {
+   "id": "DA_Illaoi19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/illaoi/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Tiền Bản Quyền Siêu Hit",
+    "mana": "30/90",
+    "desc": [
+     "Kích Hoạt: Hồi 275/325/475 Máu và gây 120/180/270 sát thương phép trên một đường thẳng dài 2 ô."
+    ]
+   },
+   "stats": {
+    "hp": "950/1710/3078",
+    "ad": "50/75/113",
+    "ap": "100",
+    "armor": "45",
+    "mr": "45",
+    "as": "0.65",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Lời Thề Hộ Vệ",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 4.03,
+      "top1": "12.0%",
+      "games": "341"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 4.19,
+      "top1": "13.2%",
+      "games": "651"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 4.38,
+      "top1": "12.3%",
+      "games": "860"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Lời Thề Hộ Vệ"
+      ],
+      "tier": "A",
+      "avp": 4.13,
+      "top1": "16.9%",
+      "games": "142"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "A",
+      "avp": 4.1,
+      "top1": "9.6%",
+      "games": "125"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "A",
+      "avp": 4.08,
+      "top1": "16.1%",
+      "games": "124"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Bất Khuất",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 4.09,
+      "top1": "9.1%",
+      "games": "22"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 4.93,
+      "top1": "8.0%",
+      "games": "112"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 5.2,
+      "top1": "7.4%",
+      "games": "81"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Ấn Beach Pop",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "C",
+      "avp": 4.24,
+      "top1": "13.5%",
+      "games": "37"
+     },
+     {
+      "items": [
+       "Ấn Vệ Sĩ",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 3.55,
+      "top1": "9.1%",
+      "games": "11"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh",
+       "Ấn Phi Thường"
+      ],
+      "tier": "C",
+      "avp": 3.87,
+      "top1": "26.7%",
+      "games": "15"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Ấn Beach Pop",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 4.25,
+      "top1": "8.3%",
+      "games": "24"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Ấn Dũng Sĩ",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 4.2,
+      "top1": "15.0%",
+      "games": "20"
+     }
+    ]
+   }
+  },
+  "DA_Sett19": {
+   "id": "DA_Sett19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/sett/",
+   "role": "Đỡ Đòn Vật Lý",
+   "ability": {
+    "name": "Sống Cuộc Đời Mình",
+    "mana": "30/90",
+    "desc": [
+     "Nội Tại: Nhận thêm 30% Máu tối đa từ mọi nguồn.",
+     "Kích Hoạt: Hồi 228/238/248 Máu. Tấn công mục tiêu 2 lần, mỗi lần gây 49 sát thương vật lý.",
+     "Nâng Cấp Heartsteel: Cứ mỗi 4 giây, hồi 4% Máu tối đa, tăng tối đa 100% dựa trên lượng Máu đã mất."
+    ]
+   },
+   "stats": {
+    "hp": "700/1260/2268",
+    "ad": "45/68/101",
+    "ap": "100",
+    "armor": "30",
+    "mr": "30",
+    "as": "0.6",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.7,
+      "top1": "13.4%",
+      "games": "730"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Móng Vuốt Sterak"
+      ],
+      "tier": "S",
+      "avp": 3.73,
+      "top1": "10.7%",
+      "games": "187"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 3.93,
+      "top1": "8.4%",
+      "games": "381"
+     },
+     {
+      "items": [
+       "Huyết Kiếm",
+       "Vô Cực Kiếm",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 3.73,
+      "top1": "12.0%",
+      "games": "150"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 3.9,
+      "top1": "10.8%",
+      "games": "231"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Áo Choàng Thủy Ngân"
+      ],
+      "tier": "S",
+      "avp": 4.07,
+      "top1": "10.0%",
+      "games": "229"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 5.03,
+      "top1": "6.1%",
+      "games": "33"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 5.51,
+      "top1": "4.7%",
+      "games": "43"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Ấn Đồ Tể"
+      ],
+      "tier": "B",
+      "avp": 2.8,
+      "top1": "20.0%",
+      "games": "15"
+     }
+    ]
+   }
+  },
+  "DA_Alune19": {
+   "id": "DA_Alune19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/alune/",
+   "role": "Thuật Sư Phép",
+   "ability": {
+    "name": "Tiêu Điểm",
+    "mana": null,
+    "desc": [
+     "Gọi một ánh đèn rọi xuống mục tiêu, gây 315/475/2250 sát thương phép. Tất cả kẻ địch trong phạm vi 2 ô xung quanh chúng chịu 340/510/2500 sát thương phép chia đều. Nếu mục tiêu bị hạ gục, chia đều sát thương vượt trội lên 2 kẻ địch gần nhất.",
+     "Nâng Cấp Heartsteel: Bắn ra 5 tia năng lượng vào mục tiêu, gây 30/45/72 sát thương phép."
+    ]
+   },
+   "stats": {
+    "hp": "800/1440/3592",
+    "ad": "30/45/68",
+    "ap": "100",
+    "armor": "40",
+    "mr": "40",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4",
+    "mana": "20/65"
+   },
+   "unlock": "Đạt cấp 7 trở lên và triển khai 4 tướng Heartsteel hoặc Phi Thường khác nhau.",
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Quỷ Thư Morello",
+       "Ngọn Giáo Shojin",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.79,
+      "top1": "13.1%",
+      "games": "2.052"
+     },
+     {
+      "items": [
+       "Bùa Đỏ",
+       "Ngọn Giáo Shojin",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.69,
+      "top1": "14.7%",
+      "games": "489"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Quỷ Thư Morello",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.84,
+      "top1": "12.2%",
+      "games": "830"
+     },
+     {
+      "items": [
+       "Mũ Thích Nghi",
+       "Quỷ Thư Morello",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.65,
+      "top1": "12.9%",
+      "games": "425"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Quỷ Thư Morello",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.89,
+      "top1": "11.3%",
+      "games": "542"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Quỷ Thư Morello",
+       "Trượng Hư Vô"
+      ],
+      "tier": "A",
+      "avp": 3.59,
+      "top1": "13.3%",
+      "games": "315"
+     }
+    ],
+    "artifact": [],
+    "emblem": []
+   }
+  },
+  "DA_Katarina19": {
+   "id": "DA_Katarina19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/katarina/",
+   "role": "Đấu Sĩ Phép",
+   "ability": {
+    "name": "Khúc Sonata Lưỡi Kiếm",
+    "mana": "0/40",
+    "desc": []
+   },
+   "stats": {
+    "hp": "650/1170/2106",
+    "ad": "30/45/68",
+    "ap": "100",
+    "armor": "35",
+    "mr": "35",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 4.37,
+      "top1": "5.0%",
+      "games": "798"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 4.1,
+      "top1": "8.0%",
+      "games": "87"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Kiếm Súng Hextech",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 3.83,
+      "top1": "14.6%",
+      "games": "41"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.93,
+      "top1": "7.0%",
+      "games": "43"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 4.15,
+      "top1": "3.8%",
+      "games": "53"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "A",
+      "avp": 4.03,
+      "top1": "5.0%",
+      "games": "40"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Giáp Tay Seeker",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "B",
+      "avp": 3.96,
+      "top1": "13.0%",
+      "games": "23"
+     },
+     {
+      "items": [
+       "Giáp Tay Seeker",
+       "Áo Choàng Bóng Tối",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "D",
+      "avp": 4.42,
+      "top1": "8.3%",
+      "games": "12"
+     },
+     {
+      "items": [
+       "Lưỡng Cực Zhonya",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "D",
+      "avp": 4.94,
+      "top1": "11.1%",
+      "games": "18"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Ấn Heartsteel",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 4.33,
+      "top1": "0.0%",
+      "games": "15"
+     }
+    ]
+   }
+  },
+  "DA_Yunara19": {
+   "id": "DA_Yunara19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/yunara/",
+   "role": "Xạ Thủ Vật Lý",
+   "ability": {
+    "name": "Kết Linh Thiếu Nữ",
+    "mana": "50/80",
+    "desc": [
+     "Cho đến hết giao tranh, đòn đánh bắn thêm một quả cầu gây 16/25/37 sát thương vật lý."
+    ]
+   },
+   "stats": {
+    "hp": "500/900/1620",
+    "ad": "50/75/113",
+    "ap": "100",
+    "armor": "25",
+    "mr": "25",
+    "as": "0.7",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Thịnh Nộ Thủy Quái",
+       "Thịnh Nộ Thủy Quái"
+      ],
+      "tier": "S",
+      "avp": 3.73,
+      "top1": "11.8%",
+      "games": "51"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Cuồng Đao Guinsoo",
+       "Thịnh Nộ Thủy Quái"
+      ],
+      "tier": "S",
+      "avp": 4.43,
+      "top1": "6.9%",
+      "games": "262"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Vô Cực Kiếm",
+       "Thịnh Nộ Thủy Quái"
+      ],
+      "tier": "S",
+      "avp": 4.54,
+      "top1": "7.5%",
+      "games": "386"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Thịnh Nộ Thủy Quái",
+       "Cung Xanh"
+      ],
+      "tier": "S",
+      "avp": 4.35,
+      "top1": "5.8%",
+      "games": "139"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Cuồng Đao Guinsoo",
+       "Cung Xanh"
+      ],
+      "tier": "S",
+      "avp": 4.0,
+      "top1": "10.4%",
+      "games": "48"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Diệt Khổng Lồ",
+       "Cuồng Đao Guinsoo"
+      ],
+      "tier": "S",
+      "avp": 4.14,
+      "top1": "12.3%",
+      "games": "57"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Cuồng Đao Guinsoo",
+       "Thịnh Nộ Thủy Quái"
+      ],
+      "tier": "A",
+      "avp": 4.09,
+      "top1": "9.4%",
+      "games": "32"
+     },
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Cuồng Đao Guinsoo",
+       "Cung Xanh"
+      ],
+      "tier": "A",
+      "avp": 3.43,
+      "top1": "21.4%",
+      "games": "14"
+     },
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Diệt Khổng Lồ",
+       "Cuồng Đao Guinsoo"
+      ],
+      "tier": "B",
+      "avp": 3.77,
+      "top1": "0.0%",
+      "games": "13"
+     },
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Kiếm Tử Thần",
+       "Cuồng Đao Guinsoo"
+      ],
+      "tier": "C",
+      "avp": 4.45,
+      "top1": "5.0%",
+      "games": "20"
+     },
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Cuồng Đao Guinsoo",
+       "Cuồng Đao Guinsoo"
+      ],
+      "tier": "C",
+      "avp": 4.4,
+      "top1": "6.7%",
+      "games": "15"
+     },
+     {
+      "items": [
+       "Đao Chớp",
+       "Cuồng Đao Guinsoo",
+       "Thịnh Nộ Thủy Quái"
+      ],
+      "tier": "C",
+      "avp": 4.31,
+      "top1": "7.7%",
+      "games": "13"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Ấn Hitmaker",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "D",
+      "avp": 5.11,
+      "top1": "5.6%",
+      "games": "18"
+     }
+    ]
+   }
+  },
+  "DA_Karthus19": {
+   "id": "DA_Karthus19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/karthus/",
+   "role": "Thuật Sư Phép",
+   "ability": {
+    "name": "Khúc Cầu Hồn",
+    "mana": "10/50",
+    "desc": []
+   },
+   "stats": {
+    "hp": "550/990/1782",
+    "ad": "30/45/68",
+    "ap": "100",
+    "armor": "30",
+    "mr": "30",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.96,
+      "top1": "11.0%",
+      "games": "881"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 3.92,
+      "top1": "11.5%",
+      "games": "182"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.07,
+      "top1": "10.9%",
+      "games": "303"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 4.15,
+      "top1": "7.7%",
+      "games": "494"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon"
+      ],
+      "tier": "A",
+      "avp": 4.26,
+      "top1": "7.9%",
+      "games": "596"
+     },
+     {
+      "items": [
+       "Quyền Trượng Thiên Thần",
+       "Bùa Xanh",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "A",
+      "avp": 4.19,
+      "top1": "6.3%",
+      "games": "315"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Bùa Xanh",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 3.29,
+      "top1": "9.8%",
+      "games": "51"
+     },
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon"
+      ],
+      "tier": "C",
+      "avp": 3.7,
+      "top1": "11.1%",
+      "games": "27"
+     },
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "C",
+      "avp": 3.94,
+      "top1": "2.9%",
+      "games": "35"
+     },
+     {
+      "items": [
+       "Thánh Kiếm Manazane",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "C",
+      "avp": 3.76,
+      "top1": "4.8%",
+      "games": "21"
+     },
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "C",
+      "avp": 3.81,
+      "top1": "23.8%",
+      "games": "21"
+     },
+     {
+      "items": [
+       "Lõi Bình Minh",
+       "Bùa Xanh",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "D",
+      "avp": 4.33,
+      "top1": "12.5%",
+      "games": "24"
+     }
+    ],
+    "emblem": []
+   }
+  },
+  "DA_Tristana19": {
+   "id": "DA_Tristana19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/tristana/",
+   "role": "Thuật Sư Vật Lý",
+   "ability": {
+    "name": "Kẻ Lắc Lư",
+    "mana": "0/55",
+    "desc": []
+   },
+   "stats": {
+    "hp": "550/990/1782",
+    "ad": "45/68/101",
+    "ap": "100",
+    "armor": "30",
+    "mr": "30",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": "Đạt 5 lần hạ gục khi Hyperpop đang được kích hoạt.",
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Bùa Đỏ",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 3.31,
+      "top1": "26.9%",
+      "games": "108"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Diệt Khổng Lồ",
+       "Bùa Đỏ"
+      ],
+      "tier": "A",
+      "avp": 2.3,
+      "top1": "50.0%",
+      "games": "20"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm",
+       "Cung Xanh"
+      ],
+      "tier": "A",
+      "avp": 3.53,
+      "top1": "12.8%",
+      "games": "109"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "A",
+      "avp": 3.25,
+      "top1": "26.7%",
+      "games": "60"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "A",
+      "avp": 3.67,
+      "top1": "17.6%",
+      "games": "255"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Diệt Khổng Lồ",
+       "Cung Xanh"
+      ],
+      "tier": "A",
+      "avp": 2.89,
+      "top1": "21.4%",
+      "games": "28"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "C",
+      "avp": 3.37,
+      "top1": "10.5%",
+      "games": "19"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Diệt Khổng Lồ",
+       "Ấn Tốc Kích"
+      ],
+      "tier": "S",
+      "avp": 2.1,
+      "top1": "50.0%",
+      "games": "20"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Ngọn Giáo Shojin",
+       "Ấn Tốc Kích"
+      ],
+      "tier": "S",
+      "avp": 2.78,
+      "top1": "36.1%",
+      "games": "36"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm",
+       "Ấn Tốc Kích"
+      ],
+      "tier": "A",
+      "avp": 3.12,
+      "top1": "18.6%",
+      "games": "43"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Cuồng Đao Guinsoo",
+       "Ấn Tốc Kích"
+      ],
+      "tier": "B",
+      "avp": 3.14,
+      "top1": "14.3%",
+      "games": "28"
+     },
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn",
+       "Ấn Tốc Kích"
+      ],
+      "tier": "B",
+      "avp": 2.96,
+      "top1": "25.0%",
+      "games": "24"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Cuồng Đao Guinsoo",
+       "Ấn Tốc Kích"
+      ],
+      "tier": "C",
+      "avp": 3.0,
+      "top1": "14.3%",
+      "games": "14"
+     }
+    ]
+   }
+  },
+  "DA_Thresh19": {
+   "id": "DA_Thresh19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/thresh/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Con Đường Tăm Tối (Điệp Khúc)",
+    "mana": "40/100",
+    "desc": []
+   },
+   "stats": {
+    "hp": "1200/2160/4888",
+    "ad": "50/75/113",
+    "ap": "100",
+    "armor": "60",
+    "mr": "60",
+    "as": "0.6",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.28,
+      "top1": "26.5%",
+      "games": "20.583"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.43,
+      "top1": "23.6%",
+      "games": "8.735"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.43,
+      "top1": "23.9%",
+      "games": "8.392"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp",
+       "Lời Thề Hộ Vệ"
+      ],
+      "tier": "S",
+      "avp": 3.32,
+      "top1": "25.9%",
+      "games": "2.299"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.4,
+      "top1": "24.7%",
+      "games": "4.196"
+     },
+     {
+      "items": [
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.28,
+      "top1": "25.8%",
+      "games": "1.323"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "B",
+      "avp": 3.35,
+      "top1": "28.8%",
+      "games": "698"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "C",
+      "avp": 3.3,
+      "top1": "28.9%",
+      "games": "311"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Vương Miện Hoàng Gia",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 3.05,
+      "top1": "37.3%",
+      "games": "153"
+     },
+     {
+      "items": [
+       "Bất Khuất",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 3.46,
+      "top1": "23.9%",
+      "games": "297"
+     },
+     {
+      "items": [
+       "Huy Hiệu Thánh Khiên",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "C",
+      "avp": 3.34,
+      "top1": "25.1%",
+      "games": "211"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "C",
+      "avp": 3.68,
+      "top1": "19.4%",
+      "games": "474"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Ấn Vệ Sĩ",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "B",
+      "avp": 3.2,
+      "top1": "30.9%",
+      "games": "392"
+     },
+     {
+      "items": [
+       "Ấn Vệ Sĩ",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "C",
+      "avp": 3.22,
+      "top1": "28.3%",
+      "games": "314"
+     }
+    ]
+   }
+  },
+  "DA_Kayn19": {
+   "id": "DA_Kayn19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kayn/",
+   "role": "Đấu Sĩ Vật Lý",
+   "ability": {
+    "name": "Bóng Đêm Huyền Bí",
+    "mana": "0/30",
+    "desc": [
+     "Lướt tới và chém, gây 130/200/315 sát thương vật lý lên những kẻ địch trên một đường thẳng dài 2 ô.",
+     "Nâng Cấp Heartsteel: Khi còn 70% Máu, biến thành Sát Thủ Bóng Đêm, tạm thời không thể bị chọn làm mục tiêu và gây thêm 35% sát thương phép đến hết giao tranh."
+    ]
+   },
+   "stats": {
+    "hp": "650/1170/2106",
+    "ad": "42/63/95",
+    "ap": "100",
+    "armor": "35",
+    "mr": "35",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Móng Vuốt Sterak"
+      ],
+      "tier": "S",
+      "avp": 4.5,
+      "top1": "2.5%",
+      "games": "756"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 4.46,
+      "top1": "5.4%",
+      "games": "149"
+     },
+     {
+      "items": [
+       "Huyết Kiếm",
+       "Vô Cực Kiếm",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 4.45,
+      "top1": "5.8%",
+      "games": "103"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Móng Vuốt Sterak",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 4.56,
+      "top1": "8.3%",
+      "games": "109"
+     },
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Móng Vuốt Sterak",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "A",
+      "avp": 4.47,
+      "top1": "5.5%",
+      "games": "73"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "A",
+      "avp": 4.67,
+      "top1": "4.1%",
+      "games": "147"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Bàn Tay Công Lý",
+       "Móng Vuốt Sterak"
+      ],
+      "tier": "B",
+      "avp": 3.27,
+      "top1": "18.2%",
+      "games": "11"
+     },
+     {
+      "items": [
+       "Vũ Khúc Tử Thần",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "B",
+      "avp": 4.16,
+      "top1": "0.0%",
+      "games": "19"
+     },
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Vô Cực Kiếm",
+       "Móng Vuốt Sterak"
+      ],
+      "tier": "B",
+      "avp": 4.06,
+      "top1": "5.6%",
+      "games": "18"
+     },
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "C",
+      "avp": 4.56,
+      "top1": "3.7%",
+      "games": "27"
+     },
+     {
+      "items": [
+       "Tam Luyện Kiếm",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "C",
+      "avp": 4.45,
+      "top1": "0.0%",
+      "games": "11"
+     },
+     {
+      "items": [
+       "Găng Đấu Sĩ",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "D",
+      "avp": 5.2,
+      "top1": "0.0%",
+      "games": "15"
+     }
+    ],
+    "emblem": []
+   }
+  },
+  "DA_Kennen19": {
+   "id": "DA_Kennen19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kennen/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Điện Giật",
+    "mana": "0/0",
+    "desc": []
+   },
+   "stats": {
+    "hp": "700/1260/2268",
+    "ad": "45/68/101",
+    "ap": "100",
+    "armor": "45",
+    "mr": "45",
+    "as": "0.65",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.0,
+      "top1": "14.1%",
+      "games": "553"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch",
+       "Nanh Nashor"
+      ],
+      "tier": "S",
+      "avp": 4.03,
+      "top1": "10.9%",
+      "games": "405"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Bàn Tay Công Lý Ánh Sáng",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 3.13,
+      "top1": "28.2%",
+      "games": "39"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 4.33,
+      "top1": "9.9%",
+      "games": "1.003"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 4.02,
+      "top1": "12.0%",
+      "games": "92"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 3.78,
+      "top1": "11.1%",
+      "games": "54"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Lõi Bình Minh",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "A",
+      "avp": 3.04,
+      "top1": "21.7%",
+      "games": "23"
+     },
+     {
+      "items": [
+       "Lưỡng Cực Zhonya",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 4.31,
+      "top1": "9.4%",
+      "games": "32"
+     },
+     {
+      "items": [
+       "Giáp Tay Seeker",
+       "Áo Choàng Bóng Tối",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 4.0,
+      "top1": "0.0%",
+      "games": "11"
+     },
+     {
+      "items": [
+       "Giáp Tay Seeker",
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "D",
+      "avp": 4.42,
+      "top1": "15.4%",
+      "games": "26"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 4.85,
+      "top1": "0.0%",
+      "games": "13"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 5.61,
+      "top1": "0.0%",
+      "games": "18"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Găng Bảo Thạch",
+       "Ấn K/DA"
+      ],
+      "tier": "C",
+      "avp": 3.76,
+      "top1": "5.9%",
+      "games": "17"
+     }
+    ]
+   }
+  },
+  "DA_Zoe19": {
+   "id": "DA_Zoe19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/zoe/",
+   "role": "Thuật Sư Phép",
+   "ability": {
+    "name": "Nghịch Bóng",
+    "mana": "15/90",
+    "desc": []
+   },
+   "stats": {
+    "hp": "500/900/1620",
+    "ad": "30/45/68",
+    "ap": "100",
+    "armor": "25",
+    "mr": "25",
+    "as": "0.7",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Quyền Trượng Thiên Thần",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 4.8,
+      "top1": "7.0%",
+      "games": "142"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Nanh Nashor",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 5.0,
+      "top1": "3.9%",
+      "games": "257"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Nanh Nashor",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.81,
+      "top1": "4.8%",
+      "games": "83"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Nanh Nashor"
+      ],
+      "tier": "S",
+      "avp": 4.9,
+      "top1": "9.2%",
+      "games": "130"
+     },
+     {
+      "items": [
+       "Quyền Trượng Thiên Thần",
+       "Bùa Xanh",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "A",
+      "avp": 4.9,
+      "top1": "1.8%",
+      "games": "109"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon"
+      ],
+      "tier": "A",
+      "avp": 5.0,
+      "top1": "6.2%",
+      "games": "178"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 4.09,
+      "top1": "11.4%",
+      "games": "35"
+     },
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Găng Bảo Thạch",
+       "Nanh Nashor"
+      ],
+      "tier": "B",
+      "avp": 4.29,
+      "top1": "0.0%",
+      "games": "14"
+     },
+     {
+      "items": [
+       "Bão Tố Luden",
+       "Bùa Xanh",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "B",
+      "avp": 4.37,
+      "top1": "21.1%",
+      "games": "19"
+     },
+     {
+      "items": [
+       "Lõi Bình Minh",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "C",
+      "avp": 4.62,
+      "top1": "7.7%",
+      "games": "13"
+     }
+    ],
+    "emblem": []
+   }
+  },
+  "DA_Senna19": {
+   "id": "DA_Senna19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/senna/",
+   "role": "Thuật Sư Vật Lý",
+   "ability": {
+    "name": "Âm Vang Hủy Diệt",
+    "mana": "0/20",
+    "desc": []
+   },
+   "stats": {
+    "hp": "650/1170/2106",
+    "ad": "55/83/124",
+    "ap": "100",
+    "armor": "35",
+    "mr": "35",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 4.45,
+      "top1": "8.6%",
+      "games": "987"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 4.32,
+      "top1": "11.3%",
+      "games": "311"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm Ánh Sáng",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 2.63,
+      "top1": "31.3%",
+      "games": "32"
+     },
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "A",
+      "avp": 4.63,
+      "top1": "7.5%",
+      "games": "677"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ Ánh Sáng",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "A",
+      "avp": 2.96,
+      "top1": "28.0%",
+      "games": "25"
+     },
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Cung Xanh",
+       "Bùa Đỏ"
+      ],
+      "tier": "A",
+      "avp": 4.42,
+      "top1": "13.3%",
+      "games": "150"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 4.13,
+      "top1": "15.3%",
+      "games": "177"
+     },
+     {
+      "items": [
+       "Chùy Bạch Ngân",
+       "Bùa Xanh",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "A",
+      "avp": 3.39,
+      "top1": "19.5%",
+      "games": "41"
+     },
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Bùa Xanh",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "C",
+      "avp": 4.38,
+      "top1": "14.8%",
+      "games": "61"
+     },
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Kiếm Tử Thần",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "C",
+      "avp": 3.94,
+      "top1": "11.1%",
+      "games": "18"
+     },
+     {
+      "items": [
+       "Pháo Xương Cá",
+       "Cuồng Đao Guinsoo",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "D",
+      "avp": 4.15,
+      "top1": "0.0%",
+      "games": "13"
+     },
+     {
+      "items": [
+       "Pháo Xương Cá",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "D",
+      "avp": 4.3,
+      "top1": "15.0%",
+      "games": "20"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Cung Xanh",
+       "Ấn Ngoại Đạo",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "B",
+      "avp": 3.7,
+      "top1": "21.2%",
+      "games": "33"
+     },
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Ấn Ngoại Đạo",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "C",
+      "avp": 4.13,
+      "top1": "9.4%",
+      "games": "32"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Vô Cực Kiếm",
+       "Ấn Đồ Tể"
+      ],
+      "tier": "D",
+      "avp": 4.09,
+      "top1": "9.1%",
+      "games": "11"
+     }
+    ]
+   }
+  },
+  "DA_Annie19": {
+   "id": "DA_Annie19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/annie/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Chính Ta Đã Nhóm Lửa",
+    "mana": "20/80",
+    "desc": [
+     "Nhận 350/425/600 Lá Chắn trong 4 giây. Phóng ra một vùng lửa hình nón, gây 80/120/180 sát thương phép lên kẻ địch. Thiêu Đốt 1% và gây Vết Thương Sâu lên chúng trong 4 giây."
+    ]
+   },
+   "stats": {
+    "hp": "900/1620/2916",
+    "ad": "50/75/113",
+    "ap": "100",
+    "armor": "45",
+    "mr": "45",
+    "as": "0.6",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.79,
+      "top1": "10.5%",
+      "games": "1.194"
+     },
+     {
+      "items": [
+       "Kiếm Súng Hextech",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 3.78,
+      "top1": "10.1%",
+      "games": "1.010"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 3.63,
+      "top1": "10.0%",
+      "games": "319"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.71,
+      "top1": "12.1%",
+      "games": "273"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Kiếm Súng Hextech",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "S",
+      "avp": 3.9,
+      "top1": "7.7%",
+      "games": "478"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Nanh Nashor",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.07,
+      "top1": "7.6%",
+      "games": "409"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Khế Ước Vĩnh Hằng",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "C",
+      "avp": 3.56,
+      "top1": "5.6%",
+      "games": "18"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 4.77,
+      "top1": "11.0%",
+      "games": "73"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Ấn Hát Chính",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 4.04,
+      "top1": "11.5%",
+      "games": "26"
+     }
+    ]
+   }
+  },
+  "DA_Lux19": {
+   "id": "DA_Lux19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lux/",
+   "role": "Thuật Sư Phép",
+   "ability": {
+    "name": "Tia Lux Lux!",
+    "mana": "0/40",
+    "desc": [
+     "Tung một lăng kính lên không trung, sau đó bắn một tia sáng vào nó. Tia sáng phân tách, gây 330/500/800 sát thương phép lên mục tiêu, và 170/255/425 sát thương lên một kẻ địch khác ở gần. Với mỗi kẻ bị hạ gục, nhận 8 Năng Lượng."
+    ]
+   },
+   "stats": {
+    "hp": "550/990/1782",
+    "ad": "30/45/68",
+    "ap": "100",
+    "armor": "30",
+    "mr": "30",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Quỷ Thư Morello",
+       "Ngọn Giáo Shojin",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.79,
+      "top1": "7.8%",
+      "games": "103"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.59,
+      "top1": "18.8%",
+      "games": "32"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.52,
+      "top1": "4.3%",
+      "games": "23"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Mũ Phù Thủy Rabadon"
+      ],
+      "tier": "A",
+      "avp": 4.28,
+      "top1": "14.0%",
+      "games": "107"
+     },
+     {
+      "items": [
+       "Quyền Trượng Thiên Thần",
+       "Kiếm Súng Hextech",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "A",
+      "avp": 3.82,
+      "top1": "12.1%",
+      "games": "33"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Găng Bảo Thạch",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "A",
+      "avp": 4.04,
+      "top1": "14.3%",
+      "games": "49"
+     }
+    ],
+    "artifact": [],
+    "emblem": []
+   }
+  },
+  "DA_Lillia19": {
+   "id": "DA_Lillia19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lillia/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Chúng Tôi Yêu K/DA",
+    "mana": "40/100",
+    "desc": []
+   },
+   "stats": {
+    "hp": "700/1260/2268",
+    "ad": "45/68/101",
+    "ap": "100",
+    "armor": "40",
+    "mr": "40",
+    "as": "0.6",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Lời Thề Hộ Vệ",
+       "Lời Thề Hộ Vệ",
+       "Lời Thề Hộ Vệ"
+      ],
+      "tier": "S",
+      "avp": 3.8,
+      "top1": "20.0%",
+      "games": "65"
+     },
+     {
+      "items": [
+       "Mũ Thích Nghi",
+       "Lời Thề Hộ Vệ",
+       "Lời Thề Hộ Vệ"
+      ],
+      "tier": "S",
+      "avp": 3.68,
+      "top1": "16.0%",
+      "games": "50"
+     },
+     {
+      "items": [
+       "Lời Thề Hộ Vệ",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.69,
+      "top1": "18.8%",
+      "games": "32"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Lời Thề Hộ Vệ",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "S",
+      "avp": 3.31,
+      "top1": "19.2%",
+      "games": "26"
+     },
+     {
+      "items": [
+       "Lời Thề Hộ Vệ",
+       "Lời Thề Hộ Vệ",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "S",
+      "avp": 3.58,
+      "top1": "15.4%",
+      "games": "26"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Lời Thề Hộ Vệ",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.09,
+      "top1": "21.7%",
+      "games": "23"
+     }
+    ],
+    "artifact": [],
+    "emblem": []
+   }
+  },
+  "DA_Nasus19": {
+   "id": "DA_Nasus19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/nasus/",
+   "role": "Đỡ Đòn Phép",
+   "ability": {
+    "name": "Hộ Thần Nghệ Thuật",
+    "mana": "25/75",
+    "desc": []
+   },
+   "stats": {
+    "hp": "950/1710/3078",
+    "ad": "50/75/113",
+    "ap": "100",
+    "armor": "45",
+    "mr": "45",
+    "as": "0.6",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Nỏ Sét",
+       "Áo Choàng Lửa",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "S",
+      "avp": 3.34,
+      "top1": "20.1%",
+      "games": "1.033"
+     },
+     {
+      "items": [
+       "Nỏ Sét",
+       "Giáp Tâm Linh",
+       "Áo Choàng Lửa"
+      ],
+      "tier": "S",
+      "avp": 3.38,
+      "top1": "16.4%",
+      "games": "390"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Nỏ Sét",
+       "Áo Choàng Lửa"
+      ],
+      "tier": "S",
+      "avp": 2.86,
+      "top1": "21.8%",
+      "games": "101"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Giáp Tâm Linh",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 3.16,
+      "top1": "23.0%",
+      "games": "122"
+     },
+     {
+      "items": [
+       "Nỏ Sét",
+       "Giáp Tâm Linh",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "A",
+      "avp": 3.38,
+      "top1": "22.2%",
+      "games": "162"
+     },
+     {
+      "items": [
+       "Vương Miện Hoàng Gia",
+       "Giáp Tâm Linh",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "A",
+      "avp": 3.66,
+      "top1": "16.0%",
+      "games": "238"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Huy Hiệu Thánh Khiên",
+       "Vương Miện Hoàng Gia",
+       "Thú Tượng Thạch Giáp"
+      ],
+      "tier": "C",
+      "avp": 3.14,
+      "top1": "21.4%",
+      "games": "14"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Tâm Linh"
+      ],
+      "tier": "D",
+      "avp": 4.54,
+      "top1": "8.1%",
+      "games": "74"
+     },
+     {
+      "items": [
+       "Giáp Đại Hãn",
+       "Thú Tượng Thạch Giáp",
+       "Giáp Máu Warmog"
+      ],
+      "tier": "D",
+      "avp": 5.0,
+      "top1": "4.2%",
+      "games": "72"
+     }
+    ],
+    "emblem": []
+   }
+  },
+  "DA_Janna19": {
+   "id": "DA_Janna19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/janna/",
+   "role": "Thuật Sư Phép",
+   "ability": {
+    "name": "Thánh Ca Cuồng Phong Thiên Giới",
+    "mana": "0/45",
+    "desc": []
+   },
+   "stats": {
+    "hp": "900/1620/6916",
+    "ad": "35/53/79",
+    "ap": "100",
+    "armor": "45",
+    "mr": "45",
+    "as": "0.85",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Bùa Xanh",
+       "Quỷ Thư Morello",
+       "Trượng Hư Vô"
+      ],
+      "tier": "A",
+      "avp": 3.02,
+      "top1": "30.4%",
+      "games": "125"
+     },
+     {
+      "items": [
+       "Găng Bảo Thạch",
+       "Quỷ Thư Morello",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "A",
+      "avp": 3.4,
+      "top1": "23.6%",
+      "games": "254"
+     },
+     {
+      "items": [
+       "Mũ Thích Nghi",
+       "Bùa Xanh",
+       "Quỷ Thư Morello"
+      ],
+      "tier": "A",
+      "avp": 2.92,
+      "top1": "35.4%",
+      "games": "79"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Găng Bảo Thạch",
+       "Quỷ Thư Morello"
+      ],
+      "tier": "A",
+      "avp": 3.37,
+      "top1": "29.6%",
+      "games": "196"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Quỷ Thư Morello",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "B",
+      "avp": 3.24,
+      "top1": "25.2%",
+      "games": "123"
+     },
+     {
+      "items": [
+       "Quỷ Thư Morello",
+       "Mũ Phù Thủy Rabadon",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "B",
+      "avp": 3.42,
+      "top1": "26.6%",
+      "games": "203"
+     }
+    ],
+    "artifact": [],
+    "emblem": []
+   }
+  },
+  "DA_Camille19": {
+   "id": "DA_Camille19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/camille/",
+   "role": "Đấu Sĩ Vật Lý",
+   "ability": {
+    "name": "Bắn Móc Xuyên Tim",
+    "mana": "0/40",
+    "desc": [
+     "Nội Tại: Khi mục tiêu bị hạ gục, bắn móc tới mục tiêu tiếp theo và gây 90/135/210 sát thương vật lý lên chúng.",
+     "Kích Hoạt: Tung một cú đá quét, gây 260/390/600 sát thương vật lý trong phạm vi hình nón."
+    ]
+   },
+   "stats": {
+    "hp": "750/1350/2430",
+    "ad": "45/68/101",
+    "ap": "100",
+    "armor": "45",
+    "mr": "45",
+    "as": "0.8",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "1"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Huyết Kiếm",
+       "Vô Cực Kiếm",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 3.97,
+      "top1": "13.9%",
+      "games": "36"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 4.27,
+      "top1": "3.2%",
+      "games": "63"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Móng Vuốt Sterak"
+      ],
+      "tier": "S",
+      "avp": 3.75,
+      "top1": "16.7%",
+      "games": "24"
+     },
+     {
+      "items": [
+       "Bàn Tay Công Lý",
+       "Vô Cực Kiếm",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "S",
+      "avp": 4.21,
+      "top1": "10.7%",
+      "games": "28"
+     },
+     {
+      "items": [
+       "Huyết Kiếm",
+       "Bàn Tay Công Lý",
+       "Quyền Năng Khổng Lồ"
+      ],
+      "tier": "A",
+      "avp": 4.48,
+      "top1": "9.8%",
+      "games": "61"
+     },
+     {
+      "items": [
+       "Áo Choàng Bóng Tối",
+       "Diệt Khổng Lồ",
+       "Bàn Tay Công Lý"
+      ],
+      "tier": "A",
+      "avp": 3.45,
+      "top1": "27.3%",
+      "games": "11"
+     }
+    ],
+    "artifact": [],
+    "emblem": []
+   }
+  },
+  "DA_Kayle19": {
+   "id": "DA_Kayle19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kayle/",
+   "role": "Xạ Thủ Phép",
+   "ability": {
+    "name": "Bậc Thang Tới Địa Ngục",
+    "mana": "0/50",
+    "desc": [
+     "Nội Tại: Đòn đánh gây thêm 40/60/500 sát thương phép."
+    ]
+   },
+   "stats": {
+    "hp": "850/1530/3754",
+    "ad": "10/15/23",
+    "ap": "100",
+    "armor": "40",
+    "mr": "40",
+    "as": "0.8",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": "Đạt cấp 7 trở lên và triển khai 4 tướng Pentakill hoặc Tốc Kích khác nhau.",
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Bùa Đỏ",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.79,
+      "top1": "10.1%",
+      "games": "1232"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.05,
+      "top1": "13.1%",
+      "games": "5696"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Cuồng Đao Guinsoo",
+       "Trượng Hư Vô"
+      ],
+      "tier": "S",
+      "avp": 3.89,
+      "top1": "11.6%",
+      "games": "621"
+     },
+     {
+      "items": [
+       "Quyền Trượng Thiên Thần",
+       "Cuồng Đao Guinsoo",
+       "Trượng Hư Vô"
+      ],
+      "tier": "A",
+      "avp": 3.91,
+      "top1": "9.5%",
+      "games": "475"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch",
+       "Trượng Hư Vô"
+      ],
+      "tier": "A",
+      "avp": 4.15,
+      "top1": "10.6%",
+      "games": "4496"
+     },
+     {
+      "items": [
+       "Diệt Khổng Lồ",
+       "Cuồng Đao Guinsoo",
+       "Bùa Đỏ"
+      ],
+      "tier": "A",
+      "avp": 3.89,
+      "top1": "10.6%",
+      "games": "442"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "B",
+      "avp": 4.16,
+      "top1": "13.3%",
+      "games": "362"
+     },
+     {
+      "items": [
+       "Dao Điện Statikk",
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 4.13,
+      "top1": "7.7%",
+      "games": "260"
+     },
+     {
+      "items": [
+       "Đao Chớp",
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 4.19,
+      "top1": "10.0%",
+      "games": "269"
+     },
+     {
+      "items": [
+       "Kiếm Của Tay Bạc",
+       "Cuồng Đao Guinsoo",
+       "Trượng Hư Vô"
+      ],
+      "tier": "C",
+      "avp": 3.92,
+      "top1": "17.9%",
+      "games": "106"
+     },
+     {
+      "items": [
+       "Quyền Trượng Thiên Thần",
+       "Dao Điện Statikk",
+       "Cuồng Đao Guinsoo"
+      ],
+      "tier": "C",
+      "avp": 3.68,
+      "top1": "16.9%",
+      "games": "59"
+     },
+     {
+      "items": [
+       "Dao Điện Statikk",
+       "Cuồng Đao Guinsoo",
+       "Mũ Phù Thủy Rabadon"
+      ],
+      "tier": "C",
+      "avp": 3.83,
+      "top1": "13.3%",
+      "games": "60"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Ấn Rock",
+       "Bùa Đỏ",
+       "Trượng Hư Vô"
+      ],
+      "tier": "C",
+      "avp": 2.36,
+      "top1": "18.2%",
+      "games": "11"
+     },
+     {
+      "items": [
+       "Ấn Rock",
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 4.1,
+      "top1": "5.8%",
+      "games": "139"
+     },
+     {
+      "items": [
+       "Ấn Biên Đạo",
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch"
+      ],
+      "tier": "C",
+      "avp": 3.31,
+      "top1": "20.7%",
+      "games": "29"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Găng Bảo Thạch",
+       "Ấn Ngoại Đạo"
+      ],
+      "tier": "C",
+      "avp": 3.68,
+      "top1": "15.9%",
+      "games": "44"
+     },
+     {
+      "items": [
+       "Ấn Rock",
+       "Cuồng Đao Guinsoo",
+       "Kiếm Súng Hextech"
+      ],
+      "tier": "C",
+      "avp": 3.91,
+      "top1": "4.7%",
+      "games": "43"
+     },
+     {
+      "items": [
+       "Cuồng Đao Guinsoo",
+       "Ấn Ngoại Đạo",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "C",
+      "avp": 3.6,
+      "top1": "12.0%",
+      "games": "25"
+     }
+    ]
+   }
+  },
+  "DA_Ezreal19": {
+   "id": "DA_Ezreal19",
+   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ezreal/",
+   "role": "Thuật Sư Vật Lý",
+   "ability": {
+    "name": "Cắn Răng Chịu Đựng",
+    "mana": "0/35",
+    "desc": []
+   },
+   "stats": {
+    "hp": "550/990/1782",
+    "ad": "40/60/90",
+    "ap": "100",
+    "armor": "30",
+    "mr": "30",
+    "as": "0.75",
+    "crit": "25%",
+    "critDmg": "140%",
+    "range": "4"
+   },
+   "unlock": null,
+   "builds": {
+    "best": [
+     {
+      "items": [
+       "Bùa Xanh",
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.24,
+      "top1": "7.0%",
+      "games": "2.814"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 4.17,
+      "top1": "8.3%",
+      "games": "786"
+     },
+     {
+      "items": [
+       "Bùa Xanh Ánh Sáng",
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 3.89,
+      "top1": "11.4%",
+      "games": "166"
+     },
+     {
+      "items": [
+       "Kiếm Tử Thần",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "S",
+      "avp": 4.28,
+      "top1": "7.1%",
+      "games": "552"
+     },
+     {
+      "items": [
+       "Bùa Xanh",
+       "Diệt Khổng Lồ",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 4.55,
+      "top1": "5.2%",
+      "games": "463"
+     },
+     {
+      "items": [
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "S",
+      "avp": 4.64,
+      "top1": "5.6%",
+      "games": "979"
+     }
+    ],
+    "artifact": [
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Bùa Xanh",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 3.64,
+      "top1": "13.2%",
+      "games": "310"
+     },
+     {
+      "items": [
+       "Chùy Bạch Ngân",
+       "Bùa Xanh",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "S",
+      "avp": 3.23,
+      "top1": "21.4%",
+      "games": "112"
+     },
+     {
+      "items": [
+       "Đại Bác Hải Tặc",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "A",
+      "avp": 4.46,
+      "top1": "8.1%",
+      "games": "161"
+     },
+     {
+      "items": [
+       "Lõi Bình Minh",
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "B",
+      "avp": 3.94,
+      "top1": "10.0%",
+      "games": "50"
+     },
+     {
+      "items": [
+       "Lõi Bình Minh",
+       "Bùa Xanh",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "B",
+      "avp": 3.98,
+      "top1": "9.6%",
+      "games": "52"
+     },
+     {
+      "items": [
+       "Lõi Bình Minh",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "B",
+      "avp": 3.92,
+      "top1": "13.2%",
+      "games": "38"
+     }
+    ],
+    "emblem": [
+     {
+      "items": [
+       "Bùa Xanh",
+       "Ấn Hitmaker",
+       "Vô Cực Kiếm"
+      ],
+      "tier": "A",
+      "avp": 4.31,
+      "top1": "10.6%",
+      "games": "123"
+     },
+     {
+      "items": [
+       "Ấn Hitmaker",
+       "Vô Cực Kiếm",
+       "Ngọn Giáo Shojin"
+      ],
+      "tier": "B",
+      "avp": 4.28,
+      "top1": "4.7%",
+      "games": "85"
+     },
+     {
+      "items": [
+       "Ấn Hitmaker",
+       "Vô Cực Kiếm",
+       "Chùy Đoản Côn"
+      ],
+      "tier": "D",
+      "avp": 4.57,
+      "top1": "7.1%",
+      "games": "14"
+     }
+    ]
+   }
+  }
+ }
+}

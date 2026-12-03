@@ -127,6 +127,57 @@ async function saveImage(group, file, kind, id, width) {
   return `${ASSET_URL}/${kind}/${id}.webp`;
 }
 
+/** Ảnh ngang của tướng (DA_xxx_Splash.png) cho thẻ và trang chi tiết. */
+async function saveSplash(id) {
+  try {
+    const buf = await load(`img/champion/${id}_Splash.png`);
+    const dir = path.join(ASSET_DIR, "champions");
+    await sharp(buf).webp({ quality: 85 }).toFile(path.join(dir, `${id}-splash.webp`));
+    return { splash: `${ASSET_URL}/champions/${id}-splash.webp` };
+  } catch {
+    return {};
+  }
+}
+
+const nums = (s) => (s ? String(s).split("/").map((x) => Number(String(x).replace(/[^\d.]/g, ""))) : null);
+
+/** Chỉ số từ dữ liệu thu thập: "700/1260/2268" theo 1/2/3 sao. */
+function crawledStats(c) {
+  if (!c?.stats) return null;
+  const st = c.stats;
+  const hp = nums(st.hp);
+  const ad = nums(st.ad);
+  const mana = nums(st.mana ?? c.ability?.mana);
+  const pct = (v) => (v == null ? null : Number(String(v).replace(/[^\d.]/g, "")));
+  return {
+    hp: hp?.[0] ?? null,
+    ...(hp && hp.length > 1 ? { hpByStar: hp } : {}),
+    mana: mana && mana.length === 2 ? { initial: mana[0], max: mana[1] } : { initial: null, max: null },
+    armor: pct(st.armor),
+    mr: pct(st.mr),
+    ad: ad?.[0] ?? null,
+    ...(ad && ad.length > 1 ? { adByStar: ad } : {}),
+    ap: pct(st.ap),
+    as: pct(st.as),
+    crit: pct(st.crit),
+    critDmg: pct(st.critDmg),
+    range: pct(st.range),
+  };
+}
+
+/** Đổi các đoạn mô tả thu thập được sang cú pháp thẻ của Riot để tô màu như dữ liệu gốc. */
+function abilityMarkup(paragraphs) {
+  return paragraphs
+    .map((p) =>
+      p
+        .replace(/^([^:]{3,40}:)/, "<tftbold>$1</tftbold>")
+        .replace(/(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)+)(\s+sát thương phép)/g, "<magicDamage>$1</magicDamage>$2")
+        .replace(/(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?)+)(\s+sát thương vật lý)/g, "<physicalDamage>$1</physicalDamage>$2")
+        .replace(/(?<![>\d.\/])(\d+(?:\.\d+)?(?:\/\d+(?:\.\d+)?){2})(?![\d.\/<])/g, "<tftbonus>$1</tftbonus>"),
+    )
+    .join("\n\n");
+}
+
 async function saveEmblemIcon(traitId, id) {
   const dir = path.join(ASSET_DIR, "items");
   await mkdir(dir, { recursive: true });
@@ -373,6 +424,9 @@ async function main() {
   // ---- Tướng (chỉ số nhập tay ở data/preview/stats-19.json khi Data Dragon chưa có)
   const statsFile = path.resolve(`data/preview/stats-${SET_ID}.json`);
   const manualStats = existsSync(statsFile) ? JSON.parse(await readFile(statsFile, "utf8")).champions : {};
+  // Chỉ số, vai trò, kỹ năng thu thập từ doihinhtft.vn (data/preview/doihinhtft-19.json) được ưu tiên
+  const crawledFile = path.resolve(`data/preview/doihinhtft-${SET_ID}.json`);
+  const crawled = existsSync(crawledFile) ? JSON.parse(await readFile(crawledFile, "utf8")).champions : {};
   const seen = new Set();
   const outChampions = [];
   for (const [name, , traitNames, idOverride] of src.champions) {
@@ -386,8 +440,8 @@ async function main() {
       name: dd.name,
       cost: dd.cost,
       traits: traitNames.map((t) => traitIdOf.get(t)),
-      ...(manualStats[id]?.role ? { role: manualStats[id].role } : {}),
-      stats: {
+      ...((crawled[id]?.role ?? manualStats[id]?.role) ? { role: crawled[id]?.role ?? manualStats[id].role } : {}),
+      stats: crawledStats(crawled[id]) ?? {
         hp: null,
         mana: manualStats[id]?.mana ?? { initial: null, max: null },
         armor: manualStats[id]?.armor ?? null,
@@ -397,8 +451,14 @@ async function main() {
         as: manualStats[id]?.as ?? null,
         range: manualStats[id]?.range ?? null,
       },
-      ability: { name: manualStats[id]?.ability ?? "", description: "", icon: "", variables: {} },
+      ability: {
+        name: crawled[id]?.ability?.name || manualStats[id]?.ability || "",
+        description: abilityMarkup(crawled[id]?.ability?.desc ?? []),
+        icon: "",
+        variables: {},
+      },
       icon: await saveImage("champion", dd.image.icon, "champions", id, 256),
+      ...(await saveSplash(id)),
     });
   }
   const missing = Object.keys(champions).filter((id) => !seen.has(id));

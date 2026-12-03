@@ -16,6 +16,7 @@ import {
   GiPadlock,
   GiRoundStar,
   GiTrophyCup,
+  GiTwoCoins,
 } from "react-icons/gi";
 import {
   TbArrowBackUp,
@@ -27,6 +28,7 @@ import {
   TbChevronRight,
   TbCheck,
   TbCopy,
+  TbDroplet,
   TbInfoCircle,
   TbMenu2,
   TbPhotoDown,
@@ -62,6 +64,8 @@ export const IconInfo = TbInfoCircle;
 export const IconMenu = TbMenu2;
 export const IconSearch = TbSearch;
 export const IconUndo = TbArrowBackUp;
+export const IconGold = GiTwoCoins;
+export const IconMana = TbDroplet;
 export const IconRedo = TbArrowForwardUp;
 export const IconCopy = TbCopy;
 export const IconImageDown = TbPhotoDown;

@@ -13,7 +13,8 @@ import { buildCompViews, getComps } from "@/lib/comps";
 import TraitList from "@/components/wiki/TraitList";
 import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
-import { formatTrait } from "@/lib/format";
+import { abilityHtml, formatTrait } from "@/lib/format";
+import { championSlugs } from "@/lib/champion-builds";
 import { CURRENT_SET_ID } from "@/lib/site";
 import { formatDate } from "@/lib/ui";
 
@@ -47,15 +48,23 @@ export default async function SetPage({ params }: Props) {
   const prev = index[pos - 1];
   const next = index[pos + 1];
 
-  const champions: ChampionView[] = set.champions.map((c) => ({
-    id: c.id,
-    name: c.name,
-    cost: c.cost,
-    icon: c.icon,
-    traits: c.traits,
-    ...(c.role ? { role: c.role } : {}),
-    ...(c.unlock ? { unlock: c.unlock } : {}),
-  }));
+  const slugs = championSlugs(set);
+  const champions: ChampionView[] = set.champions.map((c) => {
+    const html = abilityHtml(c);
+    return {
+      id: c.id,
+      name: c.name,
+      cost: c.cost,
+      icon: c.icon,
+      traits: c.traits,
+      href: `/sets/${setId}/tuong/${slugs.get(c.id)}`,
+      ...(c.splash ? { splash: c.splash } : {}),
+      ...(c.role ? { role: c.role } : {}),
+      ...(c.unlock ? { unlock: c.unlock } : {}),
+      ...(c.ability.name || html ? { ability: { name: c.ability.name, html } } : {}),
+      stats: c.stats,
+    };
+  });
 
   const traits: TraitView[] = set.traits.map((t) => {
     const f = formatTrait(t);
@@ -188,7 +197,7 @@ export default async function SetPage({ params }: Props) {
           champions: (
             <>
               <h2 className="sr-only">Tướng</h2>
-              <ChampionBrowser setId={setId} champions={champions} traits={traits} />
+              <ChampionBrowser champions={champions} traits={traits} />
             </>
           ),
           traits: (

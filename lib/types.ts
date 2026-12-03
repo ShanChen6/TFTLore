@@ -30,6 +30,12 @@ export interface ChampionStats {
   ad: number | null;
   /** Sát thương đòn đánh theo 1/2/3 sao (nếu có). */
   adByStar?: number[];
+  /** Máu theo 1/2/3 sao (nếu có). */
+  hpByStar?: number[];
+  /** Sức mạnh phép, tỷ lệ và sát thương chí mạng (%), nếu có. */
+  ap?: number | null;
+  crit?: number | null;
+  critDmg?: number | null;
   as: number | null;
   range: number | null;
 }
@@ -61,6 +67,8 @@ export interface Champion {
     variables: Record<string, (number | null)[]>;
   };
   icon: string;
+  /** Ảnh ngang (splash) của tướng, nếu có. */
+  splash?: string;
   /** Có = tướng phải mở khóa trong trận, không bán sẵn trong cửa hàng. */
   unlock?: ChampionUnlock;
 }

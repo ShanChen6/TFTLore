@@ -4,12 +4,13 @@ import Image from "next/image";
 import Select from "../ui/Select";
 import SearchInput from "../ui/SearchInput";
 import { useMemo, useState } from "react";
-import { useDialogFocus } from "../useDialogFocus";
+import Link from "next/link";
 import HtmlText from "./HtmlText";
-import { useSetDetails } from "./useSetDetails";
-import type { ChampionDetail, ChampionView, TraitView } from "./view";
+import Pagination from "../ui/Pagination";
+import ChampionStatsGrid, { hasStats } from "./ChampionStatsGrid";
+import type { ChampionView, TraitView } from "./view";
 import { centerInScroller } from "../ui/centerInScroller";
-import { IconLock as LockIcon, IconClose as X } from "../ui/icons";
+import { IconArrowRight as ArrowRight, IconGold, IconLock as LockIcon, IconMana } from "../ui/icons";
 import { costColor, costLabel, costShort } from "@/lib/ui";
 
 /** Màu theo kiểu sát thương của vai trò: Phép = xanh lam, Vật Lý = cam, Hỗn Hợp = tím. */
@@ -20,11 +21,9 @@ const normalize = (s: string) =>
   s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/g, "d").replace(/Đ/g, "D").toLowerCase();
 
 export default function ChampionBrowser({
-  setId,
   champions,
   traits,
 }: {
-  setId: string;
   champions: ChampionView[];
   traits: TraitView[];
 }) {
@@ -32,7 +31,7 @@ export default function ChampionBrowser({
   const [trait, setTrait] = useState<string>("");
   const [query, setQuery] = useState("");
   const [lockedOnly, setLockedOnly] = useState(false);
-  const [selected, setSelected] = useState<ChampionView | null>(null);
+  const [paging, setPaging] = useState({ key: "", page: 1 });
 
   const traitById = useMemo(() => new Map(traits.map((t) => [t.id, t])), [traits]);
   const unlockCount = useMemo(() => champions.filter((c) => c.unlock).length, [champions]);
@@ -49,10 +48,22 @@ export default function ChampionBrowser({
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
   }, [champions, cost, trait, query, lockedOnly]);
 
+  // về trang 1 mỗi khi bộ lọc đổi
+  const filterKey = `${cost}|${trait}|${query}|${lockedOnly}`;
+  const page = paging.key === filterKey ? paging.page : 1;
+  const setPage = (p: number) => setPaging({ key: filterKey, page: p });
+  const pages = Math.max(1, Math.ceil(visible.length / PER_PAGE));
+  const safePage = Math.min(page, pages);
+  const shown = visible.slice((safePage - 1) * PER_PAGE, safePage * PER_PAGE);
+
   return (
     <div>
       <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center">
-        <div className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0" role="group" aria-label="Lọc theo giá">
+        <div
+          className="-mx-4 flex gap-1.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0 sm:pb-0"
+          role="group"
+          aria-label="Lọc theo giá"
+        >
           <FilterButton active={cost === null} onClick={() => setCost(null)}>
             Tất cả
           </FilterButton>
@@ -69,7 +80,8 @@ export default function ChampionBrowser({
           ))}
           {unlockCount > 0 && (
             <FilterButton active={lockedOnly} onClick={() => setLockedOnly(!lockedOnly)}>
-              <LockIcon aria-hidden className="h-3.5 w-3.5" /> Mở khóa <span className="text-white/55">{unlockCount}</span>
+              <LockIcon aria-hidden className="h-3.5 w-3.5" /> Mở khóa{" "}
+              <span className="text-white/55">{unlockCount}</span>
             </FilterButton>
           )}
         </div>
@@ -79,58 +91,25 @@ export default function ChampionBrowser({
           label="Lọc theo Tộc/Hệ"
           options={[{ value: "", label: "Mọi Tộc/Hệ" }, ...sortedTraits.map((t) => ({ value: t.id, label: t.name }))]}
         />
-        <SearchInput value={query} onChange={setQuery} label="Tìm tướng theo tên" placeholder="Tìm tướng…" className="sm:order-first sm:w-56" />
+        <SearchInput
+          value={query}
+          onChange={setQuery}
+          label="Tìm tướng theo tên"
+          placeholder="Tìm tướng…"
+          className="sm:order-first sm:w-56"
+        />
       </div>
 
       <p className="mt-3 text-xs text-white/50">{visible.length} tướng</p>
 
-      <ul className="mt-2 grid grid-cols-3 gap-2 sm:grid-cols-5 md:grid-cols-6 lg:grid-cols-8">
-        {visible.map((c, i) => (
+      <ul className="mt-2 grid gap-3 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {shown.map((c, i) => (
           <li key={c.id}>
-            <button
-              onClick={() => setSelected(c)}
-              aria-haspopup="dialog"
-              className={`group w-full overflow-hidden rounded-xl border-2 bg-slate-900 text-left shadow-lg shadow-black/30 transition motion-safe:hover:-translate-y-0.5 hover:shadow-fuchsia-500/10 ${costColor(c.cost).border}`}
-            >
-              <div className="relative aspect-square">
-                {/* 4 ảnh đầu nằm trong màn hình đầu tiên: tải ngay để cải thiện LCP */}
-                <Image
-                  src={c.icon}
-                  alt={c.name}
-                  fill
-                  sizes="128px"
-                  className="object-cover transition duration-300 motion-safe:group-hover:scale-105"
-                  priority={i < 4}
-                />
-                <span
-                  className={`absolute top-1 right-1 rounded px-1 text-[10px] font-bold ${costColor(c.cost).bg}`}
-                >
-                  {costShort(c.cost)}
-                </span>
-                {c.unlock && (
-                  <span
-                    className="absolute bottom-1 left-1 flex items-center gap-0.5 rounded bg-fuchsia-700/90 px-1 text-[10px] font-semibold"
-                    title={`Cần mở khóa: ${c.unlock.condition}`}
-                  >
-                    <LockIcon className="h-3 w-3" /> Mở khóa
-                  </span>
-                )}
-              </div>
-              <div className="px-1.5 py-1">
-                <p className="truncate text-sm font-semibold">{c.name}</p>
-                {c.role && <p className={`truncate text-[11px] font-medium ${roleColor(c.role)}`}>{c.role}</p>}
-                <p className="truncate text-xs text-white/50">
-                  {c.traits.map((t) => traitById.get(t)?.name ?? t).join(", ")}
-                </p>
-              </div>
-            </button>
+            <ChampionCard champ={c} traitById={traitById} priority={i < 4} />
           </li>
         ))}
       </ul>
-
-      {selected && (
-        <ChampionModal setId={setId} champ={selected} traitById={traitById} onClose={() => setSelected(null)} />
-      )}
+      <Pagination page={safePage} total={pages} onChange={setPage} className="mt-6" />
     </div>
   );
 }
@@ -160,171 +139,135 @@ function FilterButton({
   );
 }
 
-function ChampionModal({
-  setId,
+const PER_PAGE = 24;
+
+function ChampionCard({
   champ,
   traitById,
-  onClose,
+  priority,
 }: {
-  setId: string;
   champ: ChampionView;
   traitById: Map<string, TraitView>;
-  onClose: () => void;
+  priority: boolean;
 }) {
-  const dialogRef = useDialogFocus<HTMLDivElement>(onClose);
-
-  const { details, error } = useSetDetails(setId);
-  const detail = details?.champions[champ.id];
+  const [tab, setTab] = useState<"skill" | "stats">("skill");
+  const statsReady = hasStats(champ.stats);
+  const mana = champ.stats?.mana.max != null ? `${champ.stats.mana.initial ?? 0}/${champ.stats.mana.max}` : null;
   return (
-    <div
-      className="fixed inset-0 z-50 flex items-end justify-center bg-black/70 p-0 backdrop-blur-sm sm:items-center sm:p-4"
-      onClick={onClose}
-    >
-      <div
-        ref={dialogRef}
-        role="dialog"
-        aria-modal="true"
-        aria-label={champ.name}
-        tabIndex={-1}
-        className="max-h-[90vh] w-full max-w-2xl outline-none overflow-y-auto rounded-t-3xl border border-white/10 bg-slate-900 shadow-2xl shadow-black/60 sm:rounded-3xl"
-        onClick={(e) => e.stopPropagation()}
+    <article className="flex h-full flex-col overflow-hidden rounded-2xl border border-white/10 bg-slate-900/80 shadow-lg shadow-black/30">
+      <Link
+        href={champ.href}
+        className="group relative block h-40 overflow-hidden"
+        aria-label={`${champ.name}, xem chi tiết`}
       >
-        <div className="relative h-48 sm:h-56">
-          <Image src={champ.icon} alt="" fill sizes="672px" className="object-cover object-top" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900 to-transparent" />
-          <button
-            onClick={onClose}
-            aria-label="Đóng"
-            className="absolute top-3 right-3 flex h-11 w-11 items-center justify-center rounded-full bg-black/70 text-base hover:bg-black/90"
+        <Image
+          src={champ.splash ?? champ.icon}
+          alt=""
+          fill
+          sizes="(min-width: 1280px) 300px, (min-width: 640px) 45vw, 100vw"
+          className={`object-cover transition duration-500 motion-safe:group-hover:scale-105 ${champ.splash ? "object-[70%_25%]" : "object-top"}`}
+          priority={priority}
+        />
+        <div className="absolute inset-0 bg-gradient-to-r from-slate-950/90 via-slate-950/40 to-transparent" />
+        <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/80 to-transparent" />
+        <div className="absolute top-3 left-3">
+          <h3 className="text-lg leading-tight font-bold text-white drop-shadow">{champ.name}</h3>
+          {champ.role && <p className={`text-xs font-semibold ${roleColor(champ.role)}`}>{champ.role}</p>}
+        </div>
+        {champ.unlock && (
+          <span
+            className="absolute top-3 right-3 inline-flex items-center gap-1 rounded-full bg-fuchsia-700/90 px-2 py-0.5 text-[11px] font-semibold"
+            title={`Cần mở khóa: ${champ.unlock.condition}`}
           >
-            <X aria-hidden className="h-5 w-5" />
-          </button>
-          <div className="absolute bottom-3 left-4">
-            <span className={`rounded px-1.5 py-0.5 text-xs font-bold ${costColor(champ.cost).bg}`}>
-              {costLabel(champ.cost)}
-            </span>
-            <h3 className="mt-1 text-2xl font-bold">{champ.name}</h3>
-            {champ.role && <p className={`text-sm font-medium ${roleColor(champ.role)}`}>{champ.role}</p>}
-            <div className="mt-1 flex flex-wrap gap-1.5">
-              {champ.traits.map((id) => {
-                const t = traitById.get(id);
-                return (
-                  <span key={id} className="flex items-center gap-1 rounded bg-white/10 px-1.5 py-0.5 text-xs">
-                    {t?.icon && <Image src={t.icon} alt="" width={14} height={14} />}
-                    {t?.name ?? id}
-                  </span>
-                );
-              })}
-            </div>
-          </div>
-        </div>
-
-        <div className="space-y-5 p-4">
-          {champ.unlock && <UnlockBox unlock={champ.unlock} />}
-          {detail ? (
-            <ChampionDetailBody detail={detail} />
-          ) : (
-            <p className="py-8 text-center text-sm text-white/50">
-              {error ? "Không tải được chi tiết tướng." : "Đang tải chi tiết…"}
-            </p>
-          )}
-        </div>
-      </div>
-    </div>
-  );
-}
-
-function UnlockBox({ unlock }: { unlock: NonNullable<ChampionView["unlock"]> }) {
-  return (
-    <div className="rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/10 p-3">
-      <p className="text-sm font-semibold text-fuchsia-200">
-        <LockIcon aria-hidden className="-mt-0.5 mr-1 inline h-4 w-4 align-middle" /> Tướng mở khóa
-        {!unlock.verified && (
-          <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-xs font-normal text-white/70">
-            Chưa xác minh
+            <LockIcon aria-hidden className="h-3 w-3" /> Mở khóa
           </span>
         )}
-      </p>
-      <p className="mt-1 text-sm text-white/85">
-        Không bán sẵn trong cửa hàng. Điều kiện mở khóa: {unlock.condition}
-      </p>
-      {unlock.source && <p className="mt-1 text-xs text-white/55">Nguồn: {unlock.source}</p>}
-    </div>
-  );
-}
+        <ul className="absolute bottom-3 left-3 flex max-w-[70%] flex-col items-start gap-1">
+          {champ.traits.map((id) => {
+            const t = traitById.get(id);
+            return (
+              <li
+                key={id}
+                className="inline-flex items-center gap-1 rounded-full bg-slate-950/80 px-2 py-0.5 text-[11px] text-white/90 ring-1 ring-white/10"
+              >
+                {t?.icon && <Image src={t.icon} alt="" width={12} height={12} className="h-3 w-3" />}
+                {t?.name ?? id}
+              </li>
+            );
+          })}
+        </ul>
+        <span
+          className={`absolute right-3 bottom-3 inline-flex items-center gap-1 rounded-full bg-slate-950/85 px-2 py-0.5 text-xs font-bold ring-1 ring-white/10 ${costColor(champ.cost).text}`}
+          title={costLabel(champ.cost)}
+        >
+          <IconGold aria-hidden className="h-3.5 w-3.5" /> {costShort(champ.cost)}
+        </span>
+      </Link>
 
-function ChampionDetailBody({ detail }: { detail: ChampionDetail }) {
-  const s = detail.stats;
-  const hasStats = Object.values(s).some((v) => v != null && (typeof v !== "object" || v.max != null));
-  if (!hasStats && !detail.ability.name && !detail.ability.html) {
-    return (
-      <p className="py-6 text-center text-sm text-white/55">
-        Chưa có chỉ số và kỹ năng chính thức. Dữ liệu sẽ được cập nhật khi Riot công bố.
-      </p>
-    );
-  }
-  const stats: [string, string | number | null][] = [
-    ...(s.hp != null ? [["Máu", s.hp] as [string, number]] : []),
-    ["Năng lượng", s.mana.max == null ? null : `${s.mana.initial ?? 0}/${s.mana.max}`],
-    ["Giáp", s.armor],
-    ["Kháng phép", s.mr],
-    ["Sát thương", s.adByStar ? s.adByStar.join("/") : s.ad],
-    ["Tốc độ đánh", s.as],
-    ["Tầm đánh", s.range],
-  ];
-  return (
-    <>
-      <dl className="grid grid-cols-3 gap-2 text-center sm:grid-cols-4">
-        {stats.map(([label, value]) => (
-          <div key={label} className="rounded-lg bg-white/5 px-1 py-2">
-            <dt className="text-xs text-white/50">{label}</dt>
-            <dd className="font-mono text-sm">{value ?? "Chưa có"}</dd>
-          </div>
+      <div
+        role="tablist"
+        aria-label={`Thông tin ${champ.name}`}
+        className="mx-3 mt-3 grid grid-cols-2 gap-1 rounded-full bg-white/[0.05] p-1"
+      >
+        {(
+          [
+            ["skill", "Kỹ Năng"],
+            ["stats", "Số Liệu"],
+          ] as const
+        ).map(([k, label]) => (
+          <button
+            key={k}
+            type="button"
+            role="tab"
+            aria-selected={tab === k}
+            onClick={() => setTab(k)}
+            className={`min-h-9 rounded-full text-sm font-medium transition ${
+              tab === k ? "bg-amber-300/15 text-amber-100 ring-1 ring-amber-300/50" : "text-white/60 hover:text-white"
+            }`}
+          >
+            {label}
+          </button>
         ))}
-      </dl>
+      </div>
 
-      <div>
-        <h4 className="font-semibold text-amber-200">{detail.ability.name || "Kỹ năng"}</h4>
-        {detail.ability.html ? (
-          <>
-            <p className="mt-1 text-sm leading-relaxed text-white/80">
-              <HtmlText html={detail.ability.html} />
-            </p>
-            <p className="mt-1 text-xs text-white/55">
-              Giá trị dạng a / b / c tương ứng 1★ / 2★ / 3★. Dấu “?” là giá trị được tính trong trận.
-            </p>
-          </>
+      <div className="flex-1 px-3 pt-3 pb-2 text-sm" role="tabpanel">
+        {tab === "skill" ? (
+          champ.ability ? (
+            <>
+              <p className="flex items-baseline justify-between gap-2">
+                <span className="font-semibold text-amber-200">{champ.ability.name || "Kỹ năng"}</span>
+                {mana && (
+                  <span className="inline-flex shrink-0 items-center gap-0.5 font-mono text-xs text-sky-300">
+                    <IconMana aria-hidden className="h-3.5 w-3.5" /> {mana}
+                  </span>
+                )}
+              </p>
+              {champ.ability.html ? (
+                <p className="mt-1.5 line-clamp-5 leading-relaxed text-white/75">
+                  <HtmlText html={champ.ability.html} />
+                </p>
+              ) : (
+                <p className="mt-1.5 text-white/50">Mô tả kỹ năng đang được cập nhật.</p>
+              )}
+            </>
+          ) : (
+            <p className="text-white/50">Chưa có thông tin kỹ năng.</p>
+          )
+        ) : statsReady ? (
+          <ChampionStatsGrid stats={champ.stats!} compact />
         ) : (
-          <p className="mt-1 text-sm text-white/55">Mô tả kỹ năng đang được cập nhật.</p>
+          <p className="text-white/50">Chưa có số liệu.</p>
         )}
       </div>
 
-      {detail.ability.variables.length > 0 && (
-        <div className="overflow-x-auto">
-          <table className="w-full text-sm">
-            <thead>
-              <tr className="text-left text-xs text-white/50">
-                <th className="py-1 font-normal">Chỉ số kỹ năng</th>
-                <th className="py-1 text-right font-normal">1★</th>
-                <th className="py-1 text-right font-normal">2★</th>
-                <th className="py-1 text-right font-normal">3★</th>
-              </tr>
-            </thead>
-            <tbody>
-              {detail.ability.variables.map((v) => (
-                <tr key={v.name} className="border-t border-white/5">
-                  <td className="py-1 font-mono text-xs text-white/70">{v.name}</td>
-                  {v.values.map((x, i) => (
-                    <td key={i} className="py-1 text-right font-mono">
-                      {x}
-                    </td>
-                  ))}
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
-    </>
+      <div className="flex justify-end px-3 pb-3">
+        <Link
+          href={champ.href}
+          className="inline-flex min-h-9 items-center gap-1 rounded-full border border-white/15 px-3.5 text-xs font-semibold text-amber-200 transition hover:border-amber-300"
+        >
+          Chi tiết <ArrowRight aria-hidden className="h-3.5 w-3.5" />
+        </Link>
+      </div>
+    </article>
   );
 }
