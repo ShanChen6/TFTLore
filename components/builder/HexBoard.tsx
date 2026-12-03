@@ -50,35 +50,37 @@ export default function HexBoard({
 }) {
   const unitAt = new Map(units.map((u) => [u.pos, u]));
   return (
-    <div className="hex-board mx-auto w-fit select-none" style={{ ["--cols" as string]: cols }}>
-      {Array.from({ length: rows }, (_, r) => (
-        <div key={r} className={`hex-row flex ${r % 2 === 1 ? "hex-row-odd" : ""}`}>
-          {Array.from({ length: cols }, (_, c) => {
-            const pos = r * cols + c;
-            const unit = unitAt.get(pos);
-            return (
-              <HexCell
-                key={pos}
-                pos={pos}
-                label={`Hàng ${r + 1}, ô ${c + 1}`}
-                onMoveHere={selectedPos !== null && !unit ? () => onMove(selectedPos, pos) : undefined}
-              >
-                {unit && champById.get(unit.champion) && (
-                  <BoardUnit
-                    unit={unit}
-                    champ={champById.get(unit.champion)!}
-                    itemById={itemById}
-                    selected={selectedPos === pos}
-                    onSelect={() => onSelect(pos)}
-                    onRemove={() => onRemove(pos)}
-                    showName={showNames}
-                  />
-                )}
-              </HexCell>
-            );
-          })}
-        </div>
-      ))}
+    <div className="hex-wrap" style={{ ["--cols" as string]: cols }}>
+      <div className="hex-board mx-auto w-fit select-none">
+        {Array.from({ length: rows }, (_, r) => (
+          <div key={r} className={`hex-row flex ${r % 2 === 1 ? "hex-row-odd" : ""}`}>
+            {Array.from({ length: cols }, (_, c) => {
+              const pos = r * cols + c;
+              const unit = unitAt.get(pos);
+              return (
+                <HexCell
+                  key={pos}
+                  pos={pos}
+                  label={`Hàng ${r + 1}, ô ${c + 1}`}
+                  onMoveHere={selectedPos !== null && !unit ? () => onMove(selectedPos, pos) : undefined}
+                >
+                  {unit && champById.get(unit.champion) && (
+                    <BoardUnit
+                      unit={unit}
+                      champ={champById.get(unit.champion)!}
+                      itemById={itemById}
+                      selected={selectedPos === pos}
+                      onSelect={() => onSelect(pos)}
+                      onRemove={() => onRemove(pos)}
+                      showName={showNames}
+                    />
+                  )}
+                </HexCell>
+              );
+            })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

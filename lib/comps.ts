@@ -40,6 +40,8 @@ export type PathStep = {
   level: number;
   /** Nhãn của bước (lộ trình mở khóa), vd "Mở khóa", "Có Smeech". */
   label?: string;
+  /** Chữ ngắn trên thanh cấp khi bước không có nhãn, vd "6/9" Tộc/Hệ cần cho Smeech. */
+  badge?: string;
   note?: string;
   /** Ô linh hoạt (Sona: thay bằng tướng Collab của trận). */
   flexSlots?: string[];
@@ -112,6 +114,7 @@ export interface LadderStage {
   remove: ChampMini[];
   emblemHolder: string | null;
   label?: string;
+  badge?: string;
   note?: string;
   /** Ô linh hoạt cho tướng Collab của trận (Sona). */
   flex?: ChampMini[];
@@ -268,6 +271,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
     return {
       level: st.level,
       label: st.label,
+      badge: st.badge,
       note: st.note,
       milestones: [],
       reached: null,
@@ -275,7 +279,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
       remove: st.remove.map(mini),
       flex: st.flexSlots?.map(mini),
       flexLabel: st.flexLabel,
-      emblemHolder: null,
+      emblemHolder: st.emblemHolder ? (champ.get(st.emblemHolder)?.name ?? null) : null,
       view: {
         level: st.level,
         units: b.units,
@@ -285,9 +289,9 @@ export function buildCompViews(set: SetData, data: CompsData) {
         early: b.early,
         flex: b.flex,
         href: b.href,
-        subtitle: `${st.label ?? `Cấp ${st.level}`}: cấp ${st.level}, kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
+        subtitle: `${st.label ? `${st.label}: cấp` : "Cấp"} ${st.level}, kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
         quest: st.note ? { text: st.note, done: false } : null,
-        status: { text: st.label ?? `Cấp ${st.level}`, ok: true },
+        status: { text: st.label ?? (st.badge ? `${st.badge} Tộc/Hệ` : `Cấp ${st.level}`), ok: true },
       },
     };
   };
@@ -303,7 +307,8 @@ export function buildCompViews(set: SetData, data: CompsData) {
     status: { text: `${c.activeNonUnique}/${need} Tộc/Hệ`, ok: c.unlocks },
     ...base(c, c.trait ?? null),
     path: c.path?.map((st) => unlockStage(c, st, c.trait ?? null)),
-    defaultStage: 0,
+    // mặc định mở ở bước mở khóa; các bước trước là đầu và giữa trận
+    defaultStage: Math.max(0, c.path?.findIndex((st) => st.label === "Mở khóa") ?? 0),
     targetIcon: data.assumptions.smeech ? thumb(champ.get(data.assumptions.smeech)!.icon) : undefined,
   });
   const smeechViews = data.smeechComps.map((c) =>

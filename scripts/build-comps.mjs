@@ -389,6 +389,7 @@ const SHOP_CAP = {
 const LADDER_START = 3;
 const KEEP_WEIGHT = 0.7;
 function ladderActive(u, T) {
+  if (!T) return activeTraits(traitCounts(u)).map(([t]) => t);
   const holder = u.some((c) => !c.traits.includes(T));
   return activeTraits(traitCounts(u, holder ? [{ trait: T }] : [])).map(([t]) => t);
 }
@@ -440,10 +441,11 @@ function ladderPath(finalUnits, T, level) {
       active,
       viaEmblem: active.filter((t) => !without.has(t)),
       // người giữ Ấn: giữ nguyên tướng đang đeo nếu còn trên bàn, không thì tướng đắt nhất chưa có Tộc/Hệ của Ấn
-      emblemHolder:
-        (holder && ids.has(holder) ? holder : null) ??
-        [...units].filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost)[0]?.id ??
-        null,
+      emblemHolder: !T
+        ? null
+        : ((holder && ids.has(holder) ? holder : null) ??
+          [...units].filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost)[0]?.id ??
+          null),
       // phương án thay thế cho từng tướng mới: giữ nguyên số Tộc/Hệ, vẫn có trong shop ở cấp này
       alternatives: Object.fromEntries(
         add.map((c) => [
@@ -622,9 +624,22 @@ for (const c of [...smeechComps, ...smeechByTrait]) {
     : boardFor({ size: 9, forced: [smeech], keep: core, emblems: coreEm, seed: `${c.id}-s9`, ...jazz });
   const u2 = boardFor({ size: 10, forced: [smeech], keep: u1, emblems: coreEm, seed: `${c.id}-s10`, ...jazz });
   const coreNames = core.map((x) => x.name).join(", ");
+  // đầu và giữa trận (cấp 3 đến 8): lộ trình theo tỉ lệ shop, giữ tướng để tiến tới lõi mở khóa
+  const T = c.trait ?? coreEm[0]?.trait ?? null;
+  const early = ladderPath(u0, T, LEVEL_SMEECH)
+    .filter((st) => st.level < LEVEL_SMEECH)
+    .map((st) => ({
+      ...st,
+      milestones: [],
+      badge: `${st.activeNonUnique}/${NEED}`,
+      note: `Kích hoạt ${st.activeNonUnique}/${NEED} Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech.`,
+    }));
+  const lastEarly = early.length ? champObjs(early.at(-1).units) : [];
   c.path = [
+    ...early,
     unlockStep({
       units: u0,
+      prev: lastEarly,
       emblems: coreEm,
       level: 9,
       label: "Mở khóa",
@@ -655,9 +670,10 @@ for (const c of [...smeechComps, ...smeechByTrait]) {
       target: smeech.id,
     }),
   ];
+  const unlockAt = early.length;
   if (free) {
-    c.path[0].flexSlots = [free.id];
-    c.path[0].flexLabel = "Ô tự do, nhường cho Smeech khi mở khóa";
+    c.path[unlockAt].flexSlots = [free.id];
+    c.path[unlockAt].flexLabel = "Ô tự do, nhường cho Smeech khi mở khóa";
   }
   c.core = core.map((x) => x.id);
 }

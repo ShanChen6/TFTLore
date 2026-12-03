@@ -58,8 +58,33 @@ export default function CompExplorer({
     top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
   const [open, setOpen] = useState<string | null>(traitViews[0]?.id ?? null);
+  // Lõi cho Ấn ngẫu nhiên (Thứ Hạng Tộc Hệ, Smeech): chọn Ấn ban đầu rồi xem một đội hình theo lộ trình
+  const [emblem, setEmblem] = useState<string | null>(null);
+  const [closed, setClosed] = useState<string | null>(null);
+  const picker = tab === "ladder" || (tab === "smeech" && isSmeech);
+  const emblemOptions = useMemo(() => {
+    if (!picker) return [];
+    const views = tab === "ladder" ? ladderViews : smeechTraitViews;
+    const opts = traitFilters
+      .map((t) => {
+        const v = views.find((x) => x.traitId === t.id);
+        return v ? { id: t.id, name: t.name, icon: v.emblems[0]?.icon ?? t.icon } : null;
+      })
+      .filter((o): o is { id: string; name: string; icon: string } => o !== null);
+    return tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0")
+      ? [{ id: "none", name: "Không có Ấn", icon: "" }, ...opts]
+      : opts;
+  }, [picker, tab, ladderViews, smeechTraitViews, smeechViews, traitFilters]);
+  const picked = emblemOptions.some((o) => o.id === emblem) ? emblem : null;
 
   const list = useMemo(() => {
+    if (picker) {
+      if (!picked) return [];
+      if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked);
+      return picked === "none"
+        ? smeechViews.filter((v) => v.id === "smeech-0")
+        : smeechTraitViews.filter((v) => v.traitId === picked);
+    }
     const nq = norm(q.trim());
     const match = (v: CompView) =>
       (trait === "all" || v.traitId === trait) &&
@@ -68,10 +93,22 @@ export default function CompExplorer({
           nq,
         ));
     if (tab === "trait") return traitViews.filter((v) => (rarity === "all" || String(v.rarity) === rarity) && match(v));
-    if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && match(v));
-    if (!isSmeech) return unlockViews.filter((v) => v.filterKey === target && match(v));
-    return [...smeechViews, ...smeechTraitViews].filter(match);
-  }, [tab, rarity, trait, q, traitViews, smeechViews, smeechTraitViews, ladderViews, unlockViews, isSmeech, target]);
+    return unlockViews.filter((v) => v.filterKey === target && match(v));
+  }, [
+    picker,
+    picked,
+    tab,
+    rarity,
+    trait,
+    q,
+    level,
+    traitViews,
+    smeechViews,
+    smeechTraitViews,
+    ladderViews,
+    unlockViews,
+    target,
+  ]);
 
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
 
@@ -145,8 +182,8 @@ export default function CompExplorer({
                 ]}
               />
               <p className="text-sm text-white/60">
-                Lõi tặng 1 Ấn ngẫu nhiên: mỗi đội hình xoay quanh một Ấn có thể nhận. Mốc thưởng 2 đến 10, rồi 13
-                Tộc/Hệ.
+                Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến
+                10, rồi 13 Tộc/Hệ.
               </p>
             </div>
           ) : (
@@ -174,37 +211,39 @@ export default function CompExplorer({
               />
               {targetInfo?.condition && (
                 <p className="text-sm text-white/60">
-                  Điều kiện mở khóa: {targetInfo.condition} Chọn bước trên thanh để xem đội hình trước và sau khi mở
-                  khóa.
+                  Điều kiện mở khóa: {targetInfo.condition}{" "}
+                  {isSmeech
+                    ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
+                    : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
                 </p>
               )}
             </div>
           )}
-          <SearchInput
-            label="Tìm đội hình"
-            value={q}
-            onChange={setQ}
-            placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
-            className="lg:w-72"
-          />
-        </div>
-        {(tab !== "smeech" || isSmeech) && (
-          <div
-            role="radiogroup"
-            aria-label={tab === "trait" ? "Lọc theo Tộc/Hệ" : "Lọc theo Ấn"}
-            className="flex gap-1.5 overflow-x-auto pb-1"
-          >
-            <TraitPill
-              active={trait === "all"}
-              onClick={() => setTrait("all")}
-              label={tab === "trait" ? "Mọi Tộc/Hệ" : "Mọi Ấn"}
+          {!picker && (
+            <SearchInput
+              label="Tìm đội hình"
+              value={q}
+              onChange={setQ}
+              placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
+              className="lg:w-72"
             />
+          )}
+        </div>
+        {picker && (
+          <EmblemPicker
+            options={emblemOptions}
+            value={picked}
+            onChange={(id) => {
+              setEmblem(id);
+              setClosed(null);
+            }}
+          />
+        )}
+        {tab === "trait" && (
+          <div role="radiogroup" aria-label="Lọc theo Tộc/Hệ" className="flex gap-1.5 overflow-x-auto pb-1">
+            <TraitPill active={trait === "all"} onClick={() => setTrait("all")} label="Mọi Tộc/Hệ" />
             {traitFilters
-              .filter((t) =>
-                (tab === "trait" ? traitViews : tab === "ladder" ? ladderViews : smeechTraitViews).some(
-                  (v) => v.traitId === t.id,
-                ),
-              )
+              .filter((t) => traitViews.some((v) => v.traitId === t.id))
               .map((t) => (
                 <TraitPill
                   key={t.id}
@@ -218,10 +257,26 @@ export default function CompExplorer({
         )}
       </div>
 
-      <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
-        {list.length} đội hình
-      </p>
-      {list.length === 0 ? (
+      {picker ? (
+        !picked ? (
+          <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
+            Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
+          </p>
+        ) : (
+          <ul className="mt-4 space-y-3">
+            {list.map((v) => (
+              <li key={v.id}>
+                <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
+              </li>
+            ))}
+          </ul>
+        )
+      ) : (
+        <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
+          {list.length} đội hình
+        </p>
+      )}
+      {picker ? null : list.length === 0 ? (
         <p className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
           Không có đội hình nào khớp bộ lọc.
         </p>
@@ -235,12 +290,64 @@ export default function CompExplorer({
         </ul>
       )}
       <Pagination
-        page={page}
-        total={Math.ceil(list.length / PER_PAGE)}
+        page={picker ? 1 : page}
+        total={picker ? 0 : Math.ceil(list.length / PER_PAGE)}
         onChange={setPage}
         label="Phân trang đội hình"
         className="mt-6"
       />
+    </div>
+  );
+}
+
+/** Chọn Ấn ban đầu: lưới icon Ấn, chọn một Ấn để xem đội hình theo lộ trình. */
+function EmblemPicker({
+  options,
+  value,
+  onChange,
+}: {
+  options: { id: string; name: string; icon: string }[];
+  value: string | null;
+  onChange: (id: string) => void;
+}) {
+  return (
+    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
+      <p className="mb-2 text-sm font-semibold text-white/80">Ấn ban đầu</p>
+      <div
+        role="radiogroup"
+        aria-label="Chọn Ấn ban đầu"
+        className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5"
+      >
+        {options.map((o) => {
+          const active = o.id === value;
+          return (
+            <button
+              key={o.id}
+              type="button"
+              role="radio"
+              aria-checked={active}
+              onClick={() => onChange(o.id)}
+              className={`flex min-h-11 flex-col items-center gap-1 rounded-md border px-1 py-2 text-center text-xs transition ${
+                active
+                  ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+              }`}
+            >
+              {o.icon ? (
+                <Image src={o.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-sm" />
+              ) : (
+                <span
+                  aria-hidden
+                  className="flex h-8 w-8 items-center justify-center rounded-sm border border-dashed border-white/25 text-white/50"
+                >
+                  –
+                </span>
+              )}
+              <span className="line-clamp-2 leading-tight">{o.name}</span>
+            </button>
+          );
+        })}
+      </div>
     </div>
   );
 }
@@ -431,7 +538,10 @@ function MilestoneTrack({
   );
 }
 
-/** Thanh chọn cấp: mỗi ô là một cấp trong lộ trình, kèm mốc Tộc/Hệ đạt được ở cấp đó. */
+/** Giai đoạn trận theo cấp: cấp 3–4 đầu trận, 5–7 giữa trận, từ 8 trở đi cuối trận. */
+const phaseOf = (level: number) => (level <= 4 ? "Đầu trận" : level <= 7 ? "Giữa trận" : "Cuối trận");
+
+/** Thanh chọn cấp: mỗi ô là một cấp trong lộ trình, gom theo giai đoạn đầu, giữa và cuối trận. */
 function LevelBar({
   stages,
   value,
@@ -443,46 +553,74 @@ function LevelBar({
   onChange: (lv: number) => void;
   className?: string;
 }) {
+  const groups: { phase: string; items: { s: LadderStage; i: number }[] }[] = [];
+  stages.forEach((s, i) => {
+    const phase = phaseOf(s.level);
+    if (groups.at(-1)?.phase !== phase) groups.push({ phase, items: [] });
+    groups.at(-1)!.items.push({ s, i });
+  });
+  const showPhases = groups.length > 1;
   return (
     <div className={className}>
-      <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-1">
-        {stages.map((s, i) => {
-          const active = i === value;
-          return (
-            <button
-              key={i}
-              type="button"
-              role="radio"
-              aria-checked={active}
-              onClick={() => onChange(i)}
-              title={s.milestones.length ? `Cấp ${s.level}: đạt mốc ${s.milestones.join(", ")}` : `Cấp ${s.level}`}
-              className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
-                active
-                  ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
-                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-              }`}
-            >
-              <span className="text-[10px] leading-none text-current/70 uppercase opacity-70">Cấp</span>
-              <span className="text-sm leading-tight font-bold tabular-nums">{s.level}</span>
-              <span
-                className={`mt-0.5 rounded-sm px-1 text-[10px] leading-4 font-semibold tabular-nums ${
-                  s.milestones.length || s.label ? "bg-amber-300 text-slate-950" : "text-white/40"
-                } ${s.label ? "max-w-full truncate" : ""}`}
-              >
-                {s.label ? (
-                  s.label
-                ) : s.reached ? (
-                  <>
-                    <span className="hidden sm:inline">Mốc </span>
-                    {s.reached}
-                  </>
-                ) : (
-                  "–"
-                )}
+      <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-2">
+        {groups.map((g) => (
+          <div key={g.phase} className="flex min-w-0 flex-col gap-1" style={{ flex: g.items.length }}>
+            {showPhases && (
+              <span className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-white/50 uppercase">
+                <span className="truncate">{g.phase}</span>
+                <span aria-hidden className="h-px flex-1 bg-white/10" />
               </span>
-            </button>
-          );
-        })}
+            )}
+            <div className="flex gap-1">
+              {g.items.map(({ s, i }) => {
+                const active = i === value;
+                const badge = s.label ?? s.badge;
+                return (
+                  <button
+                    key={i}
+                    type="button"
+                    role="radio"
+                    aria-checked={active}
+                    onClick={() => onChange(i)}
+                    title={
+                      s.milestones.length
+                        ? `Cấp ${s.level}: đạt mốc ${s.milestones.join(", ")}`
+                        : `${g.phase}, cấp ${s.level}${s.label ? `: ${s.label}` : s.badge ? `: ${s.badge} Tộc/Hệ` : ""}`
+                    }
+                    className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
+                      active
+                        ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+                        : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+                    }`}
+                  >
+                    <span className="text-[10px] leading-none text-current/70 uppercase opacity-70">Cấp</span>
+                    <span className="text-sm leading-tight font-bold tabular-nums">{s.level}</span>
+                    <span
+                      className={`mt-0.5 max-w-full truncate rounded-sm px-1 text-[10px] leading-4 font-semibold tabular-nums ${
+                        s.milestones.length || s.label
+                          ? "bg-amber-300 text-slate-950"
+                          : s.badge
+                            ? "bg-white/10 text-white/80"
+                            : "text-white/40"
+                      }`}
+                    >
+                      {badge ? (
+                        badge
+                      ) : s.reached ? (
+                        <>
+                          <span className="hidden sm:inline">Mốc </span>
+                          {s.reached}
+                        </>
+                      ) : (
+                        "–"
+                      )}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );
