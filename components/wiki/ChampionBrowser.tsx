@@ -64,7 +64,7 @@ export default function ChampionBrowser({
           ))}
           {unlockCount > 0 && (
             <FilterButton active={lockedOnly} onClick={() => setLockedOnly(!lockedOnly)}>
-              <LockIcon className="h-3.5 w-3.5" /> Mở khóa <span className="text-white/55">{unlockCount}</span>
+              <LockIcon aria-hidden className="h-3.5 w-3.5" /> Mở khóa <span className="text-white/55">{unlockCount}</span>
             </FilterButton>
           )}
         </div>
@@ -142,7 +142,7 @@ function FilterButton({
     <button
       onClick={onClick}
       aria-pressed={active}
-      className={`min-h-11 rounded-full border px-3.5 py-1.5 text-sm transition sm:min-h-9 ${
+      className={`inline-flex min-h-11 shrink-0 items-center gap-1.5 rounded-full border px-3.5 py-1.5 text-sm transition sm:min-h-9 ${
         active ? "border-amber-300 bg-amber-300/15 text-amber-100" : "border-white/15 hover:border-white/40"
       }`}
     >
@@ -228,7 +228,7 @@ function UnlockBox({ unlock }: { unlock: NonNullable<ChampionView["unlock"]> }) 
   return (
     <div className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/10 p-3">
       <p className="text-sm font-semibold text-fuchsia-200">
-        <LockIcon className="-mt-0.5 h-4 w-4" /> Tướng mở khóa
+        <LockIcon aria-hidden className="-mt-0.5 mr-1 inline h-4 w-4 align-middle" /> Tướng mở khóa
         {!unlock.verified && (
           <span className="ml-2 rounded bg-white/10 px-1.5 py-0.5 text-xs font-normal text-white/70">
             Chưa xác minh

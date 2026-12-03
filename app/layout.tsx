@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Be_Vietnam_Pro, Chakra_Petch } from "next/font/google";
 import "./globals.css";
 import Navbar from "@/components/Navbar";
+import ScrollActivity from "@/components/ScrollActivity";
 import Footer from "@/components/Footer";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
@@ -37,6 +38,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html lang="vi" className={`${body.variable} ${heading.variable}`}>
       <body className="flex min-h-screen flex-col text-white antialiased">
+        <ScrollActivity />
         <Navbar />
         <main className="flex-1">{children}</main>
         <Footer />

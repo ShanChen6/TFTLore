@@ -324,8 +324,8 @@ const smeechComps = [0, 1, 2, 3].map((k) => ({
   augments: k === 0 ? [] : emblemAugs(k),
   ...smeechComp(k),
 }));
-const emblemTraitIds = [...new Set(traitAugments.filter((a) => a.emblems === 1 && emblemItem.has(a.trait)).map((a) => a.trait))].sort();
-const smeechByTrait = emblemTraitIds.map((T) => ({
+// Mọi Ấn có thể có (từ Lõi Tộc/Hệ, Lõi Ấn ngẫu nhiên hoặc ghép Xẻng/Chảo)
+const smeechByTrait = [...emblemItem.keys()].filter((t) => !isUnique(t)).sort().map((T) => ({
   id: `smeech-trait-${T}`,
   level: LEVEL_SMEECH,
   emblemCount: 1,
@@ -334,29 +334,34 @@ const smeechByTrait = emblemTraitIds.map((T) => ({
   ...smeechComp(1, T),
 }));
 
-// ---------- 3. Lõi Thứ Hạng Tộc Hệ: phần thưởng theo số Tộc/Hệ không độc nhất được kích hoạt (mốc 2–10, 13)
+// ---------- 3. Lõi Thứ Hạng Tộc Hệ: phần thưởng theo số Tộc/Hệ không độc nhất được kích hoạt (mốc 2–10, 13).
+// Lõi tặng 1 Ấn ngẫu nhiên → mỗi Ấn có thể nhận được là một trường hợp, xây đội hình quanh đúng Ấn đó.
 const ladderAug = set.augments.find((a) => /TraitLadder$/.test(a.id));
 const LADDER_MILESTONES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 13];
+const allEmblemTraits = [...emblemItem.keys()].filter((t) => !isUnique(t)).sort();
+const holderFor = (units, T) => units.filter((c) => !c.traits.includes(T)).sort((a, b) => b.cost - a.cost || a.id.localeCompare(b.id))[0];
 const ladderComps = ladderAug
-  ? [9, 10].flatMap((level) =>
-      [1, 2, 3].map((k) => {
-        // Lõi tặng 1 Ấn ngẫu nhiên; giả định Ấn đó là Ấn có lợi nhất, k − 1 Ấn còn lại ghép từ Xẻng/Chảo
+  ? [10, 9].flatMap((level) =>
+      allEmblemTraits.map((T) => {
+        const emb = (u) => {
+          const h = holderFor(u, T);
+          return h ? [{ trait: T, holder: h.id }] : [];
+        };
         const units = search({
           size: level,
-          score: (u) => {
-            const emblems = bestEmblems(u, k);
-            return [activeTraits(traitCounts(u, emblems)).length, u.reduce((s, c) => s + c.cost, 0), -emblems.length];
-          },
-          seed: hash(`ladder-${level}-${k}`),
-          restarts: 160,
-          steps: 1000,
+          score: (u) => [activeTraits(traitCounts(u, emb(u))).length, u.reduce((s, c) => s + c.cost, 0)],
+          seed: hash(`ladder-${level}-${T}`),
+          prefer: pool.filter((c) => c.traits.includes(T)),
+          restarts: 90,
+          steps: 800,
         });
-        const d = describe(units, bestEmblems(units, k));
+        const d = describe(units, emb(units));
         const reached = LADDER_MILESTONES.filter((m) => m <= d.activeNonUnique).pop() ?? null;
         return {
-          id: `ladder-${level}-${k}`,
+          id: `ladder-${level}-${T}`,
           level,
-          emblemCount: k,
+          trait: T,
+          emblemCount: 1,
           augment: ladderAug.id,
           augments: [ladderAug.id],
           rarity: ladderAug.rarity ?? null,
@@ -397,7 +402,7 @@ for (const c of traitComps)
     } | ${c.units.map(name).join(", ")}`,
   );
 for (const c of ladderComps)
-  console.log(`  Thứ Hạng cấp ${c.level}, ${c.emblemCount} Ấn: ${c.activeNonUnique} tộc (mốc ${c.reached}) | ${c.units.map(name).join(", ")}`);
+  console.log(`  Thứ Hạng cấp ${c.level}, Ấn ${tname(c.trait)}: ${c.activeNonUnique} tộc (mốc ${c.reached})`);
 for (const c of [...smeechComps, ...smeechByTrait])
   console.log(
     `  Smeech ${c.emblemCount} Ấn${c.trait ? ` (${tname(c.trait)})` : ""}: ${c.activeNonUnique} tộc ${c.unlocks ? "✔" : "✘"} | ${c.units

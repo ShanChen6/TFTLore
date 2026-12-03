@@ -1,8 +1,8 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
-import { Button } from "../ui/Button";
+import { useMemo, useRef, useState } from "react";
+import Pagination from "../ui/Pagination";
 import Chip from "../ui/Chip";
 import RarityBadge from "../ui/RarityBadge";
 import SearchInput from "../ui/SearchInput";
@@ -34,20 +34,20 @@ const GROUPS: { value: Filter; label: string }[] = [
 
 const TIER_LABEL = { circlet: "Vòng Tròn", crown: "Vương Miện", prismatic: "Nhạc Hội" } as const;
 
-const norm = (s: string) =>
-  s
-    .normalize("NFD")
-    .replace(/[̀-ͯ]/g, "")
-    .replace(/đ/gi, "d")
-    .toLowerCase();
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 
-const PAGE = 48;
+const PAGE = 24;
 
 export default function AugmentBrowser({ augments }: { augments: AugmentView[] }) {
   const [group, setGroup] = useState<Filter>("all");
   const [rarity, setRarity] = useState<RarityFilter>("all");
   const [q, setQ] = useState("");
-  const [limit, setLimit] = useState(PAGE);
+  const [page, setPageRaw] = useState(1);
+  const top = useRef<HTMLDivElement>(null);
+  const setPage = (p: number) => {
+    setPageRaw(p);
+    top.current?.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
 
   const counts = useMemo(() => {
     const c: Record<string, number> = { all: augments.length };
@@ -76,35 +76,35 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
   }, [augments, group, rarity, q]);
 
   return (
-    <div>
+    <div ref={top} className="scroll-mt-32">
       <div className="flex flex-col gap-3">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <Segmented
-          label="Nhóm Lõi Nâng Cấp"
-          value={group}
-          onChange={(v) => {
-            setGroup(v);
-            setLimit(PAGE);
-          }}
-          options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
-        />
-        <SearchInput
-          label="Tìm Lõi Nâng Cấp"
-          value={q}
-          onChange={(v) => {
-            setQ(v);
-            setLimit(PAGE);
-          }}
-          placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
-          className="lg:w-72"
-        />
+          <Segmented
+            label="Nhóm Lõi Nâng Cấp"
+            value={group}
+            onChange={(v) => {
+              setGroup(v);
+              setPageRaw(1);
+            }}
+            options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
+          />
+          <SearchInput
+            label="Tìm Lõi Nâng Cấp"
+            value={q}
+            onChange={(v) => {
+              setQ(v);
+              setPageRaw(1);
+            }}
+            placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
+            className="lg:w-72"
+          />
         </div>
         <Segmented
           label="Bậc Lõi Nâng Cấp"
           value={rarity}
           onChange={(v) => {
             setRarity(v);
-            setLimit(PAGE);
+            setPageRaw(1);
           }}
           options={[
             { value: "all" as RarityFilter, label: "Mọi bậc", count: rarityCounts.all },
@@ -124,7 +124,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
         </p>
       ) : (
         <ul className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
-          {list.slice(0, limit).map((a) => (
+          {list.slice((page - 1) * PAGE, page * PAGE).map((a) => (
             <li key={a.id} className="surface flex gap-3 p-3.5">
               <Image
                 src={a.icon}
@@ -139,9 +139,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
                   {a.rarity && <RarityBadge rarity={a.rarity} />}
                   {a.traitName && <Chip className="py-0.5">{a.traitName}</Chip>}
                   {a.tier && <Chip className="py-0.5">{TIER_LABEL[a.tier]}</Chip>}
-                  {a.emblems ? (
-                    <Chip className="py-0.5">+{a.emblems} Ấn</Chip>
-                  ) : null}
+                  {a.emblems ? <Chip className="py-0.5">+{a.emblems} Ấn</Chip> : null}
                 </div>
                 <p className="mt-2 text-sm leading-relaxed whitespace-pre-line text-white/70">{a.description}</p>
               </div>
@@ -149,13 +147,13 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
           ))}
         </ul>
       )}
-      {list.length > limit && (
-        <div className="mt-5 text-center">
-          <Button onClick={() => setLimit((l) => l + PAGE * 2)}>
-            Xem thêm {Math.min(PAGE * 2, list.length - limit)} / còn {list.length - limit} Lõi
-          </Button>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        total={Math.ceil(list.length / PAGE)}
+        onChange={setPage}
+        label="Phân trang Lõi Nâng Cấp"
+        className="mt-6"
+      />
     </div>
   );
 }

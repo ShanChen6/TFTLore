@@ -8,7 +8,7 @@ import AugmentBrowser, { type AugmentView } from "@/components/wiki/AugmentBrows
 import ChampionBrowser from "@/components/wiki/ChampionBrowser";
 import ItemCombiner from "@/components/wiki/ItemCombiner";
 import TraitList from "@/components/wiki/TraitList";
-import type { ChampionView, EmblemCraftingView, ItemView, TraitView } from "@/components/wiki/view";
+import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
 import { formatTrait } from "@/lib/format";
 import { CURRENT_SET_ID } from "@/lib/site";
@@ -73,24 +73,6 @@ export default async function SetPage({ params }: Props) {
     components: i.components,
     isUnique: i.isUnique,
   }));
-
-  // Ghép Ấn: Xẻng Vàng + mảnh → Ấn Tộc, Chảo Vàng + mảnh → Ấn Hệ; Ấn không có công thức chỉ nhận từ Lõi/phần thưởng
-  const itemById = new Map(items.map((i) => [i.id, i]));
-  const spatula = items.find((i) => /Component_Spatula$/.test(i.id));
-  const pan = items.find((i) => /Component_FryingPan$/.test(i.id));
-  const emblems = items.filter((i) => /_Emblem$/i.test(i.id));
-  const recipesFor = (tool: ItemView) =>
-    emblems
-      .filter((e) => e.components.length === 2 && e.components.includes(tool.id))
-      .map((e) => ({ component: itemById.get(e.components.find((c) => c !== tool.id) ?? tool.id)!, emblem: e }))
-      .filter((r) => r.component);
-  const tools = [
-    ...(spatula ? [{ tool: spatula, label: "Ấn Tộc", recipes: recipesFor(spatula) }] : []),
-    ...(pan ? [{ tool: pan, label: "Ấn Hệ", recipes: recipesFor(pan) }] : []),
-  ].filter((t) => t.recipes.length);
-  const emblemCrafting: EmblemCraftingView | undefined = tools.length
-    ? { tools, uncraftable: emblems.filter((e) => e.components.length === 0) }
-    : undefined;
 
   const GROUP_ORDER = { trait: 0, emblem: 1, hero: 2, other: 3 } as const;
   const traitNames = new Map(set.traits.map((t) => [t.id, t.name]));
@@ -196,7 +178,7 @@ export default async function SetPage({ params }: Props) {
 
       <section id="items" className="mt-16 scroll-mt-32 [content-visibility:auto] [contain-intrinsic-size:auto_900px]">
         <h2 className="mb-5 text-2xl font-bold sm:text-3xl">Bảng ghép trang bị</h2>
-        <ItemCombiner setId={setId} items={items} emblemCrafting={emblemCrafting} />
+        <ItemCombiner setId={setId} items={items} />
       </section>
 
       {augments.length > 0 && (

@@ -4,36 +4,47 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
-import type { EmblemCraftingView, ItemView } from "./view";
+import type { ItemView } from "./view";
 
 type Selection = { kind: "component"; id: string } | { kind: "item"; id: string } | null;
+
+const COMPONENT_ORDER = [
+  /BFSword/i,
+  /RecurveBow/i,
+  /NeedlesslyLargeRod/i,
+  /TearOfTheGoddess/i,
+  /ChainVest/i,
+  /NegatronCloak/i,
+  /GiantsBelt/i,
+  /SparringGloves/i,
+  /Spatula/i,
+  /FryingPan/i,
+];
 
 const pairKey = (a: string, b: string) => [a, b].sort().join("+");
 
 function groupOf(item: ItemView): string {
   const id = item.id.toLowerCase();
-  if (id.includes("emblem") || item.name.startsWith("Ấn ")) return "Ấn Tộc/Hệ";
+  if (id.includes("emblem") || item.name.startsWith("Ấn "))
+    return "Ấn độc nhất (không ghép được, nhận qua Lõi Nâng Cấp hoặc phần thưởng)";
   if (id.includes("radiant")) return "Ánh Sáng";
   if (id.includes("shadow")) return "Bóng Tối";
   if (id.includes("artifact") || id.includes("ornn")) return "Tạo Tác";
   return "Khác";
 }
 
-export default function ItemCombiner({
-  setId,
-  items,
-  emblemCrafting,
-}: {
-  setId: string;
-  items: ItemView[];
-  emblemCrafting?: EmblemCraftingView;
-}) {
+export default function ItemCombiner({ setId, items }: { setId: string; items: ItemView[] }) {
   const byId = useMemo(() => new Map(items.map((i) => [i.id, i])), [items]);
 
   // Mảnh cơ bản = trang bị không có công thức nhưng được dùng để ghép trang bị khác.
   const components = useMemo(() => {
     const used = new Set(items.flatMap((i) => i.components));
-    return items.filter((i) => i.components.length === 0 && used.has(i.id));
+    // thứ tự quen thuộc trong game; Xẻng Vàng, Chảo Vàng xếp cuối để hàng/cột Ấn nằm gọn ở rìa bảng
+    const rank = (i: ItemView) => {
+      const k = COMPONENT_ORDER.findIndex((re) => re.test(i.id));
+      return k === -1 ? COMPONENT_ORDER.length - 2 : k;
+    };
+    return items.filter((i) => i.components.length === 0 && used.has(i.id)).sort((a, b) => rank(a) - rank(b));
   }, [items]);
 
   const recipe = useMemo(() => {
@@ -56,15 +67,14 @@ export default function ItemCombiner({
   const special = useMemo(() => {
     const groups = new Map<string, ItemView[]>();
     for (const i of items) {
-      const inMatrix = componentIds.has(i.id) || (i.components.length === 2 && i.components.every((c) => componentIds.has(c)));
+      const inMatrix =
+        componentIds.has(i.id) || (i.components.length === 2 && i.components.every((c) => componentIds.has(c)));
       if (inMatrix) continue;
-      // Ấn đã hiển thị ở khu ghép Ấn
-      if (emblemCrafting?.uncraftable.some((e) => e.id === i.id)) continue;
       const g = groupOf(i);
       groups.set(g, [...(groups.get(g) ?? []), i]);
     }
     return [...groups.entries()];
-  }, [items, componentIds, emblemCrafting]);
+  }, [items, componentIds]);
 
   const [sel, setSelRaw] = useState<Selection>(components[0] ? { kind: "component", id: components[0].id } : null);
   const [touched, setTouched] = useState(false);
@@ -111,72 +121,6 @@ export default function ItemCombiner({
         {!sel && <p className="text-sm text-white/50">Mùa này không có dữ liệu ghép đồ.</p>}
       </div>
 
-      {emblemCrafting && (
-        <section className="lg:col-span-2" aria-labelledby="ghep-an">
-          <h3 id="ghep-an" className="text-lg font-bold">
-            Ghép Ấn bằng Xẻng Vàng và Chảo Vàng
-          </h3>
-          <p className="mt-1 text-sm text-white/60">
-            Xẻng Vàng hoặc Chảo Vàng + 1 mảnh trang bị = Ấn Tộc/Hệ (+1 Tộc/Hệ cho tướng mang). Hai dụng cụ ghép với nhau
-            cho trang bị Chiến Thuật.
-          </p>
-          <div className="mt-3 grid gap-3 md:grid-cols-2">
-            {emblemCrafting.tools.map((t) => (
-              <div key={t.tool.id} className="rounded-xl border border-white/[0.07] bg-slate-950/40 p-3">
-                <div className="flex items-center gap-2">
-                  <ItemIcon item={t.tool} size={32} active={sel?.kind === "item" && sel.id === t.tool.id} onClick={() => setSel({ kind: "item", id: t.tool.id })} />
-                  <span className="font-semibold">{t.tool.name} + mảnh = {t.label}</span>
-                </div>
-                <ul className="mt-2 space-y-1">
-                  {t.recipes.map(({ component, emblem }) => (
-                    <li key={emblem.id}>
-                      <button
-                        type="button"
-                        onClick={() => setSel({ kind: "item", id: emblem.id })}
-                        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-sm transition hover:bg-white/[0.06] ${
-                          sel?.kind === "item" && sel.id === emblem.id ? "bg-amber-300/10 ring-1 ring-amber-300/50" : ""
-                        }`}
-                      >
-                        <Image src={component.icon} alt={component.name} title={component.name} width={28} height={28} className="h-7 w-7 shrink-0 rounded" />
-                        <span aria-hidden className="text-white/40">+</span>
-                        <Image src={t.tool.icon} alt={t.tool.name} title={t.tool.name} width={28} height={28} className="h-7 w-7 shrink-0 rounded" />
-                        <span aria-hidden className="text-white/40">=</span>
-                        <Image src={emblem.icon} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded" />
-                        <span className="min-w-0 truncate font-medium">{emblem.name}</span>
-                      </button>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </div>
-          {emblemCrafting.uncraftable.length > 0 && (
-            <div className="mt-4">
-              <h4 className="text-sm font-semibold text-white/80">
-                Ấn độc nhất, không ghép được{" "}
-                <span className="font-normal text-white/50">(chỉ nhận qua Lõi Nâng Cấp hoặc phần thưởng)</span>
-              </h4>
-              <ul className="mt-2 flex flex-wrap gap-1.5">
-                {emblemCrafting.uncraftable.map((e) => (
-                  <li key={e.id}>
-                    <button
-                      type="button"
-                      onClick={() => setSel({ kind: "item", id: e.id })}
-                      className={`flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.07] px-2 text-sm hover:bg-white/[0.06] ${
-                        sel?.kind === "item" && sel.id === e.id ? "bg-amber-300/10 ring-1 ring-amber-300/50" : ""
-                      }`}
-                    >
-                      <Image src={e.icon} alt="" width={28} height={28} className="h-7 w-7 rounded" />
-                      {e.name}
-                    </button>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          )}
-        </section>
-      )}
-
       {special.length > 0 && (
         <div className="lg:col-span-2">
           {special.map(([group, list]) => (
@@ -187,7 +131,12 @@ export default function ItemCombiner({
               <ul className="flex flex-wrap gap-1.5">
                 {list.map((i) => (
                   <li key={i.id}>
-                    <ItemIcon item={i} size={40} active={sel?.kind === "item" && sel.id === i.id} onClick={() => setSel({ kind: "item", id: i.id })} />
+                    <ItemIcon
+                      item={i}
+                      size={40}
+                      active={sel?.kind === "item" && sel.id === i.id}
+                      onClick={() => setSel({ kind: "item", id: i.id })}
+                    />
                   </li>
                 ))}
               </ul>
@@ -219,7 +168,12 @@ function Matrix({
           <th />
           {components.map((c) => (
             <th key={c.id}>
-              <ItemIcon item={c} size={36} active={selectedComponent === c.id} onClick={() => onSelect({ kind: "component", id: c.id })} />
+              <ItemIcon
+                item={c}
+                size={36}
+                active={selectedComponent === c.id}
+                onClick={() => onSelect({ kind: "component", id: c.id })}
+              />
             </th>
           ))}
         </tr>
@@ -228,7 +182,12 @@ function Matrix({
         {components.map((row) => (
           <tr key={row.id}>
             <th>
-              <ItemIcon item={row} size={36} active={selectedComponent === row.id} onClick={() => onSelect({ kind: "component", id: row.id })} />
+              <ItemIcon
+                item={row}
+                size={36}
+                active={selectedComponent === row.id}
+                onClick={() => onSelect({ kind: "component", id: row.id })}
+              />
             </th>
             {components.map((col) => {
               const item = recipe.get(pairKey(row.id, col.id));
@@ -236,7 +195,12 @@ function Matrix({
               return (
                 <td key={col.id} className={highlight ? "rounded bg-amber-300/10" : ""}>
                   {item ? (
-                    <ItemIcon item={item} size={36} active={selectedItem === item.id} onClick={() => onSelect({ kind: "item", id: item.id })} />
+                    <ItemIcon
+                      item={item}
+                      size={36}
+                      active={selectedItem === item.id}
+                      onClick={() => onSelect({ kind: "item", id: item.id })}
+                    />
                   ) : (
                     <span className="block h-11 w-11" />
                   )}
@@ -250,7 +214,17 @@ function Matrix({
   );
 }
 
-function ItemIcon({ item, size, active, onClick }: { item: ItemView; size: number; active?: boolean; onClick?: () => void }) {
+function ItemIcon({
+  item,
+  size,
+  active,
+  onClick,
+}: {
+  item: ItemView;
+  size: number;
+  active?: boolean;
+  onClick?: () => void;
+}) {
   return (
     <button
       onClick={onClick}
@@ -297,7 +271,10 @@ function ComponentDetail({
           if (!result) return null;
           return (
             <li key={other.id}>
-              <button onClick={() => onPick(result.id)} className="flex min-h-11 w-full items-center gap-2 rounded-lg p-1 text-left text-sm hover:bg-white/5">
+              <button
+                onClick={() => onPick(result.id)}
+                className="flex min-h-11 w-full items-center gap-2 rounded-lg p-1 text-left text-sm hover:bg-white/5"
+              >
                 <Image src={component.icon} alt="" width={24} height={24} className="rounded" />
                 <span className="text-white/55">+</span>
                 <Image src={other.icon} alt={other.name} width={24} height={24} className="rounded" />

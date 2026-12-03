@@ -144,6 +144,49 @@ async function saveEmblemIcon(traitId, id) {
   return `${ASSET_URL}/items/${id}.webp`;
 }
 
+/**
+ * Data Dragon dùng chung hình màu tím ánh kim (giống Lõi Kim Cương) cho Vòng Tròn và Vương Miện.
+ * Lõi Bạc/Vàng có hình màu tím được nhuộm bạc/vàng cho khớp với bậc.
+ */
+const TINT = {
+  // độ sáng → dải bạc ánh xanh / vàng kim
+  1: [
+    [0.3, 0.3, 0.12],
+    [0.33, 0.33, 0.13],
+    [0.37, 0.37, 0.15],
+  ],
+  2: [
+    [0.42, 0.42, 0.16],
+    [0.34, 0.34, 0.13],
+    [0.15, 0.15, 0.06],
+  ],
+};
+async function saveTintedAugment(file, id, tier) {
+  const src = await load(`img/augment/${file}`);
+  const { data, info } = await sharp(src).resize(48, 48).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  let colored = 0;
+  let pastel = 0;
+  for (let i = 0; i < data.length; i += info.channels) {
+    const [r, g, b, a] = [data[i], data[i + 1], data[i + 2], data[i + 3]];
+    const max = Math.max(r, g, b);
+    const min = Math.min(r, g, b);
+    if (a < 128 || max < 90 || (max - min) / max < 0.25) continue;
+    colored++;
+    // tím/hồng/xanh lam: xanh dương là kênh mạnh nhất hoặc đỏ + xanh dương cùng cao
+    if (b >= g && (b === max || r > g + 30)) pastel++;
+  }
+  if (!colored || pastel / colored < 0.5) return saveImage("augment", file, "augments", id, 64);
+  const dir = path.join(ASSET_DIR, "augments");
+  await mkdir(dir, { recursive: true });
+  await sharp(src)
+    .resize({ width: 64, withoutEnlargement: true })
+    .recomb(TINT[tier])
+    .linear(1.2, 6)
+    .webp({ quality: 82 })
+    .toFile(path.join(dir, `${id}.webp`));
+  return `${ASSET_URL}/augments/${id}.webp`;
+}
+
 /** Trang bị thuộc Mùa 19 hiển thị trên trang (bỏ vật phẩm tiêu hao, rương, nhiệm vụ…). */
 function keepItem(id) {
   if (/Consumable|PrismaticQuest|Chest|Masterwork|Reforger|Salvager|CHANGEME|UniqueItem|Encore|Heavenscale19_/i.test(id))
@@ -362,7 +405,7 @@ async function main() {
       id,
       name: dd.name.trim(),
       description: augmentText(dd.description),
-      icon: await saveImage("augment", dd.image.full, "augments", id, 64),
+      icon: tier === 1 || tier === 2 ? await saveTintedAugment(dd.image.full, id, tier) : await saveImage("augment", dd.image.full, "augments", id, 64),
       ...(tier ? { rarity: tier } : {}),
       ...classifyAugment(id, augmentText(dd.description), traitKey),
     });
