@@ -134,3 +134,40 @@ h3 {
 .hex-row-odd {
   margin-left: calc(var(--hex) / 2);
 }
+
+/* Thanh cuộn: ẩn khi không thao tác. Vùng cuộn con hiện thanh mảnh khi rê chuột vào;
+   thanh cuộn trang chỉ hiện trong lúc đang cuộn (ScrollActivity gắn data-scrolling lên <html>). */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+*:hover,
+*:focus-within,
+html[data-scrolling] {
+  scrollbar-color: rgb(255 255 255 / 0.25) transparent;
+}
+html:not([data-scrolling]) {
+  scrollbar-color: transparent transparent;
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track,
+::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  border-radius: 9999px;
+}
+*:hover::-webkit-scrollbar-thumb,
+html[data-scrolling]::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.25);
+}
+html:not([data-scrolling])::-webkit-scrollbar-thumb {
+  background: transparent;
+}
+
+@utility scroll-thin {
+  scrollbar-width: thin;
+}

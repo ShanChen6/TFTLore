@@ -102,7 +102,7 @@ function NavLink({ link: l, active, block = false }: { link: (typeof LINKS)[numb
     <Link
       href={l.href}
       aria-current={active ? "page" : undefined}
-      className={`relative flex min-h-11 items-center gap-2 rounded-full px-3 transition ${block ? "rounded-xl text-base" : ""} ${
+      className={`relative flex min-h-11 items-center gap-2 rounded-full px-3 transition ${block ? "text-base" : ""} ${
         active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
       }`}
     >

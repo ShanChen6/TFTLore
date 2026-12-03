@@ -76,7 +76,7 @@ export function UnitPanel({
   onClose: () => void;
 }) {
   return (
-    <div className="rounded-xl border border-amber-300/40 bg-slate-900 p-3">
+    <div className="rounded-2xl border border-amber-300/40 bg-slate-900 p-3">
       <div className="flex items-start gap-3">
         <span className={`relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg border-2 ${costColor(champ.cost).border}`}>
           <Image src={champ.icon} alt="" fill sizes="56px" className="object-cover" />
@@ -97,7 +97,7 @@ export function UnitPanel({
                 key={s}
                 onClick={() => onStars(s)}
                 aria-pressed={unit.stars === s}
-                className={`min-h-11 min-w-11 rounded-lg px-2 text-sm sm:min-h-8 ${
+                className={`min-h-11 min-w-11 rounded-full px-2 text-sm sm:min-h-8 ${
                   unit.stars === s ? "bg-amber-300 text-slate-900" : "bg-white/10 hover:bg-white/20"
                 }`}
               >
@@ -126,9 +126,9 @@ export function UnitPanel({
                 key={i}
                 onClick={() => onRemoveItem(i)}
                 title={`Gỡ ${item.name}`}
-                className="flex min-h-11 items-center gap-1.5 rounded-lg bg-white/5 py-1 pr-2 pl-1 text-xs hover:bg-rose-500/20"
+                className="flex min-h-11 items-center gap-1.5 rounded-full bg-white/5 py-1 pr-3 pl-1 text-xs hover:bg-rose-500/20"
               >
-                <Image src={item.icon} alt="" width={28} height={28} className="rounded" />
+                <Image src={item.icon} alt="" width={28} height={28} className="rounded-full" />
                 <span className="max-w-28 truncate">{item.name}</span>
               </button>
             );
@@ -138,7 +138,7 @@ export function UnitPanel({
 
       <button
         onClick={onRemove}
-        className="mt-3 min-h-11 w-full rounded-lg border border-rose-400/40 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10"
+        className="mt-3 min-h-11 w-full rounded-full border border-rose-400/40 py-1.5 text-sm text-rose-300 hover:bg-rose-500/10"
       >
         Xóa khỏi bàn cờ
       </button>

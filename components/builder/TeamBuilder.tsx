@@ -336,7 +336,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
             alt=""
             width={56}
             height={56}
-            className={`pointer-events-none shadow-xl ${drag.type === "item" ? "h-10 w-10 rounded" : "h-14 w-14 rounded-lg"}`}
+            className={`pointer-events-none shadow-xl ${drag.type === "item" ? "h-10 w-10 rounded-lg" : "h-14 w-14 rounded-lg"}`}
           />
         )}
       </DragOverlay>
@@ -345,7 +345,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         <div
           role="status"
           data-toast
-          className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-lg border border-white/10 bg-slate-800 py-2 pr-2 pl-4 text-sm shadow-lg"
+          className="fixed bottom-4 left-1/2 z-50 flex max-w-[calc(100vw-2rem)] -translate-x-1/2 items-center gap-3 rounded-full border border-white/10 bg-slate-800 py-2 pr-2 pl-4 text-sm shadow-lg"
         >
           <span>{toast.msg}</span>
           {toast.action && (
@@ -355,7 +355,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
                 toast.action!.run();
                 setToast(null);
               }}
-              className="min-h-11 shrink-0 rounded-md px-3 font-semibold text-amber-300 hover:bg-white/10"
+              className="min-h-11 shrink-0 rounded-full px-3 font-semibold text-amber-300 hover:bg-white/10"
             >
               {toast.action.label}
             </button>
@@ -380,7 +380,7 @@ function ToolbarButton({
       onClick={onClick}
       disabled={disabled}
       title={disabled ? "Thêm tướng lên bàn cờ trước" : undefined}
-      className="min-h-11 rounded-lg border border-white/15 px-3 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
+      className="min-h-11 rounded-full border border-white/15 px-3.5 py-1.5 text-sm transition hover:border-amber-300 disabled:cursor-not-allowed disabled:opacity-40 sm:min-h-9"
     >
       {children}
     </button>

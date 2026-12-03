@@ -173,7 +173,7 @@ export default function NostalgiaPage() {
                             alt={c.name}
                             width={28}
                             height={28}
-                            className={`h-7 w-7 rounded border object-cover ${costColor(c.cost).border}`}
+                            className={`h-7 w-7 rounded-lg border object-cover ${costColor(c.cost).border}`}
                           />
                         </li>
                       ))}
@@ -219,7 +219,7 @@ export default function NostalgiaPage() {
                 {e.comp ? (
                   <Link
                     href={`/builder?set=${e.setId}&code=${e.comp}`}
-                    className="inline-block rounded-lg border border-amber-300/50 px-3 py-1.5 text-sm text-amber-200 hover:bg-amber-300/10"
+                    className="inline-block rounded-full border border-amber-300/50 px-3.5 py-1.5 text-sm text-amber-200 hover:bg-amber-300/10"
                   >
                     Xem đội hình vô địch <ArrowRight aria-hidden className="inline h-4 w-4" />
                   </Link>

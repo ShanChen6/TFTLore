@@ -43,7 +43,7 @@ export function ChampionPool({
   return (
     <div
       ref={setNodeRef}
-      className={`rounded-xl border p-3 transition ${isOver ? "border-rose-400 bg-rose-500/10" : "border-white/10 bg-slate-900/60"}`}
+      className={`rounded-2xl border p-3 transition ${isOver ? "border-rose-400 bg-rose-500/10" : "border-white/10 bg-slate-900/60"}`}
     >
       <div className="flex flex-wrap items-center gap-2">
         <h2 className="mr-auto font-semibold">Tướng</h2>
@@ -95,7 +95,7 @@ function PoolChampion({ champ, onPick }: { champ: BuilderChampion; onPick: () =>
       title={`${champ.name} (${costLabel(champ.cost)})${champ.unlock ? `\nCần mở khóa: ${champ.unlock}` : ""}`}
       className={`w-full touch-manipulation ${isDragging ? "opacity-30" : ""}`}
     >
-      <span className={`relative block aspect-square overflow-hidden rounded-md border-2 ${costColor(champ.cost).border}`}>
+      <span className={`relative block aspect-square overflow-hidden rounded-lg border-2 ${costColor(champ.cost).border}`}>
         <Image src={champ.icon} alt="" fill sizes="56px" className="object-cover" draggable={false} />
         {champ.unlock && (
           <span
@@ -138,7 +138,7 @@ export function ItemPool({ items, onPick }: { items: BuilderItem[]; onPick: (id:
             key={k}
             onClick={() => setKind(k)}
             aria-pressed={active === k}
-            className={`min-h-11 rounded-lg border px-2.5 py-1 text-xs sm:min-h-8 ${
+            className={`min-h-11 rounded-full border px-3 py-1 text-xs sm:min-h-8 ${
               active === k ? "border-amber-300 bg-amber-300/15" : "border-white/15 hover:border-white/40"
             }`}
           >
@@ -173,7 +173,7 @@ function PoolItem({ item, onPick }: { item: BuilderItem; onPick: () => void }) {
       onClick={onPick}
       title={item.name + (item.isUnique ? " (Duy Nhất)" : "")}
       aria-label={item.name}
-      className={`block touch-manipulation overflow-hidden rounded border border-white/10 hover:border-amber-300 ${isDragging ? "opacity-30" : ""}`}
+      className={`block touch-manipulation overflow-hidden rounded-lg border border-white/10 hover:border-amber-300 ${isDragging ? "opacity-30" : ""}`}
     >
       <Image src={item.icon} alt="" width={40} height={40} className="aspect-square w-full" draggable={false} />
     </button>

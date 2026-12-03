@@ -41,6 +41,7 @@ export interface SmeechComp extends CompBase {
   unlocks: boolean;
 }
 export interface LadderComp extends CompBase {
+  trait: string;
   emblemCount: number;
   augment: string;
   rarity: 1 | 2 | 3 | null;
@@ -88,7 +89,18 @@ export interface CompView {
   emblems: { name: string; icon: string; holder: string; recipe: string }[];
   early: ChampMini[];
   flex: ChampMini[];
-  board: { rows: number; cols: number; units: { pos: number; name: string; icon: string; cost: number; items: { icon: string; name: string }[]; highlight: boolean }[] };
+  board: {
+    rows: number;
+    cols: number;
+    units: {
+      pos: number;
+      name: string;
+      icon: string;
+      cost: number;
+      items: { icon: string; name: string }[];
+      highlight: boolean;
+    }[];
+  };
   quest: { text: string; done: boolean } | null;
   status: { text: string; ok: boolean } | null;
   href: string;
@@ -110,6 +122,7 @@ export function buildCompViews(set: SetData, data: CompsData) {
   const recipeOf = (itemId: string | null, traitId: string) => {
     const it = itemId ? item.get(itemId) : undefined;
     if (it?.components.length === 2) return it.components.map((c) => item.get(c)?.name ?? c).join(" + ");
+    if (it) return "Không ghép được, chỉ nhận qua Lõi Nâng Cấp";
     const kind = trait.get(traitId)?.kind;
     const tool = kind === "origin" ? item.get(SPATULA)?.name : kind === "class" ? item.get(PAN)?.name : null;
     return tool ? `${tool} + 1 mảnh trang bị` : "Nhận từ Lõi Nâng Cấp";
@@ -176,7 +189,15 @@ export function buildCompViews(set: SetData, data: CompsData) {
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: c.trait,
-      quest: c.quest ? { text: `Nhiệm vụ: đạt ${c.quest.target} ${c.trait === "DA_KDA19" ? "cấp sao" : ""} ${tName}`.replace(/\s+/g, " "), done: c.quest.done } : null,
+      quest: c.quest
+        ? {
+            text: `Nhiệm vụ: đạt ${c.quest.target} ${c.trait === "DA_KDA19" ? "cấp sao" : ""} ${tName}`.replace(
+              /\s+/g,
+              " ",
+            ),
+            done: c.quest.done,
+          }
+        : null,
       status: null,
       ...base(c, c.trait, c.given),
     };
@@ -203,27 +224,29 @@ export function buildCompViews(set: SetData, data: CompsData) {
     ),
   );
   const smeechTraitViews = data.smeechByTrait.map((c) =>
-    smeechView(c, `Ấn ${trait.get(c.trait!)!.name}`, "Từ Vòng Tròn hoặc Vương Miện"),
+    smeechView(c, `Ấn ${trait.get(c.trait!)!.name}`, "1 Ấn từ Lõi Tộc/Hệ, Lõi Ấn ngẫu nhiên hoặc ghép"),
   );
   const ladderViews: CompView[] = (data.ladderComps ?? []).map((c) => {
-    const b = base(c, null);
+    const b = base(c, c.trait);
     const next = c.milestones.find((m) => m > c.activeNonUnique);
     return {
       id: c.id,
       kind: "ladder",
-      title: `Cấp ${c.level} · ${c.emblemCount} Ấn`,
-      subtitle: `${c.activeNonUnique} Tộc/Hệ không độc nhất được kích hoạt`,
+      title: `Ấn ${trait.get(c.trait)?.name ?? c.trait}`,
+      subtitle: `Cấp ${c.level} · ${c.activeNonUnique} Tộc/Hệ không độc nhất được kích hoạt`,
       rarity: c.rarity,
-      traitId: null,
+      traitId: c.trait,
       filterKey: `ladder-${c.level}`,
       quest: {
-        text: `Đạt mốc ${c.reached ?? "–"}${next ? `, thiếu ${next - c.activeNonUnique} Tộc/Hệ để lên mốc ${next}` : " (mốc cao nhất)"}`,
+        text: `Đạt mốc ${c.reached ?? "–"}${next ? `, thiếu ${next - c.activeNonUnique} Tộc/Hệ để lên mốc ${next} (cần thêm Ấn hoặc lên cấp)` : " (mốc cao nhất)"}`,
         done: !next,
       },
       status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
       ...b,
-      // Ấn đầu tiên là Ấn ngẫu nhiên Lõi tặng, các Ấn còn lại ghép bằng Xẻng/Chảo
-      emblems: b.emblems.map((e, i) => (i === 0 ? { ...e, recipe: `Lõi tặng (Ấn ngẫu nhiên). Ghép được: ${e.recipe}` } : e)),
+      emblems: b.emblems.map((e) => ({
+        ...e,
+        recipe: `Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ (công thức: ${e.recipe})`,
+      })),
     };
   });
   return { traitViews, smeechViews, smeechTraitViews, ladderViews };
