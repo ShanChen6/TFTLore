@@ -18,7 +18,7 @@ export default function CompsPage() {
   const data = getComps(CURRENT_SET_ID);
   if (!set || !data) notFound();
 
-  const { traitViews, smeechViews, smeechTraitViews } = buildCompViews(set, data);
+  const { traitViews, smeechViews, smeechTraitViews, ladderViews } = buildCompViews(set, data);
   const usedTraits = new Set([...traitViews, ...smeechTraitViews].map((v) => v.traitId));
   const traitFilters = set.traits
     .filter((t) => usedTraits.has(t.id))
@@ -32,7 +32,7 @@ export default function CompsPage() {
         as="h1"
         eyebrow={`Mùa ${CURRENT_SET_ID} · ${set.name}`}
         title="Đội hình đề xuất"
-        description="Mỗi Lõi Nâng Cấp Tộc/Hệ (Bạc: Vòng Tròn, Vàng: Vương Miện, Kim Cương: Nhạc Hội Muôn Màu và các Lõi riêng) có một đội hình cấp 10 kèm bàn cờ mẫu. Tab Mở khóa Smeech gợi ý đội hình cấp 9 với 0 đến 3 Ấn."
+        description="Mỗi Lõi Nâng Cấp Tộc/Hệ (Bạc: Vòng Tròn, Vàng: Vương Miện, Kim Cương: Nhạc Hội Muôn Màu và các Lõi riêng) có một đội hình cấp 10 kèm bàn cờ mẫu. Tab Thứ Hạng Tộc Hệ tối đa số Tộc/Hệ kích hoạt (mốc 2–10 và 13), tab Mở khóa Smeech gợi ý đội hình cấp 9 với 0 đến 3 Ấn."
       />
 
       <aside className="mb-8 flex gap-3 rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-sm leading-relaxed text-sky-50/90">
@@ -48,6 +48,7 @@ export default function CompsPage() {
         traitViews={traitViews}
         smeechViews={smeechViews}
         smeechTraitViews={smeechTraitViews}
+        ladderViews={ladderViews}
         traitFilters={traitFilters}
         smeechIcon={smeech?.icon ?? null}
       />

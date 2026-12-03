@@ -74,21 +74,23 @@ export default async function SetPage({ params }: Props) {
     isUnique: i.isUnique,
   }));
 
-  // Ấn chưa có công thức: nhóm theo Xẻng Vàng (Ấn Tộc) / Chảo Vàng (Ấn Hệ) theo loại Tộc/Hệ
-  const traitKind = new Map(set.traits.map((t) => [t.id.toLowerCase(), t.kind]));
-  const emblemsNoRecipe = items.filter((i) => /_Emblem$/i.test(i.id) && i.components.length === 0);
-  const kindOf = (i: ItemView) => traitKind.get(i.id.replace(/_Emblem$/i, "").toLowerCase());
+  // Ghép Ấn: Xẻng Vàng + mảnh → Ấn Tộc, Chảo Vàng + mảnh → Ấn Hệ; Ấn không có công thức chỉ nhận từ Lõi/phần thưởng
+  const itemById = new Map(items.map((i) => [i.id, i]));
   const spatula = items.find((i) => /Component_Spatula$/.test(i.id));
   const pan = items.find((i) => /Component_FryingPan$/.test(i.id));
-  const emblemCrafting: EmblemCraftingView | undefined =
-    spatula && pan && emblemsNoRecipe.some((i) => kindOf(i))
-      ? {
-          tools: [
-            { tool: spatula, label: "Ấn Tộc", emblems: emblemsNoRecipe.filter((i) => kindOf(i) === "origin") },
-            { tool: pan, label: "Ấn Hệ", emblems: emblemsNoRecipe.filter((i) => kindOf(i) === "class") },
-          ],
-        }
-      : undefined;
+  const emblems = items.filter((i) => /_Emblem$/i.test(i.id));
+  const recipesFor = (tool: ItemView) =>
+    emblems
+      .filter((e) => e.components.length === 2 && e.components.includes(tool.id))
+      .map((e) => ({ component: itemById.get(e.components.find((c) => c !== tool.id) ?? tool.id)!, emblem: e }))
+      .filter((r) => r.component);
+  const tools = [
+    ...(spatula ? [{ tool: spatula, label: "Ấn Tộc", recipes: recipesFor(spatula) }] : []),
+    ...(pan ? [{ tool: pan, label: "Ấn Hệ", recipes: recipesFor(pan) }] : []),
+  ].filter((t) => t.recipes.length);
+  const emblemCrafting: EmblemCraftingView | undefined = tools.length
+    ? { tools, uncraftable: emblems.filter((e) => e.components.length === 0) }
+    : undefined;
 
   const GROUP_ORDER = { trait: 0, emblem: 1, hero: 2, other: 3 } as const;
   const traitNames = new Map(set.traits.map((t) => [t.id, t.name]));

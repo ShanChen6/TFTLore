@@ -3732,7 +3732,10 @@
     {
       "id": "DA_Arcanist19_Emblem",
       "name": "Ấn Pháp Sư",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Arcanist19_Emblem.webp",
@@ -4083,7 +4086,10 @@
     {
       "id": "DA_Bodyguard19_Emblem",
       "name": "Ấn Vệ Sĩ",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_ChainVest"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Bodyguard19_Emblem.webp",
@@ -4263,7 +4269,10 @@
     {
       "id": "DA_DemonVision19_Emblem",
       "name": "Ấn Rock",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_SparringGloves"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_DemonVision19_Emblem.webp",
@@ -4335,7 +4344,10 @@
     {
       "id": "DA_Frontman19_Emblem",
       "name": "Ấn Hát Chính",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_GiantsBelt"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Frontman19_Emblem.webp",
@@ -4428,7 +4440,10 @@
     {
       "id": "DA_Heartsteel19_Emblem",
       "name": "Ấn Heartsteel",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_ChainVest"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Heartsteel19_Emblem.webp",
@@ -4458,7 +4473,10 @@
     {
       "id": "DA_Hitmaker19_Emblem",
       "name": "Ấn Hitmaker",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_BFSword"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Hitmaker19_Emblem.webp",
@@ -4467,7 +4485,10 @@
     {
       "id": "DA_IllBeats19_Emblem",
       "name": "Ấn IllBeats",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_GiantsBelt"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_IllBeats19_Emblem.webp",
@@ -4509,7 +4530,10 @@
     {
       "id": "DA_IonicSpark19_Emblem",
       "name": "Ấn Ionic Spark",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_NegatronCloak"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_IonicSpark19_Emblem.webp",
@@ -4575,7 +4599,10 @@
     {
       "id": "DA_KDA19_Emblem",
       "name": "Ấn K/DA",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_NeedlesslyLargeRod"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_KDA19_Emblem.webp",
@@ -4656,7 +4683,10 @@
     {
       "id": "DA_Mosher19_Emblem",
       "name": "Ấn Đồ Tể",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_NegatronCloak"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Mosher19_Emblem.webp",
@@ -4686,7 +4716,10 @@
     {
       "id": "DA_Oceansong19_Emblem",
       "name": "Ấn Beach Pop",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_TearOfTheGoddess"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Oceansong19_Emblem.webp",
@@ -4695,7 +4728,10 @@
     {
       "id": "DA_Pentakill19_Emblem",
       "name": "Ấn Pentakill",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_BFSword"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Pentakill19_Emblem.webp",
@@ -4797,7 +4833,10 @@
     {
       "id": "DA_Renegade19_Emblem",
       "name": "Ấn Ngoại Đạo",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_SparringGloves"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Renegade19_Emblem.webp",
@@ -4932,7 +4971,10 @@
     {
       "id": "DA_Swiftstriker19_Emblem",
       "name": "Ấn Tốc Kích",
-      "components": [],
+      "components": [
+        "DA_Component_FryingPan",
+        "DA_Component_RecurveBow"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Swiftstriker19_Emblem.webp",
@@ -5028,7 +5070,10 @@
     {
       "id": "DA_Virtuosos19_Emblem",
       "name": "Ấn Cổ Điển",
-      "components": [],
+      "components": [
+        "DA_Component_Spatula",
+        "DA_Component_RecurveBow"
+      ],
       "description": "",
       "isUnique": true,
       "icon": "/assets/set19/items/DA_Virtuosos19_Emblem.webp",

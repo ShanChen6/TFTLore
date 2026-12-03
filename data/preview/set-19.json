@@ -6,8 +6,8 @@
   "traitCountBy": { "K/DA": "stars" },
   "_origins": "Tộc (ban nhạc / dòng nhạc). Còn lại là Hệ. Theo quy luật các mùa gần đây: Ấn Tộc ghép từ Xẻng Vàng, Ấn Hệ ghép từ Chảo Vàng.",
   "origins": ["Beach Pop", "Classical", "EDM", "Gu Feng", "Heartsteel", "Hyperpop", "Illbeats", "Ionic Spark", "Jazz", "K/DA", "Pentakill", "R&B", "Rock", "True Damage"],
-  "_emblemRecipes": "Công thức Ấn: { \"<id Ấn>\": [\"DA_Component_Spatula\" | \"DA_Component_FryingPan\", \"<id mảnh>\"] }. Điền khi có bảng công thức chính thức.",
-  "emblemRecipes": {},
+  "_emblemRecipes": "Công thức Ấn: { \"<id Ấn>\": [\"DA_Component_Spatula\" | \"DA_Component_FryingPan\", \"<id mảnh>\"] }. Theo bảng Shan cung cấp (03/12/2026). Ấn Phi Thường (Chảo + Nước Mắt) chưa có trong Data Dragon. Biên Đạo, Dũng Sĩ, Quản Lý, Jazz, True Damage, Hyperpop không ghép được.",
+  "emblemRecipes": {"DA_Pentakill19_Emblem": ["DA_Component_Spatula", "DA_Component_BFSword"], "DA_Virtuosos19_Emblem": ["DA_Component_Spatula", "DA_Component_RecurveBow"], "DA_KDA19_Emblem": ["DA_Component_Spatula", "DA_Component_NeedlesslyLargeRod"], "DA_Oceansong19_Emblem": ["DA_Component_Spatula", "DA_Component_TearOfTheGoddess"], "DA_Heartsteel19_Emblem": ["DA_Component_Spatula", "DA_Component_ChainVest"], "DA_IonicSpark19_Emblem": ["DA_Component_Spatula", "DA_Component_NegatronCloak"], "DA_IllBeats19_Emblem": ["DA_Component_Spatula", "DA_Component_GiantsBelt"], "DA_DemonVision19_Emblem": ["DA_Component_Spatula", "DA_Component_SparringGloves"], "DA_Hitmaker19_Emblem": ["DA_Component_FryingPan", "DA_Component_BFSword"], "DA_Swiftstriker19_Emblem": ["DA_Component_FryingPan", "DA_Component_RecurveBow"], "DA_Arcanist19_Emblem": ["DA_Component_FryingPan", "DA_Component_NeedlesslyLargeRod"], "DA_Bodyguard19_Emblem": ["DA_Component_FryingPan", "DA_Component_ChainVest"], "DA_Mosher19_Emblem": ["DA_Component_FryingPan", "DA_Component_NegatronCloak"], "DA_Frontman19_Emblem": ["DA_Component_FryingPan", "DA_Component_GiantsBelt"], "DA_Renegade19_Emblem": ["DA_Component_FryingPan", "DA_Component_SparringGloves"]},
   "traits": {
     "Beach Pop": [],
     "Classical": [2, 4, 6],

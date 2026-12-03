@@ -40,12 +40,20 @@ export interface SmeechComp extends CompBase {
   trait?: string;
   unlocks: boolean;
 }
+export interface LadderComp extends CompBase {
+  emblemCount: number;
+  augment: string;
+  rarity: 1 | 2 | 3 | null;
+  milestones: number[];
+  reached: number | null;
+}
 export interface CompsData {
   setId: string;
   assumptions: { stars: number; excludesUnlockables: boolean; smeech: string | null; smeechNeed: number };
   traitComps: TraitComp[];
   smeechComps: SmeechComp[];
   smeechByTrait: SmeechComp[];
+  ladderComps?: LadderComp[];
 }
 
 export function getComps(setId: string): CompsData | null {
@@ -66,7 +74,7 @@ export interface ChampMini {
 }
 export interface CompView {
   id: string;
-  kind: "trait" | "smeech";
+  kind: "trait" | "smeech" | "ladder";
   title: string;
   subtitle: string;
   rarity: 1 | 2 | 3 | null;
@@ -197,7 +205,28 @@ export function buildCompViews(set: SetData, data: CompsData) {
   const smeechTraitViews = data.smeechByTrait.map((c) =>
     smeechView(c, `Ấn ${trait.get(c.trait!)!.name}`, "Từ Vòng Tròn hoặc Vương Miện"),
   );
-  return { traitViews, smeechViews, smeechTraitViews };
+  const ladderViews: CompView[] = (data.ladderComps ?? []).map((c) => {
+    const b = base(c, null);
+    const next = c.milestones.find((m) => m > c.activeNonUnique);
+    return {
+      id: c.id,
+      kind: "ladder",
+      title: `Cấp ${c.level} · ${c.emblemCount} Ấn`,
+      subtitle: `${c.activeNonUnique} Tộc/Hệ không độc nhất được kích hoạt`,
+      rarity: c.rarity,
+      traitId: null,
+      filterKey: `ladder-${c.level}`,
+      quest: {
+        text: `Đạt mốc ${c.reached ?? "–"}${next ? `, thiếu ${next - c.activeNonUnique} Tộc/Hệ để lên mốc ${next}` : " (mốc cao nhất)"}`,
+        done: !next,
+      },
+      status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
+      ...b,
+      // Ấn đầu tiên là Ấn ngẫu nhiên Lõi tặng, các Ấn còn lại ghép bằng Xẻng/Chảo
+      emblems: b.emblems.map((e, i) => (i === 0 ? { ...e, recipe: `Lõi tặng (Ấn ngẫu nhiên). Ghép được: ${e.recipe}` } : e)),
+    };
+  });
+  return { traitViews, smeechViews, smeechTraitViews, ladderViews };
 }
 
 /** Liên kết mở đội hình trong Xếp đội hình, giữ vị trí bàn cờ mẫu và Ấn đã gắn. */

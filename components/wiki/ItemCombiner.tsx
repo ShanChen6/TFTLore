@@ -59,7 +59,7 @@ export default function ItemCombiner({
       const inMatrix = componentIds.has(i.id) || (i.components.length === 2 && i.components.every((c) => componentIds.has(c)));
       if (inMatrix) continue;
       // Ấn đã hiển thị ở khu ghép Ấn
-      if (emblemCrafting?.tools.some((t) => t.emblems.some((e) => e.id === i.id))) continue;
+      if (emblemCrafting?.uncraftable.some((e) => e.id === i.id)) continue;
       const g = groupOf(i);
       groups.set(g, [...(groups.get(g) ?? []), i]);
     }
@@ -117,29 +117,32 @@ export default function ItemCombiner({
             Ghép Ấn bằng Xẻng Vàng và Chảo Vàng
           </h3>
           <p className="mt-1 text-sm text-white/60">
-            Ghép dụng cụ với 1 mảnh trang bị cơ bản để nhận Ấn. Hai dụng cụ ghép với nhau cho trang bị Chiến Thuật (xem
-            bảng phía trên).
+            Xẻng Vàng hoặc Chảo Vàng + 1 mảnh trang bị = Ấn Tộc/Hệ (+1 Tộc/Hệ cho tướng mang). Hai dụng cụ ghép với nhau
+            cho trang bị Chiến Thuật.
           </p>
           <div className="mt-3 grid gap-3 md:grid-cols-2">
             {emblemCrafting.tools.map((t) => (
               <div key={t.tool.id} className="rounded-xl border border-white/[0.07] bg-slate-950/40 p-3">
                 <div className="flex items-center gap-2">
-                  <ItemIcon item={t.tool} size={40} active={sel?.kind === "item" && sel.id === t.tool.id} onClick={() => setSel({ kind: "item", id: t.tool.id })} />
-                  <span className="text-white/50">+ 1 mảnh =</span>
-                  <span className="font-semibold">{t.label}</span>
+                  <ItemIcon item={t.tool} size={32} active={sel?.kind === "item" && sel.id === t.tool.id} onClick={() => setSel({ kind: "item", id: t.tool.id })} />
+                  <span className="font-semibold">{t.tool.name} + mảnh = {t.label}</span>
                 </div>
-                <ul className="mt-3 grid grid-cols-2 gap-1.5 sm:grid-cols-3">
-                  {t.emblems.map((e) => (
-                    <li key={e.id}>
+                <ul className="mt-2 space-y-1">
+                  {t.recipes.map(({ component, emblem }) => (
+                    <li key={emblem.id}>
                       <button
                         type="button"
-                        onClick={() => setSel({ kind: "item", id: e.id })}
-                        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-1.5 text-left text-sm transition hover:bg-white/[0.06] ${
-                          sel?.kind === "item" && sel.id === e.id ? "bg-amber-300/10 ring-1 ring-amber-300/50" : ""
+                        onClick={() => setSel({ kind: "item", id: emblem.id })}
+                        className={`flex min-h-11 w-full items-center gap-2 rounded-lg px-1.5 py-1 text-left text-sm transition hover:bg-white/[0.06] ${
+                          sel?.kind === "item" && sel.id === emblem.id ? "bg-amber-300/10 ring-1 ring-amber-300/50" : ""
                         }`}
                       >
-                        <Image src={e.icon} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded" />
-                        <span className="min-w-0 truncate">{e.name.replace(/^Ấn /, "")}</span>
+                        <Image src={component.icon} alt={component.name} title={component.name} width={28} height={28} className="h-7 w-7 shrink-0 rounded" />
+                        <span aria-hidden className="text-white/40">+</span>
+                        <Image src={t.tool.icon} alt={t.tool.name} title={t.tool.name} width={28} height={28} className="h-7 w-7 shrink-0 rounded" />
+                        <span aria-hidden className="text-white/40">=</span>
+                        <Image src={emblem.icon} alt="" width={32} height={32} className="h-8 w-8 shrink-0 rounded" />
+                        <span className="min-w-0 truncate font-medium">{emblem.name}</span>
                       </button>
                     </li>
                   ))}
@@ -147,9 +150,30 @@ export default function ItemCombiner({
               </div>
             ))}
           </div>
-          <p className="mt-2 text-xs text-white/45">
-            Ấn nào ghép từ mảnh nào sẽ được cập nhật khi có bảng công thức chính thức của mùa.
-          </p>
+          {emblemCrafting.uncraftable.length > 0 && (
+            <div className="mt-4">
+              <h4 className="text-sm font-semibold text-white/80">
+                Ấn độc nhất, không ghép được{" "}
+                <span className="font-normal text-white/50">(chỉ nhận qua Lõi Nâng Cấp hoặc phần thưởng)</span>
+              </h4>
+              <ul className="mt-2 flex flex-wrap gap-1.5">
+                {emblemCrafting.uncraftable.map((e) => (
+                  <li key={e.id}>
+                    <button
+                      type="button"
+                      onClick={() => setSel({ kind: "item", id: e.id })}
+                      className={`flex min-h-11 items-center gap-2 rounded-lg border border-white/[0.07] px-2 text-sm hover:bg-white/[0.06] ${
+                        sel?.kind === "item" && sel.id === e.id ? "bg-amber-300/10 ring-1 ring-amber-300/50" : ""
+                      }`}
+                    >
+                      <Image src={e.icon} alt="" width={28} height={28} className="h-7 w-7 rounded" />
+                      {e.name}
+                    </button>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
         </section>
       )}
 

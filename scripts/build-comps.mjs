@@ -334,6 +334,41 @@ const smeechByTrait = emblemTraitIds.map((T) => ({
   ...smeechComp(1, T),
 }));
 
+// ---------- 3. Lõi Thứ Hạng Tộc Hệ: phần thưởng theo số Tộc/Hệ không độc nhất được kích hoạt (mốc 2–10, 13)
+const ladderAug = set.augments.find((a) => /TraitLadder$/.test(a.id));
+const LADDER_MILESTONES = [2, 3, 4, 5, 6, 7, 8, 9, 10, 13];
+const ladderComps = ladderAug
+  ? [9, 10].flatMap((level) =>
+      [1, 2, 3].map((k) => {
+        // Lõi tặng 1 Ấn ngẫu nhiên; giả định Ấn đó là Ấn có lợi nhất, k − 1 Ấn còn lại ghép từ Xẻng/Chảo
+        const units = search({
+          size: level,
+          score: (u) => {
+            const emblems = bestEmblems(u, k);
+            return [activeTraits(traitCounts(u, emblems)).length, u.reduce((s, c) => s + c.cost, 0), -emblems.length];
+          },
+          seed: hash(`ladder-${level}-${k}`),
+          restarts: 160,
+          steps: 1000,
+        });
+        const d = describe(units, bestEmblems(units, k));
+        const reached = LADDER_MILESTONES.filter((m) => m <= d.activeNonUnique).pop() ?? null;
+        return {
+          id: `ladder-${level}-${k}`,
+          level,
+          emblemCount: k,
+          augment: ladderAug.id,
+          augments: [ladderAug.id],
+          rarity: ladderAug.rarity ?? null,
+          milestones: LADDER_MILESTONES,
+          reached,
+          ...d,
+          ...extras(units, null),
+        };
+      }),
+    )
+  : [];
+
 const out = {
   setId,
   generatedFrom: set.source,
@@ -346,6 +381,7 @@ const out = {
   traitComps,
   smeechComps,
   smeechByTrait,
+  ladderComps,
 };
 const file = join(ROOT, `data/comps/set-${setId}.json`);
 mkdirSync(dirname(file), { recursive: true });
@@ -360,6 +396,8 @@ for (const c of traitComps)
       c.quest ? ` (nhiệm vụ ${c.quest.target} ${c.quest.done ? "✔" : "✘"})` : ""
     } | ${c.units.map(name).join(", ")}`,
   );
+for (const c of ladderComps)
+  console.log(`  Thứ Hạng cấp ${c.level}, ${c.emblemCount} Ấn: ${c.activeNonUnique} tộc (mốc ${c.reached}) | ${c.units.map(name).join(", ")}`);
 for (const c of [...smeechComps, ...smeechByTrait])
   console.log(
     `  Smeech ${c.emblemCount} Ấn${c.trait ? ` (${tname(c.trait)})` : ""}: ${c.activeNonUnique} tộc ${c.unlocks ? "✔" : "✘"} | ${c.units
