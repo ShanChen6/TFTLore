@@ -23,7 +23,7 @@ export interface ChampionBuilds {
 }
 
 type RawRow = { items: string[]; tier: string; avp?: number; top1?: string; games?: string };
-type RawChampion = { url?: string; builds?: Record<string, RawRow[]> };
+type RawChampion = { builds?: Record<string, RawRow[]> };
 
 const cache = new Map<string, Record<string, RawChampion> | null>();
 function rawFor(setId: string) {
@@ -92,6 +92,6 @@ export function getChampionBuilds(setId: string, set: SetData, champId: string):
     artifact: rows("artifact"),
     emblem: rows("emblem"),
     radiantPicks,
-    source: raw.url ?? "https://doihinhtft.vn/",
+    source: "https://doihinhtft.vn/",
   };
 }

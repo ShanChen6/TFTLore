@@ -3,7 +3,6 @@
  "champions": {
   "DA_19_Ahri": {
    "id": "DA_19_Ahri",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ahri/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Thiêu Rụi Tất Cả",
@@ -224,7 +223,6 @@
   },
   "DA_Akali_TrueDamage19": {
    "id": "DA_Akali_TrueDamage19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/akali-true-damage/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Hạ Gục Như Domino",
@@ -413,7 +411,6 @@
   },
   "DA_AkaliKDA19": {
    "id": "DA_AkaliKDA19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/akali/",
    "role": "Sát Thủ Vật Lý",
    "ability": {
     "name": "Cô Nàng Trượt Ván",
@@ -524,7 +521,6 @@
   },
   "DA_Alistar19": {
    "id": "DA_Alistar19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/alistar/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Bò Xanh Khóc Trong Mưa",
@@ -678,7 +674,6 @@
   },
   "DA_Alune19": {
    "id": "DA_Alune19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/alune/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Tiêu Điểm",
@@ -776,7 +771,6 @@
   },
   "DA_Amumu19": {
    "id": "DA_Amumu19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/amumu/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "U Sầu Và Cô Đơn",
@@ -1007,7 +1001,6 @@
   },
   "DA_Annie19": {
    "id": "DA_Annie19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/annie/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Chính Ta Đã Nhóm Lửa",
@@ -1139,7 +1132,6 @@
   },
   "DA_Aphelios19": {
    "id": "DA_Aphelios19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/aphelios/",
    "role": "Xạ Thủ Vật Lý",
    "ability": {
     "name": "Bùng Nổ Giai Điệu",
@@ -1372,7 +1364,6 @@
   },
   "DA_Ashe19": {
    "id": "DA_Ashe19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ashe/",
    "role": "Xạ Thủ Vật Lý",
    "ability": {
     "name": "Cảm Hứng Liên Xạ",
@@ -1559,7 +1550,6 @@
   },
   "DA_Aurora19": {
    "id": "DA_Aurora19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/aurora/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Hai Thế Giới Cách Biệt",
@@ -1679,7 +1669,6 @@
   },
   "DA_Bard19": {
    "id": "DA_Bard19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/bard/",
    "role": "Xạ Thủ Phép",
    "ability": {
     "name": "Rung Chuông Cùng Tôi Nào",
@@ -1812,7 +1801,6 @@
   },
   "DA_BaronNashor19": {
    "id": "DA_BaronNashor19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/baron-nashor/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Tập Hợp Dàn Giao Hưởng",
@@ -1977,7 +1965,6 @@
   },
   "DA_Braum19": {
    "id": "DA_Braum19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/braum/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Cú Nện Dồn Nhịp",
@@ -2153,7 +2140,6 @@
   },
   "DA_Briar19": {
    "id": "DA_Briar19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/briar/",
    "role": "Sát Thủ Vật Lý",
    "ability": {
     "name": "Đột Kích Ăn Vặt",
@@ -2352,7 +2338,6 @@
   },
   "DA_Camille19": {
    "id": "DA_Camille19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/camille/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Bắn Móc Xuyên Tim",
@@ -2450,7 +2435,6 @@
   },
   "DA_DrMundo19": {
    "id": "DA_DrMundo19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/dr-mundo/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Thương Vụ Lớn",
@@ -2638,7 +2622,6 @@
   },
   "DA_Draven19": {
    "id": "DA_Draven19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/draven/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Xoay Tôi Vòng Vòng (Như Chiếc Rìu)",
@@ -2847,7 +2830,6 @@
   },
   "DA_Ekko19": {
    "id": "DA_Ekko19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ekko/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Quay Ngược Thời Gian",
@@ -3002,7 +2984,6 @@
   },
   "DA_Elise19": {
    "id": "DA_Elise19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/elise/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Kén Nhện",
@@ -3156,7 +3137,6 @@
   },
   "DA_Evelynn19": {
    "id": "DA_Evelynn19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/evelynn/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Hung Ác",
@@ -3254,7 +3234,6 @@
   },
   "DA_Ezreal19": {
    "id": "DA_Ezreal19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ezreal/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Cắn Răng Chịu Đựng",
@@ -3453,7 +3432,6 @@
   },
   "DA_Galio19": {
    "id": "DA_Galio19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/galio/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Thổi Bùng Giông Bão",
@@ -3606,7 +3584,6 @@
   },
   "DA_Garen19": {
    "id": "DA_Garen19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/garen/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Thanh Kiếm Chân Lý",
@@ -3704,7 +3681,6 @@
   },
   "DA_Gnar19": {
    "id": "DA_Gnar19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/gnar/",
    "role": "Đặc Thù Hỗn Hợp",
    "ability": {
     "name": "Làm Việc Chăm Chỉ",
@@ -3902,7 +3878,6 @@
   },
   "DA_Gragas19": {
    "id": "DA_Gragas19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/gragas/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Cuồng Nhiệt Cùng Người Hâm Mộ",
@@ -4112,7 +4087,6 @@
   },
   "DA_Graves19": {
    "id": "DA_Graves19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/graves/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Tay Trái Tự Do",
@@ -4266,7 +4240,6 @@
   },
   "DA_Gwen19": {
    "id": "DA_Gwen19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/gwen/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Lấp Lánh Trong Đêm",
@@ -4364,7 +4337,6 @@
   },
   "DA_Illaoi19": {
    "id": "DA_Illaoi19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/illaoi/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Tiền Bản Quyền Siêu Hit",
@@ -4553,7 +4525,6 @@
   },
   "DA_Janna19": {
    "id": "DA_Janna19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/janna/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Thánh Ca Cuồng Phong Thiên Giới",
@@ -4651,7 +4622,6 @@
   },
   "DA_Jax19": {
    "id": "DA_Jax19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/jax/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Nghiền Nát Tức Thì",
@@ -4861,7 +4831,6 @@
   },
   "DA_Jhin19": {
    "id": "DA_Jhin19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/jhin/",
    "role": "Đặc Thù Vật Lý",
    "ability": {
     "name": "Tứ Tấu Đàn Dây",
@@ -4960,7 +4929,6 @@
   },
   "DA_Jinx19": {
    "id": "DA_Jinx19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/jinx/",
    "role": "Xạ Thủ Vật Lý",
    "ability": {
     "name": "Bùm Bùm Đoàng Đoàng",
@@ -5191,7 +5159,6 @@
   },
   "DA_Kaisa19": {
    "id": "DA_Kaisa19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kaisa/",
    "role": "Xạ Thủ Vật Lý",
    "ability": {
     "name": "Mưa Tên Lửa",
@@ -5423,7 +5390,6 @@
   },
   "DA_Karthus19": {
    "id": "DA_Karthus19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/karthus/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Khúc Cầu Hồn",
@@ -5587,7 +5553,6 @@
   },
   "DA_Katarina19": {
    "id": "DA_Katarina19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/katarina/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Khúc Sonata Lưỡi Kiếm",
@@ -5731,7 +5696,6 @@
   },
   "DA_Kayle19": {
    "id": "DA_Kayle19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kayle/",
    "role": "Xạ Thủ Phép",
    "ability": {
     "name": "Bậc Thang Tới Địa Ngục",
@@ -5963,7 +5927,6 @@
   },
   "DA_Kayn19": {
    "id": "DA_Kayn19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kayn/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Bóng Đêm Huyền Bí",
@@ -6128,7 +6091,6 @@
   },
   "DA_Kennen19": {
    "id": "DA_Kennen19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kennen/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Điện Giật",
@@ -6304,7 +6266,6 @@
   },
   "DA_Kobuko19": {
    "id": "DA_Kobuko19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/kobuko/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Khuấy Động Nào!",
@@ -6492,7 +6453,6 @@
   },
   "DA_KSante19": {
    "id": "DA_KSante19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ksante/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Đến Rồi Đây!",
@@ -6636,7 +6596,6 @@
   },
   "DA_LeeSin19": {
    "id": "DA_LeeSin19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lee-sin/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Liên Chiêu Thượng Giới Đại Náo Thiên Cung",
@@ -6815,7 +6774,6 @@
   },
   "DA_Leona19": {
    "id": "DA_Leona19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/leona/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Màn Trình Diễn Ánh Sáng Đồng Bộ",
@@ -6986,7 +6944,6 @@
   },
   "DA_Lillia19": {
    "id": "DA_Lillia19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lillia/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Chúng Tôi Yêu K/DA",
@@ -7152,7 +7109,6 @@
   },
   "DA_Locke19": {
    "id": "DA_Locke19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/locke/",
    "role": "Sát Thủ Phép",
    "ability": {
     "name": "Truy Đuổi Tội Lỗi (Bài Hát Đinh Hồn)",
@@ -7250,7 +7206,6 @@
   },
   "DA_Lucian19": {
    "id": "DA_Lucian19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lucian/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Truy Cùng Diệt Tận",
@@ -7404,7 +7359,6 @@
   },
   "DA_Lulu19": {
    "id": "DA_Lulu19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lulu/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Cô Nàng Khuấy Động",
@@ -7526,7 +7480,6 @@
   },
   "DA_Lux19": {
    "id": "DA_Lux19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/lux/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Tia Lux Lux!",
@@ -7623,7 +7576,6 @@
   },
   "DA_Malzahar19": {
    "id": "DA_Malzahar19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/malzahar/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Tạp Âm Cấm Kỵ",
@@ -7788,7 +7740,6 @@
   },
   "DA_Mel19": {
    "id": "DA_Mel19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/mel/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Chuỗi Blues",
@@ -7964,7 +7915,6 @@
   },
   "DA_MissFortune19": {
    "id": "DA_MissFortune19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/miss-fortune/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Phù Thủy Bi Lăn",
@@ -8061,7 +8011,6 @@
   },
   "DA_Mordekaiser19": {
    "id": "DA_Mordekaiser19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/mordekaiser/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Bàn Tay Diệt Vong",
@@ -8293,7 +8242,6 @@
   },
   "DA_Nasus19": {
    "id": "DA_Nasus19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/nasus/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Hộ Thần Nghệ Thuật",
@@ -8425,7 +8373,6 @@
   },
   "DA_Neeko19": {
    "id": "DA_Neeko19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/neeko/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Câu Lạc Bộ Người Hâm Mộ K/DA",
@@ -8612,7 +8559,6 @@
   },
   "DA_Nidalee19": {
    "id": "DA_Nidalee19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/nidalee/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Tiệc Vồ Mồi / Vũ Điệu Đời Thường",
@@ -8778,7 +8724,6 @@
   },
   "DA_Nunu19": {
    "id": "DA_Nunu19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/nunu-willump/",
    "role": "Đặc Thù Phép",
    "ability": {
     "name": "Đến Giờ Disco!",
@@ -8943,7 +8888,6 @@
   },
   "DA_Olaf19": {
    "id": "DA_Olaf19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/olaf/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Ragnarok Và Rock",
@@ -9153,7 +9097,6 @@
   },
   "DA_Pyke19": {
    "id": "DA_Pyke19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/pyke/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Hành Quyết Tới Đây",
@@ -9251,7 +9194,6 @@
   },
   "DA_Qiyana19": {
    "id": "DA_Qiyana19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/qiyana/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Danh Sách Nhạc Ngẫu Nhiên",
@@ -9388,7 +9330,6 @@
   },
   "DA_Rakan19": {
    "id": "DA_Rakan19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/rakan/",
    "role": "Sát Thủ Phép",
    "ability": {
     "name": "Bay Lượn Như Chim Công",
@@ -9508,7 +9449,6 @@
   },
   "DA_Rell19": {
    "id": "DA_Rell19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/rell/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Pháo Nhịp Điệu / Kim Mã Chiến",
@@ -9697,7 +9637,6 @@
   },
   "DA_RenataGlasc19": {
    "id": "DA_RenataGlasc19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/renata-glasc/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Nhịp Điệu Thù Địch",
@@ -9886,7 +9825,6 @@
   },
   "DA_Renekton19": {
    "id": "DA_Renekton19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/renekton/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Cá Sấu Rock",
@@ -10073,7 +10011,6 @@
   },
   "DA_Samira19": {
    "id": "DA_Samira19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/samira/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Đạn Và Hoa Hồng",
@@ -10262,7 +10199,6 @@
   },
   "DA_Senna19": {
    "id": "DA_Senna19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/senna/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Âm Vang Hủy Diệt",
@@ -10461,7 +10397,6 @@
   },
   "DA_Seraphine19_Indie": {
    "id": "DA_Seraphine19_Indie",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/seraphine/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Buổi Phát Trực Tiếp Nổi Bật",
@@ -10672,7 +10607,6 @@
   },
   "DA_Sett19": {
    "id": "DA_Sett19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/sett/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Sống Cuộc Đời Mình",
@@ -10806,7 +10740,6 @@
   },
   "DA_Shyvana19": {
    "id": "DA_Shyvana19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/shyvana/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Long Lực",
@@ -10904,7 +10837,6 @@
   },
   "DA_Smeech19": {
    "id": "DA_Smeech19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/smeech/",
    "role": "Đặc Thù Vật Lý",
    "ability": {
     "name": "Nhịp Thăng Hoa",
@@ -11070,7 +11002,6 @@
   },
   "DA_Sona19": {
    "id": "DA_Sona19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/sona/",
    "role": "Đặc Thù Phép",
    "ability": {
     "name": "Kết Hợp Cùng Sona",
@@ -11213,7 +11144,6 @@
   },
   "DA_Swain19": {
    "id": "DA_Swain19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/swain/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Luận Án Của Ác Quỷ",
@@ -11322,7 +11252,6 @@
   },
   "DA_Syndra19": {
    "id": "DA_Syndra19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/syndra/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Giao Bóng Nào!",
@@ -11465,7 +11394,6 @@
   },
   "DA_Taliyah19": {
    "id": "DA_Taliyah19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/taliyah/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Lướt Sóng Khán Giả",
@@ -11630,7 +11558,6 @@
   },
   "DA_Taric19": {
    "id": "DA_Taric19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/taric/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Âm Dội Du Dương",
@@ -11750,7 +11677,6 @@
   },
   "DA_Teemo19": {
    "id": "DA_Teemo19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/teemo/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Gây Sốt",
@@ -11927,7 +11853,6 @@
   },
   "DA_Thresh19": {
    "id": "DA_Thresh19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/thresh/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Con Đường Tăm Tối (Điệp Khúc)",
@@ -12116,7 +12041,6 @@
   },
   "DA_Tibbers19": {
    "id": "DA_Tibbers19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/tibbers/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Người Bạn Thân Của Cô Gái",
@@ -12271,7 +12195,6 @@
   },
   "DA_Tristana19": {
    "id": "DA_Tristana19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/tristana/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Kẻ Lắc Lư",
@@ -12447,7 +12370,6 @@
   },
   "DA_TwistedFate19": {
    "id": "DA_TwistedFate19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/twisted-fate/",
    "role": "Xạ Thủ Phép",
    "ability": {
     "name": "Cortado Biến Số",
@@ -12650,7 +12572,6 @@
   },
   "DA_Varus19": {
    "id": "DA_Varus19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/varus/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Một Ngàn Mũi Tên",
@@ -12760,7 +12681,6 @@
   },
   "DA_Vayne19": {
    "id": "DA_Vayne19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/vayne/",
    "role": "Xạ Thủ Vật Lý",
    "ability": {
     "name": "Giờ Phút Đen Tối Nhất",
@@ -12992,7 +12912,6 @@
   },
   "DA_Vi19": {
    "id": "DA_Vi19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/vi/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Thả Nhịp Thôi Nào",
@@ -13157,7 +13076,6 @@
   },
   "DA_Viego19": {
    "id": "DA_Viego19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/viego/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Tách Biệt",
@@ -13389,7 +13307,6 @@
   },
   "DA_Vladimir19": {
    "id": "DA_Vladimir19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/vladimir/",
    "role": "Đấu Sĩ Phép",
    "ability": {
     "name": "Bóng Ma Nhà Hát",
@@ -13557,7 +13474,6 @@
   },
   "DA_Wukong19": {
    "id": "DA_Wukong19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/wukong/",
    "role": "Đỡ Đòn Vật Lý",
    "ability": {
     "name": "Mánh Khóe Của Những Kẻ Tinh Quái Huyền Thoại",
@@ -13777,7 +13693,6 @@
   },
   "DA_Xayah19": {
    "id": "DA_Xayah19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/xayah/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Lông Vũ Bay Như Lá Trong Gió",
@@ -13975,7 +13890,6 @@
   },
   "DA_Yasuo19": {
    "id": "DA_Yasuo19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/yasuo/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Trăng Trối",
@@ -14174,7 +14088,6 @@
   },
   "DA_Yone19": {
    "id": "DA_Yone19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/yone/",
    "role": "Đấu Sĩ Vật Lý",
    "ability": {
     "name": "Hai Mặt",
@@ -14273,7 +14186,6 @@
   },
   "DA_Yorick19": {
    "id": "DA_Yorick19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/yorick/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Vũ Khúc Tử Thần",
@@ -14417,7 +14329,6 @@
   },
   "DA_Yunara19": {
    "id": "DA_Yunara19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/yunara/",
    "role": "Xạ Thủ Vật Lý",
    "ability": {
     "name": "Kết Linh Thiếu Nữ",
@@ -14593,7 +14504,6 @@
   },
   "DA_Yuumi19": {
    "id": "DA_Yuumi19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/yuumi/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Cô Gái Ơi, Đặt Đĩa Nhạc Lên (Đầu Nào)",
@@ -14759,7 +14669,6 @@
   },
   "DA_Zac19": {
    "id": "DA_Zac19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/zac/",
    "role": "Đỡ Đòn Phép",
    "ability": {
     "name": "Đạn Đại Bác!",
@@ -14935,7 +14844,6 @@
   },
   "DA_Zeri19": {
    "id": "DA_Zeri19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/zeri/",
    "role": "Thuật Sư Vật Lý",
    "ability": {
     "name": "Tia Laser Sau Nửa Đêm",
@@ -15166,7 +15074,6 @@
   },
   "DA_Ziggs19": {
    "id": "DA_Ziggs19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/ziggs/",
    "role": "Xạ Thủ Phép",
    "ability": {
     "name": "Bom Lấp Lánh",
@@ -15264,7 +15171,6 @@
   },
   "DA_Zoe19": {
    "id": "DA_Zoe19",
-   "url": "https://doihinhtft.vn/tuong-tft-mua-19/zoe/",
    "role": "Thuật Sư Phép",
    "ability": {
     "name": "Nghịch Bóng",
