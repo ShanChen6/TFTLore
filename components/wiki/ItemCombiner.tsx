@@ -230,7 +230,7 @@ function ItemIcon({
       onClick={onClick}
       title={item.name}
       aria-label={item.name}
-      className={`block overflow-hidden rounded-md border-2 p-[2px] transition ${active ? "border-amber-300" : "border-transparent hover:border-white/40"}`}
+      className={`block overflow-hidden rounded-lg border-2 p-[2px] transition ${active ? "border-amber-300" : "border-transparent hover:border-white/40"}`}
     >
       <Image src={item.icon} alt={item.name} width={size} height={size} />
     </button>
@@ -254,7 +254,7 @@ function ComponentDetail({
   return (
     <div>
       <div className="flex items-center gap-3">
-        <Image src={component.icon} alt="" width={40} height={40} className="rounded" />
+        <Image src={component.icon} alt="" width={40} height={40} className="rounded-lg" />
         <div>
           <h3 className="font-semibold">{component.name}</h3>
           <p className="text-xs text-white/50">Mảnh trang bị cơ bản</p>
@@ -273,13 +273,13 @@ function ComponentDetail({
             <li key={other.id}>
               <button
                 onClick={() => onPick(result.id)}
-                className="flex min-h-11 w-full items-center gap-2 rounded-lg p-1 text-left text-sm hover:bg-white/5"
+                className="flex min-h-11 w-full items-center gap-2 rounded-full p-1 pr-3 text-left text-sm hover:bg-white/5"
               >
-                <Image src={component.icon} alt="" width={24} height={24} className="rounded" />
+                <Image src={component.icon} alt="" width={24} height={24} className="rounded-lg" />
                 <span className="text-white/55">+</span>
-                <Image src={other.icon} alt={other.name} width={24} height={24} className="rounded" />
+                <Image src={other.icon} alt={other.name} width={24} height={24} className="rounded-lg" />
                 <span className="text-white/55">=</span>
-                <Image src={result.icon} alt="" width={28} height={28} className="rounded" />
+                <Image src={result.icon} alt="" width={28} height={28} className="rounded-lg" />
                 <span className="truncate font-medium">{result.name}</span>
               </button>
             </li>
@@ -294,7 +294,7 @@ function ItemDetail({ item, html, byId }: { item: ItemView; html: string | null;
   return (
     <div>
       <div className="flex items-center gap-3">
-        <Image src={item.icon} alt="" width={48} height={48} className="rounded" />
+        <Image src={item.icon} alt="" width={48} height={48} className="rounded-lg" />
         <div>
           <h3 className="text-lg font-semibold">{item.name}</h3>
           {item.isUnique && <p className="text-xs text-amber-300">Duy nhất – mỗi tướng chỉ giữ 1 món</p>}
@@ -305,7 +305,7 @@ function ItemDetail({ item, html, byId }: { item: ItemView; html: string | null;
           {item.components.map((c, i) => (
             <span key={i} className="flex items-center gap-1">
               {i > 0 && <span className="text-white/55">+</span>}
-              {byId.get(c) && <Image src={byId.get(c)!.icon} alt="" width={24} height={24} className="rounded" />}
+              {byId.get(c) && <Image src={byId.get(c)!.icon} alt="" width={24} height={24} className="rounded-lg" />}
               <span className="text-white/70">{byId.get(c)?.name ?? c}</span>
             </span>
           ))}

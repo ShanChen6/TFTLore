@@ -226,7 +226,7 @@ function ChampionModal({
 
 function UnlockBox({ unlock }: { unlock: NonNullable<ChampionView["unlock"]> }) {
   return (
-    <div className="rounded-lg border border-fuchsia-400/40 bg-fuchsia-500/10 p-3">
+    <div className="rounded-xl border border-fuchsia-400/40 bg-fuchsia-500/10 p-3">
       <p className="text-sm font-semibold text-fuchsia-200">
         <LockIcon aria-hidden className="-mt-0.5 mr-1 inline h-4 w-4 align-middle" /> Tướng mở khóa
         {!unlock.verified && (

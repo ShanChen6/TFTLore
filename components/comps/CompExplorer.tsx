@@ -403,7 +403,7 @@ function CompDetail({ v }: { v: CompView }) {
             <ul className="space-y-2">
               {v.emblems.map((e, i) => (
                 <li key={i} className="flex items-center gap-2.5 text-sm">
-                  <Image src={e.icon} alt="" width={32} height={32} className="h-8 w-8 rounded" />
+                  <Image src={e.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
                   <span className="min-w-0">
                     <span className="font-semibold">{e.name}</span>{" "}
                     <span className="text-white/60">cho {e.holder}</span>

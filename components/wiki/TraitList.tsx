@@ -67,7 +67,7 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
                     alt={c.name}
                     width={32}
                     height={32}
-                    className={`h-8 w-8 rounded border object-cover ${costColor(c.cost).border}`}
+                    className={`h-8 w-8 rounded-lg border object-cover ${costColor(c.cost).border}`}
                   />
                 </li>
               ))}
