@@ -4,7 +4,7 @@ import Image from "next/image";
 import { useMemo, useState } from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, BuilderTrait, ItemKind } from "@/lib/builder";
-import { LockIcon } from "../Icons";
+import { Lock as LockIcon } from "lucide-react";
 import { costColor, costLabel } from "@/lib/ui";
 
 const normalize = (s: string) =>

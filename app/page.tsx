@@ -3,7 +3,7 @@ import Link from "next/link";
 import Timeline from "@/components/wiki/Timeline";
 import { getSet, getSetIndex } from "@/lib/data";
 import { CURRENT_SET_ID } from "@/lib/site";
-import { HexIcon, LockIcon, TimelineIcon, TrophyIcon } from "@/components/Icons";
+import { ArrowRight, Hexagon as HexIcon, History as TimelineIcon, Lock as LockIcon, Trophy as TrophyIcon } from "lucide-react";
 import { costColor, formatDate, thumb } from "@/lib/ui";
 
 export default function Home() {
@@ -53,7 +53,7 @@ export default function Home() {
     <>
       {/* Hero: mùa hiện hành */}
       <section className="relative overflow-hidden px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
+        <div className="mx-auto grid max-w-page grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div className="min-w-0">
             <p className="eyebrow">Bách khoa toàn thư Đấu Trường Chân Lý</p>
             <h1 className="mt-4 text-4xl leading-[1.1] font-bold sm:text-6xl">
@@ -88,9 +88,7 @@ export default function Home() {
                   {current.champions.length} tướng · {current.traits.length} Tộc/Hệ · {unlockables.length} tướng mở khóa
                 </span>
               </span>
-              <span aria-hidden className="text-amber-300">
-                →
-              </span>
+              <ArrowRight aria-hidden className="h-5 w-5 shrink-0 text-amber-300" />
             </Link>
 
             <div className="mt-6 flex flex-wrap gap-3">
@@ -138,7 +136,7 @@ export default function Home() {
         </div>
 
         {/* Số liệu */}
-        <dl className="mx-auto mt-16 grid max-w-6xl grid-cols-2 gap-3 sm:grid-cols-4">
+        <dl className="mx-auto mt-16 grid max-w-page grid-cols-2 gap-3 sm:grid-cols-4">
           {stats.map(([value, label]) => (
             <div key={label} className="surface flex flex-col-reverse px-4 py-4">
               <dt className="mt-0.5 text-xs text-white/55">{label}</dt>
@@ -150,7 +148,7 @@ export default function Home() {
 
       {/* Tính năng */}
       <section className="px-4 pb-20">
-        <ul className="mx-auto grid max-w-6xl gap-4 md:grid-cols-3">
+        <ul className="mx-auto grid max-w-page gap-4 md:grid-cols-3">
           {features.map((f) => (
             <li key={f.href}>
               <Link href={f.href} className="surface surface-hover group flex h-full flex-col p-5">
@@ -162,7 +160,7 @@ export default function Home() {
                 </span>
                 <h2 className="mt-4 text-lg font-semibold">{f.title}</h2>
                 <p className="mt-1.5 flex-1 text-sm leading-relaxed text-white/60">{f.text}</p>
-                <span className="mt-4 text-sm text-amber-300 transition motion-safe:group-hover:translate-x-1">Khám phá →</span>
+                <span className="mt-4 text-sm text-amber-300 transition motion-safe:group-hover:translate-x-1">Khám phá <ArrowRight aria-hidden className="inline h-4 w-4" /></span>
               </Link>
             </li>
           ))}
@@ -172,7 +170,7 @@ export default function Home() {
       {/* Mùa mở khóa nổi bật */}
       {unlockables.length > 0 && (
         <section className="px-4 pb-20">
-          <div className="surface mx-auto max-w-6xl overflow-hidden p-5 sm:p-8">
+          <div className="surface mx-auto max-w-page overflow-hidden p-5 sm:p-8">
             <div className="flex flex-wrap items-end justify-between gap-4">
               <div>
                 <p className="eyebrow">Cơ chế Mùa {current.setId}</p>
@@ -206,7 +204,7 @@ export default function Home() {
       )}
 
       <section id="timeline" className="scroll-mt-20 px-4 pb-24">
-        <div className="mx-auto mb-12 max-w-6xl text-center">
+        <div className="mx-auto mb-12 max-w-page text-center">
           <p className="eyebrow">2019 – {current.releaseDate?.slice(0, 4) ?? "nay"}</p>
           <h2 className="mt-2 text-3xl font-bold sm:text-4xl">Dòng thời gian các mùa giải</h2>
         </div>

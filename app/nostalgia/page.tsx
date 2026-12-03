@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { ArrowRight } from "lucide-react";
 import Link from "next/link";
 import worlds from "@/data/worlds.json";
 import { getSet } from "@/lib/data";
@@ -29,7 +30,7 @@ export default function NostalgiaPage() {
   const hall = (worlds.entries as WorldsEntry[]).map((e) => ({ ...e, set: getSet(e.setId) }));
 
   return (
-    <div className="mx-auto max-w-6xl px-4 pt-8 pb-24">
+    <div className="mx-auto max-w-page px-page pt-8 pb-24">
       <p className="eyebrow">2019 – nay</p>
       <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Kỷ Lục & Hoài Niệm</h1>
       <p className="mt-2 max-w-2xl text-white/60">
@@ -221,7 +222,7 @@ export default function NostalgiaPage() {
                     href={`/builder?set=${e.setId}&code=${e.comp}`}
                     className="inline-block rounded-lg border border-amber-300/50 px-3 py-1.5 text-sm text-amber-200 hover:bg-amber-300/10"
                   >
-                    Xem đội hình vô địch →
+                    Xem đội hình vô địch <ArrowRight aria-hidden className="inline h-4 w-4" />
                   </Link>
                 ) : (
                   <span className="text-xs text-white/55">Chưa có đội hình vô địch</span>

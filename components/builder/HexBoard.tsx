@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import { Star } from "lucide-react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, Unit } from "@/lib/builder";
 
@@ -153,9 +154,11 @@ function BoardUnit({
       {/* sao */}
       <div className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-[11px] leading-none drop-shadow">
         {Array.from({ length: unit.stars }, (_, i) => (
-          <span key={i} className={unit.stars === 3 ? "text-amber-300" : unit.stars === 2 ? "text-slate-200" : "text-amber-700"}>
-            ★
-          </span>
+          <Star
+            key={i}
+            aria-hidden
+            className={`h-3 w-3 ${unit.stars === 3 ? "fill-amber-300 text-amber-300" : unit.stars === 2 ? "fill-slate-200 text-slate-200" : "fill-amber-700 text-amber-700"}`}
+          />
         ))}
       </div>
       {/* trang bị */}
