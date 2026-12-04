@@ -6236,7 +6236,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -6355,12 +6355,147 @@
       "DA_Bard19": 22,
       "DA_Briar19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Annie19",
+      "DA_Vi19",
+      "DA_Shyvana19",
+      "DA_Briar19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Katarina19",
+      "DA_Jhin19",
+      "DA_Swain19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [],
+      "DA_Katarina19": [],
+      "DA_Jhin19": [],
+      "DA_Swain19": [
+       "DA_Ziggs19"
+      ]
+     },
+     "units": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 32,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Katarina19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Katarina19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -7324,7 +7459,7 @@
     {
      "level": 10,
      "label": "2 Jazz",
-     "note": "Cấp 10, 2 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 2 Jazz × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_KDA19",
@@ -7471,7 +7606,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -7616,7 +7751,7 @@
     {
      "level": 10,
      "label": "4 Jazz",
-     "note": "Cấp 10, 4 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -8766,7 +8901,7 @@
     {
      "level": 10,
      "label": "2 Jazz",
-     "note": "Cấp 10, 2 Jazz (tính cả Ấn Jazz) × 12 Tộc/Hệ: cả đội +18% Máu, +12% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 2 Jazz × 12 Tộc/Hệ: cả đội +18% Máu, +12% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_KDA19",
@@ -8919,7 +9054,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz (tính cả Ấn Jazz) × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -9077,7 +9212,7 @@
     {
      "level": 10,
      "label": "4 Jazz",
-     "note": "Cấp 10, 4 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -10319,7 +10454,7 @@
     {
      "level": 10,
      "label": "2 Jazz",
-     "note": "Cấp 10, 2 Jazz (tính cả Ấn Jazz) × 12 Tộc/Hệ: cả đội +18% Máu, +12% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 2 Jazz × 12 Tộc/Hệ: cả đội +18% Máu, +12% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_KDA19",
@@ -10488,7 +10623,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz (tính cả Ấn Jazz) × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -10655,7 +10790,7 @@
     {
      "level": 10,
      "label": "4 Jazz",
-     "note": "Cấp 10, 4 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -11935,7 +12070,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -12066,12 +12201,163 @@
       "DA_Lucian19": 23,
       "DA_Neeko19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 12,
       "hp": 30,
       "amp": 18,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Ekko19",
+      "DA_Neeko19"
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Yuumi19",
+      "DA_Braum19",
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_KSante19": [
+       "DA_Illaoi19",
+       "DA_Kayn19",
+       "DA_Sett19"
+      ],
+      "DA_Yuumi19": [
+       "DA_Illaoi19"
+      ],
+      "DA_Braum19": [
+       "DA_Illaoi19"
+      ],
+      "DA_Galio19": [
+       "DA_Briar19",
+       "DA_Draven19",
+       "DA_Senna19"
+      ]
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Mel19",
+      "DA_Yuumi19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Arcanist19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Arcanist19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Braum19": 2,
+      "DA_Galio19": 4,
+      "DA_KSante19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yuumi19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -13206,7 +13492,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -13347,12 +13633,151 @@
       "DA_Bard19": 26,
       "DA_Yunara19": 23
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Yunara19",
+      "DA_Shyvana19"
+     ],
+     "add": [
+      "DA_Nunu19",
+      "DA_Lucian19"
+     ],
+     "alternatives": {
+      "DA_Nunu19": [
+       "DA_MissFortune19",
+       "DA_Rell19",
+       "DA_Zeri19"
+      ],
+      "DA_Lucian19": [
+       "DA_Ziggs19"
+      ]
+     },
+     "units": [
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Nunu19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Bodyguard19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Bodyguard19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 37,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Nunu19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Annie19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Nunu19": 3,
+      "DA_Vi19": 2,
+      "DA_Galio19": 4,
+      "DA_Annie19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -14482,7 +14907,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -14612,12 +15037,146 @@
       "DA_Yone19": 23,
       "DA_Bard19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Frontman19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_DrMundo19"
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [
+       "DA_Gragas19",
+       "DA_RenataGlasc19",
+       "DA_Lillia19"
+      ]
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_19_Ahri",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Choreographer19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Choreographer19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_19_Ahri": 27,
+      "DA_Mel19": 22,
+      "DA_Yone19": 26,
+      "DA_Bard19": 23,
+      "DA_Lucian19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -15731,7 +16290,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -15869,12 +16428,156 @@
       "DA_Bard19": 23,
       "DA_Viego19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Choreographer19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_KSante19",
+      "DA_Leona19",
+      "DA_19_Ahri"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Ezreal19",
+      "DA_Nidalee19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [
+       "DA_Varus19"
+      ],
+      "DA_Ezreal19": [
+       "DA_Varus19"
+      ],
+      "DA_Nidalee19": [
+       "DA_MissFortune19",
+       "DA_Rell19",
+       "DA_Zeri19"
+      ]
+     },
+     "units": [
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Viego19",
+      "DA_Locke19",
+      "DA_Mel19",
+      "DA_Nidalee19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_DemonVision19",
+       "holder": "DA_Smeech19",
+       "item": "DA_DemonVision19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_DemonVision19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Ezreal19",
+      "DA_Galio19",
+      "DA_Swain19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_Swain19": 2,
+      "DA_Smeech19": 21,
+      "DA_Nidalee19": 27,
+      "DA_Locke19": 22,
+      "DA_Mel19": 26,
+      "DA_Bard19": 23,
+      "DA_Viego19": 25,
+      "DA_Ezreal19": 24,
+      "DA_Lucian19": 14
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -17014,7 +17717,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -17161,12 +17864,161 @@
       "DA_Lucian19": 26,
       "DA_Neeko19": 23
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_KSante19",
+      "DA_MissFortune19",
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "add": [
+      "DA_Yone19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Vi19"
+     ],
+     "alternatives": {
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Jax19": [],
+      "DA_Bard19": [],
+      "DA_Vi19": [
+       "DA_Gragas19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Frontman19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Frontman19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Galio19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Yone19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26,
+      "DA_Neeko19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 11,
+      "hp": 33,
+      "amp": 22,
       "best": true
      }
     }
@@ -18283,7 +19135,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -18418,12 +19270,161 @@
       "DA_Bard19": 23,
       "DA_Ziggs19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_GlitterBomb19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Lillia19",
+      "DA_Nunu19",
+      "DA_DrMundo19",
+      "DA_Leona19"
+     ],
+     "add": [
+      "DA_MissFortune19",
+      "DA_Lucian19",
+      "DA_Illaoi19",
+      "DA_Yuumi19"
+     ],
+     "alternatives": {
+      "DA_MissFortune19": [
+       "DA_Rell19",
+       "DA_Zeri19",
+       "DA_Locke19"
+      ],
+      "DA_Lucian19": [],
+      "DA_Illaoi19": [],
+      "DA_Yuumi19": []
+     },
+     "units": [
+      "DA_Ziggs19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yuumi19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_GlitterBomb19",
+       "holder": "DA_Smeech19",
+       "item": "DA_GlitterBomb19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_GlitterBomb19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Lucian19",
+      "DA_Illaoi19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_Illaoi19": 2,
+      "DA_Smeech19": 21,
+      "DA_MissFortune19": 27,
+      "DA_Mel19": 22,
+      "DA_Yone19": 26,
+      "DA_Yuumi19": 23,
+      "DA_Bard19": 25,
+      "DA_Lucian19": 24,
+      "DA_Ziggs19": 14
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 11,
+      "hp": 33,
+      "amp": 22,
       "best": true
      }
     }
@@ -19539,7 +20540,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -19671,12 +20672,155 @@
       "DA_Mel19": 22,
       "DA_Bard19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Gragas19",
+      "DA_DrMundo19",
+      "DA_Swain19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Ekko19",
+      "DA_Nunu19"
+     ],
+     "alternatives": {
+      "DA_Neeko19": [],
+      "DA_Lucian19": [],
+      "DA_Ekko19": [],
+      "DA_Nunu19": [
+       "DA_MissFortune19",
+       "DA_Rell19",
+       "DA_Zeri19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Leona19",
+      "DA_Nunu19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Heartsteel19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Heartsteel19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Nunu19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Nunu19": 3,
+      "DA_Vi19": 2,
+      "DA_Leona19": 4,
+      "DA_Ekko19": 1,
+      "DA_Galio19": 5,
+      "DA_Jax19": 0,
+      "DA_Smeech19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22,
+      "DA_Neeko19": 26
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -20827,7 +21971,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -20965,12 +22109,152 @@
       "DA_Lucian19": 23,
       "DA_Neeko19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 12,
       "hp": 30,
       "amp": 18,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Rell19"
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Kaisa19",
+       "DA_Malzahar19",
+       "DA_Gragas19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Hitmaker19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Hitmaker19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Galio19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Yone19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26,
+      "DA_Neeko19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 11,
+      "hp": 33,
+      "amp": 22,
       "best": true
      }
     }
@@ -22071,7 +23355,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -22218,12 +23502,152 @@
       "DA_Bard19": 23,
       "DA_Lucian19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Illbeats19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_MissFortune19",
+      "DA_Annie19"
+     ],
+     "add": [
+      "DA_Galio19",
+      "DA_Swain19"
+     ],
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Braum19",
+       "DA_Illaoi19"
+      ],
+      "DA_Swain19": [
+       "DA_Braum19",
+       "DA_Illaoi19",
+       "DA_Ziggs19"
+      ]
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Mel19",
+      "DA_Yuumi19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Illbeats19",
+       "holder": "DA_Smeech19",
+       "item": "DA_IllBeats19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yuumi19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -23328,7 +24752,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -23459,12 +24883,146 @@
       "DA_Yone19": 22,
       "DA_Bard19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_EDM19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Leona19"
+     ],
+     "add": [
+      "DA_Lucian19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [
+       "DA_Nasus19",
+       "DA_Kennen19",
+       "DA_Lillia19"
+      ]
+     },
+     "units": [
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_Shyvana19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_IonicSpark19",
+       "holder": "DA_Smeech19",
+       "item": "DA_IonicSpark19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_IonicSpark19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Annie19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Shyvana19": 2,
+      "DA_Galio19": 4,
+      "DA_Annie19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -24407,7 +25965,7 @@
     {
      "level": 10,
      "label": "2 Jazz",
-     "note": "Cấp 10, 2 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 2 Jazz × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_KDA19",
@@ -24558,7 +26116,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -24705,7 +26263,7 @@
     {
      "level": 10,
      "label": "4 Jazz",
-     "note": "Cấp 10, 4 Jazz (tính cả Ấn Jazz) × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -25968,7 +27526,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -26100,12 +27658,145 @@
       "DA_Lucian19": 25,
       "DA_Katarina19": 24
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Rell19"
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Yunara19",
+       "DA_Ziggs19"
+      ]
+     },
+     "units": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Jhin19",
+      "DA_MissFortune19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Juggernaut19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Juggernaut19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_MissFortune19": 27,
+      "DA_Jhin19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Katarina19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -27231,7 +28922,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -27374,12 +29065,159 @@
       "DA_Bard19": 23,
       "DA_Camille19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Frontman19",
+      "DA_Manager19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Locke19",
+      "DA_KSante19",
+      "DA_Camille19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Yone19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [
+       "DA_Gragas19",
+       "DA_Lillia19",
+       "DA_Neeko19"
+      ],
+      "DA_Jax19": [
+       "DA_Lillia19",
+       "DA_Neeko19"
+      ],
+      "DA_Yone19": [
+       "DA_Ezreal19",
+       "DA_Kayn19",
+       "DA_Neeko19"
+      ]
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_DrMundo19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_KDA19",
+       "holder": "DA_Smeech19",
+       "item": "DA_KDA19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 37,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Swain19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_DrMundo19": 27,
+      "DA_Mel19": 22,
+      "DA_Yone19": 26,
+      "DA_Bard19": 23,
+      "DA_Lucian19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -28463,7 +30301,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -28608,12 +30446,151 @@
       "DA_Yone19": 22,
       "DA_Bard19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 12,
       "hp": 30,
       "amp": 18,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Manager19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Vi19",
+      "DA_Gragas19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Neeko19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [],
+      "DA_Neeko19": []
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Manager19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Manager19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 33,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Neeko19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 11,
+      "hp": 33,
+      "amp": 22,
       "best": true
      }
     }
@@ -29734,7 +31711,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -29865,12 +31842,154 @@
       "DA_Rell19": 22,
       "DA_Bard19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Gragas19",
+      "DA_Rell19",
+      "DA_DrMundo19"
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Ekko19",
+      "DA_Lucian19"
+     ],
+     "alternatives": {
+      "DA_Neeko19": [],
+      "DA_Ekko19": [],
+      "DA_Lucian19": []
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Sett19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Leona19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Mosher19",
+       "holder": "DA_Vi19",
+       "item": "DA_Mosher19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 31,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Sett19",
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Jax19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Galio19": 1,
+      "DA_Jax19": 5,
+      "DA_Sett19": 0,
+      "DA_Smeech19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22,
+      "DA_Neeko19": 26
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 11,
+      "hp": 33,
+      "amp": 22,
       "best": true
      }
     }
@@ -30956,7 +33075,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -31091,12 +33210,148 @@
       "DA_Bard19": 22,
       "DA_Viego19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Yorick19",
+      "DA_Vi19",
+      "DA_Viego19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Jhin19",
+      "DA_Katarina19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [],
+      "DA_Jhin19": [],
+      "DA_Katarina19": []
+     },
+     "units": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Pentakill19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Pentakill19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 32,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Katarina19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Katarina19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -32204,7 +34459,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -32352,12 +34607,152 @@
       "DA_Yone19": 22,
       "DA_Bard19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Swain19",
+      "DA_Yone19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Yuumi19",
+      "DA_Lucian19",
+      "DA_Illaoi19"
+     ],
+     "alternatives": {
+      "DA_Yuumi19": [
+       "DA_Neeko19"
+      ],
+      "DA_Lucian19": [
+       "DA_Neeko19"
+      ],
+      "DA_Illaoi19": []
+     },
+     "units": [
+      "DA_Illaoi19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Yuumi19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Prodigy19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Prodigy19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Illaoi19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Ekko19": 2,
+      "DA_Galio19": 4,
+      "DA_KSante19": 1,
+      "DA_Illaoi19": 5,
+      "DA_Jax19": 0,
+      "DA_Smeech19": 21,
+      "DA_Yuumi19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -33451,7 +35846,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -33579,12 +35974,153 @@
       "DA_Mel19": 22,
       "DA_Bard19": 26
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Aurora19",
+      "DA_Shyvana19",
+      "DA_Vi19",
+      "DA_Annie19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Jhin19",
+      "DA_Swain19",
+      "DA_Katarina19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [],
+      "DA_Jhin19": [],
+      "DA_Swain19": [
+       "DA_Ziggs19"
+      ],
+      "DA_Katarina19": []
+     },
+     "units": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Renegade19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Renegade19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 32,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Katarina19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Katarina19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -34720,7 +37256,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -34869,12 +37405,161 @@
       "DA_Lucian19": 23,
       "DA_Neeko19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 11 Tộc/Hệ: cả đội +33% Máu, +22% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_DrMundo19",
+      "DA_KSante19",
+      "DA_Leona19",
+      "DA_Annie19"
+     ],
+     "add": [
+      "DA_Gragas19",
+      "DA_Galio19",
+      "DA_Yone19",
+      "DA_Swain19"
+     ],
+     "alternatives": {
+      "DA_Gragas19": [],
+      "DA_Galio19": [],
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Swain19": [
+       "DA_Ziggs19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Swiftstriker19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Swiftstriker19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 32,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Ekko19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Ekko19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Gragas19": 1,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Neeko19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 11,
+      "hp": 33,
+      "amp": 22,
       "best": true
      }
     }
@@ -35986,7 +38671,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 12 Tộc/Hệ: cả đội +30% Máu, +18% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -36117,12 +38802,153 @@
       "DA_Lucian19": 23,
       "DA_Neeko19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 12,
       "hp": 30,
       "amp": 18,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_TrueDamage19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Leona19",
+      "DA_Yone19"
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_KSante19": [
+       "DA_Kayn19",
+       "DA_Lillia19",
+       "DA_Sett19"
+      ],
+      "DA_Galio19": [
+       "DA_Briar19",
+       "DA_Kaisa19",
+       "DA_Malzahar19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Senna19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_TrueDamage19",
+       "holder": "DA_Smeech19",
+       "item": "DA_TrueDamage19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_TrueDamage19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 32,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Ekko19": 2,
+      "DA_Galio19": 4,
+      "DA_KSante19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Bard19": 27,
+      "DA_Senna19": 22,
+      "DA_Lucian19": 26,
+      "DA_Neeko19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
@@ -37241,7 +40067,7 @@
     {
      "level": 10,
      "label": "3 Jazz",
-     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "note": "Cấp 10, 3 Jazz × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -37383,12 +40209,152 @@
       "DA_Viego19": 23,
       "DA_Lucian19": 25
      },
-     "badge": "Mạnh nhất",
      "jazz": {
       "count": 3,
       "traits": 11,
       "hp": 27.5,
       "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Leona19",
+      "DA_19_Ahri",
+      "DA_Viego19"
+     ],
+     "add": [
+      "DA_Bard19",
+      "DA_Jax19",
+      "DA_Vi19"
+     ],
+     "alternatives": {
+      "DA_Bard19": [],
+      "DA_Jax19": [],
+      "DA_Vi19": [
+       "DA_MissFortune19",
+       "DA_Rell19",
+       "DA_Zeri19"
+      ]
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_Virtuosos19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Virtuosos19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Swain19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
       "best": true
      }
     }
