@@ -22,9 +22,9 @@ import MiniBoard from "../ui/MiniBoard";
 import type { ChampInfo } from "@/lib/champ-info";
 import { ChampHover, ChampHoverProvider, useChampInfo } from "./ChampHover";
 import Pagination from "../ui/Pagination";
-import { centerInScroller } from "../ui/centerInScroller";
 import Segmented from "../ui/Segmented";
 import { FilterPanel, FilterRow } from "../ui/FilterPanel";
+import Select from "../ui/Select";
 import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 
 type Tab = "trait" | "ladder" | "smeech";
@@ -255,6 +255,89 @@ export default function CompExplorer({
                 />
               ) : undefined
             }
+            selects={
+              tab === "trait" ? (
+                <>
+                  <Select
+                    size="sm"
+                    align="left"
+                    prefix="Bậc"
+                    label="Bậc Lõi"
+                    className="sm:w-48"
+                    value={rarity}
+                    onChange={setRarity}
+                    options={[
+                      { value: "all" as RarityFilter, label: "Mọi bậc", count: rarityCount("all") },
+                      ...([1, 2, 3] as const)
+                        .filter((r) => rarityCount(String(r)) > 0)
+                        .map((r) => ({
+                          value: String(r) as RarityFilter,
+                          label: RARITY[r].label,
+                          count: rarityCount(String(r)),
+                        })),
+                    ]}
+                  />
+                  <Select
+                    size="sm"
+                    align="left"
+                    prefix="Tộc/Hệ"
+                    label="Lọc theo Tộc/Hệ"
+                    className="sm:w-56"
+                    value={trait}
+                    onChange={setTrait}
+                    options={[
+                      { value: "all", label: "Tất cả" },
+                      ...traitFilters
+                        .filter((t) => traitViews.some((v) => v.traitId === t.id))
+                        .map((t) => ({
+                          value: t.id,
+                          label: t.name,
+                          icon: t.icon,
+                          count: traitViews.filter(
+                            (v) => v.traitId === t.id && (rarity === "all" || String(v.rarity) === rarity),
+                          ).length,
+                        })),
+                    ]}
+                  />
+                </>
+              ) : tab === "ladder" ? (
+                <Select
+                  size="sm"
+                  align="left"
+                  prefix="Cấp"
+                  label="Cấp độ"
+                  className="col-span-2 sm:w-36"
+                  value={level}
+                  onChange={setLevel}
+                  options={[
+                    { value: "10" as const, label: "10" },
+                    { value: "9" as const, label: "9" },
+                  ]}
+                />
+              ) : (
+                <Select
+                  size="sm"
+                  align="left"
+                  prefix="Tướng"
+                  label="Tướng mở khóa"
+                  className="col-span-2 sm:w-60"
+                  value={target}
+                  onChange={(t) => {
+                    setTarget(t);
+                    setTrait("all");
+                  }}
+                  options={unlockTargets.map((t) => ({
+                    value: t.id,
+                    label: t.name,
+                    icon: t.icon,
+                    count:
+                      t.id === unlockTargets[0]?.id && smeechViews.length
+                        ? smeechViews.length + smeechTraitViews.length
+                        : unlockViews.filter((v) => v.filterKey === t.id).length,
+                  }))}
+                />
+              )
+            }
             count={
               picker ? undefined : (
                 <>
@@ -279,106 +362,19 @@ export default function CompExplorer({
                   : undefined
             }
           >
-            {tab === "trait" && (
-              <>
-                <FilterRow label="Bậc Lõi">
-                  <Segmented
-                    size="sm"
-                    label="Bậc Lõi"
-                    value={rarity}
-                    onChange={setRarity}
-                    options={[
-                      {
-                        value: "all" as RarityFilter,
-                        label: "Mọi bậc",
-                        count: rarityCount("all"),
-                      },
-                      ...([1, 2, 3] as const)
-                        .filter((r) => rarityCount(String(r)) > 0)
-                        .map((r) => ({
-                          value: String(r) as RarityFilter,
-                          label: <span className={RARITY[r].text}>{RARITY[r].label}</span>,
-                          count: rarityCount(String(r)),
-                        })),
-                    ]}
-                  />
-                </FilterRow>
-                <FilterRow label="Tộc/Hệ">
-                  <div
-                    role="radiogroup"
-                    aria-label="Lọc theo Tộc/Hệ"
-                    className="flex gap-1 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
-                  >
-                    <TraitPill active={trait === "all"} onClick={() => setTrait("all")} label="Mọi Tộc/Hệ" />
-                    {traitFilters
-                      .filter((t) => traitViews.some((v) => v.traitId === t.id))
-                      .map((t) => (
-                        <TraitPill
-                          key={t.id}
-                          active={trait === t.id}
-                          onClick={() => setTrait(t.id)}
-                          label={t.name}
-                          icon={t.icon}
-                        />
-                      ))}
-                  </div>
-                </FilterRow>
-              </>
-            )}
             {tab === "ladder" && (
-              <FilterRow
-                label="Cấp độ"
-                hint="Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến 10, rồi 13 Tộc/Hệ."
-              >
-                <Segmented
-                  size="sm"
-                  label="Cấp độ"
-                  value={level}
-                  onChange={setLevel}
-                  options={[
-                    { value: "10" as const, label: "Cấp 10" },
-                    { value: "9" as const, label: "Cấp 9" },
-                  ]}
-                />
-              </FilterRow>
+              <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
+                Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến
+                10, rồi 13 Tộc/Hệ.
+              </p>
             )}
-            {tab === "smeech" && (
-              <FilterRow
-                label="Tướng"
-                hint={
-                  targetInfo?.condition && (
-                    <>
-                      <span className="text-white/75">Điều kiện mở khóa:</span> {targetInfo.condition}{" "}
-                      {isSmeech
-                        ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
-                        : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
-                    </>
-                  )
-                }
-              >
-                <Segmented
-                  size="sm"
-                  label="Tướng mở khóa"
-                  value={target}
-                  onChange={(t) => {
-                    setTarget(t);
-                    setTrait("all");
-                  }}
-                  options={unlockTargets.map((t) => ({
-                    value: t.id,
-                    label: (
-                      <span className="inline-flex items-center gap-1.5">
-                        <Image src={t.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
-                        {t.name}
-                      </span>
-                    ),
-                    count:
-                      t.id === unlockTargets[0]?.id && smeechViews.length
-                        ? smeechViews.length + smeechTraitViews.length
-                        : unlockViews.filter((v) => v.filterKey === t.id).length,
-                  }))}
-                />
-              </FilterRow>
+            {tab === "smeech" && targetInfo?.condition && (
+              <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
+                <span className="text-white/75">Điều kiện mở khóa:</span> {targetInfo.condition}{" "}
+                {isSmeech
+                  ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
+                  : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
+              </p>
             )}
             {picker && (
               <FilterRow label="Ấn ban đầu">
@@ -520,38 +516,6 @@ function EmblemPicker({
         })}
       </div>
     </div>
-  );
-}
-
-function TraitPill({
-  active,
-  onClick,
-  label,
-  icon,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  icon?: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={active}
-      onClick={(e) => {
-        onClick();
-        centerInScroller(e.currentTarget);
-      }}
-      className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm border px-2.5 text-[13px] transition sm:min-h-9 ${
-        active
-          ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
-          : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25"
-      }`}
-    >
-      {icon && <Image src={icon} alt="" width={20} height={20} className="h-5 w-5" />}
-      {label}
-    </button>
   );
 }
 

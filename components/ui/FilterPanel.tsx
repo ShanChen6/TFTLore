@@ -1,18 +1,21 @@
 import { IconClose } from "./icons";
 
 /**
- * Khung bộ lọc dùng chung: ô tìm kiếm ở đầu, các hàng lọc có nhãn bên trái (trên điện thoại nhãn nằm trên),
+ * Khung bộ lọc dùng chung: ô tìm kiếm và các hộp chọn trên một hàng, thêm các hàng có nhãn khi cần (chọn Ấn…),
  * chân khung hiện số kết quả và nút xóa bộ lọc.
  */
 export function FilterPanel({
   search,
+  selects,
   children,
   count,
   onReset,
   className = "",
 }: {
   search?: React.ReactNode;
-  children: React.ReactNode;
+  /** Các hộp chọn (Select) đặt cùng hàng với ô tìm kiếm */
+  selects?: React.ReactNode;
+  children?: React.ReactNode;
   /** "50 đội hình", "345 Lõi Nâng Cấp"… */
   count?: React.ReactNode;
   /** có giá trị khi đang lọc: hiện nút Xóa bộ lọc */
@@ -24,8 +27,13 @@ export function FilterPanel({
       aria-label="Bộ lọc"
       className={`rounded-2xl border border-white/10 bg-gradient-to-b from-white/[0.04] to-white/[0.015] ${className}`}
     >
-      {search && <div className="border-b border-white/[0.06] p-3">{search}</div>}
-      <div className="divide-y divide-white/[0.06]">{children}</div>
+      {(search || selects) && (
+        <div className="flex flex-col gap-2 p-3 md:flex-row md:flex-wrap md:items-center">
+          {search && <div className="min-w-0 md:min-w-64 md:flex-1">{search}</div>}
+          {selects && <div className="grid grid-cols-2 gap-2 sm:flex sm:flex-wrap">{selects}</div>}
+        </div>
+      )}
+      {children && <div className="divide-y divide-white/[0.06] border-t border-white/[0.06]">{children}</div>}
       {(count !== undefined || onReset) && (
         <div className="flex min-h-11 items-center justify-between gap-3 rounded-b-2xl border-t border-white/[0.06] bg-black/20 px-3 py-1.5 text-sm">
           <span className="text-white/60">{count}</span>

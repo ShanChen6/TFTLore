@@ -6,8 +6,8 @@ import { useMemo, useRef, useState } from "react";
 import Pagination from "../ui/Pagination";
 import Chip from "../ui/Chip";
 import SearchInput from "../ui/SearchInput";
-import Segmented from "../ui/Segmented";
-import { FilterPanel, FilterRow } from "../ui/FilterPanel";
+import { FilterPanel } from "../ui/FilterPanel";
+import Select from "../ui/Select";
 import { RARITY } from "@/lib/ui";
 
 export interface AugmentView {
@@ -137,6 +137,56 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
             placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
           />
         }
+        selects={
+          <>
+            <Select
+              size="sm"
+              align="left"
+              prefix="Bậc"
+              label="Bậc Lõi Nâng Cấp"
+              className="sm:w-48"
+              value={rarity}
+              onChange={(v) => {
+                setRarity(v);
+                setPageRaw(1);
+              }}
+              options={(["all", "1", "2", "3"] as const).map((r) => ({
+                value: r,
+                count: rarityCounts[r] ?? 0,
+                label: r === "all" ? "Tất cả" : RARITY[Number(r) as 1 | 2 | 3].label,
+                dot: r === "all" ? undefined : CARD_TONE[Number(r)].ribbon,
+              }))}
+            />
+            <Select
+              size="sm"
+              align="left"
+              prefix="Nhóm"
+              label="Nhóm Lõi Nâng Cấp"
+              className="sm:w-44"
+              value={group}
+              onChange={(v) => {
+                setGroup(v);
+                setPageRaw(1);
+              }}
+              options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
+            />
+            {hasStages && (
+              <Select
+                size="sm"
+                align="left"
+                prefix="Vòng"
+                label="Vòng xuất hiện"
+                className="col-span-2 sm:col-span-1 sm:w-40"
+                value={stage}
+                onChange={(v) => {
+                  setStage(v);
+                  setPageRaw(1);
+                }}
+                options={["all", "2-1", "3-2", "4-2"].map((v) => ({ value: v, label: v === "all" ? "Mọi vòng" : v }))}
+              />
+            )}
+          </>
+        }
         count={
           <>
             <b className="font-semibold text-white">{list.length}</b> Lõi Nâng Cấp
@@ -153,64 +203,7 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
               }
             : undefined
         }
-      >
-        <FilterRow label="Bậc">
-          <Segmented
-            size="sm"
-            label="Bậc Lõi Nâng Cấp"
-            value={rarity}
-            onChange={(v) => {
-              setRarity(v);
-              setPageRaw(1);
-            }}
-            options={(["all", "1", "2", "3"] as const).map((r) => ({
-              value: r,
-              count: rarityCounts[r] ?? 0,
-              label:
-                r === "all" ? (
-                  "Tất cả"
-                ) : (
-                  <span className="inline-flex items-center gap-1.5">
-                    <span
-                      aria-hidden
-                      className={`h-2.5 w-2.5 rotate-45 rounded-[2px] ${CARD_TONE[Number(r)].ribbon}`}
-                    />
-                    <span className={RARITY[Number(r) as 1 | 2 | 3].text}>{RARITY[Number(r) as 1 | 2 | 3].label}</span>
-                  </span>
-                ),
-            }))}
-          />
-        </FilterRow>
-        <FilterRow label="Nhóm">
-          <Segmented
-            size="sm"
-            label="Nhóm Lõi Nâng Cấp"
-            value={group}
-            onChange={(v) => {
-              setGroup(v);
-              setPageRaw(1);
-            }}
-            options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
-          />
-        </FilterRow>
-        {hasStages && (
-          <FilterRow label="Vòng">
-            <Segmented
-              size="sm"
-              label="Vòng xuất hiện"
-              value={stage}
-              onChange={(v) => {
-                setStage(v);
-                setPageRaw(1);
-              }}
-              options={["all", "2-1", "3-2", "4-2"].map((v) => ({
-                value: v,
-                label: v === "all" ? "Mọi vòng" : <span className="font-mono">{v}</span>,
-              }))}
-            />
-          </FilterRow>
-        )}
-      </FilterPanel>
+      ></FilterPanel>
 
       {list.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
