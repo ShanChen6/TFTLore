@@ -517,7 +517,7 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
         aria-expanded={open}
         className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 p-3 text-left hover:bg-white/[0.03] sm:gap-4 sm:p-4 xl:grid-cols-[auto_minmax(14rem,1fr)_auto_auto]"
       >
-        {/* Ô bậc + icon Lõi */}
+        {/* Ô bậc + icon Lõi (đội hình meta: chân dung chủ lực chính) */}
         <span
           className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl sm:h-16 sm:w-16 ${
             r === 3
@@ -529,7 +529,11 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
                   : "bg-white/[0.06]"
           }`}
         >
-          {main ? (
+          {v.lead ? (
+            <ChampHover id={v.lead.id}>
+              <HexPortrait name={v.lead.name} icon={v.lead.icon} cost={v.lead.cost} size={48} highlight />
+            </ChampHover>
+          ) : main ? (
             <Image
               src={main.icon}
               alt=""

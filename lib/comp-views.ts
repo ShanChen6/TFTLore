@@ -184,6 +184,8 @@ export interface CompView {
   defaultStage?: number;
   /** Ảnh tướng cần mở khóa (tab Tướng mở khóa). */
   targetIcon?: string;
+  /** Chân dung chủ lực chính thay cho icon Lõi ở đầu thẻ (đội hình meta). */
+  lead?: { id: string; name: string; icon: string; cost: number };
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -432,6 +434,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       },
       // trang bị đã có sẵn theo meta, không gắn thêm bộ đề xuất
       core: [],
+      lead: m.carry && champ.has(m.carry) ? mini(m.carry) : undefined,
     };
   };
   return { champ, trait, aug, mini, base, unlockStage, smeechView, ladderView, metaView };
