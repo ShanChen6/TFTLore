@@ -114,7 +114,18 @@ export interface LadderStage {
   /** Phần đội hình thay đổi theo cấp, ghi đè lên CompView khi hiển thị. */
   view: Pick<
     CompView,
-    "level" | "units" | "traits" | "emblems" | "board" | "early" | "flex" | "href" | "subtitle" | "quest" | "status"
+    | "level"
+    | "units"
+    | "traits"
+    | "emblems"
+    | "core"
+    | "board"
+    | "early"
+    | "flex"
+    | "href"
+    | "subtitle"
+    | "quest"
+    | "status"
   >;
 }
 export interface CompView {
@@ -130,7 +141,9 @@ export interface CompView {
   units: (ChampMini & { items: { icon: string; name: string }[]; carry: boolean; given: boolean })[];
   traits: { id: string; name: string; icon: string; count: number; style: TraitStyle; highlight: boolean }[];
   augments: { id: string; name: string; icon: string; description: string; rarity: 1 | 2 | 3 | null }[];
-  emblems: { name: string; icon: string; holder: string; recipe: string }[];
+  emblems: { name: string; icon: string; holder: string; holderId: string; recipe: string }[];
+  /** 3–4 tướng chủ lực cần đề xuất trang bị: chủ lực chính, 2 tướng gây sát thương phụ, đỡ đòn chính. */
+  core: string[];
   early: ChampMini[];
   flex: ChampMini[];
   board: {
@@ -138,6 +151,7 @@ export interface CompView {
     cols: number;
     units: {
       pos: number;
+      id: string;
       name: string;
       icon: string;
       cost: number;
@@ -211,8 +225,21 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         name: e.item ? (item.get(e.item)?.name ?? `Ấn ${trait.get(e.trait)?.name}`) : `Ấn ${trait.get(e.trait)?.name}`,
         icon: e.item ? (item.get(e.item)?.icon ?? trait.get(e.trait)!.icon) : trait.get(e.trait)!.icon,
         holder: champ.get(e.holder)?.name ?? e.holder,
+        holderId: e.holder,
         recipe: recipeOf(e.item, e.trait),
       })),
+      core: [
+        ...[...c.units]
+          .filter((id) => id !== c.tank)
+          .sort(
+            (a, b) =>
+              Number(b === c.carry) - Number(a === c.carry) ||
+              Math.min(champ.get(b)!.cost, 6) - Math.min(champ.get(a)!.cost, 6) ||
+              a.localeCompare(b),
+          )
+          .slice(0, 3),
+        ...(c.tank && c.units.includes(c.tank) ? [c.tank] : []),
+      ],
       early: c.early.map(mini),
       flex: c.flex.map(mini),
       board: {
@@ -220,6 +247,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         cols: set.boardSize.cols,
         units: Object.entries(c.positions).map(([id, pos]) => ({
           pos,
+          id,
           name: champ.get(id)!.name,
           icon: champ.get(id)!.icon,
           cost: champ.get(id)!.cost,
@@ -252,6 +280,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         traits: b.traits,
         emblems: b.emblems,
         board: b.board,
+        core: b.core,
         early: b.early,
         flex: b.flex,
         href: b.href,
@@ -311,6 +340,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         traits: b.traits,
         emblems: b.emblems.map(ladderRecipe),
         board: b.board,
+        core: b.core,
         early: b.early,
         flex: b.flex,
         href: b.href,

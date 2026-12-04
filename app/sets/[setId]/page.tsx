@@ -10,6 +10,7 @@ import ItemCombiner from "@/components/wiki/ItemCombiner";
 import SetTabs from "@/components/wiki/SetTabs";
 import CompExplorer from "@/components/comps/CompExplorer";
 import { buildCompViews, getComps } from "@/lib/comps";
+import { getChampInfo } from "@/lib/champ-info";
 import TraitList from "@/components/wiki/TraitList";
 import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
@@ -307,6 +308,7 @@ export default async function SetPage({ params }: Props) {
                       traitFilters={traitFilters}
                       smeechIcon={smeech?.icon ?? null}
                       planner={planner}
+                      champInfo={getChampInfo(set)}
                     />
                   </>
                 ),
