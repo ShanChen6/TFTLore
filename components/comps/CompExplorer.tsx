@@ -505,7 +505,8 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
   const [si, setSi] = useState(view.defaultStage ?? (view.path ? view.path.length - 1 : 0));
   const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó
-  const v: CompView = stage ? { ...view, ...stage.view } : view;
+  const info = useChampInfo();
+  const v: CompView = withCoreItems(stage ? { ...view, ...stage.view } : view, info);
   const main = v.augments[0];
   const r = v.rarity;
   return (
@@ -867,7 +868,6 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
             )}
           </Panel>
         )}
-        <CoreItems v={v} />
         {stage && (
           <Panel
             title={stage.label ? `${stage.label}, cấp ${stage.level}` : `Lên cấp ${stage.level}`}
@@ -937,77 +937,18 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
   );
 }
 
-/** Đề xuất trang bị và Ấn cho 3–4 tướng chủ lực của đội hình. */
-function CoreItems({ v }: { v: CompView }) {
-  const info = useChampInfo();
-  const rows = v.core.map((id) => info[id]).filter((c) => !!c && (c.items.length > 0 || c.emblemBuild.length > 0));
-  if (!rows.length) return null;
-  return (
-    <Panel title="Trang bị chủ lực" className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
-      <ul className="space-y-2.5">
-        {rows.map((c) => {
-          const unit = v.units.find((u) => u.id === c.id);
-          const given = v.emblems.filter((e) => e.holderId === c.id);
-          // tướng đang đeo Ấn của đội hình: Ấn chiếm chỗ, bỏ bớt món cuối của bộ đề xuất
-          const items = [...given.map((e) => ({ name: e.name, icon: e.icon })), ...c.items].slice(0, 3);
-          const emblem = c.emblemBuild.find((i) => /_Emblem$/i.test(i.id));
-          return (
-            <li key={c.id} className="flex items-center gap-3">
-              <ChampHover id={c.id}>
-                <HexPortrait
-                  name={c.name}
-                  icon={c.icon}
-                  cost={c.cost}
-                  size={40}
-                  locked={!!c.unlock}
-                  highlight={unit?.carry}
-                />
-              </ChampHover>
-              <div className="min-w-0 flex-1">
-                <p className="flex flex-wrap items-baseline gap-x-2 text-sm font-semibold">
-                  {c.name}
-                  {unit?.carry ? (
-                    <span className="text-[11px] font-normal text-amber-200">Chủ lực</span>
-                  ) : c.id === v.core.at(-1) && v.core.length > 3 ? (
-                    <span className="text-[11px] font-normal text-sky-200">Đỡ đòn</span>
-                  ) : null}
-                </p>
-                <div className="mt-1 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <span className="flex gap-1">
-                    {items.map((i, k) => (
-                      <Image
-                        key={k}
-                        src={i.icon}
-                        alt={i.name}
-                        title={i.name}
-                        width={28}
-                        height={28}
-                        className="h-7 w-7 rounded-sm ring-1 ring-black/60"
-                      />
-                    ))}
-                  </span>
-                  {emblem && !given.length && (
-                    <span className="flex items-center gap-1.5 text-[11px] text-white/55">
-                      Ấn hợp:
-                      <Image
-                        src={emblem.icon}
-                        alt={emblem.name}
-                        title={emblem.name}
-                        width={22}
-                        height={22}
-                        className="h-[22px] w-[22px] rounded-sm"
-                      />
-                      <span className="text-white/75">{emblem.name}</span>
-                    </span>
-                  )}
-                </div>
-              </div>
-            </li>
-          );
-        })}
-      </ul>
-    </Panel>
-  );
+/** Gắn bộ trang bị đề xuất lên 3–4 tướng chủ lực (giữ Ấn của đội hình, tối đa 3 món mỗi tướng). */
+function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
+  const core = new Set(v.core);
+  const fill = (id: string, items: { icon: string; name: string }[]) =>
+    core.has(id) && info[id]?.items.length
+      ? [...items, ...info[id].items.map((i) => ({ icon: i.icon, name: i.name }))].slice(0, 3)
+      : items;
+  return {
+    ...v,
+    units: v.units.map((u) => ({ ...u, items: fill(u.id, u.items) })),
+    board: { ...v.board, units: v.board.units.map((u) => ({ ...u, items: fill(u.id, u.items) })) },
+  };
 }
 
 function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {

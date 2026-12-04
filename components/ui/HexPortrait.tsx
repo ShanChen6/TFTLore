@@ -26,7 +26,7 @@ export default function HexPortrait({
   showName?: boolean;
 }) {
   const h = Math.round(size * 1.15);
-  const itemSize = Math.max(14, Math.round(size * 0.36));
+  const itemSize = Math.max(14, Math.round(size * 0.3));
   return (
     <span className="relative inline-flex shrink-0 flex-col items-center" style={{ width: size }} title={name}>
       <span
@@ -43,10 +43,10 @@ export default function HexPortrait({
         </span>
       )}
       {items.length > 0 && (
-        // Trang bị/Ấn đè lên phần dưới chân dung, như ô tướng trong game
+        // Trang bị/Ấn căn giữa ở mép dưới chân dung, như ô tướng trong game
         <span
-          className="absolute left-1/2 z-10 flex -translate-x-1/2 gap-px"
-          style={{ top: h - itemSize - Math.round(size * 0.12) }}
+          className="absolute left-1/2 z-10 flex w-max -translate-x-1/2 gap-px"
+          style={{ top: h - Math.round(itemSize * 0.6) }}
         >
           {items.map((it, i) => (
             <Image
