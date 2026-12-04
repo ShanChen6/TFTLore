@@ -25,6 +25,7 @@ import {
   TbArrowLeft,
   TbArrowRight,
   TbChevronDown,
+  TbArrowUp,
   TbChevronLeft,
   TbChevronRight,
   TbCheck,
@@ -59,6 +60,7 @@ export const IconAugment = GiCutDiamond;
 export const IconArrowLeft = TbArrowLeft;
 export const IconArrowRight = TbArrowRight;
 export const IconChevronDown = TbChevronDown;
+export const IconArrowUp = TbArrowUp;
 export const IconChevronLeft = TbChevronLeft;
 export const IconChevronRight = TbChevronRight;
 export const IconCheck = TbCheck;

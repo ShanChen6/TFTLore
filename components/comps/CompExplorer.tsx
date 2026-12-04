@@ -24,6 +24,7 @@ import { ChampHover, ChampHoverProvider, useChampInfo } from "./ChampHover";
 import Pagination from "../ui/Pagination";
 import { centerInScroller } from "../ui/centerInScroller";
 import Segmented from "../ui/Segmented";
+import { FilterPanel, FilterRow } from "../ui/FilterPanel";
 import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 
 type Tab = "trait" | "ladder" | "smeech";
@@ -32,8 +33,7 @@ const PER_PAGE = 10;
 /** Số Ấn tối đa chọn cùng lúc (Lõi cho tối đa 3 Ấn ngẫu nhiên). */
 const MAX_EMBLEMS = 3;
 
-const norm = (s: string) =>
-  s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
+const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 
 export default function CompExplorer({
   traitViews,
@@ -94,16 +94,11 @@ export default function CompExplorer({
     return traitFilters
       .map((t) => {
         const v = views.find((x) => x.traitId === t.id);
-        return v
-          ? { id: t.id, name: t.name, icon: v.emblems[0]?.icon ?? t.icon }
-          : null;
+        return v ? { id: t.id, name: t.name, icon: v.emblems[0]?.icon ?? t.icon } : null;
       })
-      .filter(
-        (o): o is { id: string; name: string; icon: string } => o !== null,
-      );
+      .filter((o): o is { id: string; name: string; icon: string } => o !== null);
   }, [picker, tab, ladderViews, smeechTraitViews, traitFilters]);
-  const allowNone =
-    tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0");
+  const allowNone = tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0");
   const picked = useMemo(() => {
     if (!picker || sel === null) return null;
     if (!sel.length) return allowNone ? sel : null;
@@ -112,24 +107,16 @@ export default function CompExplorer({
   }, [picker, sel, allowNone, emblemOptions]);
   const toggleEmblem = (id: string) => {
     const cur = sel ?? [];
-    const next = cur.includes(id)
-      ? cur.filter((x) => x !== id)
-      : [...cur, id].slice(-MAX_EMBLEMS);
+    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_EMBLEMS);
     setSel(next.length ? next : null);
     setClosed(null);
   };
 
   // Tổ hợp từ 2 Ấn: tính trong Web Worker (lib/comp-engine.mjs), lưu lại theo khóa tổ hợp
-  const comboKey =
-    picked && picked.length > 1
-      ? `${tab}|${level}|${[...picked].sort().join("+")}`
-      : null;
+  const comboKey = picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
   const [combos, setCombos] = useState<Record<string, CompView>>({});
   const worker = useRef<Worker | null>(null);
-  const kit = useMemo(
-    () => (planner ? compViewKit(planner.set, planner.assumptions) : null),
-    [planner],
-  );
+  const kit = useMemo(() => (planner ? compViewKit(planner.set, planner.assumptions) : null), [planner]);
   useEffect(() => () => worker.current?.terminate(), []);
   useEffect(() => {
     if (!comboKey || combos[comboKey] || !planner || !kit || !picked) return;
@@ -138,13 +125,9 @@ export default function CompExplorer({
     }
     const w = worker.current;
     const traits = [...picked].sort();
-    const names = traits.map(
-      (id) => emblemOptions.find((o) => o.id === id)?.name ?? id,
-    );
+    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
     const kind = tab === "ladder" ? "ladder" : "smeech";
-    const onMessage = (
-      e: MessageEvent<{ key: string; comp: Record<string, unknown> }>,
-    ) => {
+    const onMessage = (e: MessageEvent<{ key: string; comp: Record<string, unknown> }>) => {
       if (e.data.key !== comboKey) return;
       const id = `combo-${comboKey}`;
       let view: CompView;
@@ -158,9 +141,7 @@ export default function CompExplorer({
           `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
         );
       } else {
-        const ladder = (planner.set.augments ?? []).find((a) =>
-          /TraitLadder$/.test(a.id),
-        );
+        const ladder = (planner.set.augments ?? []).find((a) => /TraitLadder$/.test(a.id));
         view = {
           ...kit.ladderView({
             ...(e.data.comp as unknown as LadderComp),
@@ -189,10 +170,7 @@ export default function CompExplorer({
     if (picker) {
       if (!picked) return [];
       if (comboKey) return combos[comboKey] ? [combos[comboKey]] : [];
-      if (tab === "ladder")
-        return ladderViews.filter(
-          (v) => v.level === Number(level) && v.traitId === picked[0],
-        );
+      if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
         ? smeechViews.filter((v) => v.id === "smeech-0")
         : smeechTraitViews.filter((v) => v.traitId === picked[0]);
@@ -201,18 +179,10 @@ export default function CompExplorer({
     const match = (v: CompView) =>
       (trait === "all" || v.traitId === trait) &&
       (!nq ||
-        norm(
-          [
-            v.title,
-            v.subtitle,
-            ...v.units.map((u) => u.name),
-            ...v.traits.map((t) => t.name),
-          ].join(" "),
-        ).includes(nq));
-    if (tab === "trait")
-      return traitViews.filter(
-        (v) => (rarity === "all" || String(v.rarity) === rarity) && match(v),
-      );
+        norm([v.title, v.subtitle, ...v.units.map((u) => u.name), ...v.traits.map((t) => t.name)].join(" ")).includes(
+          nq,
+        ));
+    if (tab === "trait") return traitViews.filter((v) => (rarity === "all" || String(v.rarity) === rarity) && match(v));
     return unlockViews.filter((v) => v.filterKey === target && match(v));
   }, [
     picker,
@@ -232,9 +202,7 @@ export default function CompExplorer({
     target,
   ]);
 
-  const rarityCount = (r: string) =>
-    traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r))
-      .length;
+  const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
 
   return (
     <ChampHoverProvider info={champInfo}>
@@ -267,48 +235,103 @@ export default function CompExplorer({
                 label: (
                   <span className="inline-flex items-center gap-1.5">
                     {smeechIcon && (
-                      <Image
-                        src={smeechIcon}
-                        alt=""
-                        width={20}
-                        height={20}
-                        className="h-5 w-5 rounded-full"
-                      />
+                      <Image src={smeechIcon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
                     )}
                     Tướng mở khóa
                   </span>
                 ),
-                count:
-                  smeechViews.length +
-                  smeechTraitViews.length +
-                  unlockViews.length,
+                count: smeechViews.length + smeechTraitViews.length + unlockViews.length,
               },
             ]}
           />
-          <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-            {tab === "trait" ? (
-              <Segmented
-                label="Bậc Lõi"
-                value={rarity}
-                onChange={setRarity}
-                options={[
-                  {
-                    value: "all" as RarityFilter,
-                    label: "Mọi bậc",
-                    count: rarityCount("all"),
-                  },
-                  ...([1, 2, 3] as const).map((r) => ({
-                    value: String(r) as RarityFilter,
-                    label: (
-                      <span className={RARITY[r].text}>{RARITY[r].label}</span>
-                    ),
-                    count: rarityCount(String(r)),
-                  })),
-                ]}
-              />
-            ) : tab === "ladder" ? (
-              <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+          <FilterPanel
+            search={
+              !picker ? (
+                <SearchInput
+                  label="Tìm đội hình"
+                  value={q}
+                  onChange={setQ}
+                  placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
+                />
+              ) : undefined
+            }
+            count={
+              picker ? undefined : (
+                <>
+                  <b className="font-semibold text-white">{list.length}</b> đội hình
+                </>
+              )
+            }
+            onReset={
+              picker
+                ? sel?.length
+                  ? () => {
+                      setSel(null);
+                      setClosed(null);
+                    }
+                  : undefined
+                : rarity !== "all" || trait !== "all" || q
+                  ? () => {
+                      setRarity("all");
+                      setTrait("all");
+                      setQ("");
+                    }
+                  : undefined
+            }
+          >
+            {tab === "trait" && (
+              <>
+                <FilterRow label="Bậc Lõi">
+                  <Segmented
+                    size="sm"
+                    label="Bậc Lõi"
+                    value={rarity}
+                    onChange={setRarity}
+                    options={[
+                      {
+                        value: "all" as RarityFilter,
+                        label: "Mọi bậc",
+                        count: rarityCount("all"),
+                      },
+                      ...([1, 2, 3] as const)
+                        .filter((r) => rarityCount(String(r)) > 0)
+                        .map((r) => ({
+                          value: String(r) as RarityFilter,
+                          label: <span className={RARITY[r].text}>{RARITY[r].label}</span>,
+                          count: rarityCount(String(r)),
+                        })),
+                    ]}
+                  />
+                </FilterRow>
+                <FilterRow label="Tộc/Hệ">
+                  <div
+                    role="radiogroup"
+                    aria-label="Lọc theo Tộc/Hệ"
+                    className="flex gap-1 overflow-x-auto pb-1 lg:flex-wrap lg:overflow-visible lg:pb-0"
+                  >
+                    <TraitPill active={trait === "all"} onClick={() => setTrait("all")} label="Mọi Tộc/Hệ" />
+                    {traitFilters
+                      .filter((t) => traitViews.some((v) => v.traitId === t.id))
+                      .map((t) => (
+                        <TraitPill
+                          key={t.id}
+                          active={trait === t.id}
+                          onClick={() => setTrait(t.id)}
+                          label={t.name}
+                          icon={t.icon}
+                        />
+                      ))}
+                  </div>
+                </FilterRow>
+              </>
+            )}
+            {tab === "ladder" && (
+              <FilterRow
+                label="Cấp độ"
+                hint="Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến 10, rồi 13 Tộc/Hệ."
+              >
                 <Segmented
+                  size="sm"
                   label="Cấp độ"
                   value={level}
                   onChange={setLevel}
@@ -317,15 +340,24 @@ export default function CompExplorer({
                     { value: "9" as const, label: "Cấp 9" },
                   ]}
                 />
-                <p className="text-sm text-white/60">
-                  Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội
-                  hình đầu, giữa và cuối trận. Mốc thưởng 2 đến 10, rồi 13
-                  Tộc/Hệ.
-                </p>
-              </div>
-            ) : (
-              <div className="flex min-w-0 flex-col gap-2">
+              </FilterRow>
+            )}
+            {tab === "smeech" && (
+              <FilterRow
+                label="Tướng"
+                hint={
+                  targetInfo?.condition && (
+                    <>
+                      <span className="text-white/75">Điều kiện mở khóa:</span> {targetInfo.condition}{" "}
+                      {isSmeech
+                        ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
+                        : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
+                    </>
+                  )
+                }
+              >
                 <Segmented
+                  size="sm"
                   label="Tướng mở khóa"
                   value={target}
                   onChange={(t) => {
@@ -336,82 +368,36 @@ export default function CompExplorer({
                     value: t.id,
                     label: (
                       <span className="inline-flex items-center gap-1.5">
-                        <Image
-                          src={t.icon}
-                          alt=""
-                          width={20}
-                          height={20}
-                          className="h-5 w-5 rounded-full"
-                        />
+                        <Image src={t.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
                         {t.name}
                       </span>
                     ),
                     count:
                       t.id === unlockTargets[0]?.id && smeechViews.length
                         ? smeechViews.length + smeechTraitViews.length
-                        : unlockViews.filter((v) => v.filterKey === t.id)
-                            .length,
+                        : unlockViews.filter((v) => v.filterKey === t.id).length,
                   }))}
                 />
-                {targetInfo?.condition && (
-                  <p className="text-sm text-white/60">
-                    Điều kiện mở khóa: {targetInfo.condition}{" "}
-                    {isSmeech
-                      ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
-                      : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
-                  </p>
-                )}
-              </div>
+              </FilterRow>
             )}
-            {!picker && (
-              <SearchInput
-                label="Tìm đội hình"
-                value={q}
-                onChange={setQ}
-                placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
-                className="lg:w-72"
-              />
+            {picker && (
+              <FilterRow label="Ấn ban đầu">
+                <EmblemPicker
+                  options={emblemOptions}
+                  value={picked}
+                  onToggle={toggleEmblem}
+                  onNone={
+                    allowNone
+                      ? () => {
+                          setSel([]);
+                          setClosed(null);
+                        }
+                      : undefined
+                  }
+                />
+              </FilterRow>
             )}
-          </div>
-          {picker && (
-            <EmblemPicker
-              options={emblemOptions}
-              value={picked}
-              onToggle={toggleEmblem}
-              onNone={
-                allowNone
-                  ? () => {
-                      setSel([]);
-                      setClosed(null);
-                    }
-                  : undefined
-              }
-            />
-          )}
-          {tab === "trait" && (
-            <div
-              role="radiogroup"
-              aria-label="Lọc theo Tộc/Hệ"
-              className="flex gap-1.5 overflow-x-auto pb-1"
-            >
-              <TraitPill
-                active={trait === "all"}
-                onClick={() => setTrait("all")}
-                label="Mọi Tộc/Hệ"
-              />
-              {traitFilters
-                .filter((t) => traitViews.some((v) => v.traitId === t.id))
-                .map((t) => (
-                  <TraitPill
-                    key={t.id}
-                    active={trait === t.id}
-                    onClick={() => setTrait(t.id)}
-                    label={t.name}
-                    icon={t.icon}
-                  />
-                ))}
-            </div>
-          )}
+          </FilterPanel>
         </div>
 
         {picker ? (
@@ -434,19 +420,13 @@ export default function CompExplorer({
             <ul className="mt-4 space-y-3">
               {list.map((v) => (
                 <li key={v.id}>
-                  <CompRow
-                    view={v}
-                    open={closed !== v.id}
-                    onToggle={() => setClosed(closed === v.id ? null : v.id)}
-                  />
+                  <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
                 </li>
               ))}
             </ul>
           )
         ) : (
-          <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
-            {list.length} đội hình
-          </p>
+          <p ref={top} aria-hidden className="mt-4 scroll-mt-24" />
         )}
         {picker ? null : list.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
@@ -456,11 +436,7 @@ export default function CompExplorer({
           <ul className="space-y-3">
             {list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((v) => (
               <li key={v.id}>
-                <CompRow
-                  view={v}
-                  open={open === v.id}
-                  onToggle={() => setOpen(open === v.id ? null : v.id)}
-                />
+                <CompRow view={v} open={open === v.id} onToggle={() => setOpen(open === v.id ? null : v.id)} />
               </li>
             ))}
           </ul>
@@ -498,10 +474,9 @@ function EmblemPicker({
         : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
     }`;
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
-      <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-        <span className="font-semibold text-white/80">Ấn ban đầu</span>
-        <span className="text-xs text-white/55">
+    <div>
+      <p className="mb-2 text-xs text-white/55 sm:pt-2.5">
+        <span>
           {value?.length
             ? `Đã chọn ${value.length}/${MAX_EMBLEMS}: ${value.map((id) => options.find((o) => o.id === id)?.name ?? id).join(", ")}`
             : `Chọn 1 đến ${MAX_EMBLEMS} Ấn, bấm lại để bỏ chọn`}
@@ -513,12 +488,7 @@ function EmblemPicker({
         className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5"
       >
         {onNone && (
-          <button
-            type="button"
-            aria-pressed={none}
-            onClick={onNone}
-            className={btn(none)}
-          >
+          <button type="button" aria-pressed={none} onClick={onNone} className={btn(none)}>
             <span
               aria-hidden
               className="flex h-8 w-8 items-center justify-center rounded-sm border border-dashed border-white/25 text-white/50"
@@ -538,13 +508,7 @@ function EmblemPicker({
               onClick={() => onToggle(o.id)}
               className={btn(i >= 0)}
             >
-              <Image
-                src={o.icon}
-                alt=""
-                width={32}
-                height={32}
-                className="h-8 w-8 rounded-sm"
-              />
+              <Image src={o.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-sm" />
               <span className="line-clamp-2 leading-tight">{o.name}</span>
               {i >= 0 && (value?.length ?? 0) > 1 && (
                 <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-sm bg-amber-300 px-0.5 text-[10px] font-bold text-slate-950">
@@ -579,45 +543,28 @@ function TraitPill({
         onClick();
         centerInScroller(e.currentTarget);
       }}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-sm transition ${
+      className={`flex min-h-10 shrink-0 items-center gap-1.5 rounded-sm border px-2.5 text-[13px] transition sm:min-h-9 ${
         active
           ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
           : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25"
       }`}
     >
-      {icon && (
-        <Image src={icon} alt="" width={20} height={20} className="h-5 w-5" />
-      )}
+      {icon && <Image src={icon} alt="" width={20} height={20} className="h-5 w-5" />}
       {label}
     </button>
   );
 }
 
-export function CompRow({
-  view,
-  open,
-  onToggle,
-}: {
-  view: CompView;
-  open: boolean;
-  onToggle: () => void;
-}) {
-  const [si, setSi] = useState(
-    view.defaultStage ?? (view.path ? view.path.length - 1 : 0),
-  );
+export function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
+  const [si, setSi] = useState(view.defaultStage ?? (view.path ? view.path.length - 1 : 0));
   const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó
   const info = useChampInfo();
-  const v: CompView = withCoreItems(
-    stage ? { ...view, ...stage.view } : view,
-    info,
-  );
+  const v: CompView = withCoreItems(stage ? { ...view, ...stage.view } : view, info);
   const main = v.augments[0];
   const r = v.rarity;
   return (
-    <article
-      className={`surface overflow-hidden ${open ? "border-amber-300/30" : ""}`}
-    >
+    <article className={`surface overflow-hidden ${open ? "border-amber-300/30" : ""}`}>
       <button
         type="button"
         onClick={onToggle}
@@ -638,13 +585,7 @@ export function CompRow({
         >
           {v.lead ? (
             <ChampHover id={v.lead.id}>
-              <HexPortrait
-                name={v.lead.name}
-                icon={v.lead.icon}
-                cost={v.lead.cost}
-                size={48}
-                highlight
-              />
+              <HexPortrait name={v.lead.name} icon={v.lead.icon} cost={v.lead.cost} size={48} highlight />
             </ChampHover>
           ) : main ? (
             <Image
@@ -655,13 +596,7 @@ export function CompRow({
               className={`h-10 w-10 rounded-lg sm:h-11 sm:w-11 ${r ? RARITY[r].frame : ""}`}
             />
           ) : v.targetIcon ? (
-            <Image
-              src={v.targetIcon}
-              alt=""
-              width={44}
-              height={44}
-              className="h-10 w-10 rounded-lg sm:h-11 sm:w-11"
-            />
+            <Image src={v.targetIcon} alt="" width={44} height={44} className="h-10 w-10 rounded-lg sm:h-11 sm:w-11" />
           ) : v.kind === "smeech" ? (
             <IconComps aria-hidden className="h-7 w-7 text-rose-300" />
           ) : null}
@@ -669,9 +604,7 @@ export function CompRow({
 
         <span className="min-w-0">
           <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-display text-base font-bold sm:text-lg">
-              {v.title}
-            </span>
+            <span className="font-display text-base font-bold sm:text-lg">{v.title}</span>
             {r && <RarityBadge rarity={r} className="py-0 text-[11px]" />}
             {v.status && (
               <Chip
@@ -681,21 +614,13 @@ export function CompRow({
               </Chip>
             )}
           </span>
-          <span className="mt-0.5 block truncate text-sm text-white/60">
-            {v.subtitle}
-          </span>
+          <span className="mt-0.5 block truncate text-sm text-white/60">{v.subtitle}</span>
           <span className="mt-2 flex flex-wrap gap-1">
             {v.traits.slice(0, v.kind === "ladder" ? 14 : 7).map((t) => (
               <TraitBadge key={t.id} t={t} />
             ))}
           </span>
-          {v.milestones && !view.path?.length && (
-            <MilestoneTrack
-              milestones={v.milestones}
-              compact
-              className="mt-2"
-            />
-          )}
+          {v.milestones && !view.path?.length && <MilestoneTrack milestones={v.milestones} compact className="mt-2" />}
         </span>
 
         {/* Chân dung lục giác (màn hình rộng) */}
@@ -739,12 +664,7 @@ export function CompRow({
       </button>
 
       {view.path && view.path.length > 0 && (
-        <LevelBar
-          stages={view.path}
-          value={si}
-          onChange={setSi}
-          className="px-3 pb-3 sm:px-4 sm:pb-4"
-        />
+        <LevelBar stages={view.path} value={si} onChange={setSi} className="px-3 pb-3 sm:px-4 sm:pb-4" />
       )}
       {open && <CompDetail v={v} stage={stage} />}
     </article>
@@ -766,19 +686,13 @@ function MilestoneTrack({
     <span className={`block ${className}`}>
       {!compact && (
         <span className="mb-1.5 flex items-baseline justify-between text-xs text-white/60">
-          <span className="font-semibold text-white/80">
-            Tiến trình nhận thưởng
-          </span>
+          <span className="font-semibold text-white/80">Tiến trình nhận thưởng</span>
           <span>
             {reached}/{milestones.length} phần thưởng
           </span>
         </span>
       )}
-      <span
-        role="list"
-        className="flex gap-1"
-        aria-label={`Đã nhận ${reached} trên ${milestones.length} phần thưởng`}
-      >
+      <span role="list" className="flex gap-1" aria-label={`Đã nhận ${reached} trên ${milestones.length} phần thưởng`}>
         {milestones.map((m) => (
           <span
             role="listitem"
@@ -792,13 +706,7 @@ function MilestoneTrack({
                   ? "border border-dashed border-amber-300/70 text-amber-200"
                   : "bg-white/[0.06] text-white/45"
             }`}
-            title={
-              m.reached
-                ? `Đã đạt mốc ${m.value}`
-                : m.next
-                  ? `Mốc kế tiếp: ${m.value}`
-                  : `Mốc ${m.value}`
-            }
+            title={m.reached ? `Đã đạt mốc ${m.value}` : m.next ? `Mốc kế tiếp: ${m.value}` : `Mốc ${m.value}`}
           >
             {m.value}
           </span>
@@ -809,8 +717,7 @@ function MilestoneTrack({
 }
 
 /** Giai đoạn trận theo cấp: cấp 3–4 đầu trận, 5–7 giữa trận, từ 8 trở đi cuối trận. */
-const phaseOf = (level: number) =>
-  level <= 4 ? "Đầu trận" : level <= 7 ? "Giữa trận" : "Cuối trận";
+const phaseOf = (level: number) => (level <= 4 ? "Đầu trận" : level <= 7 ? "Giữa trận" : "Cuối trận");
 
 /** Thanh chọn cấp: mỗi ô là một cấp trong lộ trình, gom theo giai đoạn đầu, giữa và cuối trận. */
 function LevelBar({
@@ -824,8 +731,7 @@ function LevelBar({
   onChange: (lv: number) => void;
   className?: string;
 }) {
-  const groups: { phase: string; items: { s: LadderStage; i: number }[] }[] =
-    [];
+  const groups: { phase: string; items: { s: LadderStage; i: number }[] }[] = [];
   stages.forEach((s, i) => {
     const phase = phaseOf(s.level);
     if (groups.at(-1)?.phase !== phase) groups.push({ phase, items: [] });
@@ -836,11 +742,7 @@ function LevelBar({
     <div className={className}>
       <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-2">
         {groups.map((g) => (
-          <div
-            key={g.phase}
-            className="flex min-w-0 flex-col gap-1"
-            style={{ flex: g.items.length }}
-          >
+          <div key={g.phase} className="flex min-w-0 flex-col gap-1" style={{ flex: g.items.length }}>
             {showPhases && (
               <span className="flex items-center gap-1.5 text-[10px] font-semibold tracking-wider text-white/50 uppercase">
                 <span className="truncate">{g.phase}</span>
@@ -869,12 +771,8 @@ function LevelBar({
                         : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
                     }`}
                   >
-                    <span className="text-[10px] leading-none text-current/70 uppercase opacity-70">
-                      Cấp
-                    </span>
-                    <span className="text-sm leading-tight font-bold tabular-nums">
-                      {s.level}
-                    </span>
+                    <span className="text-[10px] leading-none text-current/70 uppercase opacity-70">Cấp</span>
+                    <span className="text-sm leading-tight font-bold tabular-nums">{s.level}</span>
                     <span
                       className={`mt-0.5 max-w-full truncate rounded-sm px-1 text-[10px] leading-4 font-semibold tabular-nums ${
                         s.milestones.length || s.label
@@ -910,13 +808,7 @@ const stageSize = (st: LadderStage) => st.view.units.length;
 
 /** Việc cần làm khi lên cấp đã chọn: tướng thêm, tướng bán, người đeo Ấn và phương án thay thế. */
 /** Công thức ghép bằng icon mảnh trang bị: [A] + [B] (hoặc [Xẻng] + 1 mảnh bất kỳ). */
-function Recipe({
-  parts,
-  any,
-}: {
-  parts: { name: string; icon: string }[];
-  any?: boolean;
-}) {
+function Recipe({ parts, any }: { parts: { name: string; icon: string }[]; any?: boolean }) {
   return (
     <span className="mt-1 flex items-center gap-1.5 text-sm text-white/50">
       {parts.map((p, i) => (
@@ -948,13 +840,7 @@ function Recipe({
   );
 }
 
-function StageDetail({
-  stage,
-  emblem,
-}: {
-  stage: LadderStage;
-  emblem?: CompView["emblems"][number];
-}) {
+function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView["emblems"][number] }) {
   return (
     <div className="space-y-2 text-xs">
       <p className="text-white/60">
@@ -962,8 +848,7 @@ function StageDetail({
           <>{stage.note}</>
         ) : stage.milestones.length ? (
           <>
-            Đạt{" "}
-            <b className="text-amber-200">mốc {stage.milestones.join(", ")}</b>.
+            Đạt <b className="text-amber-200">mốc {stage.milestones.join(", ")}</b>.
           </>
         ) : stage.reached ? (
           <>Giữ mốc {stage.reached}, chuẩn bị tướng cho cấp sau.</>
@@ -974,48 +859,30 @@ function StageDetail({
       </p>
       {stage.flex && stage.flex.length > 0 && (
         <p className="rounded-md bg-fuchsia-400/10 px-2 py-1.5 text-fuchsia-100">
-          {stage.flexLabel ?? "Ô linh hoạt"}:{" "}
-          <b>{stage.flex.map((c) => c.name).join(", ")}</b>
+          {stage.flexLabel ?? "Ô linh hoạt"}: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
         </p>
       )}
       {stage.add.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
           <span className="font-semibold text-emerald-300">
-            {stage.remove.length === 0 && stage.add.length === stageSize(stage)
-              ? "Đội hình"
-              : "Thêm"}
+            {stage.remove.length === 0 && stage.add.length === stageSize(stage) ? "Đội hình" : "Thêm"}
           </span>
           {stage.add.map((c) => (
             <ChampHover key={c.id} id={c.id}>
-              <HexPortrait
-                name={c.name}
-                icon={c.icon}
-                cost={c.cost}
-                size={32}
-                locked={c.locked}
-              />
+              <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={32} locked={c.locked} />
             </ChampHover>
           ))}
-          <span className="text-white/75">
-            {stage.add.map((c) => c.name).join(", ")}
-          </span>
+          <span className="text-white/75">{stage.add.map((c) => c.name).join(", ")}</span>
         </div>
       )}
       {stage.remove.length > 0 && (
         <p className="text-rose-200/80">
-          <span className="font-semibold">Bán</span>{" "}
-          {stage.remove.map((c) => c.name).join(", ")}
+          <span className="font-semibold">Bán</span> {stage.remove.map((c) => c.name).join(", ")}
         </p>
       )}
       {stage.emblemHolder && emblem && (
         <p className="flex items-center gap-1.5 text-amber-200/90">
-          <Image
-            src={emblem.icon}
-            alt=""
-            width={16}
-            height={16}
-            className="h-4 w-4 rounded-sm"
-          />
+          <Image src={emblem.icon} alt="" width={16} height={16} className="h-4 w-4 rounded-sm" />
           Đeo {emblem.name} cho <b>{stage.emblemHolder}</b>
         </p>
       )}
@@ -1026,11 +893,7 @@ function StageDetail({
             .map((c) => (
               <li key={c.id}>
                 Thay {c.name} bằng:{" "}
-                <span className="text-white/75">
-                  {c.alternatives
-                    .map((a) => `${a.name} (${a.cost})`)
-                    .join(", ")}
-                </span>
+                <span className="text-white/75">{c.alternatives.map((a) => `${a.name} (${a.cost})`).join(", ")}</span>
               </li>
             ))}
         </ul>
@@ -1043,19 +906,11 @@ function TraitBadge({ t }: { t: CompView["traits"][number] }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 text-xs font-semibold ${TRAIT_STYLE[t.style].className} ${
-        t.highlight
-          ? "ring-2 ring-amber-200 ring-offset-1 ring-offset-slate-950"
-          : ""
+        t.highlight ? "ring-2 ring-amber-200 ring-offset-1 ring-offset-slate-950" : ""
       }`}
       title={t.name}
     >
-      <Image
-        src={t.icon}
-        alt=""
-        width={16}
-        height={16}
-        className="h-4 w-4 rounded-sm bg-slate-950/60 p-px"
-      />
+      <Image src={t.icon} alt="" width={16} height={16} className="h-4 w-4 rounded-sm bg-slate-950/60 p-px" />
       {t.count} <span className="hidden sm:inline">{t.name}</span>
     </span>
   );
@@ -1066,10 +921,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3 border-t border-white/[0.07] p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
         {v.augments.length > 0 && (
-          <Panel
-            title="Lõi Nâng Cấp"
-            className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
-          >
+          <Panel title="Lõi Nâng Cấp" className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
             <ul className="space-y-2.5">
               {v.augments.map((a) => (
                 <li key={a.id} className="flex gap-3">
@@ -1084,23 +936,15 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                     <p className="text-sm font-semibold">
                       {a.name}
                       {a.rarity && (
-                        <span
-                          className={`ml-2 text-xs ${RARITY[a.rarity].text}`}
-                        >
-                          {RARITY[a.rarity].label}
-                        </span>
+                        <span className={`ml-2 text-xs ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>
                       )}
                     </p>
-                    <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">
-                      {a.description}
-                    </p>
+                    <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">{a.description}</p>
                   </div>
                 </li>
               ))}
             </ul>
-            {v.milestones && !v.path?.length && (
-              <MilestoneTrack milestones={v.milestones} className="mt-3" />
-            )}
+            {v.milestones && !v.path?.length && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
             {v.quest && (
               <p
                 className={`mt-3 rounded-lg px-3 py-2 text-xs ${v.quest.done ? "bg-emerald-400/10 text-emerald-200" : "bg-amber-300/10 text-amber-100"}`}
@@ -1117,11 +961,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
         )}
         {stage && (
           <Panel
-            title={
-              stage.label
-                ? `${stage.label}, cấp ${stage.level}`
-                : `Lên cấp ${stage.level}`
-            }
+            title={stage.label ? `${stage.label}, cấp ${stage.level}` : `Lên cấp ${stage.level}`}
             className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
           >
             <StageDetail stage={stage} emblem={v.emblems[0]} />
@@ -1133,40 +973,21 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
               <ChampRow list={v.early} />
             </Panel>
             <Panel title="Tướng thay thế">
-              {v.flex.length ? (
-                <ChampRow list={v.flex} />
-              ) : (
-                <p className="text-xs text-white/50">Không có</p>
-              )}
+              {v.flex.length ? <ChampRow list={v.flex} /> : <p className="text-xs text-white/50">Không có</p>}
             </Panel>
           </>
         )}
         {v.emblems.length > 0 && (
-          <Panel
-            title="Ấn & cách ghép"
-            className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
-          >
+          <Panel title="Ấn & cách ghép" className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
             <ul className="space-y-2">
               {v.emblems.map((e, i) => (
                 <li key={i} className="flex items-center gap-2.5 text-sm">
-                  <Image
-                    src={e.icon}
-                    alt=""
-                    width={32}
-                    height={32}
-                    className="h-8 w-8 rounded-lg"
-                  />
+                  <Image src={e.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-lg" />
                   <span className="min-w-0">
                     <span className="font-semibold">{e.name}</span>{" "}
                     <span className="text-white/60">cho {e.holder}</span>
-                    {e.recipe && (
-                      <span className="block text-xs text-white/50">
-                        {e.recipe}
-                      </span>
-                    )}
-                    {e.parts.length > 0 && (
-                      <Recipe parts={e.parts} any={e.anyComponent} />
-                    )}
+                    {e.recipe && <span className="block text-xs text-white/50">{e.recipe}</span>}
+                    {e.parts.length > 0 && <Recipe parts={e.parts} any={e.anyComponent} />}
                   </span>
                 </li>
               ))}
@@ -1199,8 +1020,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           <span>Hàng trên là hàng đầu. Ô sáng là tướng chủ lực.</span>
           {v.units.some((u) => u.locked) && (
             <span className="inline-flex items-center gap-1 text-amber-100/80">
-              <IconLock aria-hidden className="h-3.5 w-3.5" /> Có tướng cần mở
-              khóa trong trận
+              <IconLock aria-hidden className="h-3.5 w-3.5" /> Có tướng cần mở khóa trong trận
             </span>
           )}
         </p>
@@ -1214,10 +1034,7 @@ function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
   const core = new Set(v.core);
   const fill = (id: string, items: { icon: string; name: string }[]) =>
     core.has(id) && info[id]?.items.length
-      ? [
-          ...items,
-          ...info[id].items.map((i) => ({ icon: i.icon, name: i.name })),
-        ].slice(0, 3)
+      ? [...items, ...info[id].items.map((i) => ({ icon: i.icon, name: i.name }))].slice(0, 3)
       : items;
   return {
     ...v,
@@ -1229,22 +1046,10 @@ function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
   };
 }
 
-function Panel({
-  title,
-  className = "",
-  children,
-}: {
-  title: string;
-  className?: string;
-  children: React.ReactNode;
-}) {
+function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
-    <section
-      className={`rounded-xl border border-white/[0.07] bg-slate-950/40 p-3 ${className}`}
-    >
-      <h4 className="mb-2.5 text-center text-xs font-semibold tracking-wide text-white/70 uppercase">
-        {title}
-      </h4>
+    <section className={`rounded-xl border border-white/[0.07] bg-slate-950/40 p-3 ${className}`}>
+      <h4 className="mb-2.5 text-center text-xs font-semibold tracking-wide text-white/70 uppercase">{title}</h4>
       {children}
     </section>
   );
@@ -1255,14 +1060,7 @@ function ChampRow({ list }: { list: ChampMini[] }) {
     <div className="flex flex-wrap justify-center gap-1.5">
       {list.map((c) => (
         <ChampHover key={c.id} id={c.id}>
-          <HexPortrait
-            name={c.name}
-            icon={c.icon}
-            cost={c.cost}
-            size={44}
-            locked={c.locked}
-            showName
-          />
+          <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={44} locked={c.locked} showName />
         </ChampHover>
       ))}
     </div>
