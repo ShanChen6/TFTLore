@@ -1,0 +1,1523 @@
+{
+ "setId": "19",
+ "count": 10,
+ "comps": [
+  {
+   "id": "meta-set-19-ahri-alune",
+   "title": "Ahri Alune",
+   "tier": "S",
+   "style": "4-Cost Fast 8",
+   "difficulty": "EASY",
+   "level": 8,
+   "augments": [
+    "DA_GlassCannon_Gold",
+    "DA_Staffsmith",
+    "DA_CasterApprentice",
+    "DA_CyberneticUplink_Gold",
+    "DA_CommerceCore",
+    "DA_WandOverflow",
+    "DA_CryMeARiver",
+    "DA_HoldTheLine"
+   ],
+   "units": [
+    "DA_Leona19",
+    "DA_Malzahar19",
+    "DA_19_Ahri",
+    "DA_Garen19",
+    "DA_KSante19",
+    "DA_Viego19",
+    "DA_Yone19",
+    "DA_Alune19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Choreographer19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 7,
+   "totalCost": 29,
+   "carry": "DA_19_Ahri",
+   "tank": "DA_Leona19",
+   "early": [
+    "DA_Lillia19",
+    "DA_Neeko19",
+    "DA_Gragas19",
+    "DA_Ekko19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Leona19": 19,
+    "DA_Malzahar19": 26,
+    "DA_19_Ahri": 27,
+    "DA_Garen19": 4,
+    "DA_KSante19": 22,
+    "DA_Viego19": 23,
+    "DA_Yone19": 24,
+    "DA_Alune19": 25
+   },
+   "board": [
+    {
+     "id": "DA_Leona19",
+     "pos": 19,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Malzahar19",
+     "pos": 26,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_19_Ahri",
+     "pos": 27,
+     "stars": 1,
+     "items": [
+      "DA_SpearOfShojin",
+      "DA_RabadonsDeathcap",
+      "DA_JeweledGauntlet"
+     ]
+    },
+    {
+     "id": "DA_Garen19",
+     "pos": 4,
+     "stars": 2,
+     "items": [
+      "DA_GargoyleStoneplate",
+      "DA_SteraksGage",
+      "DA_SteraksGage"
+     ]
+    },
+    {
+     "id": "DA_KSante19",
+     "pos": 22,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Viego19",
+     "pos": 23,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Yone19",
+     "pos": 24,
+     "stars": 2,
+     "items": [
+      "DA_ThiefsGloves"
+     ]
+    },
+    {
+     "id": "DA_Alune19",
+     "pos": 25,
+     "stars": 2,
+     "items": [
+      "DA_Morellonomicon",
+      "DA_SpearOfShojin",
+      "DA_JeweledGauntlet"
+     ]
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.536Z"
+  },
+  {
+   "id": "meta-set-19-sona-max-cap",
+   "title": "Sona Max Cap",
+   "tier": "S",
+   "style": "Fast 9",
+   "difficulty": "HARD",
+   "level": 12,
+   "augments": [
+    "DA_MaxBuild",
+    "DA_OneBuffTwoBuff",
+    "DA_LevelUp",
+    "DA_LateGameSpecialist",
+    "DA_UpwardMobility",
+    "DA_LateGameScaling",
+    "DA_19_PyramidScheme"
+   ],
+   "units": [
+    "DA_Galio19",
+    "DA_Swain19",
+    "DA_Garen19",
+    "DA_Mel19",
+    "DA_Leona19",
+    "DA_DrMundo19",
+    "DA_Smeech19",
+    "DA_Rakan19",
+    "DA_Sona19",
+    "DA_KSante19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 8,
+   "totalCost": 47,
+   "carry": "DA_Sona19",
+   "tank": "DA_Leona19",
+   "early": [
+    "DA_Kobuko19",
+    "DA_Ziggs19",
+    "DA_Zoe19",
+    "DA_Renekton19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Galio19": 2,
+    "DA_Swain19": 5,
+    "DA_Garen19": 1,
+    "DA_Mel19": 25,
+    "DA_Leona19": 6,
+    "DA_DrMundo19": 3,
+    "DA_Smeech19": 4,
+    "DA_Rakan19": 17,
+    "DA_Sona19": 27,
+    "DA_KSante19": 0
+   },
+   "board": [
+    {
+     "id": "DA_Galio19",
+     "pos": 2,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Swain19",
+     "pos": 5,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Garen19",
+     "pos": 1,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Mel19",
+     "pos": 25,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Leona19",
+     "pos": 6,
+     "stars": 2,
+     "items": [
+      "DA_WarmogsArmor",
+      "DA_Crownguard",
+      "DA_SteadfastHeart"
+     ]
+    },
+    {
+     "id": "DA_DrMundo19",
+     "pos": 3,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Smeech19",
+     "pos": 4,
+     "stars": 2,
+     "items": [
+      "DA_ThiefsGloves"
+     ]
+    },
+    {
+     "id": "DA_Rakan19",
+     "pos": 15,
+     "stars": 2,
+     "items": [
+      "DA_Morellonomicon",
+      "DA_VoidStaff",
+      "DA_ProtectorsVow"
+     ]
+    },
+    {
+     "id": "DA_Rakan19",
+     "pos": 19,
+     "stars": 2,
+     "items": [
+      "DA_Morellonomicon",
+      "DA_VoidStaff",
+      "DA_ProtectorsVow"
+     ]
+    },
+    {
+     "id": "DA_Rakan19",
+     "pos": 17,
+     "stars": 2,
+     "items": [
+      "DA_Morellonomicon",
+      "DA_VoidStaff",
+      "DA_ProtectorsVow"
+     ]
+    },
+    {
+     "id": "DA_Sona19",
+     "pos": 27,
+     "stars": 2,
+     "items": [
+      "DA_AdaptiveHelm",
+      "DA_AdaptiveHelm",
+      "DA_ArchangelsStaff"
+     ]
+    },
+    {
+     "id": "DA_KSante19",
+     "pos": 0,
+     "stars": 2,
+     "items": []
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.619Z"
+  },
+  {
+   "id": "meta-set-19-goth-baddie",
+   "title": "Goth Baddie",
+   "tier": "A",
+   "style": "Fast 9",
+   "difficulty": "HARD",
+   "level": 9,
+   "augments": [
+    "DA_CarveAPath",
+    "DA_LuxurySubscription",
+    "DA_BirthdayReunion",
+    "DA_BirthdayPresent",
+    "DA_LateGameSpecialist",
+    "DA_LateGameScaling",
+    "DA_DuoQueue",
+    "DA_LevelUp"
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Bard19",
+    "DA_Galio19",
+    "DA_Leona19",
+    "DA_Vi19",
+    "DA_DrMundo19",
+    "DA_Nunu19",
+    "DA_Zeri19",
+    "DA_Smeech19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Jazz19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 6,
+   "totalCost": 39,
+   "carry": "DA_Zeri19",
+   "tank": "DA_Nunu19",
+   "early": [
+    "DA_Elise19",
+    "DA_Sett19",
+    "DA_Lucian19",
+    "DA_Ezreal19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Jax19": 7,
+    "DA_Bard19": 21,
+    "DA_Galio19": 1,
+    "DA_Leona19": 3,
+    "DA_Vi19": 4,
+    "DA_DrMundo19": 5,
+    "DA_Nunu19": 13,
+    "DA_Zeri19": 27,
+    "DA_Smeech19": 2
+   },
+   "board": [
+    {
+     "id": "DA_Jax19",
+     "pos": 7,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Bard19",
+     "pos": 21,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Galio19",
+     "pos": 1,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Leona19",
+     "pos": 3,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Vi19",
+     "pos": 4,
+     "stars": 1,
+     "items": [
+      "DA_SteraksGage",
+      "DA_Bloodthirster"
+     ]
+    },
+    {
+     "id": "DA_DrMundo19",
+     "pos": 5,
+     "stars": 1,
+     "items": [
+      "DA_WarmogsArmor",
+      "DA_DragonsClaw",
+      "DA_BrambleVest"
+     ]
+    },
+    {
+     "id": "DA_Nunu19",
+     "pos": 13,
+     "stars": 1,
+     "items": [
+      "DA_Morellonomicon",
+      "DA_IonicSpark",
+      "DA_AdaptiveHelm"
+     ]
+    },
+    {
+     "id": "DA_Zeri19",
+     "pos": 27,
+     "stars": 1,
+     "items": [
+      "DA_SpearOfShojin",
+      "DA_InfinityEdge",
+      "DA_LastWhisper"
+     ]
+    },
+    {
+     "id": "DA_Smeech19",
+     "pos": 2,
+     "stars": 2,
+     "items": []
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.601Z"
+  },
+  {
+   "id": "meta-set-19-vayne-graves",
+   "title": "Vayne Graves",
+   "tier": "A",
+   "style": "4-Cost Fast 8",
+   "difficulty": "MEDIUM",
+   "level": 8,
+   "augments": [
+    "DA_GildedSteel",
+    "DA_BodyguardTraining",
+    "DA_Ascension",
+    "DA_FocusedFire",
+    "DA_CyberneticImplants_Gold",
+    "DA_ThatsThatEspresso",
+    "DA_BuriedTreasuresIII",
+    "DA_CheatCode"
+   ],
+   "units": [
+    "DA_Gnar19",
+    "DA_Vayne19",
+    "DA_Taric19",
+    "DA_Zac19",
+    "DA_Yorick19",
+    "DA_Graves19",
+    "DA_Pyke19",
+    "DA_Olaf19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 4,
+     "tier": 2
+    },
+    {
+     "trait": "DA_DemonVision19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Pentakill19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Renegade19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Trickshot19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 5,
+   "totalCost": 24,
+   "carry": "DA_Vayne19",
+   "tank": "DA_Yorick19",
+   "early": [
+    "DA_Olaf19",
+    "DA_Taric19",
+    "DA_Gnar19",
+    "DA_Karthus19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Gnar19": 21,
+    "DA_Vayne19": 27,
+    "DA_Taric19": 12,
+    "DA_Zac19": 5,
+    "DA_Yorick19": 4,
+    "DA_Graves19": 19,
+    "DA_Pyke19": 18,
+    "DA_Olaf19": 10
+   },
+   "board": [
+    {
+     "id": "DA_Gnar19",
+     "pos": 21,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Vayne19",
+     "pos": 27,
+     "stars": 2,
+     "items": [
+      "DA_GuinsoosRageblade",
+      "DA_KrakensFury",
+      "DA_LastWhisper"
+     ]
+    },
+    {
+     "id": "DA_Taric19",
+     "pos": 12,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Zac19",
+     "pos": 5,
+     "stars": 2,
+     "items": [
+      "DA_ProtectorsVow",
+      "DA_GargoyleStoneplate",
+      "DA_SunfireCape"
+     ]
+    },
+    {
+     "id": "DA_Yorick19",
+     "pos": 4,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Graves19",
+     "pos": 19,
+     "stars": 2,
+     "items": [
+      "DA_SteraksGage",
+      "DA_HandOfJustice",
+      "DA_StrikersFlail"
+     ]
+    },
+    {
+     "id": "DA_Pyke19",
+     "pos": 18,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Olaf19",
+     "pos": 10,
+     "stars": 2,
+     "items": []
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.553Z"
+  },
+  {
+   "id": "meta-set-19-ionic-spazz",
+   "title": "Jazz Jinx Yuumi",
+   "tier": "A",
+   "style": "4-Cost Fast 8",
+   "difficulty": "MEDIUM",
+   "level": 9,
+   "augments": [
+    "DA_ClutteredMind",
+    "DA_PatientStudy",
+    "DA_AllThatShimmers",
+    "DA_DuoQueue",
+    "DA_BuriedTreasuresIII",
+    "DA_SmallGrabBag",
+    "DA_EpicRolldown",
+    "DA_CommerceCore"
+   ],
+   "units": [
+    "DA_Annie19",
+    "DA_Mel19",
+    "DA_Braum19",
+    "DA_Galio19",
+    "DA_Yuumi19",
+    "DA_Jinx19",
+    "DA_Lucian19",
+    "DA_Shyvana19",
+    "DA_Smeech19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Jazz19",
+     "count": 3,
+     "tier": 2
+    },
+    {
+     "trait": "DA_IonicSpark19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 33,
+   "carry": "DA_Jinx19",
+   "tank": "DA_Shyvana19",
+   "early": [
+    "DA_Annie19",
+    "DA_Zoe19",
+    "DA_Taric19",
+    "DA_Renekton19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Annie19": 2,
+    "DA_Mel19": 23,
+    "DA_Braum19": 3,
+    "DA_Galio19": 1,
+    "DA_Yuumi19": 21,
+    "DA_Jinx19": 27,
+    "DA_Lucian19": 25,
+    "DA_Shyvana19": 4,
+    "DA_Smeech19": 26
+   },
+   "board": [
+    {
+     "id": "DA_Annie19",
+     "pos": 2,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Mel19",
+     "pos": 23,
+     "stars": 1,
+     "items": [
+      "DA_VoidStaff",
+      "DA_Morellonomicon"
+     ]
+    },
+    {
+     "id": "DA_Braum19",
+     "pos": 3,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Galio19",
+     "pos": 1,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Yuumi19",
+     "pos": 21,
+     "stars": 2,
+     "items": [
+      "DA_BlueBuff",
+      "DA_JeweledGauntlet",
+      "DA_StrikersFlail"
+     ]
+    },
+    {
+     "id": "DA_Jinx19",
+     "pos": 27,
+     "stars": 2,
+     "items": [
+      "DA_LastWhisper",
+      "DA_InfinityEdge",
+      "DA_GuinsoosRageblade"
+     ]
+    },
+    {
+     "id": "DA_Lucian19",
+     "pos": 25,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Shyvana19",
+     "pos": 4,
+     "stars": 2,
+     "items": [
+      "DA_Crownguard",
+      "DA_ProtectorsVow",
+      "DA_GargoyleStoneplate"
+     ]
+    },
+    {
+     "id": "DA_Smeech19",
+     "pos": 26,
+     "stars": 2,
+     "items": [
+      "DA_SteraksGage",
+      "DA_Bloodthirster"
+     ]
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.610Z"
+  },
+  {
+   "id": "meta-set-19-jhin-flex",
+   "title": "Jazz Jhin",
+   "tier": "A",
+   "style": "4-Cost Fast 8",
+   "difficulty": "MEDIUM",
+   "level": 8,
+   "augments": [
+    "DA_SwordSmith1",
+    "DA_Swordsmith",
+    "DA_SwordOverflow",
+    "DA_19_VirtuososCirclet",
+    "DA_Classical19_CombatAugment",
+    "DA_EpicRolldown",
+    "DA_DeadlierBlades",
+    "DA_FocusedFire"
+   ],
+   "units": [
+    "DA_Lucian19",
+    "DA_Nasus19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Mel19",
+    "DA_Jhin19",
+    "DA_Thresh19",
+    "DA_Vladimir19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 4,
+     "tier": 2
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 8,
+   "totalCost": 27,
+   "carry": "DA_Jhin19",
+   "tank": "DA_Thresh19",
+   "early": [
+    "DA_Lillia19",
+    "DA_RenataGlasc19",
+    "DA_Nasus19",
+    "DA_Samira19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Lucian19": 25,
+    "DA_Nasus19": 16,
+    "DA_Galio19": 18,
+    "DA_KSante19": 15,
+    "DA_Mel19": 21,
+    "DA_Jhin19": 27,
+    "DA_Thresh19": 4,
+    "DA_Vladimir19": 17
+   },
+   "board": [
+    {
+     "id": "DA_Lucian19",
+     "pos": 25,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Nasus19",
+     "pos": 16,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Galio19",
+     "pos": 18,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_KSante19",
+     "pos": 15,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Mel19",
+     "pos": 21,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Jhin19",
+     "pos": 27,
+     "stars": 1,
+     "items": [
+      "DA_Deathblade",
+      "DA_InfinityEdge",
+      "DA_LastWhisper"
+     ]
+    },
+    {
+     "id": "DA_Thresh19",
+     "pos": 4,
+     "stars": 1,
+     "items": [
+      "DA_SpiritVisage",
+      "DA_Crownguard",
+      "DA_GargoyleStoneplate"
+     ]
+    },
+    {
+     "id": "DA_Vladimir19",
+     "pos": 17,
+     "stars": 1,
+     "items": [
+      "DA_BlueBuff",
+      "DA_Morellonomicon"
+     ]
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.623Z"
+  },
+  {
+   "id": "meta-set-19-beach-rock",
+   "title": "Beach Beats",
+   "tier": "A",
+   "style": "4-Cost Fast 8",
+   "difficulty": "MEDIUM",
+   "level": 9,
+   "augments": [
+    "DA_EpicRolldown",
+    "DA_BodyguardTraining",
+    "DA_19_OceanSongCrown",
+    "DA_Staffsmith",
+    "DA_DuoQueue",
+    "DA_GildedSteel",
+    "DA_BaronsLair",
+    "DA_PortableForge"
+   ],
+   "units": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Renekton19",
+    "DA_Illaoi19",
+    "DA_Graves19",
+    "DA_Zac19",
+    "DA_Yuumi19",
+    "DA_Pyke19",
+    "DA_Taliyah19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_OceanSong19",
+     "holder": "DA_Yuumi19",
+     "item": "DA_Oceansong19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Renegade19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 5,
+   "totalCost": 28,
+   "carry": "DA_Graves19",
+   "tank": "DA_Zac19",
+   "early": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Annie19",
+    "DA_Renekton19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Taric19": 17,
+    "DA_Zoe19": 27,
+    "DA_Renekton19": 18,
+    "DA_Illaoi19": 11,
+    "DA_Graves19": 14,
+    "DA_Zac19": 3,
+    "DA_Yuumi19": 22,
+    "DA_Pyke19": 16,
+    "DA_Taliyah19": 21
+   },
+   "board": [
+    {
+     "id": "DA_Taric19",
+     "pos": 17,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Zoe19",
+     "pos": 27,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Renekton19",
+     "pos": 18,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Illaoi19",
+     "pos": 11,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Graves19",
+     "pos": 14,
+     "stars": 1,
+     "items": [
+      "DA_HandOfJustice",
+      "DA_SteraksGage",
+      "DA_Quicksilver"
+     ]
+    },
+    {
+     "id": "DA_Zac19",
+     "pos": 3,
+     "stars": 1,
+     "items": [
+      "DA_WarmogsArmor",
+      "DA_GargoyleStoneplate",
+      "DA_Crownguard"
+     ]
+    },
+    {
+     "id": "DA_Yuumi19",
+     "pos": 22,
+     "stars": 2,
+     "items": [
+      "DA_Morellonomicon",
+      "DA_VoidStaff",
+      "DA_Oceansong19_Emblem"
+     ]
+    },
+    {
+     "id": "DA_Pyke19",
+     "pos": 16,
+     "stars": 1,
+     "items": [
+      "DA_ThiefsGloves"
+     ]
+    },
+    {
+     "id": "DA_Taliyah19",
+     "pos": 21,
+     "stars": 1,
+     "items": [
+      "DA_SpearOfShojin",
+      "DA_JeweledGauntlet",
+      "DA_RabadonsDeathcap"
+     ]
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.588Z"
+  },
+  {
+   "id": "meta-set-19-kda-reroll",
+   "title": "K/DA RE/ROLL",
+   "tier": "A",
+   "style": "1-Cost Reroll",
+   "difficulty": "EASY",
+   "level": 8,
+   "augments": [
+    "DA_DeadlierCaps",
+    "DA_PrismaticTicket",
+    "DA_PandorasBench",
+    "DA_KDA19_StarPower",
+    "DA_ChaliceOfPowerAugment",
+    "DA_Staffsmith",
+    "DA_StaffSmith1",
+    "DA_NoScoutNoPivot"
+   ],
+   "units": [
+    "DA_Lillia19",
+    "DA_Neeko19",
+    "DA_Seraphine19_Indie",
+    "DA_Gragas19",
+    "DA_Ekko19",
+    "DA_Evelynn19",
+    "DA_Kaisa19",
+    "DA_Leona19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 12,
+     "tier": 4
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 4,
+   "totalCost": 19,
+   "carry": "DA_Neeko19",
+   "tank": "DA_Leona19",
+   "early": [
+    "DA_Kennen19",
+    "DA_Lillia19",
+    "DA_Neeko19",
+    "DA_Seraphine19_Indie"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Lillia19": 5,
+    "DA_Neeko19": 21,
+    "DA_Seraphine19_Indie": 22,
+    "DA_Gragas19": 2,
+    "DA_Ekko19": 4,
+    "DA_Evelynn19": 0,
+    "DA_Kaisa19": 23,
+    "DA_Leona19": 3
+   },
+   "board": [
+    {
+     "id": "DA_Lillia19",
+     "pos": 5,
+     "stars": 3,
+     "items": []
+    },
+    {
+     "id": "DA_Neeko19",
+     "pos": 21,
+     "stars": 3,
+     "items": [
+      "DA_SpearOfShojin",
+      "DA_JeweledGauntlet",
+      "DA_StrikersFlail"
+     ]
+    },
+    {
+     "id": "DA_Seraphine19_Indie",
+     "pos": 22,
+     "stars": 3,
+     "items": [
+      "DA_VoidStaff",
+      "DA_Morellonomicon"
+     ]
+    },
+    {
+     "id": "DA_Gragas19",
+     "pos": 2,
+     "stars": 3,
+     "items": [
+      "DA_GargoyleStoneplate",
+      "DA_SpiritVisage",
+      "DA_Crownguard"
+     ]
+    },
+    {
+     "id": "DA_Ekko19",
+     "pos": 4,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Evelynn19",
+     "pos": 0,
+     "stars": 3,
+     "items": []
+    },
+    {
+     "id": "DA_Kaisa19",
+     "pos": 23,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Leona19",
+     "pos": 3,
+     "stars": 1,
+     "items": []
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.859Z"
+  },
+  {
+   "id": "meta-set-19-hyperpop-reroll",
+   "title": "Hyperpop Reroll",
+   "tier": "A",
+   "style": "1-Cost Reroll",
+   "difficulty": "EASY",
+   "level": 7,
+   "augments": [
+    "DA_Glitterbomb19_RerollExe",
+    "DA_CasterApprentice",
+    "DA_PrismaticTicket",
+    "DA_StaffSmith1",
+    "DA_Staffsmith",
+    "DA_SoloPlate",
+    "DA_EarlyLearnings",
+    "DA_NoScoutNoPivot"
+   ],
+   "units": [
+    "DA_Kobuko19",
+    "DA_Ziggs19",
+    "DA_Tristana19",
+    "DA_Seraphine19_Indie",
+    "DA_Teemo19",
+    "DA_Lulu19",
+    "DA_Swain19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_GlitterBomb19",
+     "count": 5,
+     "tier": 4
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 3,
+   "totalCost": 16,
+   "carry": "DA_Ziggs19",
+   "tank": "DA_Swain19",
+   "early": [
+    "DA_Ziggs19",
+    "DA_Kobuko19",
+    "DA_Lulu19",
+    "DA_Seraphine19_Indie"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Kobuko19": 3,
+    "DA_Ziggs19": 21,
+    "DA_Tristana19": 27,
+    "DA_Seraphine19_Indie": 22,
+    "DA_Teemo19": 23,
+    "DA_Lulu19": 24,
+    "DA_Swain19": 9
+   },
+   "board": [
+    {
+     "id": "DA_Kobuko19",
+     "pos": 3,
+     "stars": 3,
+     "items": [
+      "DA_GargoyleStoneplate",
+      "DA_GargoyleStoneplate",
+      "DA_SpiritVisage"
+     ]
+    },
+    {
+     "id": "DA_Ziggs19",
+     "pos": 21,
+     "stars": 3,
+     "items": [
+      "DA_GuinsoosRageblade",
+      "DA_JeweledGauntlet",
+      "DA_StrikersFlail"
+     ]
+    },
+    {
+     "id": "DA_Tristana19",
+     "pos": 27,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Seraphine19_Indie",
+     "pos": 22,
+     "stars": 3,
+     "items": [
+      "DA_VoidStaff",
+      "DA_Morellonomicon",
+      "DA_SpearOfShojin"
+     ]
+    },
+    {
+     "id": "DA_Teemo19",
+     "pos": 23,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Lulu19",
+     "pos": 24,
+     "stars": 3,
+     "items": []
+    },
+    {
+     "id": "DA_Swain19",
+     "pos": 9,
+     "stars": 1,
+     "items": []
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.811Z"
+  },
+  {
+   "id": "meta-set-19-slayer-viego",
+   "title": "Slayer Viego",
+   "tier": "A",
+   "style": "3-Cost Reroll",
+   "difficulty": "MEDIUM",
+   "level": 8,
+   "augments": [
+    "DA_FocusedFire",
+    "DA_HeroicGrabBag",
+    "DA_GroupHugII",
+    "DA_InfinityProtection",
+    "DA_ComebackStory",
+    "DA_Swordsmith",
+    "DA_SwordOverflow",
+    "DA_CyberneticImplants_Gold"
+   ],
+   "units": [
+    "DA_Kayn19",
+    "DA_Camille19",
+    "DA_Amumu19",
+    "DA_Briar19",
+    "DA_Viego19",
+    "DA_Yone19",
+    "DA_Yasuo19",
+    "DA_Garen19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Mosher19",
+     "count": 6,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 3,
+   "totalCost": 24,
+   "carry": "DA_Viego19",
+   "tank": null,
+   "early": [
+    "DA_Elise19",
+    "DA_Kayn19",
+    "DA_Sett19",
+    "DA_Viego19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Kayn19": 22,
+    "DA_Camille19": 23,
+    "DA_Amumu19": 4,
+    "DA_Briar19": 26,
+    "DA_Viego19": 27,
+    "DA_Yone19": 21,
+    "DA_Yasuo19": 24,
+    "DA_Garen19": 20
+   },
+   "board": [
+    {
+     "id": "DA_Kayn19",
+     "pos": 22,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Camille19",
+     "pos": 23,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Amumu19",
+     "pos": 4,
+     "stars": 3,
+     "items": [
+      "DA_GargoyleStoneplate",
+      "DA_Crownguard",
+      "DA_WarmogsArmor"
+     ]
+    },
+    {
+     "id": "DA_Briar19",
+     "pos": 26,
+     "stars": 3,
+     "items": [
+      "DA_SteraksGage",
+      "DA_Bloodthirster",
+      "DA_TitansResolve"
+     ]
+    },
+    {
+     "id": "DA_Viego19",
+     "pos": 27,
+     "stars": 3,
+     "items": [
+      "DA_EdgeOfNight",
+      "DA_InfinityEdge",
+      "DA_HandOfJustice"
+     ]
+    },
+    {
+     "id": "DA_Yone19",
+     "pos": 21,
+     "stars": 1,
+     "items": []
+    },
+    {
+     "id": "DA_Yasuo19",
+     "pos": 24,
+     "stars": 2,
+     "items": []
+    },
+    {
+     "id": "DA_Garen19",
+     "pos": 20,
+     "stars": 1,
+     "items": [
+      "DA_Evenshroud",
+      "DA_SunfireCape"
+     ]
+    }
+   ],
+   "updated": "2026-12-04 06:24:21.803Z"
+  }
+ ]
+}

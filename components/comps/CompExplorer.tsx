@@ -501,7 +501,7 @@ function TraitPill({
   );
 }
 
-function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
+export function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
   const [si, setSi] = useState(view.defaultStage ?? (view.path ? view.path.length - 1 : 0));
   const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó

@@ -76,6 +76,22 @@ export interface LadderComp extends CompBase {
   /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
   path?: PathStep[];
 }
+/** Đội hình meta lấy hằng tuần (scripts/fetch-meta.mjs → data/meta/set-<id>.json). */
+export interface MetaComp extends CompBase {
+  title: string;
+  tier: string;
+  style: string | null;
+  difficulty: string | null;
+  /** Bàn cờ đầy đủ (có thể lặp tướng), trang bị từng ô. */
+  board: { id: string; pos: number; stars: number; items: string[] }[];
+  updated: string | null;
+}
+export interface MetaData {
+  setId: string;
+  count: number;
+  comps: MetaComp[];
+}
+
 export interface CompsData {
   setId: string;
   assumptions: { stars: number; excludesUnlockables: boolean; smeech: string | null; smeechNeed: number };
@@ -130,7 +146,7 @@ export interface LadderStage {
 }
 export interface CompView {
   id: string;
-  kind: "trait" | "smeech" | "ladder" | "unlock";
+  kind: "trait" | "smeech" | "ladder" | "unlock" | "meta";
   title: string;
   subtitle: string;
   rarity: 1 | 2 | 3 | null;
@@ -375,7 +391,50 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       })),
     };
   };
-  return { champ, trait, aug, mini, base, unlockStage, smeechView, ladderView };
+  const DIFFICULTY: Record<string, string> = { EASY: "Dễ chơi", MEDIUM: "Trung bình", HARD: "Khó chơi" };
+  const metaView = (m: MetaComp): CompView => {
+    const b = base(m, null);
+    const itemView = (ids: string[]) =>
+      ids
+        .map((i) => item.get(i))
+        .filter((i) => !!i)
+        .map((i) => ({ icon: i.icon, name: i.name.trim() }));
+    const first = new Map<string, MetaComp["board"][number]>();
+    for (const u of m.board) if (!first.has(u.id)) first.set(u.id, u);
+    return {
+      id: m.id,
+      kind: "meta",
+      title: m.title,
+      subtitle: [m.style, m.difficulty ? DIFFICULTY[m.difficulty] : null, `${m.activeNonUnique} Tộc/Hệ`]
+        .filter(Boolean)
+        .join(" · "),
+      rarity: null,
+      traitId: null,
+      filterKey: m.tier,
+      quest: null,
+      status: { text: `Hạng ${m.tier}`, ok: m.tier === "S" },
+      ...b,
+      units: b.units.map((u) => ({ ...u, items: itemView(first.get(u.id)?.items ?? []) })),
+      board: {
+        ...b.board,
+        units: m.board.map((u) => {
+          const c = champ.get(u.id)!;
+          return {
+            pos: u.pos,
+            id: u.id,
+            name: c.name,
+            icon: c.icon,
+            cost: c.cost,
+            items: itemView(u.items),
+            highlight: u.id === m.carry,
+          };
+        }),
+      },
+      // trang bị đã có sẵn theo meta, không gắn thêm bộ đề xuất
+      core: [],
+    };
+  };
+  return { champ, trait, aug, mini, base, unlockStage, smeechView, ladderView, metaView };
 }
 
 export function buildCompViews(set: SetData, data: CompsData) {

@@ -16,6 +16,7 @@ import {
   GiPadlock,
   GiRoundStar,
   GiTrophyCup,
+  GiPodiumWinner,
   GiTwoCoins,
 } from "react-icons/gi";
 import {
@@ -45,6 +46,8 @@ export const IconCurrentSet = GiMicrophone;
 export const IconSets = GiBookshelf;
 export const IconBuilder = GiChessKnight;
 export const IconComps = GiCrossedSwords;
+/** Đội hình meta (bảng xếp hạng). */
+export const IconMeta = GiPodiumWinner;
 export const IconNostalgia = GiTrophyCup;
 export const IconTimeline = GiHourglass;
 export const IconBoard = GiHexes;

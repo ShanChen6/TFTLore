@@ -48,7 +48,11 @@ export function coverChampionIcon(set: SetData): string | null {
  * public/assets/banners/set-<id>.webp (1600px) và set-<id>-sm.webp (640px).
  * Chưa có banner thì dùng ảnh tướng đại diện làm nền tạm.
  */
-export function setBanner(set: SetData, id: string, size: "lg" | "sm" = "lg"): { src: string; official: boolean } | null {
+export function setBanner(
+  set: SetData,
+  id: string,
+  size: "lg" | "sm" = "lg",
+): { src: string; official: boolean } | null {
   const file = `/assets/banners/set-${id}${size === "sm" ? "-sm" : ""}.webp`;
   if (existsSync(path.join(process.cwd(), "public", file))) return { src: file, official: true };
   const cover = coverChampionIcon(set);
