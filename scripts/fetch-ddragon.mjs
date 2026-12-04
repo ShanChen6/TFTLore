@@ -12,6 +12,7 @@
 // Điều kiện mở khóa được ghi vào data/unlocks.json (mục "19").
 // Nếu môi trường đi qua proxy, chạy kèm NODE_USE_ENV_PROXY=1.
 
+import { applyTraitText, loadTraitText } from "./lib/trait-text.mjs";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync } from "node:fs";
 import path from "node:path";
@@ -499,6 +500,9 @@ async function main() {
       _name: name,
     });
   }
+  // Mô tả tiếng Việt từ doihinhtft.vn (Data Dragon không có mô tả Tộc/Hệ)
+  const traitTexts = loadTraitText(path.resolve(`data/preview/doihinhtft-traits-${SET_ID}.json`));
+  outTraits.forEach((t, i) => (outTraits[i] = applyTraitText(t, traitTexts)));
   const traitIdOf = new Map(outTraits.map((t) => [t._name, t.id]));
 
   // ---- Điều kiện mở khóa

@@ -21,6 +21,7 @@ export default function Footer() {
     {
       title: "Công cụ",
       links: [
+        { href: "/meta", label: "Đội hình Meta" },
         { href: "/builder", label: "Xếp đội hình" },
         { href: `${setHref}#comps`, label: "Đội hình đề xuất" },
       ],

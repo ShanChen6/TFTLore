@@ -145,7 +145,11 @@ export function quickRecords(): RecordStat[] {
   const totalChamps = sets.reduce((n, s) => n + s.champions.length, 0);
   const uniqueChamps = new Set(sets.flatMap((s) => s.champions.map((c) => crossSetKey(c.id)))).size;
   return [
-    { label: "Mùa giải", value: String(sets.length), detail: `${sets.filter((s) => !s.isMidSet).length} mùa chính + ${sets.filter((s) => s.isMidSet).length} mùa giữa kỳ` },
+    {
+      label: "Mùa giải",
+      value: String(sets.length),
+      detail: `${sets.filter((s) => !s.isMidSet).length} mùa chính + ${sets.filter((s) => s.isMidSet).length} mùa giữa kỳ`,
+    },
     { label: "Lượt tướng", value: String(totalChamps), detail: `${uniqueChamps} tướng khác nhau qua các mùa` },
     { label: "Đông tướng nhất", value: String(mostChamps.champions.length), detail: mostChamps.name },
     { label: "Nhiều Tộc/Hệ nhất", value: String(mostTraits.traits.length), detail: mostTraits.name },

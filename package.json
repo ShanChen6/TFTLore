@@ -11,6 +11,7 @@
     "data:ddragon": "node scripts/fetch-ddragon.mjs",
     "assets:fetch": "node scripts/fetch-assets.mjs",
     "data:comps": "node scripts/build-comps.mjs",
+    "data:meta": "node scripts/fetch-meta.mjs",
     "assets:banners": "node scripts/import-banners.mjs",
     "assets:fetch-banners": "NODE_USE_ENV_PROXY=1 node scripts/fetch-banners.mjs"
   },

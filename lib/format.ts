@@ -50,6 +50,7 @@ const STAT_LABEL: Record<string, string> = {
   scaleCritMult: "STCM",
   scaleDA: "Khuếch đại ST",
   scaleDR: "Giảm ST",
+  scaleDurability: "Chống chịu",
   scaleSV: "Hút máu toàn phần",
   scaleManaRegen: "Hồi NL",
   TFTManaRegen: "Hồi NL",

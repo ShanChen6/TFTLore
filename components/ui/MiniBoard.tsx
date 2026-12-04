@@ -5,6 +5,7 @@ import HexPortrait from "./HexPortrait";
 
 export interface MiniBoardUnit {
   pos: number;
+  id?: string;
   name: string;
   icon: string;
   cost: number;
@@ -23,13 +24,16 @@ export default function MiniBoard({
   cols,
   units,
   minCell = 36,
-  maxCell = 84,
+  maxCell = 116,
+  wrap,
 }: {
   rows: number;
   cols: number;
   units: MiniBoardUnit[];
   minCell?: number;
   maxCell?: number;
+  /** Bọc chân dung (vd. thẻ hover), nhận id tướng. */
+  wrap?: (id: string, node: React.ReactNode) => React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
@@ -56,17 +60,21 @@ export default function MiniBoard({
           >
             {Array.from({ length: cols }, (_, c) => {
               const u = at.get(r * cols + c);
-              return u ? (
-                <HexPortrait
-                  key={c}
-                  name={u.name}
-                  icon={u.icon}
-                  cost={u.cost}
-                  size={cell}
-                  items={u.items}
-                  highlight={u.highlight}
-                />
-              ) : (
+              if (u) {
+                const node = (
+                  <HexPortrait
+                    key={c}
+                    name={u.name}
+                    icon={u.icon}
+                    cost={u.cost}
+                    size={cell}
+                    items={u.items}
+                    highlight={u.highlight}
+                  />
+                );
+                return wrap && u.id ? <span key={c}>{wrap(u.id, node)}</span> : node;
+              }
+              return (
                 <span key={c} className="hex-v block shrink-0 bg-white/[0.06]" style={{ width: cell, height: h }} />
               );
             })}

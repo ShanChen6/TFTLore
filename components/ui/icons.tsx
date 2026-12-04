@@ -16,6 +16,7 @@ import {
   GiPadlock,
   GiRoundStar,
   GiTrophyCup,
+  GiPodiumWinner,
   GiTwoCoins,
 } from "react-icons/gi";
 import {
@@ -24,6 +25,7 @@ import {
   TbArrowLeft,
   TbArrowRight,
   TbChevronDown,
+  TbArrowUp,
   TbChevronLeft,
   TbChevronRight,
   TbCheck,
@@ -45,6 +47,8 @@ export const IconCurrentSet = GiMicrophone;
 export const IconSets = GiBookshelf;
 export const IconBuilder = GiChessKnight;
 export const IconComps = GiCrossedSwords;
+/** Đội hình meta (bảng xếp hạng). */
+export const IconMeta = GiPodiumWinner;
 export const IconNostalgia = GiTrophyCup;
 export const IconTimeline = GiHourglass;
 export const IconBoard = GiHexes;
@@ -56,6 +60,7 @@ export const IconAugment = GiCutDiamond;
 export const IconArrowLeft = TbArrowLeft;
 export const IconArrowRight = TbArrowRight;
 export const IconChevronDown = TbChevronDown;
+export const IconArrowUp = TbArrowUp;
 export const IconChevronLeft = TbChevronLeft;
 export const IconChevronRight = TbChevronRight;
 export const IconCheck = TbCheck;

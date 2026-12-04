@@ -6,8 +6,8 @@ import { useMemo, useRef, useState } from "react";
 import Pagination from "../ui/Pagination";
 import Chip from "../ui/Chip";
 import SearchInput from "../ui/SearchInput";
-import Segmented from "../ui/Segmented";
-import { centerInScroller } from "../ui/centerInScroller";
+import { FilterPanel } from "../ui/FilterPanel";
+import Select from "../ui/Select";
 import { RARITY } from "@/lib/ui";
 
 export interface AugmentView {
@@ -39,7 +39,11 @@ const GROUPS: { value: Filter; label: string }[] = [
   { value: "other", label: "Khác" },
 ];
 
-const TIER_LABEL = { circlet: "Vòng Tròn", crown: "Vương Miện", prismatic: "Nhạc Hội" } as const;
+const TIER_LABEL = {
+  circlet: "Vòng Tròn",
+  crown: "Vương Miện",
+  prismatic: "Nhạc Hội",
+} as const;
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
 
@@ -121,85 +125,85 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
 
   return (
     <div ref={top} className="scroll-mt-32">
-      <div
-        role="radiogroup"
-        aria-label="Bậc Lõi Nâng Cấp"
-        className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:px-0"
-      >
-        {(["all", "1", "2", "3"] as const).map((r) => {
-          const on = rarity === r;
-          const tone = r === "all" ? null : RARITY[Number(r) as 1 | 2 | 3];
-          return (
-            <button
-              key={r}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={(e) => {
-                setRarity(r);
-                setPageRaw(1);
-                centerInScroller(e.currentTarget);
-              }}
-              className={`flex min-h-12 shrink-0 items-center justify-center gap-2 rounded-sm border px-5 text-sm font-semibold transition ${
-                on
-                  ? r === "all"
-                    ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
-                    : `${tone!.chip} ring-1 ring-current`
-                  : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25"
-              }`}
-            >
-              <span className={on || r === "all" ? "" : tone!.text}>
-                {r === "all" ? "Tất cả các bậc" : `Lõi ${tone!.label}`}
-              </span>
-              <span className="font-normal opacity-70">{rarityCounts[r] ?? 0}</span>
-            </button>
-          );
-        })}
-      </div>
-      <div className="mt-3 flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-        <Segmented
-          label="Nhóm Lõi Nâng Cấp"
-          value={group}
-          onChange={(v) => {
-            setGroup(v);
-            setPageRaw(1);
-          }}
-          options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
-        />
-        <SearchInput
-          label="Tìm Lõi Nâng Cấp"
-          value={q}
-          onChange={(v) => {
-            setQ(v);
-            setPageRaw(1);
-          }}
-          placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
-          className="lg:w-72"
-        />
-      </div>
-      {hasStages && (
-        <div className="mt-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-white/55">Vòng xuất hiện</span>
-          {["all", "2-1", "3-2", "4-2"].map((v) => (
-            <button
-              key={v}
-              type="button"
-              aria-pressed={stage === v}
-              onClick={() => {
-                setStage(v);
+      <FilterPanel
+        search={
+          <SearchInput
+            label="Tìm Lõi Nâng Cấp"
+            value={q}
+            onChange={(v) => {
+              setQ(v);
+              setPageRaw(1);
+            }}
+            placeholder="Tìm theo tên, mô tả, Tộc/Hệ…"
+          />
+        }
+        selects={
+          <>
+            <Select
+              size="sm"
+              align="left"
+              prefix="Bậc"
+              label="Bậc Lõi Nâng Cấp"
+              className="sm:w-48"
+              value={rarity}
+              onChange={(v) => {
+                setRarity(v);
                 setPageRaw(1);
               }}
-              className={`min-h-11 rounded-sm border px-3.5 text-xs font-semibold transition sm:min-h-8 ${
-                stage === v
-                  ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
-                  : "border-white/10 text-white/70 hover:border-white/30"
-              }`}
-            >
-              {v === "all" ? "Mọi vòng" : `Vòng ${v}`}
-            </button>
-          ))}
-        </div>
-      )}
+              options={(["all", "1", "2", "3"] as const).map((r) => ({
+                value: r,
+                count: rarityCounts[r] ?? 0,
+                label: r === "all" ? "Tất cả" : RARITY[Number(r) as 1 | 2 | 3].label,
+                dot: r === "all" ? undefined : CARD_TONE[Number(r)].ribbon,
+              }))}
+            />
+            <Select
+              size="sm"
+              align="left"
+              prefix="Nhóm"
+              label="Nhóm Lõi Nâng Cấp"
+              className="sm:w-44"
+              value={group}
+              onChange={(v) => {
+                setGroup(v);
+                setPageRaw(1);
+              }}
+              options={GROUPS.map((g) => ({ ...g, count: counts[g.value] ?? 0 }))}
+            />
+            {hasStages && (
+              <Select
+                size="sm"
+                align="left"
+                prefix="Vòng"
+                label="Vòng xuất hiện"
+                className="col-span-2 sm:col-span-1 sm:w-40"
+                value={stage}
+                onChange={(v) => {
+                  setStage(v);
+                  setPageRaw(1);
+                }}
+                options={["all", "2-1", "3-2", "4-2"].map((v) => ({ value: v, label: v === "all" ? "Mọi vòng" : v }))}
+              />
+            )}
+          </>
+        }
+        count={
+          <>
+            <b className="font-semibold text-white">{list.length}</b> Lõi Nâng Cấp
+          </>
+        }
+        onReset={
+          group !== "all" || rarity !== "all" || stage !== "all" || q
+            ? () => {
+                setGroup("all");
+                setRarity("all");
+                setStage("all");
+                setQ("");
+                setPageRaw(1);
+              }
+            : undefined
+        }
+      ></FilterPanel>
 
       {list.length === 0 ? (
         <p className="mt-6 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">

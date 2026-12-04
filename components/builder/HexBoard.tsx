@@ -168,7 +168,7 @@ function BoardUnit({
         <Image src={champ.icon} alt="" fill sizes="80px" className="object-cover" draggable={false} />
       </div>
       {/* sao */}
-      <div className="absolute -top-1 left-1/2 flex -translate-x-1/2 text-[11px] leading-none drop-shadow">
+      <div className="absolute -top-1 left-1/2 flex w-max -translate-x-1/2 text-[11px] leading-none drop-shadow">
         {Array.from({ length: unit.stars }, (_, i) => (
           <Star key={i} aria-hidden className={`h-3 w-3 ${STAR_COLOR[unit.stars] ?? STAR_COLOR[1]}`} />
         ))}
@@ -180,7 +180,7 @@ function BoardUnit({
       )}
       {/* trang bị */}
       {unit.items.length > 0 && (
-        <div className="absolute -bottom-1 left-1/2 flex -translate-x-1/2 gap-px">
+        <div className="absolute -bottom-1 left-1/2 flex w-max -translate-x-1/2 gap-px">
           {unit.items.map((id, i) =>
             itemById.get(id) ? (
               <Image

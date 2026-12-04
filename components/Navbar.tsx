@@ -9,6 +9,7 @@ import {
   IconComps,
   IconCurrentSet,
   IconMenu,
+  IconMeta,
   IconNostalgia,
   IconSets,
   type Icon,
@@ -22,6 +23,7 @@ const LINKS: { href: string; label: string; icon: Icon; match: (p: string) => bo
   { href: CURRENT, label: `Mùa ${CURRENT_SET_ID}`, icon: IconCurrentSet, match: (p) => p === CURRENT, badge: "Mới" },
   { href: "/#timeline", label: "Các mùa", icon: IconSets, match: (p) => p.startsWith("/sets/") && p !== CURRENT },
   { href: "/builder", label: "Xếp đội hình", icon: IconBuilder, match: (p) => p.startsWith("/builder") },
+  { href: "/meta", label: "Meta", icon: IconMeta, match: (p) => p.startsWith("/meta") },
   { href: `/sets/${CURRENT_SET_ID}#comps`, label: "Đội hình đề xuất", icon: IconComps, match: () => false },
   { href: "/nostalgia", label: "Hoài niệm", icon: IconNostalgia, match: (p) => p.startsWith("/nostalgia") },
 ];

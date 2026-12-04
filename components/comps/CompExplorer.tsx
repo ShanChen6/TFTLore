@@ -1,6 +1,7 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
 import {
   compViewKit,
@@ -13,15 +14,17 @@ import {
 } from "@/lib/comp-views";
 import type { SetData } from "@/lib/types";
 import { RARITY, TRAIT_STYLE } from "@/lib/ui";
-import { ButtonLink } from "../ui/Button";
 import Chip from "../ui/Chip";
 import HexPortrait from "../ui/HexPortrait";
 import RarityBadge from "../ui/RarityBadge";
 import SearchInput from "../ui/SearchInput";
 import MiniBoard from "../ui/MiniBoard";
+import type { ChampInfo } from "@/lib/champ-info";
+import { ChampHover, ChampHoverProvider, useChampInfo } from "./ChampHover";
 import Pagination from "../ui/Pagination";
-import { centerInScroller } from "../ui/centerInScroller";
 import Segmented from "../ui/Segmented";
+import { FilterPanel, FilterRow } from "../ui/FilterPanel";
+import Select from "../ui/Select";
 import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 
 type Tab = "trait" | "ladder" | "smeech";
@@ -42,17 +45,25 @@ export default function CompExplorer({
   traitFilters,
   smeechIcon,
   planner,
+  champInfo = {},
 }: {
   traitViews: CompView[];
   smeechViews: CompView[];
   smeechTraitViews: CompView[];
   ladderViews: CompView[];
   unlockViews: CompView[];
-  unlockTargets: { id: string; name: string; icon: string; condition: string }[];
+  unlockTargets: {
+    id: string;
+    name: string;
+    icon: string;
+    condition: string;
+  }[];
   traitFilters: { id: string; name: string; icon: string }[];
   smeechIcon: string | null;
   /** Dữ liệu để tự tính đội hình cho tổ hợp nhiều Ấn trên trình duyệt. */
   planner?: { set: SetData; assumptions: CompsData["assumptions"] } | null;
+  /** Thông tin tướng cho thẻ hover và đề xuất trang bị. */
+  champInfo?: Record<string, ChampInfo>;
 }) {
   const [tab, setTab] = useState<Tab>("trait");
   const [rarity, setRarity] = useState<RarityFilter>("all");
@@ -145,7 +156,13 @@ export default function CompExplorer({
       setCombos((prev) => ({ ...prev, [comboKey]: view }));
     };
     w.addEventListener("message", onMessage);
-    w.postMessage({ key: comboKey, set: planner.set, kind, traits, level: Number(level) });
+    w.postMessage({
+      key: comboKey,
+      set: planner.set,
+      kind,
+      traits,
+      level: Number(level),
+    });
     return () => w.removeEventListener("message", onMessage);
   }, [comboKey, combos, planner, kit, picked, tab, level, emblemOptions]);
 
@@ -188,206 +205,247 @@ export default function CompExplorer({
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
 
   return (
-    <div>
-      <div className="flex flex-col gap-3">
-        <Segmented
-          label="Loại đội hình"
-          value={tab}
-          onChange={(v) => {
-            setTab(v);
-            setTrait("all");
-          }}
-          options={[
-            {
-              value: "trait" as Tab,
-              label: "Theo Lõi Tộc/Hệ",
-              count: traitViews.length,
-            },
-            ...(ladderViews.length
-              ? [
-                  {
-                    value: "ladder" as Tab,
-                    label: "Thứ Hạng Tộc Hệ",
-                    count: ladderViews.length,
-                  },
-                ]
-              : []),
-            {
-              value: "smeech" as Tab,
-              label: (
-                <span className="inline-flex items-center gap-1.5">
-                  {smeechIcon && (
-                    <Image src={smeechIcon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
-                  )}
-                  Tướng mở khóa
-                </span>
-              ),
-              count: smeechViews.length + smeechTraitViews.length + unlockViews.length,
-            },
-          ]}
-        />
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          {tab === "trait" ? (
-            <Segmented
-              label="Bậc Lõi"
-              value={rarity}
-              onChange={setRarity}
-              options={[
-                {
-                  value: "all" as RarityFilter,
-                  label: "Mọi bậc",
-                  count: rarityCount("all"),
-                },
-                ...([1, 2, 3] as const).map((r) => ({
-                  value: String(r) as RarityFilter,
-                  label: <span className={RARITY[r].text}>{RARITY[r].label}</span>,
-                  count: rarityCount(String(r)),
-                })),
-              ]}
-            />
-          ) : tab === "ladder" ? (
-            <div className="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-              <Segmented
-                label="Cấp độ"
-                value={level}
-                onChange={setLevel}
-                options={[
-                  { value: "10" as const, label: "Cấp 10" },
-                  { value: "9" as const, label: "Cấp 9" },
-                ]}
-              />
-              <p className="text-sm text-white/60">
+    <ChampHoverProvider info={champInfo}>
+      <div>
+        <div className="flex flex-col gap-3">
+          <Segmented
+            label="Loại đội hình"
+            value={tab}
+            onChange={(v) => {
+              setTab(v);
+              setTrait("all");
+            }}
+            options={[
+              {
+                value: "trait" as Tab,
+                label: "Theo Lõi Tộc/Hệ",
+                count: traitViews.length,
+              },
+              ...(ladderViews.length
+                ? [
+                    {
+                      value: "ladder" as Tab,
+                      label: "Thứ Hạng Tộc Hệ",
+                      count: ladderViews.length,
+                    },
+                  ]
+                : []),
+              {
+                value: "smeech" as Tab,
+                label: (
+                  <span className="inline-flex items-center gap-1.5">
+                    {smeechIcon && (
+                      <Image src={smeechIcon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
+                    )}
+                    Tướng mở khóa
+                  </span>
+                ),
+                count: smeechViews.length + smeechTraitViews.length + unlockViews.length,
+              },
+            ]}
+          />
+          <FilterPanel
+            search={
+              !picker ? (
+                <SearchInput
+                  label="Tìm đội hình"
+                  value={q}
+                  onChange={setQ}
+                  placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
+                />
+              ) : undefined
+            }
+            selects={
+              tab === "trait" ? (
+                <>
+                  <Select
+                    size="sm"
+                    align="left"
+                    prefix="Bậc"
+                    label="Bậc Lõi"
+                    className="sm:w-48"
+                    value={rarity}
+                    onChange={setRarity}
+                    options={[
+                      { value: "all" as RarityFilter, label: "Mọi bậc", count: rarityCount("all") },
+                      ...([1, 2, 3] as const)
+                        .filter((r) => rarityCount(String(r)) > 0)
+                        .map((r) => ({
+                          value: String(r) as RarityFilter,
+                          label: RARITY[r].label,
+                          count: rarityCount(String(r)),
+                        })),
+                    ]}
+                  />
+                  <Select
+                    size="sm"
+                    align="left"
+                    prefix="Tộc/Hệ"
+                    label="Lọc theo Tộc/Hệ"
+                    className="sm:w-56"
+                    value={trait}
+                    onChange={setTrait}
+                    options={[
+                      { value: "all", label: "Tất cả" },
+                      ...traitFilters
+                        .filter((t) => traitViews.some((v) => v.traitId === t.id))
+                        .map((t) => ({
+                          value: t.id,
+                          label: t.name,
+                          icon: t.icon,
+                          count: traitViews.filter(
+                            (v) => v.traitId === t.id && (rarity === "all" || String(v.rarity) === rarity),
+                          ).length,
+                        })),
+                    ]}
+                  />
+                </>
+              ) : tab === "ladder" ? (
+                <Select
+                  size="sm"
+                  align="left"
+                  prefix="Cấp"
+                  label="Cấp độ"
+                  className="col-span-2 sm:w-36"
+                  value={level}
+                  onChange={setLevel}
+                  options={[
+                    { value: "10" as const, label: "10" },
+                    { value: "9" as const, label: "9" },
+                  ]}
+                />
+              ) : (
+                <Select
+                  size="sm"
+                  align="left"
+                  prefix="Tướng"
+                  label="Tướng mở khóa"
+                  className="col-span-2 sm:w-60"
+                  value={target}
+                  onChange={(t) => {
+                    setTarget(t);
+                    setTrait("all");
+                  }}
+                  options={unlockTargets.map((t) => ({
+                    value: t.id,
+                    label: t.name,
+                    icon: t.icon,
+                    count:
+                      t.id === unlockTargets[0]?.id && smeechViews.length
+                        ? smeechViews.length + smeechTraitViews.length
+                        : unlockViews.filter((v) => v.filterKey === t.id).length,
+                  }))}
+                />
+              )
+            }
+            count={
+              picker ? undefined : (
+                <>
+                  <b className="font-semibold text-white">{list.length}</b> đội hình
+                </>
+              )
+            }
+            onReset={
+              picker
+                ? sel?.length
+                  ? () => {
+                      setSel(null);
+                      setClosed(null);
+                    }
+                  : undefined
+                : rarity !== "all" || trait !== "all" || q
+                  ? () => {
+                      setRarity("all");
+                      setTrait("all");
+                      setQ("");
+                    }
+                  : undefined
+            }
+          >
+            {tab === "ladder" && (
+              <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
                 Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến
                 10, rồi 13 Tộc/Hệ.
               </p>
-            </div>
-          ) : (
-            <div className="flex min-w-0 flex-col gap-2">
-              <Segmented
-                label="Tướng mở khóa"
-                value={target}
-                onChange={(t) => {
-                  setTarget(t);
-                  setTrait("all");
-                }}
-                options={unlockTargets.map((t) => ({
-                  value: t.id,
-                  label: (
-                    <span className="inline-flex items-center gap-1.5">
-                      <Image src={t.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
-                      {t.name}
-                    </span>
-                  ),
-                  count:
-                    t.id === unlockTargets[0]?.id && smeechViews.length
-                      ? smeechViews.length + smeechTraitViews.length
-                      : unlockViews.filter((v) => v.filterKey === t.id).length,
-                }))}
-              />
-              {targetInfo?.condition && (
-                <p className="text-sm text-white/60">
-                  Điều kiện mở khóa: {targetInfo.condition}{" "}
-                  {isSmeech
-                    ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
-                    : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
-                </p>
-              )}
-            </div>
-          )}
-          {!picker && (
-            <SearchInput
-              label="Tìm đội hình"
-              value={q}
-              onChange={setQ}
-              placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
-              className="lg:w-72"
-            />
-          )}
-        </div>
-        {picker && (
-          <EmblemPicker
-            options={emblemOptions}
-            value={picked}
-            onToggle={toggleEmblem}
-            onNone={
-              allowNone
-                ? () => {
-                    setSel([]);
-                    setClosed(null);
+            )}
+            {tab === "smeech" && targetInfo?.condition && (
+              <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
+                <span className="text-white/75">Điều kiện mở khóa:</span> {targetInfo.condition}{" "}
+                {isSmeech
+                  ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
+                  : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
+              </p>
+            )}
+            {picker && (
+              <FilterRow label="Ấn ban đầu">
+                <EmblemPicker
+                  options={emblemOptions}
+                  value={picked}
+                  onToggle={toggleEmblem}
+                  onNone={
+                    allowNone
+                      ? () => {
+                          setSel([]);
+                          setClosed(null);
+                        }
+                      : undefined
                   }
-                : undefined
-            }
-          />
-        )}
-        {tab === "trait" && (
-          <div role="radiogroup" aria-label="Lọc theo Tộc/Hệ" className="flex gap-1.5 overflow-x-auto pb-1">
-            <TraitPill active={trait === "all"} onClick={() => setTrait("all")} label="Mọi Tộc/Hệ" />
-            {traitFilters
-              .filter((t) => traitViews.some((v) => v.traitId === t.id))
-              .map((t) => (
-                <TraitPill
-                  key={t.id}
-                  active={trait === t.id}
-                  onClick={() => setTrait(t.id)}
-                  label={t.name}
-                  icon={t.icon}
                 />
-              ))}
-          </div>
-        )}
-      </div>
+              </FilterRow>
+            )}
+          </FilterPanel>
+        </div>
 
-      {picker ? (
-        !picked ? (
-          <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
-            Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
-          </p>
-        ) : comboKey && !combos[comboKey] ? (
-          <p
-            role="status"
-            className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
-          >
-            <span
-              aria-hidden
-              className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
-            />
-            Đang tính đội hình cho {picked.length} Ấn đã chọn…
+        {picker ? (
+          !picked ? (
+            <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
+              Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
+            </p>
+          ) : comboKey && !combos[comboKey] ? (
+            <p
+              role="status"
+              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
+            >
+              <span
+                aria-hidden
+                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+              />
+              Đang tính đội hình cho {picked.length} Ấn đã chọn…
+            </p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {list.map((v) => (
+                <li key={v.id}>
+                  <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
+                </li>
+              ))}
+            </ul>
+          )
+        ) : (
+          <p ref={top} aria-hidden className="mt-4 scroll-mt-24" />
+        )}
+        {picker ? null : list.length === 0 ? (
+          <p className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
+            Không có đội hình nào khớp bộ lọc.
           </p>
         ) : (
-          <ul className="mt-4 space-y-3">
-            {list.map((v) => (
+          <ul className="space-y-3">
+            {list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((v) => (
               <li key={v.id}>
-                <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
+                <CompRow view={v} open={open === v.id} onToggle={() => setOpen(open === v.id ? null : v.id)} />
               </li>
             ))}
           </ul>
-        )
-      ) : (
-        <p ref={top} className="mt-4 mb-2 scroll-mt-24 text-sm text-white/55">
-          {list.length} đội hình
-        </p>
-      )}
-      {picker ? null : list.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
-          Không có đội hình nào khớp bộ lọc.
-        </p>
-      ) : (
-        <ul className="space-y-3">
-          {list.slice((page - 1) * PER_PAGE, page * PER_PAGE).map((v) => (
-            <li key={v.id}>
-              <CompRow view={v} open={open === v.id} onToggle={() => setOpen(open === v.id ? null : v.id)} />
-            </li>
-          ))}
-        </ul>
-      )}
-      <Pagination
-        page={picker ? 1 : page}
-        total={picker ? 0 : Math.ceil(list.length / PER_PAGE)}
-        onChange={setPage}
-        label="Phân trang đội hình"
-        className="mt-6"
-      />
-    </div>
+        )}
+        <Pagination
+          page={picker ? 1 : page}
+          total={picker ? 0 : Math.ceil(list.length / PER_PAGE)}
+          onChange={setPage}
+          label="Phân trang đội hình"
+          className="mt-6"
+        />
+      </div>
+    </ChampHoverProvider>
   );
 }
 
@@ -412,10 +470,9 @@ function EmblemPicker({
         : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
     }`;
   return (
-    <div className="rounded-2xl border border-white/[0.08] bg-white/[0.02] p-3">
-      <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1 text-sm">
-        <span className="font-semibold text-white/80">Ấn ban đầu</span>
-        <span className="text-xs text-white/55">
+    <div>
+      <p className="mb-2 text-xs text-white/55 sm:pt-2.5">
+        <span>
           {value?.length
             ? `Đã chọn ${value.length}/${MAX_EMBLEMS}: ${value.map((id) => options.find((o) => o.id === id)?.name ?? id).join(", ")}`
             : `Chọn 1 đến ${MAX_EMBLEMS} Ấn, bấm lại để bỏ chọn`}
@@ -462,43 +519,12 @@ function EmblemPicker({
   );
 }
 
-function TraitPill({
-  active,
-  onClick,
-  label,
-  icon,
-}: {
-  active: boolean;
-  onClick: () => void;
-  label: string;
-  icon?: string;
-}) {
-  return (
-    <button
-      type="button"
-      role="radio"
-      aria-checked={active}
-      onClick={(e) => {
-        onClick();
-        centerInScroller(e.currentTarget);
-      }}
-      className={`flex min-h-11 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-sm transition ${
-        active
-          ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
-          : "border-white/10 bg-white/[0.03] text-white/75 hover:border-white/25"
-      }`}
-    >
-      {icon && <Image src={icon} alt="" width={20} height={20} className="h-5 w-5" />}
-      {label}
-    </button>
-  );
-}
-
-function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
+export function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
   const [si, setSi] = useState(view.defaultStage ?? (view.path ? view.path.length - 1 : 0));
   const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó
-  const v: CompView = stage ? { ...view, ...stage.view } : view;
+  const info = useChampInfo();
+  const v: CompView = withCoreItems(stage ? { ...view, ...stage.view } : view, info);
   const main = v.augments[0];
   const r = v.rarity;
   return (
@@ -509,7 +535,7 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
         aria-expanded={open}
         className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 p-3 text-left hover:bg-white/[0.03] sm:gap-4 sm:p-4 xl:grid-cols-[auto_minmax(14rem,1fr)_auto_auto]"
       >
-        {/* Ô bậc + icon Lõi */}
+        {/* Ô bậc + icon Lõi (đội hình meta: chân dung chủ lực chính) */}
         <span
           className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl sm:h-16 sm:w-16 ${
             r === 3
@@ -521,7 +547,11 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
                   : "bg-white/[0.06]"
           }`}
         >
-          {main ? (
+          {v.lead ? (
+            <ChampHover id={v.lead.id}>
+              <HexPortrait name={v.lead.name} icon={v.lead.icon} cost={v.lead.cost} size={48} highlight />
+            </ChampHover>
+          ) : main ? (
             <Image
               src={main.icon}
               alt=""
@@ -560,16 +590,17 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
         {/* Chân dung lục giác (màn hình rộng) */}
         <span className="hidden flex-wrap justify-end gap-1 xl:flex xl:max-w-[38rem]">
           {v.units.map((u) => (
-            <HexPortrait
-              key={u.id}
-              name={u.name}
-              icon={u.icon}
-              cost={u.cost}
-              size={46}
-              locked={u.locked}
-              highlight={u.carry}
-              items={u.items}
-            />
+            <ChampHover key={u.id} id={u.id}>
+              <HexPortrait
+                name={u.name}
+                icon={u.icon}
+                cost={u.cost}
+                size={46}
+                locked={u.locked}
+                highlight={u.carry}
+                items={u.items}
+              />
+            </ChampHover>
           ))}
         </span>
 
@@ -581,16 +612,17 @@ function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onTo
         {/* Chân dung (điện thoại / máy tính bảng) */}
         <span className="col-span-3 flex flex-wrap gap-1 xl:hidden">
           {v.units.map((u) => (
-            <HexPortrait
-              key={u.id}
-              name={u.name}
-              icon={u.icon}
-              cost={u.cost}
-              size={40}
-              locked={u.locked}
-              highlight={u.carry}
-              items={u.items}
-            />
+            <ChampHover key={u.id} id={u.id}>
+              <HexPortrait
+                name={u.name}
+                icon={u.icon}
+                cost={u.cost}
+                size={40}
+                locked={u.locked}
+                highlight={u.carry}
+                items={u.items}
+              />
+            </ChampHover>
           ))}
         </span>
       </button>
@@ -739,6 +771,39 @@ function LevelBar({
 const stageSize = (st: LadderStage) => st.view.units.length;
 
 /** Việc cần làm khi lên cấp đã chọn: tướng thêm, tướng bán, người đeo Ấn và phương án thay thế. */
+/** Công thức ghép bằng icon mảnh trang bị: [A] + [B] (hoặc [Xẻng] + 1 mảnh bất kỳ). */
+function Recipe({ parts, any }: { parts: { name: string; icon: string }[]; any?: boolean }) {
+  return (
+    <span className="mt-1 flex items-center gap-1.5 text-sm text-white/50">
+      {parts.map((p, i) => (
+        <span key={i} className="flex items-center gap-1">
+          {i > 0 && <span aria-hidden>+</span>}
+          <Image
+            src={p.icon}
+            alt={p.name}
+            title={p.name}
+            width={22}
+            height={22}
+            className="h-[22px] w-[22px] rounded"
+          />
+        </span>
+      ))}
+      {any && (
+        <>
+          <span aria-hidden>+</span>
+          <span
+            title="1 mảnh trang bị bất kỳ"
+            className="flex h-[26px] w-[26px] items-center justify-center rounded border border-dashed border-white/30 text-[11px] text-white/60"
+          >
+            ?
+          </span>
+          <span>1 mảnh bất kỳ</span>
+        </>
+      )}
+    </span>
+  );
+}
+
 function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView["emblems"][number] }) {
   return (
     <div className="space-y-2 text-xs">
@@ -767,7 +832,9 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
             {stage.remove.length === 0 && stage.add.length === stageSize(stage) ? "Đội hình" : "Thêm"}
           </span>
           {stage.add.map((c) => (
-            <HexPortrait key={c.id} name={c.name} icon={c.icon} cost={c.cost} size={32} locked={c.locked} />
+            <ChampHover key={c.id} id={c.id}>
+              <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={32} locked={c.locked} />
+            </ChampHover>
           ))}
           <span className="text-white/75">{stage.add.map((c) => c.name).join(", ")}</span>
         </div>
@@ -883,7 +950,8 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                   <span className="min-w-0">
                     <span className="font-semibold">{e.name}</span>{" "}
                     <span className="text-white/60">cho {e.holder}</span>
-                    <span className="block text-xs text-white/50">{e.recipe}</span>
+                    {e.recipe && <span className="block text-xs text-white/50">{e.recipe}</span>}
+                    {e.parts.length > 0 && <Recipe parts={e.parts} any={e.anyComponent} />}
                   </span>
                 </li>
               ))}
@@ -891,22 +959,55 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           </Panel>
         )}
       </div>
-      <Panel title="Bàn cờ mẫu">
-        <MiniBoard rows={v.board.rows} cols={v.board.cols} units={v.board.units} />
-        <p className="mt-2 text-center text-xs text-white/45">Hàng trên là hàng đầu. Ô sáng là tướng chủ lực.</p>
-        <div className="mt-4 flex flex-wrap justify-center gap-2">
-          <ButtonLink href={v.href} icon={IconBuilder}>
-            Mở trong Xếp đội hình
-          </ButtonLink>
-        </div>
-        {v.units.some((u) => u.locked) && (
-          <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-amber-100/80">
-            <IconLock aria-hidden className="h-3.5 w-3.5" /> Có tướng cần mở khóa trong trận
-          </p>
-        )}
+      <Panel title="Bàn cờ mẫu" className="relative">
+        {/* nút mở Xếp đội hình ở góc để bàn cờ chiếm trọn khung */}
+        <Link
+          href={v.href}
+          title="Mở trong Xếp đội hình"
+          className="absolute top-2 right-2 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-amber-300/40 bg-amber-300/10 px-2.5 text-xs font-semibold text-amber-100 transition hover:border-amber-300/70 hover:bg-amber-300/20"
+        >
+          <IconBuilder aria-hidden className="h-4 w-4" />
+          <span className="hidden sm:inline">Xếp đội hình</span>
+          <span className="sr-only sm:hidden">Mở trong Xếp đội hình</span>
+        </Link>
+        <MiniBoard
+          rows={v.board.rows}
+          cols={v.board.cols}
+          units={v.board.units}
+          wrap={(id, node) => (
+            <ChampHover key={id} id={id}>
+              {node}
+            </ChampHover>
+          )}
+        />
+        <p className="mt-2 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-center text-xs text-white/45">
+          <span>Hàng trên là hàng đầu. Ô sáng là tướng chủ lực.</span>
+          {v.units.some((u) => u.locked) && (
+            <span className="inline-flex items-center gap-1 text-amber-100/80">
+              <IconLock aria-hidden className="h-3.5 w-3.5" /> Có tướng cần mở khóa trong trận
+            </span>
+          )}
+        </p>
       </Panel>
     </div>
   );
+}
+
+/** Gắn bộ trang bị đề xuất lên 3–4 tướng chủ lực (giữ Ấn của đội hình, tối đa 3 món mỗi tướng). */
+function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
+  const core = new Set(v.core);
+  const fill = (id: string, items: { icon: string; name: string }[]) =>
+    core.has(id) && info[id]?.items.length
+      ? [...items, ...info[id].items.map((i) => ({ icon: i.icon, name: i.name }))].slice(0, 3)
+      : items;
+  return {
+    ...v,
+    units: v.units.map((u) => ({ ...u, items: fill(u.id, u.items) })),
+    board: {
+      ...v.board,
+      units: v.board.units.map((u) => ({ ...u, items: fill(u.id, u.items) })),
+    },
+  };
 }
 
 function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
@@ -922,7 +1023,9 @@ function ChampRow({ list }: { list: ChampMini[] }) {
   return (
     <div className="flex flex-wrap justify-center gap-1.5">
       {list.map((c) => (
-        <HexPortrait key={c.id} name={c.name} icon={c.icon} cost={c.cost} size={44} locked={c.locked} showName />
+        <ChampHover key={c.id} id={c.id}>
+          <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={44} locked={c.locked} showName />
+        </ChampHover>
       ))}
     </div>
   );

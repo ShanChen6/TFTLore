@@ -14,13 +14,19 @@ export default function Select<T extends string>({
   options,
   className = "",
   size = "md",
+  prefix,
+  align = "right",
 }: {
   value: T;
   onChange: (v: T) => void;
   label: string;
-  options: { value: T; label: string }[];
+  /** icon: ảnh nhỏ trước nhãn; dot: lớp màu cho chấm trước nhãn; count: số kết quả bên phải */
+  options: { value: T; label: string; icon?: string; dot?: string; count?: number }[];
   className?: string;
   size?: "sm" | "md";
+  /** Tên bộ lọc hiển thị mờ trong nút, ví dụ "Bậc" */
+  prefix?: string;
+  align?: "left" | "right";
 }) {
   const id = useId();
   const [open, setOpen] = useState(false);
@@ -100,7 +106,10 @@ export default function Select<T extends string>({
           open ? "border-amber-300/50" : "border-white/10"
         } ${size === "sm" ? "min-h-11 sm:min-h-9" : "min-h-11"}`}
       >
-        <span className="truncate">{current?.label}</span>
+        <span className="flex min-w-0 items-center gap-1.5">
+          {prefix && <span className="shrink-0 text-white/45">{prefix}</span>}
+          {current && <OptionLabel o={current} />}
+        </span>
         <IconChevronDown
           aria-hidden
           className={`h-4 w-4 shrink-0 text-white/50 transition ${open ? "rotate-180" : ""}`}
@@ -112,7 +121,7 @@ export default function Select<T extends string>({
           id={`${id}-list`}
           role="listbox"
           aria-label={label}
-          className="scroll-thin absolute top-full right-0 z-30 mt-1.5 max-h-72 min-w-full overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-1 shadow-xl shadow-black/40 backdrop-blur-xl"
+          className={`scroll-thin absolute top-full ${align === "left" ? "left-0" : "right-0"} z-30 mt-1.5 max-h-72 min-w-full overflow-y-auto rounded-2xl border border-white/10 bg-slate-900/95 p-1 shadow-xl shadow-black/40 backdrop-blur-xl`}
         >
           {options.map((o, i) => {
             const selected = o.value === value;
@@ -129,13 +138,29 @@ export default function Select<T extends string>({
                   i === active ? "bg-white/[0.08]" : ""
                 } ${selected ? "text-amber-100" : "text-white/80"}`}
               >
-                {o.label}
-                {selected && <IconCheck aria-hidden className="h-4 w-4 shrink-0 text-amber-300" />}
+                <OptionLabel o={o} />
+                <span className="ml-auto flex items-center gap-2">
+                  {o.count !== undefined && <span className="text-xs text-white/45">{o.count}</span>}
+                  {selected && <IconCheck aria-hidden className="h-4 w-4 shrink-0 text-amber-300" />}
+                </span>
               </li>
             );
           })}
         </ul>
       )}
     </div>
+  );
+}
+
+function OptionLabel({ o }: { o: { label: string; icon?: string; dot?: string } }) {
+  return (
+    <span className="flex min-w-0 items-center gap-1.5">
+      {o.icon && (
+        // eslint-disable-next-line @next/next/no-img-element
+        <img src={o.icon} alt="" width={18} height={18} className="h-[18px] w-[18px] shrink-0 rounded-sm" />
+      )}
+      {o.dot && <span aria-hidden className={`h-2.5 w-2.5 shrink-0 rotate-45 rounded-[2px] ${o.dot}`} />}
+      <span className="truncate">{o.label}</span>
+    </span>
   );
 }

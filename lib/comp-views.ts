@@ -76,9 +76,30 @@ export interface LadderComp extends CompBase {
   /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
   path?: PathStep[];
 }
+/** Đội hình meta lấy hằng tuần (scripts/fetch-meta.mjs → data/meta/set-<id>.json). */
+export interface MetaComp extends CompBase {
+  title: string;
+  tier: string;
+  style: string | null;
+  difficulty: string | null;
+  /** Bàn cờ đầy đủ (có thể lặp tướng), trang bị từng ô. */
+  board: { id: string; pos: number; stars: number; items: string[] }[];
+  updated: string | null;
+}
+export interface MetaData {
+  setId: string;
+  count: number;
+  comps: MetaComp[];
+}
+
 export interface CompsData {
   setId: string;
-  assumptions: { stars: number; excludesUnlockables: boolean; smeech: string | null; smeechNeed: number };
+  assumptions: {
+    stars: number;
+    excludesUnlockables: boolean;
+    smeech: string | null;
+    smeechNeed: number;
+  };
   traitComps: TraitComp[];
   smeechComps: SmeechComp[];
   smeechByTrait: SmeechComp[];
@@ -114,12 +135,23 @@ export interface LadderStage {
   /** Phần đội hình thay đổi theo cấp, ghi đè lên CompView khi hiển thị. */
   view: Pick<
     CompView,
-    "level" | "units" | "traits" | "emblems" | "board" | "early" | "flex" | "href" | "subtitle" | "quest" | "status"
+    | "level"
+    | "units"
+    | "traits"
+    | "emblems"
+    | "core"
+    | "board"
+    | "early"
+    | "flex"
+    | "href"
+    | "subtitle"
+    | "quest"
+    | "status"
   >;
 }
 export interface CompView {
   id: string;
-  kind: "trait" | "smeech" | "ladder" | "unlock";
+  kind: "trait" | "smeech" | "ladder" | "unlock" | "meta";
   title: string;
   subtitle: string;
   rarity: 1 | 2 | 3 | null;
@@ -127,10 +159,39 @@ export interface CompView {
   level: number;
   /** Nhãn nhóm để lọc (tên Tộc/Hệ hoặc số Ấn). */
   filterKey: string;
-  units: (ChampMini & { items: { icon: string; name: string }[]; carry: boolean; given: boolean })[];
-  traits: { id: string; name: string; icon: string; count: number; style: TraitStyle; highlight: boolean }[];
-  augments: { id: string; name: string; icon: string; description: string; rarity: 1 | 2 | 3 | null }[];
-  emblems: { name: string; icon: string; holder: string; recipe: string }[];
+  units: (ChampMini & {
+    items: { icon: string; name: string }[];
+    carry: boolean;
+    given: boolean;
+  })[];
+  traits: {
+    id: string;
+    name: string;
+    icon: string;
+    count: number;
+    style: TraitStyle;
+    highlight: boolean;
+  }[];
+  augments: {
+    id: string;
+    name: string;
+    icon: string;
+    description: string;
+    rarity: 1 | 2 | 3 | null;
+  }[];
+  emblems: {
+    name: string;
+    icon: string;
+    holder: string;
+    holderId: string;
+    /** ghi chú khi không ghép được bằng mảnh, hoặc nguồn Ấn */
+    recipe: string;
+    /** các mảnh ghép (icon); `anyComponent`: cần thêm 1 mảnh bất kỳ */
+    parts: { name: string; icon: string }[];
+    anyComponent?: boolean;
+  }[];
+  /** 3–4 tướng chủ lực cần đề xuất trang bị: chủ lực chính, 2 tướng gây sát thương phụ, đỡ đòn chính. */
+  core: string[];
   early: ChampMini[];
   flex: ChampMini[];
   board: {
@@ -138,6 +199,7 @@ export interface CompView {
     cols: number;
     units: {
       pos: number;
+      id: string;
       name: string;
       icon: string;
       cost: number;
@@ -154,6 +216,8 @@ export interface CompView {
   defaultStage?: number;
   /** Ảnh tướng cần mở khóa (tab Tướng mở khóa). */
   targetIcon?: string;
+  /** Chân dung chủ lực chính thay cho icon Lõi ở đầu thẻ (đội hình meta). */
+  lead?: { id: string; name: string; icon: string; cost: number };
   status: { text: string; ok: boolean } | null;
   href: string;
 }
@@ -170,24 +234,48 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
 
   const mini = (id: string): ChampMini => {
     const c = champ.get(id)!;
-    return { id, name: c.name, icon: thumb(c.icon), cost: c.cost, locked: !!c.unlock };
+    return {
+      id,
+      name: c.name,
+      icon: thumb(c.icon),
+      cost: c.cost,
+      locked: !!c.unlock,
+    };
   };
   const recipeOf = (itemId: string | null, traitId: string) => {
     const it = itemId ? item.get(itemId) : undefined;
-    if (it?.components.length === 2) return it.components.map((c) => item.get(c)?.name ?? c).join(" + ");
-    if (it) return "Không ghép được, chỉ nhận qua Lõi Nâng Cấp";
+    const part = (id: string) => ({
+      name: item.get(id)?.name ?? id,
+      icon: item.get(id)?.icon ?? "",
+    });
+    if (it?.components.length === 2) return { recipe: "", parts: it.components.map(part) };
+    if (it)
+      return {
+        recipe: "Không ghép được, chỉ nhận qua Lõi Nâng Cấp",
+        parts: [],
+      };
     const kind = trait.get(traitId)?.kind;
-    const tool = kind === "origin" ? item.get(SPATULA)?.name : kind === "class" ? item.get(PAN)?.name : null;
-    return tool ? `${tool} + 1 mảnh trang bị` : "Nhận từ Lõi Nâng Cấp";
+    const tool = kind === "origin" ? SPATULA : kind === "class" ? PAN : null;
+    return tool && item.has(tool)
+      ? { recipe: "", parts: [part(tool)], anyComponent: true }
+      : { recipe: "Nhận từ Lõi Nâng Cấp", parts: [] };
   };
 
   const base = (c: CompBase, highlightTrait: string | null, given: string[] = []) => {
     const itemsOf = (id: string) =>
       c.emblems
         .filter((e) => e.holder === id && e.item)
-        .map((e) => ({ icon: item.get(e.item!)!.icon, name: item.get(e.item!)!.name }));
+        .map((e) => ({
+          icon: item.get(e.item!)!.icon,
+          name: item.get(e.item!)!.name,
+        }));
     const units = c.units
-      .map((id) => ({ ...mini(id), items: itemsOf(id), carry: id === c.carry, given: given.includes(id) }))
+      .map((id) => ({
+        ...mini(id),
+        items: itemsOf(id),
+        carry: id === c.carry,
+        given: given.includes(id),
+      }))
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
     return {
       level: c.level,
@@ -206,13 +294,32 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       augments: c.augments
         .map((id) => aug.get(id))
         .filter((a) => !!a)
-        .map((a) => ({ id: a.id, name: a.name, icon: a.icon, description: a.description, rarity: a.rarity ?? null })),
+        .map((a) => ({
+          id: a.id,
+          name: a.name,
+          icon: a.icon,
+          description: a.description,
+          rarity: a.rarity ?? null,
+        })),
       emblems: c.emblems.map((e) => ({
         name: e.item ? (item.get(e.item)?.name ?? `Ấn ${trait.get(e.trait)?.name}`) : `Ấn ${trait.get(e.trait)?.name}`,
         icon: e.item ? (item.get(e.item)?.icon ?? trait.get(e.trait)!.icon) : trait.get(e.trait)!.icon,
         holder: champ.get(e.holder)?.name ?? e.holder,
-        recipe: recipeOf(e.item, e.trait),
+        holderId: e.holder,
+        ...recipeOf(e.item, e.trait),
       })),
+      core: [
+        ...[...c.units]
+          .filter((id) => id !== c.tank)
+          .sort(
+            (a, b) =>
+              Number(b === c.carry) - Number(a === c.carry) ||
+              Math.min(champ.get(b)!.cost, 6) - Math.min(champ.get(a)!.cost, 6) ||
+              a.localeCompare(b),
+          )
+          .slice(0, 3),
+        ...(c.tank && c.units.includes(c.tank) ? [c.tank] : []),
+      ],
       early: c.early.map(mini),
       flex: c.flex.map(mini),
       board: {
@@ -220,6 +327,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         cols: set.boardSize.cols,
         units: Object.entries(c.positions).map(([id, pos]) => ({
           pos,
+          id,
           name: champ.get(id)!.name,
           icon: champ.get(id)!.icon,
           cost: champ.get(id)!.cost,
@@ -241,7 +349,10 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       note: st.note,
       milestones: [],
       reached: null,
-      add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
+      add: st.add.map((id) => ({
+        ...mini(id),
+        alternatives: (st.alternatives[id] ?? []).map(mini),
+      })),
       remove: st.remove.map(mini),
       flex: st.flexSlots?.map(mini),
       flexLabel: st.flexLabel,
@@ -252,12 +363,16 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         traits: b.traits,
         emblems: b.emblems,
         board: b.board,
+        core: b.core,
         early: b.early,
         flex: b.flex,
         href: b.href,
-        subtitle: `${st.label ? `${st.label}: cấp` : "Cấp"} ${st.level}, kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
+        subtitle: `Cấp ${st.level}: kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
         quest: st.note ? { text: st.note, done: false } : null,
-        status: { text: st.label ?? (st.badge ? `${st.badge} Tộc/Hệ` : `Cấp ${st.level}`), ok: true },
+        status: {
+          text: st.label ?? (st.badge ? `${st.badge} Tộc/Hệ` : `Cấp ${st.level}`),
+          ok: true,
+        },
       },
     };
   };
@@ -279,7 +394,9 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
   });
   const ladderRecipe = (e: CompView["emblems"][number]) => ({
     ...e,
-    recipe: `Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ (công thức: ${e.recipe})`,
+    recipe: e.parts.length
+      ? "Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ, hoặc ghép:"
+      : "Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ",
   });
   const ladderText = (c: LadderComp, count: number) => {
     const reached = c.milestones.filter((m) => m <= count).pop() ?? null;
@@ -302,7 +419,10 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       level: st.level,
       milestones: st.milestones,
       reached: t.reached,
-      add: st.add.map((id) => ({ ...mini(id), alternatives: (st.alternatives[id] ?? []).map(mini) })),
+      add: st.add.map((id) => ({
+        ...mini(id),
+        alternatives: (st.alternatives[id] ?? []).map(mini),
+      })),
       remove: st.remove.map(mini),
       emblemHolder: st.emblemHolder ? (champ.get(st.emblemHolder)?.name ?? null) : null,
       view: {
@@ -311,10 +431,11 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         traits: b.traits,
         emblems: b.emblems.map(ladderRecipe),
         board: b.board,
+        core: b.core,
         early: b.early,
         flex: b.flex,
         href: b.href,
-        subtitle: `Cấp ${st.level}, kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
+        subtitle: `Cấp ${st.level}: kích hoạt ${st.activeNonUnique} Tộc/Hệ không độc nhất`,
         quest: t.quest,
         status: t.status,
       },
@@ -327,7 +448,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       id: c.id,
       kind: "ladder",
       title: `Ấn ${trait.get(c.trait)?.name ?? c.trait}`,
-      subtitle: `Cấp ${c.level}, kích hoạt ${c.activeNonUnique} Tộc/Hệ không độc nhất`,
+      subtitle: `Cấp ${c.level}: kích hoạt ${c.activeNonUnique} Tộc/Hệ không độc nhất`,
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: `ladder-${c.level}`,
@@ -336,16 +457,83 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         done: !next,
       },
       status: { text: `Mốc ${c.reached ?? "–"}`, ok: (c.reached ?? 0) >= 10 },
-      milestones: c.milestones.map((m) => ({ value: m, reached: m <= c.activeNonUnique, next: m === next })),
+      milestones: c.milestones.map((m) => ({
+        value: m,
+        reached: m <= c.activeNonUnique,
+        next: m === next,
+      })),
       path: (c.path ?? []).map((st) => stage(c, st)),
       ...b,
       emblems: b.emblems.map((e) => ({
         ...e,
-        recipe: `Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ (công thức: ${e.recipe})`,
+        recipe: e.parts.length
+          ? "Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ, hoặc ghép:"
+          : "Ấn ngẫu nhiên từ Lõi Thứ Hạng Tộc Hệ",
       })),
     };
   };
-  return { champ, trait, aug, mini, base, unlockStage, smeechView, ladderView };
+  const DIFFICULTY: Record<string, string> = {
+    EASY: "Dễ chơi",
+    MEDIUM: "Trung bình",
+    HARD: "Khó chơi",
+  };
+  const metaView = (m: MetaComp): CompView => {
+    const b = base(m, null);
+    const itemView = (ids: string[]) =>
+      ids
+        .map((i) => item.get(i))
+        .filter((i) => !!i)
+        .map((i) => ({ icon: i.icon, name: i.name.trim() }));
+    const first = new Map<string, MetaComp["board"][number]>();
+    for (const u of m.board) if (!first.has(u.id)) first.set(u.id, u);
+    return {
+      id: m.id,
+      kind: "meta",
+      title: m.title,
+      subtitle: [m.style, m.difficulty ? DIFFICULTY[m.difficulty] : null, `${m.activeNonUnique} Tộc/Hệ`]
+        .filter(Boolean)
+        .join(" · "),
+      rarity: null,
+      traitId: null,
+      filterKey: m.tier,
+      quest: null,
+      status: { text: `Hạng ${m.tier}`, ok: m.tier === "S" },
+      ...b,
+      units: b.units.map((u) => ({
+        ...u,
+        items: itemView(first.get(u.id)?.items ?? []),
+      })),
+      board: {
+        ...b.board,
+        units: m.board.map((u) => {
+          const c = champ.get(u.id)!;
+          return {
+            pos: u.pos,
+            id: u.id,
+            name: c.name,
+            icon: c.icon,
+            cost: c.cost,
+            items: itemView(u.items),
+            highlight: u.id === m.carry,
+          };
+        }),
+      },
+      // trang bị đã có sẵn theo meta, không gắn thêm bộ đề xuất
+      core: [],
+      lead: m.carry && champ.has(m.carry) ? mini(m.carry) : undefined,
+    };
+  };
+  return {
+    champ,
+    trait,
+    aug,
+    mini,
+    base,
+    unlockStage,
+    smeechView,
+    ladderView,
+    metaView,
+  };
 }
 
 export function buildCompViews(set: SetData, data: CompsData) {
@@ -407,7 +595,13 @@ export function buildCompViews(set: SetData, data: CompsData) {
       targetIcon: thumb(t.icon),
     };
   });
-  return { traitViews, smeechViews, smeechTraitViews, ladderViews, unlockViews };
+  return {
+    traitViews,
+    smeechViews,
+    smeechTraitViews,
+    ladderViews,
+    unlockViews,
+  };
 }
 
 /** Liên kết mở đội hình trong Xếp đội hình, giữ vị trí bàn cờ mẫu và Ấn đã gắn. */
