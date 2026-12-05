@@ -151,13 +151,16 @@ const ladderAug = set.augments.find((a) => /TraitLadder$/.test(a.id));
 const allEmblemTraits = [...emblemItem.keys()].filter((t) => !isUnique(t)).sort();
 const ladderComps = ladderAug
   ? [10, 9].flatMap((level) =>
-      allEmblemTraits.map((T) => ({
-        id: `ladder-${level}-${T}`,
-        augment: ladderAug.id,
-        augments: [ladderAug.id],
-        rarity: ladderAug.rarity ?? null,
-        ...ladderPlan([T], level),
-      })),
+      allEmblemTraits.flatMap((T) =>
+        // hai hướng cho mỗi Ấn: đạt mốc cao nhất, và có Jazz để tối ưu chỉ số Jazz
+        ["high", "jazz"].map((mode) => ({
+          id: `ladder-${mode === "jazz" ? "jazz-" : ""}${level}-${T}`,
+          augment: ladderAug.id,
+          augments: [ladderAug.id],
+          rarity: ladderAug.rarity ?? null,
+          ...ladderPlan([T], level, mode),
+        })),
+      ),
     )
   : [];
 

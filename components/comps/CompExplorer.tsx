@@ -114,7 +114,7 @@ export default function CompExplorer({
 
   // Tổ hợp từ 2 Ấn: tính trong Web Worker (lib/comp-engine.mjs), lưu lại theo khóa tổ hợp
   const comboKey = picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
-  const [combos, setCombos] = useState<Record<string, CompView>>({});
+  const [combos, setCombos] = useState<Record<string, CompView[]>>({});
   const worker = useRef<Worker | null>(null);
   const kit = useMemo(() => (planner ? compViewKit(planner.set, planner.assumptions) : null), [planner]);
   useEffect(() => () => worker.current?.terminate(), []);
@@ -127,33 +127,38 @@ export default function CompExplorer({
     const traits = [...picked].sort();
     const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
     const kind = tab === "ladder" ? "ladder" : "smeech";
-    const onMessage = (e: MessageEvent<{ key: string; comp: Record<string, unknown> }>) => {
+    const onMessage = (e: MessageEvent<{ key: string; comps: Record<string, unknown>[] }>) => {
       if (e.data.key !== comboKey) return;
       const id = `combo-${comboKey}`;
-      let view: CompView;
+      let views: CompView[];
       if (kind === "smeech") {
         const augments = (planner.set.augments ?? [])
           .filter((a) => a.group === "emblem" && a.emblems === traits.length)
           .map((a) => a.id);
-        view = kit.smeechView(
-          { ...(e.data.comp as unknown as SmeechComp), id, augments },
-          `Ấn ${names.join(" + ")}`,
-          `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
-        );
+        views = [
+          kit.smeechView(
+            { ...(e.data.comps[0] as unknown as SmeechComp), id, augments },
+            `Ấn ${names.join(" + ")}`,
+            `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
+          ),
+        ];
       } else {
         const ladder = (planner.set.augments ?? []).find((a) => /TraitLadder$/.test(a.id));
-        view = {
-          ...kit.ladderView({
-            ...(e.data.comp as unknown as LadderComp),
-            id,
-            augment: ladder?.id ?? "",
-            augments: ladder ? [ladder.id] : [],
-            rarity: ladder?.rarity ?? null,
-          }),
-          title: `Ấn ${names.join(" + ")}`,
-        };
+        views = e.data.comps.map((raw, i) => {
+          const c = raw as unknown as LadderComp;
+          return {
+            ...kit.ladderView({
+              ...c,
+              id: `${id}-${i}`,
+              augment: ladder?.id ?? "",
+              augments: ladder ? [ladder.id] : [],
+              rarity: ladder?.rarity ?? null,
+            }),
+            title: `Ấn ${names.join(" + ")}: ${c.mode === "jazz" ? "tối ưu Jazz" : "mốc cao"}`,
+          };
+        });
       }
-      setCombos((prev) => ({ ...prev, [comboKey]: view }));
+      setCombos((prev) => ({ ...prev, [comboKey]: views }));
     };
     w.addEventListener("message", onMessage);
     w.postMessage({
@@ -169,7 +174,7 @@ export default function CompExplorer({
   const list = useMemo(() => {
     if (picker) {
       if (!picked) return [];
-      if (comboKey) return combos[comboKey] ? [combos[comboKey]] : [];
+      if (comboKey) return combos[comboKey] ?? [];
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
         ? smeechViews.filter((v) => v.id === "smeech-0")

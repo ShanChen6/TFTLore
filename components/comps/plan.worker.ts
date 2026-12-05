@@ -13,6 +13,10 @@ self.onmessage = (e: MessageEvent<PlanRequest>) => {
     const unlocks = Object.fromEntries(set.champions.filter((c) => c.unlock).map((c) => [c.id, true]));
     engine = createEngine(set, unlocks);
   }
-  const comp = kind === "smeech" ? engine.smeechPlan(traits) : engine.ladderPlan(traits, level);
-  (self as unknown as Worker).postMessage({ key, comp });
+  // Thứ Hạng Tộc Hệ: hai hướng (mốc cao, tối ưu Jazz)
+  const comps =
+    kind === "smeech"
+      ? [engine.smeechPlan(traits)]
+      : [engine.ladderPlan(traits, level, "high"), engine.ladderPlan(traits, level, "jazz")];
+  (self as unknown as Worker).postMessage({ key, comps });
 };

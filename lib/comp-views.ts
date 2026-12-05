@@ -73,6 +73,9 @@ export interface LadderComp extends CompBase {
   rarity: 1 | 2 | 3 | null;
   milestones: number[];
   reached: number | null;
+  /** high: đạt mốc cao nhất; jazz: có Jazz, tối ưu chỉ số Jazz */
+  mode?: "high" | "jazz";
+  jazz?: { count: number; traits: number; hp: number; amp: number } | null;
   /** Lộ trình kích mốc: tướng thêm vào ở mỗi bước và Tộc/Hệ đang kích hoạt. */
   path?: PathStep[];
 }
@@ -441,14 +444,19 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       },
     };
   };
+  const fmtNum = (x: number) => String(Math.round(x * 10) / 10).replace(".", ",");
   const ladderView = (c: LadderComp): CompView => {
     const b = base(c, c.trait);
     const next = c.milestones.find((m) => m > c.activeNonUnique);
     return {
       id: c.id,
       kind: "ladder",
-      title: `Ấn ${trait.get(c.trait)?.name ?? c.trait}`,
-      subtitle: `Cấp ${c.level}: kích hoạt ${c.activeNonUnique} Tộc/Hệ không độc nhất`,
+      title: `Ấn ${trait.get(c.trait)?.name ?? c.trait}: ${c.mode === "jazz" ? "tối ưu Jazz" : "mốc cao"}`,
+      subtitle:
+        `Cấp ${c.level}: kích hoạt ${c.activeNonUnique} Tộc/Hệ không độc nhất` +
+        (c.jazz
+          ? `, ${c.jazz.count} Jazz: cả đội +${fmtNum(c.jazz.hp)}% Máu, +${fmtNum(c.jazz.amp)}% Khuếch Đại Sát Thương`
+          : ""),
       rarity: c.rarity,
       traitId: c.trait,
       filterKey: `ladder-${c.level}`,
