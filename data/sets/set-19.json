@@ -21,7 +21,26 @@
       "description": "Nhận các nhạc cụ có thể đặt trên bàn đấu để cường hóa đồng minh liền kề. Đồng minh được cường hóa hồi 2% Máu mỗi 3 giây.\n\nTướng Beach Pop được cường hóa nhận Tốc Độ Đánh và hồi Năng Lượng mỗi 3 giây.",
       "icon": "/assets/set19/traits/DA_OceanSong19.webp",
       "kind": "origin",
-      "breakpoints": []
+      "breakpoints": [
+        {
+          "count": 3,
+          "style": "bronze",
+          "effect": "",
+          "variables": {}
+        },
+        {
+          "count": 5,
+          "style": "silver",
+          "effect": "",
+          "variables": {}
+        },
+        {
+          "count": 7,
+          "style": "gold",
+          "effect": "",
+          "variables": {}
+        }
+      ]
     },
     {
       "id": "DA_Virtuosos19",

@@ -11,7 +11,7 @@
   "_extraEmblems": "Ấn có trong game nhưng chưa có trong Data Dragon (Shan xác nhận 03/12/2026). Icon chính thức đặt ở data/preview/emblems/<id>.png; thiếu thì dựng tạm từ icon Tộc/Hệ.",
   "extraEmblems": {"DA_Prodigy19_Emblem": {"name": "Ấn Phi Thường", "trait": "DA_Prodigy19"}, "DA_GlitterBomb19_Emblem": {"name": "Ấn Hyperpop", "trait": "DA_GlitterBomb19"}},
   "traits": {
-    "Beach Pop": [],
+    "Beach Pop": [3, 5, 7],
     "Classical": [2, 4, 6],
     "EDM": [2],
     "Gu Feng": [2, 3, 4],

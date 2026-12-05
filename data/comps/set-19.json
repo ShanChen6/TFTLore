@@ -389,12 +389,12 @@
     "DA_Leona19",
     "DA_Mel19",
     "DA_Yone19",
-    "DA_Vi19"
+    "DA_DrMundo19"
    ],
    "emblems": [
     {
      "trait": "DA_Choreographer19",
-     "holder": "DA_Vi19",
+     "holder": "DA_DrMundo19",
      "item": "DA_Choreographer19_Emblem"
     }
    ],
@@ -420,12 +420,12 @@
      "tier": 1
     },
     {
-     "trait": "DA_EDM19",
+     "trait": "DA_GlitterBomb19",
      "count": 2,
      "tier": 1
     },
     {
-     "trait": "DA_GlitterBomb19",
+     "trait": "DA_Manager19",
      "count": 2,
      "tier": 1
     },
@@ -452,8 +452,8 @@
    ],
    "activeNonUnique": 10,
    "totalCost": 32,
-   "carry": "DA_19_Ahri",
-   "tank": "DA_Vi19",
+   "carry": "DA_DrMundo19",
+   "tank": "DA_Leona19",
    "early": [
     "DA_Lulu19",
     "DA_Syndra19",
@@ -466,16 +466,16 @@
     "DA_RenataGlasc19"
    ],
    "positions": {
-    "DA_Vi19": 3,
-    "DA_Leona19": 2,
-    "DA_Jax19": 4,
-    "DA_19_Ahri": 21,
-    "DA_Mel19": 27,
-    "DA_Yone19": 22,
-    "DA_Syndra19": 26,
-    "DA_Viego19": 23,
-    "DA_Lulu19": 25,
-    "DA_Ziggs19": 24
+    "DA_Leona19": 3,
+    "DA_Jax19": 2,
+    "DA_DrMundo19": 21,
+    "DA_19_Ahri": 27,
+    "DA_Mel19": 22,
+    "DA_Yone19": 26,
+    "DA_Syndra19": 23,
+    "DA_Viego19": 25,
+    "DA_Lulu19": 24,
+    "DA_Ziggs19": 14
    }
   },
   {
@@ -2517,6 +2517,230 @@
    }
   },
   {
+   "id": "aug-DA_19_OceanSongCirclet",
+   "trait": "DA_OceanSong19",
+   "level": 10,
+   "augment": "DA_19_OceanSongCirclet",
+   "rarity": 3,
+   "augments": [
+    "DA_19_OceanSongCirclet"
+   ],
+   "given": [
+    "DA_Syndra19"
+   ],
+   "target": 7,
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "quest": null,
+   "units": [
+    "DA_Sett19",
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_RenataGlasc19",
+    "DA_Renekton19",
+    "DA_Syndra19",
+    "DA_Jhin19",
+    "DA_Mel19",
+    "DA_Zac19",
+    "DA_Taliyah19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_OceanSong19",
+     "holder": "DA_Jhin19",
+     "item": "DA_Oceansong19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_OceanSong19",
+     "count": 7,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 27,
+   "carry": "DA_Taliyah19",
+   "tank": "DA_Zac19",
+   "early": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Renekton19",
+    "DA_Syndra19"
+   ],
+   "flex": [
+    "DA_Graves19",
+    "DA_Ashe19"
+   ],
+   "positions": {
+    "DA_Zac19": 3,
+    "DA_Renekton19": 2,
+    "DA_Sett19": 4,
+    "DA_Taric19": 1,
+    "DA_Taliyah19": 21,
+    "DA_Jhin19": 27,
+    "DA_Mel19": 22,
+    "DA_Syndra19": 26,
+    "DA_RenataGlasc19": 23,
+    "DA_Zoe19": 25
+   }
+  },
+  {
+   "id": "aug-DA_19_OceanSongCrown",
+   "trait": "DA_OceanSong19",
+   "level": 10,
+   "augment": "DA_19_OceanSongCrown",
+   "rarity": 3,
+   "augments": [
+    "DA_19_OceanSongCrown"
+   ],
+   "given": [
+    "DA_Syndra19"
+   ],
+   "target": 7,
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "quest": null,
+   "units": [
+    "DA_Sett19",
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_RenataGlasc19",
+    "DA_Renekton19",
+    "DA_Syndra19",
+    "DA_Jhin19",
+    "DA_Mel19",
+    "DA_Zac19",
+    "DA_Taliyah19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_OceanSong19",
+     "holder": "DA_Jhin19",
+     "item": "DA_Oceansong19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_OceanSong19",
+     "count": 7,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 27,
+   "carry": "DA_Taliyah19",
+   "tank": "DA_Zac19",
+   "early": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Renekton19",
+    "DA_Syndra19"
+   ],
+   "flex": [
+    "DA_Graves19",
+    "DA_Ashe19"
+   ],
+   "positions": {
+    "DA_Zac19": 3,
+    "DA_Renekton19": 2,
+    "DA_Sett19": 4,
+    "DA_Taric19": 1,
+    "DA_Taliyah19": 21,
+    "DA_Jhin19": 27,
+    "DA_Mel19": 22,
+    "DA_Syndra19": 26,
+    "DA_RenataGlasc19": 23,
+    "DA_Zoe19": 25
+   }
+  },
+  {
    "id": "aug-DA_19_PentakillCirclet",
    "trait": "DA_Pentakill19",
    "level": 10,
@@ -3077,14 +3301,14 @@
    ],
    "quest": null,
    "units": [
-    "DA_Olaf19",
+    "DA_Ziggs19",
     "DA_Jax19",
+    "DA_Lucian19",
     "DA_Bard19",
-    "DA_Galio19",
+    "DA_Braum19",
     "DA_KSante19",
-    "DA_Swain19",
-    "DA_Locke19",
     "DA_Mel19",
+    "DA_Yuumi19",
     "DA_Vi19",
     "DA_Zeri19"
    ],
@@ -3102,11 +3326,6 @@
      "tier": 4
     },
     {
-     "trait": "DA_DemonVision19",
-     "count": 3,
-     "tier": 1
-    },
-    {
      "trait": "DA_Arcanist19",
      "count": 2,
      "tier": 1
@@ -3122,7 +3341,12 @@
      "tier": 1
     },
     {
-     "trait": "DA_Frontman19",
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
      "count": 2,
      "tier": 1
     },
@@ -3148,31 +3372,31 @@
     }
    ],
    "activeNonUnique": 10,
-   "totalCost": 33,
+   "totalCost": 32,
    "carry": "DA_Zeri19",
    "tank": "DA_Vi19",
    "early": [
+    "DA_Ziggs19",
     "DA_Jax19",
     "DA_Bard19",
-    "DA_Olaf19",
-    "DA_KSante19"
+    "DA_Lucian19"
    ],
    "flex": [
     "DA_Kayle19",
-    "DA_Ashe19",
-    "DA_Yunara19"
+    "DA_Locke19",
+    "DA_Ashe19"
    ],
    "positions": {
     "DA_Vi19": 3,
-    "DA_Galio19": 2,
+    "DA_Braum19": 2,
     "DA_KSante19": 4,
-    "DA_Swain19": 1,
-    "DA_Jax19": 5,
-    "DA_Olaf19": 0,
+    "DA_Jax19": 1,
     "DA_Zeri19": 21,
-    "DA_Locke19": 27,
-    "DA_Mel19": 22,
-    "DA_Bard19": 26
+    "DA_Mel19": 27,
+    "DA_Yuumi19": 22,
+    "DA_Bard19": 26,
+    "DA_Lucian19": 23,
+    "DA_Ziggs19": 25
    }
   },
   {
@@ -4865,6 +5089,103 @@
     "DA_Kaisa19": 26,
     "DA_Ezreal19": 23,
     "DA_Neeko19": 25
+   }
+  },
+  {
+   "id": "aug-DA_Oceansong19_EconAugment",
+   "trait": "DA_OceanSong19",
+   "level": 10,
+   "augment": "DA_Oceansong19_EconAugment",
+   "rarity": 3,
+   "augments": [
+    "DA_Oceansong19_EconAugment"
+   ],
+   "given": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Renekton19"
+   ],
+   "target": 7,
+   "breakpoints": [
+    3,
+    5,
+    7
+   ],
+   "quest": null,
+   "units": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Ezreal19",
+    "DA_Renekton19",
+    "DA_Syndra19",
+    "DA_Graves19",
+    "DA_Mel19",
+    "DA_Zac19",
+    "DA_Nidalee19",
+    "DA_Taliyah19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_OceanSong19",
+     "count": 7,
+     "tier": 3
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 7,
+   "totalCost": 31,
+   "carry": "DA_Nidalee19",
+   "tank": "DA_Zac19",
+   "early": [
+    "DA_Taric19",
+    "DA_Zoe19",
+    "DA_Renekton19",
+    "DA_Syndra19"
+   ],
+   "flex": [
+    "DA_Ashe19"
+   ],
+   "positions": {
+    "DA_Zac19": 3,
+    "DA_Renekton19": 2,
+    "DA_Taric19": 4,
+    "DA_Nidalee19": 21,
+    "DA_Taliyah19": 27,
+    "DA_Graves19": 22,
+    "DA_Mel19": 26,
+    "DA_Syndra19": 23,
+    "DA_Ezreal19": 25,
+    "DA_Zoe19": 24
    }
   },
   {
@@ -19485,14 +19806,14 @@
     "DA_Bard19",
     "DA_Galio19",
     "DA_Leona19",
+    "DA_DrMundo19",
     "DA_Nunu19",
-    "DA_Rell19",
     "DA_Vi19"
    ],
    "emblems": [
     {
      "trait": "DA_Heartsteel19",
-     "holder": "DA_Nunu19",
+     "holder": "DA_DrMundo19",
      "item": "DA_Heartsteel19_Emblem"
     }
    ],
@@ -19528,6 +19849,11 @@
      "tier": 1
     },
     {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
      "trait": "DA_Swiftstriker19",
      "count": 2,
      "tier": 1
@@ -19536,22 +19862,17 @@
      "trait": "DA_Heartsteel19",
      "count": 1,
      "tier": 1
-    },
-    {
-     "trait": "DA_RnB19",
-     "count": 1,
-     "tier": 1
     }
    ],
    "activeNonUnique": 9,
    "totalCost": 29,
-   "carry": "DA_Rell19",
+   "carry": "DA_DrMundo19",
    "tank": "DA_Nunu19",
    "early": [
     "DA_Gragas19",
     "DA_Jax19",
-    "DA_Bard19",
-    "DA_Galio19"
+    "DA_Galio19",
+    "DA_Bard19"
    ],
    "flex": [],
    "positions": {
@@ -19561,7 +19882,7 @@
     "DA_Galio19": 1,
     "DA_Gragas19": 5,
     "DA_Jax19": 0,
-    "DA_Rell19": 21,
+    "DA_DrMundo19": 21,
     "DA_Bard19": 27
    },
    "unlocks": true,
@@ -20166,16 +20487,17 @@
     {
      "level": 9,
      "label": "Mở khóa",
-     "note": "Cấp 9: 8 tướng lõi (Gragas, Jax, Bard, Galio, Leona, Nunu & Willump, Rell, Vi) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "note": "Cấp 9: 8 tướng lõi (Gragas, Jax, Bard, Galio, Leona, Dr. Mundo, Nunu & Willump, Vi) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
      "milestones": [],
      "active": [
-      "DA_Swiftstriker19",
       "DA_KDA19",
       "DA_Bodyguard19",
       "DA_EDM19",
       "DA_Frontman19",
       "DA_Jazz19",
       "DA_Juggernaut19",
+      "DA_Manager19",
+      "DA_Swiftstriker19",
       "DA_Heartsteel19",
       "DA_RnB19"
      ],
@@ -20187,25 +20509,25 @@
       "DA_Mel19"
      ],
      "add": [
+      "DA_DrMundo19",
       "DA_Nunu19",
-      "DA_Rell19",
       "DA_Vi19",
-      "DA_Zeri19"
+      "DA_Rell19"
      ],
      "alternatives": {
-      "DA_Nunu19": [
-       "DA_DrMundo19",
+      "DA_DrMundo19": [
+       "DA_Zeri19",
        "DA_19_Ahri",
        "DA_Locke19"
       ],
-      "DA_Rell19": [
-       "DA_DrMundo19",
+      "DA_Nunu19": [
+       "DA_Zeri19",
        "DA_19_Ahri",
        "DA_Locke19"
       ],
       "DA_Vi19": [],
-      "DA_Zeri19": [
-       "DA_DrMundo19",
+      "DA_Rell19": [
+       "DA_Zeri19",
        "DA_19_Ahri",
        "DA_Locke19"
       ]
@@ -20216,24 +20538,19 @@
       "DA_Bard19",
       "DA_Galio19",
       "DA_Leona19",
+      "DA_DrMundo19",
       "DA_Nunu19",
       "DA_Rell19",
-      "DA_Vi19",
-      "DA_Zeri19"
+      "DA_Vi19"
      ],
      "emblems": [
       {
        "trait": "DA_Heartsteel19",
-       "holder": "DA_Nunu19",
+       "holder": "DA_DrMundo19",
        "item": "DA_Heartsteel19_Emblem"
       }
      ],
      "traits": [
-      {
-       "trait": "DA_Swiftstriker19",
-       "count": 3,
-       "tier": 2
-      },
       {
        "trait": "DA_KDA19",
        "count": 4,
@@ -20265,6 +20582,16 @@
        "tier": 1
       },
       {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
        "trait": "DA_Heartsteel19",
        "count": 1,
        "tier": 1
@@ -20275,9 +20602,9 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 9,
+     "activeNonUnique": 10,
      "totalCost": 34,
-     "carry": "DA_Rell19",
+     "carry": "DA_DrMundo19",
      "tank": "DA_Nunu19",
      "early": [
       "DA_Gragas19",
@@ -20293,19 +20620,19 @@
       "DA_Galio19": 1,
       "DA_Gragas19": 5,
       "DA_Jax19": 0,
-      "DA_Rell19": 21,
-      "DA_Zeri19": 27,
+      "DA_DrMundo19": 21,
+      "DA_Rell19": 27,
       "DA_Bard19": 22
      },
      "flexSlots": [
-      "DA_Zeri19"
+      "DA_Rell19"
      ],
      "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
     },
     {
      "level": 9,
      "label": "Có Smeech",
-     "note": "Smeech xuất hiện: cho vào ô tự do thay Zeri, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Rell, không phải bán tướng lõi. Đủ 2 Jazz.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
@@ -20314,14 +20641,14 @@
       "DA_EDM19",
       "DA_Frontman19",
       "DA_Juggernaut19",
+      "DA_Manager19",
       "DA_Swiftstriker19",
-      "DA_Heartsteel19",
-      "DA_RnB19"
+      "DA_Heartsteel19"
      ],
      "viaEmblem": [],
      "emblemHolder": null,
      "remove": [
-      "DA_Zeri19"
+      "DA_Rell19"
      ],
      "add": [
       "DA_Smeech19"
@@ -20333,8 +20660,8 @@
       "DA_Bard19",
       "DA_Galio19",
       "DA_Leona19",
+      "DA_DrMundo19",
       "DA_Nunu19",
-      "DA_Rell19",
       "DA_Vi19",
       "DA_Smeech19"
      ],
@@ -20377,17 +20704,17 @@
        "tier": 1
       },
       {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
        "trait": "DA_Swiftstriker19",
        "count": 2,
        "tier": 1
       },
       {
        "trait": "DA_Heartsteel19",
-       "count": 1,
-       "tier": 1
-      },
-      {
-       "trait": "DA_RnB19",
        "count": 1,
        "tier": 1
       }
@@ -20411,7 +20738,7 @@
       "DA_Gragas19": 5,
       "DA_Jax19": 0,
       "DA_Smeech19": 21,
-      "DA_Rell19": 27,
+      "DA_DrMundo19": 27,
       "DA_Bard19": 22
      }
     },
@@ -20438,22 +20765,22 @@
      "emblemHolder": null,
      "remove": [
       "DA_Bard19",
-      "DA_Nunu19",
-      "DA_Rell19"
+      "DA_DrMundo19",
+      "DA_Nunu19"
      ],
      "add": [
       "DA_Camille19",
       "DA_Swain19",
-      "DA_Mel19",
-      "DA_Locke19"
+      "DA_Locke19",
+      "DA_Mel19"
      ],
      "alternatives": {
       "DA_Camille19": [],
       "DA_Swain19": [],
+      "DA_Locke19": [],
       "DA_Mel19": [
        "DA_Ziggs19"
-      ],
-      "DA_Locke19": []
+      ]
      },
      "units": [
       "DA_Camille19",
@@ -20723,8 +21050,8 @@
       "DA_Bodyguard19",
       "DA_EDM19",
       "DA_Encore19",
-      "DA_Frontman19",
       "DA_Juggernaut19",
+      "DA_Manager19",
       "DA_Prodigy19",
       "DA_Swiftstriker19",
       "DA_Heartsteel19"
@@ -20733,25 +21060,18 @@
      "emblemHolder": null,
      "remove": [
       "DA_Gragas19",
-      "DA_DrMundo19",
       "DA_Swain19",
       "DA_Mel19"
      ],
      "add": [
       "DA_Neeko19",
       "DA_Lucian19",
-      "DA_Ekko19",
-      "DA_Nunu19"
+      "DA_Ekko19"
      ],
      "alternatives": {
       "DA_Neeko19": [],
       "DA_Lucian19": [],
-      "DA_Ekko19": [],
-      "DA_Nunu19": [
-       "DA_MissFortune19",
-       "DA_Rell19",
-       "DA_Zeri19"
-      ]
+      "DA_Ekko19": []
      },
      "units": [
       "DA_Neeko19",
@@ -20761,7 +21081,7 @@
       "DA_Ekko19",
       "DA_Galio19",
       "DA_Leona19",
-      "DA_Nunu19",
+      "DA_DrMundo19",
       "DA_Vi19",
       "DA_Smeech19"
      ],
@@ -20799,12 +21119,12 @@
        "tier": 1
       },
       {
-       "trait": "DA_Frontman19",
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Juggernaut19",
+       "trait": "DA_Manager19",
        "count": 2,
        "tier": 1
       },
@@ -20827,7 +21147,7 @@
      "activeNonUnique": 10,
      "totalCost": 35,
      "carry": "DA_Smeech19",
-     "tank": "DA_Nunu19",
+     "tank": "DA_Vi19",
      "early": [
       "DA_Neeko19",
       "DA_Jax19",
@@ -20836,16 +21156,16 @@
      ],
      "flex": [],
      "positions": {
-      "DA_Nunu19": 3,
-      "DA_Vi19": 2,
-      "DA_Leona19": 4,
-      "DA_Ekko19": 1,
-      "DA_Galio19": 5,
-      "DA_Jax19": 0,
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Galio19": 1,
+      "DA_Jax19": 5,
       "DA_Smeech19": 21,
-      "DA_Bard19": 27,
-      "DA_Lucian19": 22,
-      "DA_Neeko19": 26
+      "DA_DrMundo19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26,
+      "DA_Neeko19": 23
      },
      "badge": "Mạnh nhất",
      "jazz": {
@@ -20864,8 +21184,8 @@
     "DA_Bard19",
     "DA_Galio19",
     "DA_Leona19",
+    "DA_DrMundo19",
     "DA_Nunu19",
-    "DA_Rell19",
     "DA_Vi19"
    ]
   },
@@ -26029,19 +26349,19 @@
       "DA_Nidalee19"
      ],
      "add": [
-      "DA_Yuumi19",
       "DA_Viego19",
+      "DA_Yuumi19",
       "DA_Illaoi19"
      ],
      "alternatives": {
+      "DA_Viego19": [
+       "DA_Lucian19",
+       "DA_Neeko19"
+      ],
       "DA_Yuumi19": [
        "DA_Garen19",
        "DA_Bard19",
        "DA_Braum19"
-      ],
-      "DA_Viego19": [
-       "DA_Lucian19",
-       "DA_Neeko19"
       ],
       "DA_Illaoi19": [
        "DA_Lucian19",
@@ -26131,8 +26451,8 @@
      "early": [
       "DA_Illaoi19",
       "DA_KSante19",
-      "DA_Viego19",
-      "DA_Swain19"
+      "DA_Swain19",
+      "DA_Viego19"
      ],
      "flex": [],
      "positions": {
@@ -26177,9 +26497,9 @@
      "viaEmblem": [],
      "emblemHolder": null,
      "remove": [
-      "DA_Yuumi19",
-      "DA_Viego19",
       "DA_19_Ahri",
+      "DA_Viego19",
+      "DA_Yuumi19",
       "DA_Illaoi19"
      ],
      "add": [
@@ -29618,7 +29938,7 @@
     {
      "level": 6,
      "units": [
-      "DA_Lillia19",
+      "DA_Kennen19",
       "DA_Ziggs19",
       "DA_Bard19",
       "DA_Galio19",
@@ -29626,9 +29946,9 @@
       "DA_Swain19"
      ],
      "add": [
-      "DA_Lillia19",
-      "DA_KSante19",
-      "DA_Swain19"
+      "DA_Swain19",
+      "DA_Kennen19",
+      "DA_KSante19"
      ],
      "remove": [
       "DA_Sett19",
@@ -29636,23 +29956,23 @@
      ],
      "milestones": [],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Heartsteel19",
       "DA_Arcanist19",
       "DA_Frontman19",
       "DA_Jazz19",
-      "DA_Swiftstriker19"
+      "DA_Swiftstriker19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
      ],
      "viaEmblem": [],
      "emblemHolder": "DA_Ziggs19",
      "alternatives": {
-      "DA_Lillia19": [
-       "DA_Kennen19",
+      "DA_Swain19": [],
+      "DA_Kennen19": [
+       "DA_Lillia19",
        "DA_Jax19",
        "DA_Nasus19"
       ],
-      "DA_KSante19": [],
-      "DA_Swain19": []
+      "DA_KSante19": []
      },
      "emblems": [
       {
@@ -29698,10 +30018,10 @@
      "carry": "DA_Bard19",
      "tank": "DA_Galio19",
      "early": [
-      "DA_Lillia19",
+      "DA_Kennen19",
       "DA_Ziggs19",
-      "DA_KSante19",
-      "DA_Swain19"
+      "DA_Swain19",
+      "DA_Bard19"
      ],
      "flex": [
       "DA_DrMundo19",
@@ -29712,7 +30032,7 @@
       "DA_Galio19": 3,
       "DA_KSante19": 2,
       "DA_Swain19": 4,
-      "DA_Lillia19": 1,
+      "DA_Kennen19": 1,
       "DA_Bard19": 21,
       "DA_Ziggs19": 27
      },
@@ -29731,37 +30051,37 @@
       "DA_Mel19"
      ],
      "add": [
-      "DA_Yunara19",
+      "DA_Mel19",
       "DA_Leona19",
-      "DA_Mel19"
+      "DA_Yunara19"
      ],
      "remove": [
-      "DA_Lillia19",
+      "DA_Kennen19",
       "DA_Ziggs19"
      ],
      "milestones": [],
      "active": [
-      "DA_Swiftstriker19",
-      "DA_Bodyguard19",
-      "DA_Manager19",
       "DA_RnB19",
       "DA_Arcanist19",
-      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Manager19",
       "DA_Frontman19",
-      "DA_Jazz19"
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
      ],
      "viaEmblem": [
       "DA_Manager19"
      ],
      "emblemHolder": "DA_Mel19",
      "alternatives": {
-      "DA_Yunara19": [
-       "DA_Neeko19",
-       "DA_Gragas19",
-       "DA_Jax19"
-      ],
+      "DA_Mel19": [],
       "DA_Leona19": [],
-      "DA_Mel19": []
+      "DA_Yunara19": [
+       "DA_Lillia19",
+       "DA_Neeko19",
+       "DA_Gragas19"
+      ]
      },
      "emblems": [
       {
@@ -29818,9 +30138,9 @@
      "tank": "DA_Leona19",
      "early": [
       "DA_Yunara19",
-      "DA_KSante19",
       "DA_Swain19",
-      "DA_Bard19"
+      "DA_Bard19",
+      "DA_Galio19"
      ],
      "flex": [
       "DA_DrMundo19",
@@ -32063,6 +32383,1375 @@
    ]
   },
   {
+   "id": "smeech-trait-DA_OceanSong19",
+   "level": 9,
+   "emblemCount": 1,
+   "trait": "DA_OceanSong19",
+   "augments": [
+    "DA_19_OceanSongCirclet",
+    "DA_19_OceanSongCrown"
+   ],
+   "units": [
+    "DA_Taric19",
+    "DA_Jax19",
+    "DA_Renekton19",
+    "DA_Bard19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_OceanSong19",
+     "holder": "DA_Rell19",
+     "item": "DA_Oceansong19_Emblem"
+    }
+   ],
+   "traits": [
+    {
+     "trait": "DA_OceanSong19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 24,
+   "carry": "DA_Rell19",
+   "tank": "DA_Vi19",
+   "early": [
+    "DA_Taric19",
+    "DA_Jax19",
+    "DA_Renekton19",
+    "DA_Bard19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Vi19": 3,
+    "DA_Galio19": 2,
+    "DA_KSante19": 4,
+    "DA_Jax19": 1,
+    "DA_Renekton19": 5,
+    "DA_Taric19": 0,
+    "DA_Rell19": 21,
+    "DA_Bard19": 27
+   },
+   "unlocks": true,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Ziggs19",
+      "DA_Zoe19",
+      "DA_Jax19"
+     ],
+     "add": [
+      "DA_Jax19",
+      "DA_Zoe19",
+      "DA_Ziggs19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Jax19": [
+       "DA_Taric19",
+       "DA_Renekton19",
+       "DA_Kayn19"
+      ],
+      "DA_Zoe19": [
+       "DA_Kayn19",
+       "DA_Kennen19",
+       "DA_Lillia19"
+      ],
+      "DA_Ziggs19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Jax19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 2,
+     "totalCost": 4,
+     "carry": "DA_Ziggs19",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Zoe19",
+      "DA_Ziggs19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Ziggs19": 21,
+      "DA_Zoe19": 27
+     },
+     "badge": "2/9",
+     "note": "Kích hoạt 2/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Ziggs19",
+      "DA_Zoe19",
+      "DA_Jax19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_KSante19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_KSante19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Jax19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 4,
+     "totalCost": 7,
+     "carry": "DA_Ziggs19",
+     "tank": "DA_KSante19",
+     "early": [
+      "DA_Zoe19",
+      "DA_Ziggs19",
+      "DA_Jax19",
+      "DA_KSante19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_KSante19": 3,
+      "DA_Jax19": 2,
+      "DA_Ziggs19": 21,
+      "DA_Zoe19": 27
+     },
+     "badge": "4/9",
+     "note": "Kích hoạt 4/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Ziggs19",
+      "DA_Zoe19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_Renekton19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_OceanSong19"
+     ],
+     "viaEmblem": [
+      "DA_OceanSong19"
+     ],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Renekton19": [
+       "DA_Taric19",
+       "DA_Syndra19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Jax19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 9,
+     "carry": "DA_Ziggs19",
+     "tank": "DA_KSante19",
+     "early": [
+      "DA_Zoe19",
+      "DA_Renekton19",
+      "DA_Ziggs19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_KSante19": 3,
+      "DA_Jax19": 2,
+      "DA_Renekton19": 4,
+      "DA_Ziggs19": 21,
+      "DA_Zoe19": 27
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Zoe19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_Galio19",
+      "DA_Bard19"
+     ],
+     "remove": [
+      "DA_Ziggs19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Jazz19",
+      "DA_Frontman19",
+      "DA_OceanSong19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [
+      "DA_OceanSong19"
+     ],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Swain19"
+      ],
+      "DA_Bard19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Jax19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 14,
+     "carry": "DA_Bard19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Zoe19",
+      "DA_Renekton19",
+      "DA_Jax19",
+      "DA_KSante19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Jax19": 4,
+      "DA_Renekton19": 1,
+      "DA_Bard19": 21,
+      "DA_Zoe19": 27
+     },
+     "badge": "6/9",
+     "note": "Kích hoạt 6/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Zoe19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_OceanSong19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Jazz19",
+      "DA_Frontman19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_OceanSong19"
+     ],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Mel19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Jax19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 18,
+     "carry": "DA_Mel19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Zoe19",
+      "DA_Renekton19",
+      "DA_Jax19",
+      "DA_Bard19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Jax19": 4,
+      "DA_Renekton19": 1,
+      "DA_Mel19": 21,
+      "DA_Bard19": 27,
+      "DA_Zoe19": 22
+     },
+     "badge": "8/9",
+     "note": "Kích hoạt 8/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Taric19",
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Taric19",
+      "DA_Annie19"
+     ],
+     "remove": [
+      "DA_Zoe19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_OceanSong19",
+      "DA_Juggernaut19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Jazz19",
+      "DA_Frontman19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_OceanSong19"
+     ],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Taric19": [],
+      "DA_Annie19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Jax19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 20,
+     "carry": "DA_Mel19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Taric19",
+      "DA_Renekton19",
+      "DA_Jax19",
+      "DA_Annie19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
+      "DA_Renekton19": 5,
+      "DA_Taric19": 0,
+      "DA_Mel19": 21,
+      "DA_Bard19": 27
+     },
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 9,
+     "label": "Mở khóa",
+     "note": "Cấp 9: 8 tướng lõi (Taric, Jax, Renekton, Bard, Galio, K'Sante, Rell, Vi) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "milestones": [],
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_OceanSong19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Frontman19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Annie19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_Zeri19"
+     ],
+     "alternatives": {
+      "DA_Rell19": [
+       "DA_Locke19",
+       "DA_Lucian19",
+       "DA_Yunara19"
+      ],
+      "DA_Vi19": [],
+      "DA_Zeri19": [
+       "DA_Locke19",
+       "DA_Lucian19",
+       "DA_Yunara19"
+      ]
+     },
+     "units": [
+      "DA_Taric19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_Zeri19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Rell19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 29,
+     "carry": "DA_Rell19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Taric19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Jax19": 1,
+      "DA_Renekton19": 5,
+      "DA_Taric19": 0,
+      "DA_Rell19": 21,
+      "DA_Zeri19": 27,
+      "DA_Bard19": 22
+     },
+     "flexSlots": [
+      "DA_Zeri19"
+     ],
+     "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
+    },
+    {
+     "level": 9,
+     "label": "Có Smeech",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Zeri, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_OceanSong19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Zeri19"
+     ],
+     "add": [
+      "DA_Smeech19"
+     ],
+     "alternatives": {},
+     "units": [
+      "DA_Taric19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 31,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Taric19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Jax19": 1,
+      "DA_Renekton19": 5,
+      "DA_Taric19": 0,
+      "DA_Smeech19": 21,
+      "DA_Rell19": 27,
+      "DA_Bard19": 22
+     }
+    },
+    {
+     "level": 10,
+     "label": "2 Jazz",
+     "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_OceanSong19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Galio19",
+      "DA_Rell19"
+     ],
+     "add": [
+      "DA_Swain19",
+      "DA_Mel19",
+      "DA_Yone19"
+     ],
+     "alternatives": {
+      "DA_Swain19": [
+       "DA_Sett19",
+       "DA_Ziggs19"
+      ],
+      "DA_Mel19": [
+       "DA_Ziggs19"
+      ],
+      "DA_Yone19": [
+       "DA_Locke19",
+       "DA_Briar19",
+       "DA_Viego19"
+      ]
+     },
+     "units": [
+      "DA_Taric19",
+      "DA_Jax19",
+      "DA_Renekton19",
+      "DA_Bard19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Taric19",
+      "DA_Renekton19",
+      "DA_Jax19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Renekton19": 5,
+      "DA_Taric19": 0,
+      "DA_Smeech19": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Bard19": 26
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 2,
+      "traits": 11,
+      "hp": 16.5,
+      "amp": 11,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "3 Jazz",
+     "note": "Cấp 10, 3 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Renekton19",
+      "DA_Mel19",
+      "DA_Taric19"
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Rell19",
+      "DA_Lucian19",
+      "DA_Leona19",
+      "DA_Ekko19"
+     ],
+     "alternatives": {
+      "DA_Neeko19": [],
+      "DA_Rell19": [
+       "DA_DrMundo19",
+       "DA_MissFortune19",
+       "DA_Zeri19"
+      ],
+      "DA_Lucian19": [],
+      "DA_Leona19": [
+       "DA_Lillia19"
+      ],
+      "DA_Ekko19": [
+       "DA_Gragas19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Jax19": 1,
+      "DA_Smeech19": 21,
+      "DA_Rell19": 27,
+      "DA_Yone19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Neeko19": 25
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 3,
+      "traits": 11,
+      "hp": 27.5,
+      "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz (không cần Ấn Jazz) × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Rell19"
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Kaisa19",
+       "DA_Malzahar19",
+       "DA_Senna19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Smeech19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Galio19": 1,
+      "DA_Jax19": 5,
+      "DA_Smeech19": 21,
+      "DA_Yone19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26,
+      "DA_Neeko19": 23
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "emblem": false,
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
+      "best": true
+     }
+    }
+   ],
+   "core": [
+    "DA_Taric19",
+    "DA_Jax19",
+    "DA_Renekton19",
+    "DA_Bard19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ]
+  },
+  {
    "id": "smeech-trait-DA_Pentakill19",
    "level": 9,
    "emblemCount": 1,
@@ -32072,23 +33761,28 @@
     "DA_19_PentakillCrown"
    ],
    "units": [
-    "DA_Jax19",
-    "DA_Karthus19",
-    "DA_Lucian19",
+    "DA_Olaf19",
     "DA_Bard19",
+    "DA_Galio19",
     "DA_KSante19",
+    "DA_Swain19",
+    "DA_Locke19",
     "DA_Mel19",
-    "DA_Yorick19",
-    "DA_Vi19"
+    "DA_Yorick19"
    ],
    "emblems": [
     {
      "trait": "DA_Pentakill19",
-     "holder": "DA_Vi19",
+     "holder": "DA_Mel19",
      "item": "DA_Pentakill19_Emblem"
     }
    ],
    "traits": [
+    {
+     "trait": "DA_DemonVision19",
+     "count": 3,
+     "tier": 1
+    },
     {
      "trait": "DA_Pentakill19",
      "count": 3,
@@ -32100,12 +33794,7 @@
      "tier": 1
     },
     {
-     "trait": "DA_Bodyguard19",
-     "count": 2,
-     "tier": 1
-    },
-    {
-     "trait": "DA_EDM19",
+     "trait": "DA_Frontman19",
      "count": 2,
      "tier": 1
     },
@@ -32137,71 +33826,74 @@
    ],
    "activeNonUnique": 9,
    "totalCost": 25,
-   "carry": "DA_Mel19",
-   "tank": "DA_Vi19",
+   "carry": "DA_Locke19",
+   "tank": "DA_Yorick19",
    "early": [
-    "DA_Karthus19",
-    "DA_Lucian19",
-    "DA_Jax19",
+    "DA_Olaf19",
+    "DA_Bard19",
+    "DA_Galio19",
     "DA_KSante19"
    ],
    "flex": [],
    "positions": {
-    "DA_Vi19": 3,
-    "DA_Yorick19": 2,
+    "DA_Yorick19": 3,
+    "DA_Galio19": 2,
     "DA_KSante19": 4,
-    "DA_Jax19": 1,
-    "DA_Mel19": 21,
-    "DA_Bard19": 27,
-    "DA_Karthus19": 22,
-    "DA_Lucian19": 26
+    "DA_Swain19": 1,
+    "DA_Olaf19": 5,
+    "DA_Locke19": 21,
+    "DA_Mel19": 27,
+    "DA_Bard19": 22
    },
    "unlocks": true,
    "path": [
     {
      "level": 3,
      "units": [
-      "DA_Lillia19",
-      "DA_Neeko19",
-      "DA_Ezreal19"
+      "DA_Sett19",
+      "DA_Ziggs19",
+      "DA_Jax19"
      ],
      "add": [
-      "DA_Lillia19",
-      "DA_Ezreal19",
-      "DA_Neeko19"
+      "DA_Sett19",
+      "DA_Jax19",
+      "DA_Ziggs19"
      ],
      "remove": [],
      "milestones": [],
      "active": [
-      "DA_KDA19",
       "DA_Heartsteel19",
-      "DA_Encore19"
+      "DA_Swiftstriker19"
      ],
      "viaEmblem": [],
-     "emblemHolder": "DA_Ezreal19",
+     "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Lillia19": [
-       "DA_Gragas19",
-       "DA_Lux19"
+      "DA_Sett19": [
+       "DA_Kayn19",
+       "DA_Kennen19",
+       "DA_Lillia19"
       ],
-      "DA_Ezreal19": [],
-      "DA_Neeko19": []
+      "DA_Jax19": [
+       "DA_Elise19",
+       "DA_Yunara19",
+       "DA_Zoe19"
+      ],
+      "DA_Ziggs19": [
+       "DA_Elise19",
+       "DA_Kennen19",
+       "DA_Lillia19"
+      ]
      },
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_Ezreal19",
+       "holder": "DA_Jax19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_KDA19",
-       "count": 4,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Encore19",
+       "trait": "DA_Swiftstriker19",
        "count": 2,
        "tier": 1
       },
@@ -32211,14 +33903,14 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 3,
+     "activeNonUnique": 2,
      "totalCost": 4,
-     "carry": "DA_Ezreal19",
-     "tank": "DA_Lillia19",
+     "carry": "DA_Ziggs19",
+     "tank": "DA_Jax19",
      "early": [
-      "DA_Lillia19",
-      "DA_Neeko19",
-      "DA_Ezreal19"
+      "DA_Sett19",
+      "DA_Ziggs19",
+      "DA_Jax19"
      ],
      "flex": [
       "DA_Mordekaiser19",
@@ -32226,62 +33918,52 @@
       "DA_Yorick19"
      ],
      "positions": {
-      "DA_Lillia19": 3,
-      "DA_Ezreal19": 21,
-      "DA_Neeko19": 27
+      "DA_Jax19": 3,
+      "DA_Sett19": 2,
+      "DA_Ziggs19": 21
      },
-     "badge": "3/9",
-     "note": "Kích hoạt 3/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+     "badge": "2/9",
+     "note": "Kích hoạt 2/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
     },
     {
      "level": 4,
      "units": [
-      "DA_Ezreal19",
+      "DA_Sett19",
+      "DA_Ziggs19",
       "DA_Jax19",
-      "DA_Lucian19",
-      "DA_Bard19"
+      "DA_Swain19"
      ],
      "add": [
-      "DA_Jax19",
-      "DA_Lucian19",
-      "DA_Bard19"
+      "DA_Swain19"
      ],
-     "remove": [
-      "DA_Lillia19",
-      "DA_Neeko19"
-     ],
+     "remove": [],
      "milestones": [],
      "active": [
-      "DA_Swiftstriker19",
-      "DA_Jazz19",
-      "DA_Encore19",
-      "DA_Heartsteel19"
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19"
      ],
      "viaEmblem": [],
-     "emblemHolder": "DA_Ezreal19",
+     "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Jax19": [
-       "DA_Yunara19",
-       "DA_Ziggs19"
-      ],
-      "DA_Lucian19": [],
-      "DA_Bard19": []
+      "DA_Swain19": []
      },
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_Ezreal19",
+       "holder": "DA_Jax19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Encore19",
+       "trait": "DA_Arcanist19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Jazz19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -32297,14 +33979,14 @@
       }
      ],
      "activeNonUnique": 4,
-     "totalCost": 9,
-     "carry": "DA_Bard19",
-     "tank": "DA_Jax19",
+     "totalCost": 7,
+     "carry": "DA_Ziggs19",
+     "tank": "DA_Swain19",
      "early": [
+      "DA_Sett19",
+      "DA_Ziggs19",
       "DA_Jax19",
-      "DA_Lucian19",
-      "DA_Ezreal19",
-      "DA_Bard19"
+      "DA_Swain19"
      ],
      "flex": [
       "DA_Mordekaiser19",
@@ -32312,10 +33994,10 @@
       "DA_Yorick19"
      ],
      "positions": {
-      "DA_Jax19": 3,
-      "DA_Bard19": 21,
-      "DA_Ezreal19": 27,
-      "DA_Lucian19": 22
+      "DA_Swain19": 3,
+      "DA_Jax19": 2,
+      "DA_Sett19": 4,
+      "DA_Ziggs19": 21
      },
      "badge": "4/9",
      "note": "Kích hoạt 4/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
@@ -32323,57 +34005,56 @@
     {
      "level": 5,
      "units": [
-      "DA_Neeko19",
+      "DA_Elise19",
+      "DA_Ziggs19",
       "DA_Jax19",
-      "DA_Lucian19",
-      "DA_Bard19",
-      "DA_KSante19"
+      "DA_KSante19",
+      "DA_Swain19"
      ],
      "add": [
-      "DA_KSante19",
-      "DA_Neeko19"
+      "DA_Elise19",
+      "DA_KSante19"
      ],
      "remove": [
-      "DA_Ezreal19"
+      "DA_Sett19"
      ],
      "milestones": [],
      "active": [
-      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
       "DA_Bodyguard19",
-      "DA_Jazz19",
-      "DA_Encore19",
-      "DA_Swiftstriker19"
+      "DA_Heartsteel19"
      ],
      "viaEmblem": [],
-     "emblemHolder": "DA_KSante19",
+     "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_KSante19": [
-       "DA_Lillia19"
+      "DA_Elise19": [
+       "DA_Illaoi19",
+       "DA_Renekton19"
       ],
-      "DA_Neeko19": [
-       "DA_Varus19"
-      ]
+      "DA_KSante19": []
      },
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_KSante19",
+       "holder": "DA_Jax19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
      "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
       {
        "trait": "DA_Bodyguard19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Encore19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Jazz19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -32389,14 +34070,14 @@
       }
      ],
      "activeNonUnique": 5,
-     "totalCost": 11,
-     "carry": "DA_Bard19",
+     "totalCost": 10,
+     "carry": "DA_Ziggs19",
      "tank": "DA_KSante19",
      "early": [
-      "DA_Neeko19",
-      "DA_Lucian19",
+      "DA_Elise19",
+      "DA_Ziggs19",
       "DA_Jax19",
-      "DA_KSante19"
+      "DA_Swain19"
      ],
      "flex": [
       "DA_Mordekaiser19",
@@ -32405,10 +34086,10 @@
      ],
      "positions": {
       "DA_KSante19": 3,
-      "DA_Jax19": 2,
-      "DA_Bard19": 21,
-      "DA_Lucian19": 27,
-      "DA_Neeko19": 22
+      "DA_Swain19": 2,
+      "DA_Jax19": 4,
+      "DA_Elise19": 1,
+      "DA_Ziggs19": 21
      },
      "badge": "5/9",
      "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
@@ -32416,55 +34097,61 @@
     {
      "level": 6,
      "units": [
-      "DA_Lillia19",
-      "DA_Neeko19",
+      "DA_Zoe19",
       "DA_Jax19",
-      "DA_Lucian19",
       "DA_Bard19",
-      "DA_KSante19"
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19"
      ],
      "add": [
-      "DA_Lillia19"
+      "DA_Zoe19",
+      "DA_Bard19",
+      "DA_Galio19"
      ],
-     "remove": [],
+     "remove": [
+      "DA_Elise19",
+      "DA_Ziggs19"
+     ],
      "milestones": [],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
-      "DA_Heartsteel19",
+      "DA_Arcanist19",
       "DA_Jazz19",
-      "DA_Encore19",
-      "DA_KDA19"
+      "DA_Swiftstriker19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19"
      ],
      "viaEmblem": [],
-     "emblemHolder": "DA_KSante19",
+     "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Lillia19": [
-       "DA_Gragas19",
-       "DA_Lux19",
-       "DA_Ekko19"
-      ]
+      "DA_Zoe19": [
+       "DA_Annie19",
+       "DA_Karthus19"
+      ],
+      "DA_Bard19": [],
+      "DA_Galio19": []
      },
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_KSante19",
+       "holder": "DA_Jax19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_KDA19",
-       "count": 4,
+       "trait": "DA_Arcanist19",
+       "count": 2,
        "tier": 1
       },
       {
        "trait": "DA_Bodyguard19",
-       "count": 3,
+       "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Encore19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -32485,14 +34172,14 @@
       }
      ],
      "activeNonUnique": 6,
-     "totalCost": 12,
+     "totalCost": 15,
      "carry": "DA_Bard19",
-     "tank": "DA_KSante19",
+     "tank": "DA_Galio19",
      "early": [
-      "DA_Neeko19",
-      "DA_Lillia19",
+      "DA_Zoe19",
       "DA_Jax19",
-      "DA_Lucian19"
+      "DA_Bard19",
+      "DA_Galio19"
      ],
      "flex": [
       "DA_Mordekaiser19",
@@ -32500,12 +34187,12 @@
       "DA_Yorick19"
      ],
      "positions": {
-      "DA_KSante19": 3,
-      "DA_Jax19": 2,
-      "DA_Lillia19": 4,
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
       "DA_Bard19": 21,
-      "DA_Lucian19": 27,
-      "DA_Neeko19": 22
+      "DA_Zoe19": 27
      },
      "badge": "6/9",
      "note": "Kích hoạt 6/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
@@ -32513,55 +34200,51 @@
     {
      "level": 7,
      "units": [
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Lucian19",
       "DA_Bard19",
+      "DA_Galio19",
       "DA_KSante19",
-      "DA_Mel19",
+      "DA_Swain19",
       "DA_Yorick19"
      ],
      "add": [
-      "DA_Karthus19",
-      "DA_Mel19",
+      "DA_Olaf19",
       "DA_Yorick19"
      ],
      "remove": [
-      "DA_Neeko19",
-      "DA_Lillia19"
+      "DA_Zoe19"
      ],
      "milestones": [],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
       "DA_Pentakill19",
-      "DA_Arcanist19",
+      "DA_Juggernaut19",
       "DA_Jazz19",
-      "DA_RnB19",
-      "DA_Heartsteel19"
+      "DA_Swiftstriker19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19"
      ],
      "viaEmblem": [
       "DA_Pentakill19"
      ],
-     "emblemHolder": "DA_KSante19",
+     "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Karthus19": [
-       "DA_Olaf19",
-       "DA_Annie19"
-      ],
-      "DA_Mel19": [
-       "DA_Annie19"
+      "DA_Olaf19": [
+       "DA_Mel19",
+       "DA_Annie19",
+       "DA_Karthus19"
       ],
       "DA_Yorick19": [
-       "DA_Gnar19",
-       "DA_Olaf19",
-       "DA_Varus19"
+       "DA_Mel19",
+       "DA_Annie19",
+       "DA_Karthus19"
       ]
      },
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_KSante19",
+       "holder": "DA_Jax19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
@@ -32572,17 +34255,22 @@
        "tier": 1
       },
       {
-       "trait": "DA_Arcanist19",
-       "count": 2,
-       "tier": 1
-      },
-      {
        "trait": "DA_Bodyguard19",
        "count": 2,
        "tier": 1
       },
       {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
        "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
@@ -32595,22 +34283,17 @@
        "trait": "DA_Heartsteel19",
        "count": 1,
        "tier": 1
-      },
-      {
-       "trait": "DA_RnB19",
-       "count": 1,
-       "tier": 1
       }
      ],
      "activeNonUnique": 7,
-     "totalCost": 20,
-     "carry": "DA_Mel19",
+     "totalCost": 19,
+     "carry": "DA_Bard19",
      "tank": "DA_Yorick19",
      "early": [
-      "DA_Karthus19",
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Lucian19",
-      "DA_Bard19"
+      "DA_Bard19",
+      "DA_Galio19"
      ],
      "flex": [
       "DA_Mordekaiser19",
@@ -32619,12 +34302,12 @@
      ],
      "positions": {
       "DA_Yorick19": 3,
-      "DA_KSante19": 2,
-      "DA_Jax19": 4,
-      "DA_Mel19": 21,
-      "DA_Bard19": 27,
-      "DA_Karthus19": 22,
-      "DA_Lucian19": 26
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Olaf19": 0,
+      "DA_Bard19": 21
      },
      "badge": "7/9",
      "note": "Kích hoạt 7/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
@@ -32632,45 +34315,42 @@
     {
      "level": 8,
      "units": [
-      "DA_Varus19",
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Lucian19",
       "DA_Bard19",
+      "DA_Galio19",
       "DA_KSante19",
+      "DA_Swain19",
       "DA_Mel19",
       "DA_Yorick19"
      ],
      "add": [
-      "DA_Varus19"
+      "DA_Mel19"
      ],
      "remove": [],
      "milestones": [],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
       "DA_Pentakill19",
-      "DA_Arcanist19",
+      "DA_Juggernaut19",
       "DA_Jazz19",
-      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Frontman19",
       "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
       "DA_RnB19"
      ],
      "viaEmblem": [
       "DA_Pentakill19"
      ],
-     "emblemHolder": "DA_KSante19",
+     "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Varus19": [
-       "DA_Neeko19",
-       "DA_Olaf19",
-       "DA_Taric19"
-      ]
+      "DA_Mel19": []
      },
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_KSante19",
+       "holder": "DA_Jax19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
@@ -32691,12 +34371,17 @@
        "tier": 1
       },
       {
-       "trait": "DA_Encore19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
       {
        "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
@@ -32716,15 +34401,15 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 8,
-     "totalCost": 21,
+     "activeNonUnique": 9,
+     "totalCost": 23,
      "carry": "DA_Mel19",
      "tank": "DA_Yorick19",
      "early": [
-      "DA_Karthus19",
-      "DA_Varus19",
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Lucian19"
+      "DA_Bard19",
+      "DA_Galio19"
      ],
      "flex": [
       "DA_Mordekaiser19",
@@ -32733,28 +34418,29 @@
      ],
      "positions": {
       "DA_Yorick19": 3,
-      "DA_KSante19": 2,
-      "DA_Jax19": 4,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Olaf19": 0,
       "DA_Mel19": 21,
-      "DA_Bard19": 27,
-      "DA_Karthus19": 22,
-      "DA_Lucian19": 26,
-      "DA_Varus19": 23
+      "DA_Bard19": 27
      },
-     "badge": "8/9",
-     "note": "Kích hoạt 8/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
     },
     {
      "level": 9,
      "label": "Mở khóa",
-     "note": "Cấp 9: 8 tướng lõi (Jax, Karthus, Lucian, Bard, K'Sante, Mel, Yorick, Vi) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "note": "Cấp 9: 8 tướng lõi (Olaf, Bard, Galio, K'Sante, Swain, Locke, Mel, Yorick) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
      "milestones": [],
      "active": [
       "DA_Swiftstriker19",
+      "DA_DemonVision19",
       "DA_Pentakill19",
       "DA_Arcanist19",
       "DA_Bodyguard19",
-      "DA_EDM19",
+      "DA_Frontman19",
       "DA_Jazz19",
       "DA_Juggernaut19",
       "DA_Heartsteel19",
@@ -32762,36 +34448,28 @@
      ],
      "viaEmblem": [],
      "emblemHolder": null,
-     "remove": [
-      "DA_Varus19"
-     ],
+     "remove": [],
      "add": [
-      "DA_Vi19",
-      "DA_Zeri19"
+      "DA_Locke19"
      ],
      "alternatives": {
-      "DA_Vi19": [],
-      "DA_Zeri19": [
-       "DA_MissFortune19",
-       "DA_Rell19",
-       "DA_Jhin19"
-      ]
+      "DA_Locke19": []
      },
      "units": [
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Lucian19",
       "DA_Bard19",
+      "DA_Galio19",
       "DA_KSante19",
+      "DA_Swain19",
+      "DA_Locke19",
       "DA_Mel19",
-      "DA_Yorick19",
-      "DA_Vi19",
-      "DA_Zeri19"
+      "DA_Yorick19"
      ],
      "emblems": [
       {
        "trait": "DA_Pentakill19",
-       "holder": "DA_Vi19",
+       "holder": "DA_Mel19",
        "item": "DA_Pentakill19_Emblem"
       }
      ],
@@ -32802,6 +34480,11 @@
        "tier": 2
       },
       {
+       "trait": "DA_DemonVision19",
+       "count": 3,
+       "tier": 1
+      },
+      {
        "trait": "DA_Pentakill19",
        "count": 3,
        "tier": 1
@@ -32817,7 +34500,7 @@
        "tier": 1
       },
       {
-       "trait": "DA_EDM19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -32842,44 +34525,44 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 9,
-     "totalCost": 30,
-     "carry": "DA_Zeri19",
-     "tank": "DA_Vi19",
+     "activeNonUnique": 10,
+     "totalCost": 27,
+     "carry": "DA_Locke19",
+     "tank": "DA_Yorick19",
      "early": [
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Lucian19",
-      "DA_Bard19"
+      "DA_Bard19",
+      "DA_Galio19"
      ],
      "flex": [],
      "positions": {
-      "DA_Vi19": 3,
-      "DA_Yorick19": 2,
+      "DA_Yorick19": 3,
+      "DA_Galio19": 2,
       "DA_KSante19": 4,
-      "DA_Jax19": 1,
-      "DA_Zeri19": 21,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Olaf19": 0,
+      "DA_Locke19": 21,
       "DA_Mel19": 27,
-      "DA_Bard19": 22,
-      "DA_Karthus19": 26,
-      "DA_Lucian19": 23
+      "DA_Bard19": 22
      },
      "flexSlots": [
-      "DA_Zeri19"
+      "DA_Jax19"
      ],
      "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
     },
     {
      "level": 9,
      "label": "Có Smeech",
-     "note": "Smeech xuất hiện: cho vào ô tự do thay Zeri, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Jax, không phải bán tướng lõi. Đủ 2 Jazz.",
      "milestones": [],
      "active": [
       "DA_Jazz19",
+      "DA_DemonVision19",
       "DA_Pentakill19",
       "DA_Arcanist19",
-      "DA_Bodyguard19",
-      "DA_EDM19",
+      "DA_Frontman19",
       "DA_Juggernaut19",
       "DA_Swiftstriker19",
       "DA_Heartsteel19",
@@ -32888,21 +34571,21 @@
      "viaEmblem": [],
      "emblemHolder": null,
      "remove": [
-      "DA_Zeri19"
+      "DA_Jax19"
      ],
      "add": [
       "DA_Smeech19"
      ],
      "alternatives": {},
      "units": [
-      "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Lucian19",
+      "DA_Olaf19",
       "DA_Bard19",
+      "DA_Galio19",
       "DA_KSante19",
+      "DA_Swain19",
+      "DA_Locke19",
       "DA_Mel19",
       "DA_Yorick19",
-      "DA_Vi19",
       "DA_Smeech19"
      ],
      "emblems": [
@@ -32919,6 +34602,11 @@
        "tier": 2
       },
       {
+       "trait": "DA_DemonVision19",
+       "count": 3,
+       "tier": 1
+      },
+      {
        "trait": "DA_Pentakill19",
        "count": 3,
        "tier": 1
@@ -32929,12 +34617,7 @@
        "tier": 1
       },
       {
-       "trait": "DA_Bodyguard19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_EDM19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -32962,24 +34645,24 @@
      "activeNonUnique": 9,
      "totalCost": 32,
      "carry": "DA_Smeech19",
-     "tank": "DA_Vi19",
+     "tank": "DA_Yorick19",
      "early": [
-      "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Lucian19",
-      "DA_Bard19"
+      "DA_Olaf19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_KSante19"
      ],
      "flex": [],
      "positions": {
-      "DA_Vi19": 3,
-      "DA_Yorick19": 2,
+      "DA_Yorick19": 3,
+      "DA_Galio19": 2,
       "DA_KSante19": 4,
-      "DA_Jax19": 1,
+      "DA_Swain19": 1,
+      "DA_Olaf19": 5,
       "DA_Smeech19": 21,
-      "DA_Mel19": 27,
-      "DA_Bard19": 22,
-      "DA_Karthus19": 26,
-      "DA_Lucian19": 23
+      "DA_Locke19": 27,
+      "DA_Mel19": 22,
+      "DA_Bard19": 26
      }
     },
     {
@@ -32988,12 +34671,12 @@
      "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 12 Tộc/Hệ: cả đội +18% Máu, +12% Khuếch Đại Sát Thương.",
      "milestones": [],
      "active": [
-      "DA_KDA19",
+      "DA_DemonVision19",
       "DA_Pentakill19",
       "DA_Arcanist19",
       "DA_Bodyguard19",
-      "DA_Choreographer19",
       "DA_EDM19",
+      "DA_Frontman19",
       "DA_Jazz19",
       "DA_Juggernaut19",
       "DA_Mosher19",
@@ -33004,27 +34687,29 @@
      "viaEmblem": [],
      "emblemHolder": null,
      "remove": [
-      "DA_Lucian19",
+      "DA_Bard19",
       "DA_Yorick19"
      ],
      "add": [
       "DA_Viego19",
-      "DA_Gragas19",
-      "DA_19_Ahri"
+      "DA_Jax19",
+      "DA_Vi19"
      ],
      "alternatives": {
-      "DA_Viego19": [],
-      "DA_Gragas19": [],
-      "DA_19_Ahri": []
+      "DA_Viego19": [
+       "DA_Camille19"
+      ],
+      "DA_Jax19": [],
+      "DA_Vi19": []
      },
      "units": [
-      "DA_Gragas19",
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Bard19",
+      "DA_Galio19",
       "DA_KSante19",
+      "DA_Swain19",
       "DA_Viego19",
-      "DA_19_Ahri",
+      "DA_Locke19",
       "DA_Mel19",
       "DA_Vi19",
       "DA_Smeech19"
@@ -33038,8 +34723,8 @@
      ],
      "traits": [
       {
-       "trait": "DA_KDA19",
-       "count": 4,
+       "trait": "DA_DemonVision19",
+       "count": 3,
        "tier": 1
       },
       {
@@ -33058,12 +34743,12 @@
        "tier": 1
       },
       {
-       "trait": "DA_Choreographer19",
+       "trait": "DA_EDM19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_EDM19",
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -33103,23 +34788,23 @@
      "carry": "DA_Smeech19",
      "tank": "DA_Vi19",
      "early": [
+      "DA_Olaf19",
       "DA_Jax19",
-      "DA_Karthus19",
-      "DA_Gragas19",
-      "DA_Viego19"
+      "DA_Viego19",
+      "DA_Galio19"
      ],
      "flex": [],
      "positions": {
       "DA_Vi19": 3,
-      "DA_KSante19": 2,
-      "DA_Gragas19": 4,
-      "DA_Jax19": 1,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Olaf19": 0,
       "DA_Smeech19": 21,
-      "DA_19_Ahri": 27,
+      "DA_Locke19": 27,
       "DA_Mel19": 22,
-      "DA_Bard19": 26,
-      "DA_Viego19": 23,
-      "DA_Karthus19": 25
+      "DA_Viego19": 26
      },
      "jazz": {
       "emblem": false,
@@ -33151,23 +34836,16 @@
      "viaEmblem": [],
      "emblemHolder": null,
      "remove": [
-      "DA_Karthus19",
-      "DA_Gragas19",
-      "DA_19_Ahri"
+      "DA_Olaf19",
+      "DA_Locke19"
      ],
      "add": [
-      "DA_Yorick19",
-      "DA_Swain19",
-      "DA_Galio19"
+      "DA_Bard19",
+      "DA_Yorick19"
      ],
      "alternatives": {
-      "DA_Yorick19": [
-       "DA_Olaf19"
-      ],
-      "DA_Swain19": [
-       "DA_Ziggs19"
-      ],
-      "DA_Galio19": []
+      "DA_Bard19": [],
+      "DA_Yorick19": []
      },
      "units": [
       "DA_Jax19",
@@ -33252,8 +34930,8 @@
      "early": [
       "DA_Jax19",
       "DA_Bard19",
-      "DA_KSante19",
-      "DA_Viego19"
+      "DA_Galio19",
+      "DA_KSante19"
      ],
      "flex": [],
      "positions": {
@@ -33284,43 +34962,56 @@
      "milestones": [],
      "active": [
       "DA_Jazz19",
+      "DA_DemonVision19",
+      "DA_Pentakill19",
       "DA_Arcanist19",
-      "DA_Bodyguard19",
-      "DA_Encore19",
       "DA_Frontman19",
+      "DA_Juggernaut19",
       "DA_Mosher19",
       "DA_Swiftstriker19",
-      "DA_Virtuosos19",
       "DA_Heartsteel19",
       "DA_RnB19"
      ],
      "viaEmblem": [],
      "emblemHolder": null,
      "remove": [
-      "DA_Yorick19",
-      "DA_Vi19",
-      "DA_Viego19"
+      "DA_KSante19",
+      "DA_Viego19",
+      "DA_Jax19",
+      "DA_Vi19"
      ],
      "add": [
+      "DA_Locke19",
+      "DA_Yone19",
       "DA_Lucian19",
-      "DA_Jhin19",
-      "DA_Katarina19"
+      "DA_Olaf19"
      ],
      "alternatives": {
-      "DA_Lucian19": [],
-      "DA_Jhin19": [],
-      "DA_Katarina19": []
+      "DA_Locke19": [
+       "DA_Varus19"
+      ],
+      "DA_Yone19": [
+       "DA_Camille19",
+       "DA_Ezreal19",
+       "DA_Kayn19"
+      ],
+      "DA_Lucian19": [
+       "DA_Camille19",
+       "DA_Varus19",
+       "DA_Yunara19"
+      ],
+      "DA_Olaf19": []
      },
      "units": [
-      "DA_Katarina19",
-      "DA_Jax19",
+      "DA_Olaf19",
       "DA_Lucian19",
       "DA_Bard19",
       "DA_Galio19",
-      "DA_KSante19",
       "DA_Swain19",
-      "DA_Jhin19",
+      "DA_Locke19",
       "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yorick19",
       "DA_Smeech19"
      ],
      "emblems": [
@@ -33337,22 +35028,27 @@
        "tier": 3
       },
       {
+       "trait": "DA_DemonVision19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Pentakill19",
+       "count": 3,
+       "tier": 1
+      },
+      {
        "trait": "DA_Arcanist19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Bodyguard19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Encore19",
-       "count": 2,
-       "tier": 1
-      },
-      {
        "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
@@ -33363,11 +35059,6 @@
       },
       {
        "trait": "DA_Swiftstriker19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Virtuosos19",
        "count": 2,
        "tier": 1
       },
@@ -33383,27 +35074,27 @@
       }
      ],
      "activeNonUnique": 10,
-     "totalCost": 32,
+     "totalCost": 35,
      "carry": "DA_Smeech19",
-     "tank": "DA_Galio19",
+     "tank": "DA_Yorick19",
      "early": [
-      "DA_Katarina19",
+      "DA_Olaf19",
       "DA_Lucian19",
-      "DA_Jax19",
+      "DA_Bard19",
       "DA_Galio19"
      ],
      "flex": [],
      "positions": {
-      "DA_Galio19": 3,
-      "DA_KSante19": 2,
+      "DA_Yorick19": 3,
+      "DA_Galio19": 2,
       "DA_Swain19": 4,
-      "DA_Jax19": 1,
+      "DA_Olaf19": 1,
       "DA_Smeech19": 21,
-      "DA_Jhin19": 27,
+      "DA_Locke19": 27,
       "DA_Mel19": 22,
-      "DA_Bard19": 26,
-      "DA_Lucian19": 23,
-      "DA_Katarina19": 25
+      "DA_Yone19": 26,
+      "DA_Bard19": 23,
+      "DA_Lucian19": 25
      },
      "badge": "Mạnh nhất",
      "jazz": {
@@ -33417,14 +35108,14 @@
     }
    ],
    "core": [
-    "DA_Jax19",
-    "DA_Karthus19",
-    "DA_Lucian19",
+    "DA_Olaf19",
     "DA_Bard19",
+    "DA_Galio19",
     "DA_KSante19",
+    "DA_Swain19",
+    "DA_Locke19",
     "DA_Mel19",
-    "DA_Yorick19",
-    "DA_Vi19"
+    "DA_Yorick19"
    ]
   },
   {
@@ -55590,6 +57281,964 @@
    }
   },
   {
+   "id": "ladder-10-DA_OceanSong19",
+   "augment": "DA_TraitLadder",
+   "augments": [
+    "DA_TraitLadder"
+   ],
+   "rarity": 3,
+   "level": 10,
+   "trait": "DA_OceanSong19",
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Pentakill19",
+     "count": 3,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Choreographer19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Mosher19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "emblemCount": 1,
+   "milestones": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13
+   ],
+   "reached": 10,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Kayn19",
+      "DA_Ziggs19",
+      "DA_Zoe19"
+     ],
+     "add": [
+      "DA_Zoe19",
+      "DA_Ziggs19",
+      "DA_Kayn19"
+     ],
+     "remove": [],
+     "milestones": [
+      2
+     ],
+     "active": [
+      "DA_Arcanist19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ziggs19",
+     "alternatives": {
+      "DA_Zoe19": [
+       "DA_Jax19",
+       "DA_Karthus19",
+       "DA_Katarina19"
+      ],
+      "DA_Ziggs19": [
+       "DA_Karthus19",
+       "DA_Katarina19",
+       "DA_Taric19"
+      ],
+      "DA_Kayn19": [
+       "DA_Jax19",
+       "DA_Sett19",
+       "DA_Taric19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ziggs19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 2,
+     "totalCost": 3,
+     "carry": "DA_Kayn19",
+     "tank": null,
+     "early": [
+      "DA_Zoe19",
+      "DA_Ziggs19",
+      "DA_Kayn19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Kayn19": 21,
+      "DA_Ziggs19": 27,
+      "DA_Zoe19": 22
+     }
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Kayn19",
+      "DA_Ziggs19",
+      "DA_Zoe19",
+      "DA_Viego19"
+     ],
+     "add": [
+      "DA_Viego19"
+     ],
+     "remove": [],
+     "milestones": [
+      3
+     ],
+     "active": [
+      "DA_Arcanist19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ziggs19",
+     "alternatives": {
+      "DA_Viego19": [
+       "DA_Jax19",
+       "DA_Katarina19",
+       "DA_Taric19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ziggs19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 3,
+     "totalCost": 6,
+     "carry": "DA_Viego19",
+     "tank": null,
+     "early": [
+      "DA_Zoe19",
+      "DA_Ziggs19",
+      "DA_Kayn19",
+      "DA_Viego19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Viego19": 21,
+      "DA_Kayn19": 27,
+      "DA_Ziggs19": 22,
+      "DA_Zoe19": 26
+     }
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Kayn19",
+      "DA_Ziggs19",
+      "DA_Zoe19",
+      "DA_Syndra19",
+      "DA_Viego19"
+     ],
+     "add": [
+      "DA_Syndra19"
+     ],
+     "remove": [],
+     "milestones": [
+      4,
+      5
+     ],
+     "active": [
+      "DA_OceanSong19",
+      "DA_Arcanist19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_OceanSong19"
+     ],
+     "emblemHolder": "DA_Ziggs19",
+     "alternatives": {
+      "DA_Syndra19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ziggs19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 9,
+     "carry": "DA_Syndra19",
+     "tank": null,
+     "early": [
+      "DA_Zoe19",
+      "DA_Syndra19",
+      "DA_Ziggs19",
+      "DA_Kayn19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Syndra19": 21,
+      "DA_Viego19": 27,
+      "DA_Kayn19": 22,
+      "DA_Ziggs19": 26,
+      "DA_Zoe19": 23
+     }
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Kayn19",
+      "DA_Ziggs19",
+      "DA_Zoe19",
+      "DA_Jax19",
+      "DA_Syndra19",
+      "DA_Viego19"
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "remove": [],
+     "milestones": [
+      6
+     ],
+     "active": [
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_OceanSong19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_OceanSong19"
+     ],
+     "emblemHolder": "DA_Ziggs19",
+     "alternatives": {
+      "DA_Jax19": [
+       "DA_Yunara19",
+       "DA_Bard19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ziggs19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_OceanSong19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 11,
+     "carry": "DA_Syndra19",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Zoe19",
+      "DA_Syndra19",
+      "DA_Ziggs19",
+      "DA_Kayn19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Syndra19": 21,
+      "DA_Viego19": 27,
+      "DA_Kayn19": 22,
+      "DA_Ziggs19": 26,
+      "DA_Zoe19": 23
+     }
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Kayn19",
+      "DA_Lillia19",
+      "DA_Ziggs19",
+      "DA_Jax19",
+      "DA_Viego19",
+      "DA_19_Ahri",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_19_Ahri",
+      "DA_Lillia19"
+     ],
+     "remove": [
+      "DA_Syndra19",
+      "DA_Zoe19"
+     ],
+     "milestones": [
+      7,
+      8
+     ],
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ziggs19",
+     "alternatives": {
+      "DA_Mel19": [],
+      "DA_19_Ahri": [],
+      "DA_Lillia19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ziggs19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 16,
+     "carry": "DA_19_Ahri",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Lillia19",
+      "DA_Kayn19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Lillia19": 2,
+      "DA_19_Ahri": 21,
+      "DA_Mel19": 27,
+      "DA_Viego19": 22,
+      "DA_Kayn19": 26,
+      "DA_Ziggs19": 23
+     }
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Jax19",
+      "DA_Karthus19",
+      "DA_Viego19",
+      "DA_19_Ahri",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yorick19"
+     ],
+     "add": [
+      "DA_Karthus19",
+      "DA_Yorick19",
+      "DA_Leona19",
+      "DA_Yone19"
+     ],
+     "remove": [
+      "DA_Ziggs19",
+      "DA_Lillia19",
+      "DA_Kayn19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Pentakill19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19",
+     "alternatives": {
+      "DA_Karthus19": [
+       "DA_Olaf19",
+       "DA_Annie19"
+      ],
+      "DA_Yorick19": [
+       "DA_Gnar19",
+       "DA_Olaf19",
+       "DA_Yunara19"
+      ],
+      "DA_Leona19": [
+       "DA_Gragas19"
+      ],
+      "DA_Yone19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Mel19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Pentakill19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 27,
+     "carry": "DA_19_Ahri",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Karthus19",
+      "DA_Jax19",
+      "DA_Viego19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Yorick19": 2,
+      "DA_Jax19": 4,
+      "DA_19_Ahri": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Viego19": 26,
+      "DA_Karthus19": 23
+     }
+    },
+    {
+     "level": 9,
+     "units": [
+      "DA_Jax19",
+      "DA_Karthus19",
+      "DA_Viego19",
+      "DA_19_Ahri",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yorick19",
+      "DA_Vi19"
+     ],
+     "add": [
+      "DA_Vi19"
+     ],
+     "remove": [],
+     "milestones": [
+      9,
+      10
+     ],
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Pentakill19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19",
+     "alternatives": {
+      "DA_Vi19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Mel19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Pentakill19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 32,
+     "carry": "DA_19_Ahri",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Karthus19",
+      "DA_Jax19",
+      "DA_Viego19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Yorick19": 4,
+      "DA_Jax19": 1,
+      "DA_19_Ahri": 21,
+      "DA_Mel19": 27,
+      "DA_Yone19": 22,
+      "DA_Viego19": 26,
+      "DA_Karthus19": 23
+     }
+    },
+    {
+     "level": 10,
+     "units": [
+      "DA_Jax19",
+      "DA_Karthus19",
+      "DA_Viego19",
+      "DA_19_Ahri",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yorick19",
+      "DA_DrMundo19",
+      "DA_Vi19"
+     ],
+     "add": [
+      "DA_DrMundo19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Pentakill19",
+      "DA_Juggernaut19",
+      "DA_Choreographer19",
+      "DA_Mosher19",
+      "DA_Manager19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_KDA19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Mel19",
+     "alternatives": {
+      "DA_DrMundo19": [
+       "DA_Yunara19",
+       "DA_Ziggs19",
+       "DA_Bard19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Mel19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Pentakill19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 37,
+     "carry": "DA_DrMundo19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Karthus19",
+      "DA_Jax19",
+      "DA_Viego19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Yorick19": 4,
+      "DA_Jax19": 1,
+      "DA_DrMundo19": 21,
+      "DA_19_Ahri": 27,
+      "DA_Mel19": 22,
+      "DA_Yone19": 26,
+      "DA_Viego19": 23,
+      "DA_Karthus19": 25
+     }
+    }
+   ],
+   "units": [
+    "DA_Jax19",
+    "DA_Karthus19",
+    "DA_Viego19",
+    "DA_19_Ahri",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_Yone19",
+    "DA_Yorick19",
+    "DA_DrMundo19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_OceanSong19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Oceansong19_Emblem"
+    }
+   ],
+   "activeNonUnique": 11,
+   "totalCost": 37,
+   "carry": "DA_DrMundo19",
+   "tank": "DA_Vi19",
+   "early": [
+    "DA_Karthus19",
+    "DA_Jax19",
+    "DA_Viego19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Vi19": 3,
+    "DA_Leona19": 2,
+    "DA_Yorick19": 4,
+    "DA_Jax19": 1,
+    "DA_DrMundo19": 21,
+    "DA_19_Ahri": 27,
+    "DA_Mel19": 22,
+    "DA_Yone19": 26,
+    "DA_Viego19": 23,
+    "DA_Karthus19": 25
+   }
+  },
+  {
    "id": "ladder-10-DA_Pentakill19",
    "augment": "DA_TraitLadder",
    "augments": [
@@ -60612,8 +63261,8 @@
    "trait": "DA_Virtuosos19",
    "traits": [
     {
-     "trait": "DA_DemonVision19",
-     "count": 3,
+     "trait": "DA_KDA19",
+     "count": 4,
      "tier": 1
     },
     {
@@ -60642,12 +63291,12 @@
      "tier": 1
     },
     {
-     "trait": "DA_Illbeats19",
+     "trait": "DA_Juggernaut19",
      "count": 2,
      "tier": 1
     },
     {
-     "trait": "DA_Juggernaut19",
+     "trait": "DA_Prodigy19",
      "count": 2,
      "tier": 1
     },
@@ -60690,14 +63339,14 @@
     {
      "level": 3,
      "units": [
-      "DA_Katarina19",
-      "DA_Kayn19",
-      "DA_Jax19"
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Gragas19"
      ],
      "add": [
-      "DA_Jax19",
-      "DA_Kayn19",
-      "DA_Katarina19"
+      "DA_Gragas19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
      ],
      "remove": [],
      "milestones": [
@@ -60705,40 +63354,36 @@
       3
      ],
      "active": [
-      "DA_Heartsteel19",
-      "DA_Mosher19",
-      "DA_Virtuosos19"
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Heartsteel19"
      ],
-     "viaEmblem": [
-      "DA_Virtuosos19"
-     ],
-     "emblemHolder": "DA_Jax19",
+     "viaEmblem": [],
+     "emblemHolder": "DA_Gragas19",
      "alternatives": {
-      "DA_Jax19": [
-       "DA_Olaf19",
-       "DA_Illaoi19",
-       "DA_Elise19"
+      "DA_Gragas19": [
+       "DA_Lillia19",
+       "DA_Katarina19",
+       "DA_Lux19"
       ],
-      "DA_Kayn19": [],
-      "DA_Katarina19": [
-       "DA_Nasus19"
-      ]
+      "DA_Neeko19": [],
+      "DA_Ezreal19": []
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Gragas19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Mosher19",
-       "count": 2,
+       "trait": "DA_KDA19",
+       "count": 4,
        "tier": 1
       },
       {
-       "trait": "DA_Virtuosos19",
+       "trait": "DA_Encore19",
        "count": 2,
        "tier": 1
       },
@@ -60749,13 +63394,13 @@
       }
      ],
      "activeNonUnique": 3,
-     "totalCost": 4,
-     "carry": "DA_Katarina19",
-     "tank": "DA_Jax19",
+     "totalCost": 5,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Gragas19",
      "early": [
-      "DA_Katarina19",
-      "DA_Kayn19",
-      "DA_Jax19"
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Ezreal19"
      ],
      "flex": [
       "DA_Vladimir19",
@@ -60763,158 +63408,64 @@
       "DA_Thresh19"
      ],
      "positions": {
-      "DA_Jax19": 3,
-      "DA_Katarina19": 21,
-      "DA_Kayn19": 27
+      "DA_Gragas19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
      }
     },
     {
      "level": 4,
      "units": [
-      "DA_Katarina19",
-      "DA_Ziggs19",
-      "DA_Jax19",
-      "DA_KSante19"
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Gragas19",
+      "DA_Ekko19"
      ],
      "add": [
-      "DA_Ziggs19",
-      "DA_KSante19"
+      "DA_Ekko19"
      ],
-     "remove": [
-      "DA_Kayn19"
-     ],
+     "remove": [],
      "milestones": [
-      4
-     ],
-     "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
-      "DA_Virtuosos19",
-      "DA_Heartsteel19"
-     ],
-     "viaEmblem": [
-      "DA_Virtuosos19"
-     ],
-     "emblemHolder": "DA_Jax19",
-     "alternatives": {
-      "DA_Ziggs19": [
-       "DA_Yunara19",
-       "DA_Camille19"
-      ],
-      "DA_KSante19": []
-     },
-     "emblems": [
-      {
-       "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
-       "item": "DA_Virtuosos19_Emblem"
-      }
-     ],
-     "traits": [
-      {
-       "trait": "DA_Bodyguard19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Swiftstriker19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Virtuosos19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Heartsteel19",
-       "count": 1,
-       "tier": 1
-      }
-     ],
-     "activeNonUnique": 4,
-     "totalCost": 7,
-     "carry": "DA_Katarina19",
-     "tank": "DA_KSante19",
-     "early": [
-      "DA_Katarina19",
-      "DA_Ziggs19",
-      "DA_Jax19",
-      "DA_KSante19"
-     ],
-     "flex": [
-      "DA_Vladimir19",
-      "DA_Jhin19",
-      "DA_Thresh19"
-     ],
-     "positions": {
-      "DA_KSante19": 3,
-      "DA_Jax19": 2,
-      "DA_Katarina19": 21,
-      "DA_Ziggs19": 27
-     }
-    },
-    {
-     "level": 5,
-     "units": [
-      "DA_Ziggs19",
-      "DA_Illaoi19",
-      "DA_Jax19",
-      "DA_KSante19",
-      "DA_Swain19"
-     ],
-     "add": [
-      "DA_Illaoi19",
-      "DA_Swain19"
-     ],
-     "remove": [
-      "DA_Katarina19"
-     ],
-     "milestones": [
+      4,
       5
      ],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
-      "DA_Frontman19",
-      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Encore19",
       "DA_Heartsteel19"
      ],
      "viaEmblem": [],
-     "emblemHolder": "DA_Jax19",
+     "emblemHolder": "DA_Gragas19",
      "alternatives": {
-      "DA_Illaoi19": [
-       "DA_Elise19",
-       "DA_Sett19",
-       "DA_Nasus19"
-      ],
-      "DA_Swain19": []
+      "DA_Ekko19": []
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Gragas19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Arcanist19",
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Bodyguard19",
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Frontman19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Swiftstriker19",
+       "trait": "DA_Prodigy19",
        "count": 2,
        "tier": 1
       },
@@ -60925,14 +63476,14 @@
       }
      ],
      "activeNonUnique": 5,
-     "totalCost": 11,
-     "carry": "DA_Ziggs19",
-     "tank": "DA_KSante19",
+     "totalCost": 8,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Ekko19",
      "early": [
-      "DA_Ziggs19",
-      "DA_Jax19",
-      "DA_Illaoi19",
-      "DA_KSante19"
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Ezreal19",
+      "DA_Ekko19"
      ],
      "flex": [
       "DA_Vladimir19",
@@ -60940,79 +63491,75 @@
       "DA_Thresh19"
      ],
      "positions": {
-      "DA_KSante19": 3,
-      "DA_Swain19": 2,
-      "DA_Illaoi19": 4,
-      "DA_Jax19": 1,
-      "DA_Ziggs19": 21
+      "DA_Ekko19": 3,
+      "DA_Gragas19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
      }
     },
     {
-     "level": 6,
+     "level": 5,
      "units": [
-      "DA_Katarina19",
-      "DA_Ziggs19",
-      "DA_Illaoi19",
-      "DA_Jax19",
-      "DA_KSante19",
-      "DA_Swain19"
+      "DA_Neeko19",
+      "DA_Sett19",
+      "DA_Gragas19",
+      "DA_Lucian19",
+      "DA_Ekko19"
      ],
      "add": [
-      "DA_Katarina19"
+      "DA_Sett19",
+      "DA_Lucian19"
      ],
-     "remove": [],
-     "milestones": [
-      6
+     "remove": [
+      "DA_Ezreal19"
      ],
+     "milestones": [],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
-      "DA_Frontman19",
-      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Juggernaut19",
       "DA_Heartsteel19",
-      "DA_Virtuosos19"
+      "DA_Prodigy19",
+      "DA_Encore19"
      ],
-     "viaEmblem": [
-      "DA_Virtuosos19"
-     ],
-     "emblemHolder": "DA_Jax19",
+     "viaEmblem": [],
+     "emblemHolder": "DA_Gragas19",
      "alternatives": {
-      "DA_Katarina19": [
-       "DA_Nasus19",
-       "DA_RenataGlasc19",
-       "DA_Braum19"
+      "DA_Sett19": [
+       "DA_Katarina19",
+       "DA_Kayn19",
+       "DA_Nasus19"
+      ],
+      "DA_Lucian19": [
+       "DA_Swain19",
+       "DA_Elise19",
+       "DA_Katarina19"
       ]
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Gragas19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Arcanist19",
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Bodyguard19",
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Frontman19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Swiftstriker19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Virtuosos19",
+       "trait": "DA_Prodigy19",
        "count": 2,
        "tier": 1
       },
@@ -61022,15 +63569,15 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 6,
-     "totalCost": 12,
-     "carry": "DA_Katarina19",
-     "tank": "DA_KSante19",
+     "activeNonUnique": 5,
+     "totalCost": 9,
+     "carry": "DA_Lucian19",
+     "tank": "DA_Ekko19",
      "early": [
-      "DA_Katarina19",
-      "DA_Ziggs19",
-      "DA_Jax19",
-      "DA_Illaoi19"
+      "DA_Sett19",
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Lucian19"
      ],
      "flex": [
       "DA_Vladimir19",
@@ -61038,70 +63585,56 @@
       "DA_Thresh19"
      ],
      "positions": {
-      "DA_KSante19": 3,
-      "DA_Swain19": 2,
-      "DA_Illaoi19": 4,
-      "DA_Jax19": 1,
-      "DA_Katarina19": 21,
-      "DA_Ziggs19": 27
+      "DA_Ekko19": 3,
+      "DA_Gragas19": 2,
+      "DA_Sett19": 4,
+      "DA_Lucian19": 21,
+      "DA_Neeko19": 27
      }
     },
     {
-     "level": 7,
+     "level": 6,
      "units": [
-      "DA_Ziggs19",
-      "DA_Illaoi19",
-      "DA_Jax19",
-      "DA_KSante19",
-      "DA_Swain19",
-      "DA_Jhin19",
-      "DA_Yuumi19"
+      "DA_Neeko19",
+      "DA_Sett19",
+      "DA_Gragas19",
+      "DA_Lucian19",
+      "DA_Ekko19",
+      "DA_Galio19"
      ],
      "add": [
-      "DA_Yuumi19",
-      "DA_Jhin19"
+      "DA_Galio19"
      ],
-     "remove": [
-      "DA_Katarina19"
-     ],
+     "remove": [],
      "milestones": [
-      7,
-      8
+      6,
+      7
      ],
      "active": [
-      "DA_Bodyguard19",
-      "DA_Swiftstriker19",
-      "DA_Illbeats19",
+      "DA_KDA19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
       "DA_Frontman19",
+      "DA_Prodigy19",
       "DA_Encore19",
-      "DA_Arcanist19",
-      "DA_Virtuosos19",
-      "DA_Heartsteel19"
+      "DA_Jazz19"
      ],
-     "viaEmblem": [
-      "DA_Virtuosos19"
-     ],
-     "emblemHolder": "DA_Jax19",
+     "viaEmblem": [],
+     "emblemHolder": "DA_Gragas19",
      "alternatives": {
-      "DA_Yuumi19": [],
-      "DA_Jhin19": []
+      "DA_Galio19": []
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Gragas19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Arcanist19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Bodyguard19",
-       "count": 2,
+       "trait": "DA_KDA19",
+       "count": 4,
        "tier": 1
       },
       {
@@ -61115,17 +63648,17 @@
        "tier": 1
       },
       {
-       "trait": "DA_Illbeats19",
+       "trait": "DA_Jazz19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Swiftstriker19",
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Virtuosos19",
+       "trait": "DA_Prodigy19",
        "count": 2,
        "tier": 1
       },
@@ -61135,90 +63668,89 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 8,
-     "totalCost": 19,
-     "carry": "DA_Jhin19",
-     "tank": "DA_KSante19",
+     "activeNonUnique": 7,
+     "totalCost": 12,
+     "carry": "DA_Lucian19",
+     "tank": "DA_Ekko19",
      "early": [
-      "DA_Ziggs19",
-      "DA_Jax19",
-      "DA_Illaoi19",
-      "DA_KSante19"
+      "DA_Sett19",
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Lucian19"
      ],
      "flex": [
       "DA_Vladimir19",
-      "DA_Thresh19",
-      "DA_Nasus19"
+      "DA_Jhin19",
+      "DA_Thresh19"
      ],
      "positions": {
-      "DA_KSante19": 3,
-      "DA_Swain19": 2,
-      "DA_Illaoi19": 4,
-      "DA_Jax19": 1,
-      "DA_Jhin19": 21,
-      "DA_Yuumi19": 27,
-      "DA_Ziggs19": 22
+      "DA_Ekko19": 3,
+      "DA_Galio19": 2,
+      "DA_Gragas19": 4,
+      "DA_Sett19": 1,
+      "DA_Lucian19": 21,
+      "DA_Neeko19": 27
      }
     },
     {
-     "level": 8,
+     "level": 7,
      "units": [
-      "DA_Illaoi19",
-      "DA_Jax19",
-      "DA_KSante19",
+      "DA_Neeko19",
+      "DA_Sett19",
+      "DA_Gragas19",
+      "DA_Ekko19",
       "DA_Swain19",
       "DA_Jhin19",
-      "DA_Locke19",
-      "DA_Mel19",
-      "DA_Yuumi19"
-     ],
-     "add": [
-      "DA_Locke19",
       "DA_Mel19"
      ],
+     "add": [
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Swain19"
+     ],
      "remove": [
-      "DA_Ziggs19"
+      "DA_Galio19",
+      "DA_Lucian19"
      ],
      "milestones": [
+      8,
       9
      ],
      "active": [
-      "DA_Swiftstriker19",
-      "DA_Arcanist19",
-      "DA_Frontman19",
-      "DA_Illbeats19",
-      "DA_Bodyguard19",
-      "DA_Heartsteel19",
+      "DA_Virtuosos19",
       "DA_Encore19",
+      "DA_KDA19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Frontman19",
       "DA_RnB19",
-      "DA_Virtuosos19"
+      "DA_Arcanist19",
+      "DA_Prodigy19"
      ],
      "viaEmblem": [
       "DA_Virtuosos19"
      ],
-     "emblemHolder": "DA_Jax19",
+     "emblemHolder": "DA_Gragas19",
      "alternatives": {
-      "DA_Locke19": [
-       "DA_Yunara19",
-       "DA_Bard19"
-      ],
-      "DA_Mel19": []
+      "DA_Jhin19": [],
+      "DA_Mel19": [],
+      "DA_Swain19": []
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Gragas19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Arcanist19",
-       "count": 2,
+       "trait": "DA_KDA19",
+       "count": 4,
        "tier": 1
       },
       {
-       "trait": "DA_Bodyguard19",
+       "trait": "DA_Arcanist19",
        "count": 2,
        "tier": 1
       },
@@ -61233,12 +63765,12 @@
        "tier": 1
       },
       {
-       "trait": "DA_Illbeats19",
+       "trait": "DA_Juggernaut19",
        "count": 2,
        "tier": 1
       },
       {
-       "trait": "DA_Swiftstriker19",
+       "trait": "DA_Prodigy19",
        "count": 2,
        "tier": 1
       },
@@ -61259,14 +63791,14 @@
       }
      ],
      "activeNonUnique": 9,
-     "totalCost": 26,
+     "totalCost": 18,
      "carry": "DA_Jhin19",
-     "tank": "DA_KSante19",
+     "tank": "DA_Ekko19",
      "early": [
-      "DA_Illaoi19",
-      "DA_Jax19",
-      "DA_Swain19",
-      "DA_KSante19"
+      "DA_Sett19",
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Ekko19"
      ],
      "flex": [
       "DA_Vladimir19",
@@ -61274,70 +63806,71 @@
       "DA_Nasus19"
      ],
      "positions": {
-      "DA_KSante19": 3,
+      "DA_Ekko19": 3,
       "DA_Swain19": 2,
-      "DA_Illaoi19": 4,
-      "DA_Jax19": 1,
+      "DA_Gragas19": 4,
+      "DA_Sett19": 1,
       "DA_Jhin19": 21,
-      "DA_Locke19": 27,
-      "DA_Mel19": 22,
-      "DA_Yuumi19": 26
+      "DA_Mel19": 27,
+      "DA_Neeko19": 22
      }
     },
     {
-     "level": 9,
+     "level": 8,
      "units": [
-      "DA_Olaf19",
-      "DA_Illaoi19",
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Sett19",
       "DA_Jax19",
-      "DA_KSante19",
+      "DA_Ekko19",
       "DA_Swain19",
       "DA_Jhin19",
-      "DA_Locke19",
-      "DA_Mel19",
-      "DA_Yuumi19"
+      "DA_Mel19"
      ],
      "add": [
-      "DA_Olaf19"
+      "DA_Lillia19",
+      "DA_Jax19"
      ],
-     "remove": [],
-     "milestones": [
-      10
+     "remove": [
+      "DA_Gragas19"
      ],
+     "milestones": [],
      "active": [
-      "DA_DemonVision19",
-      "DA_Swiftstriker19",
-      "DA_Arcanist19",
-      "DA_Frontman19",
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_KDA19",
       "DA_Bodyguard19",
       "DA_Heartsteel19",
-      "DA_Illbeats19",
-      "DA_Encore19",
+      "DA_Frontman19",
       "DA_RnB19",
-      "DA_Virtuosos19"
+      "DA_Arcanist19",
+      "DA_Prodigy19"
      ],
      "viaEmblem": [
       "DA_Virtuosos19"
      ],
-     "emblemHolder": "DA_Jax19",
+     "emblemHolder": "DA_Mel19",
      "alternatives": {
-      "DA_Olaf19": [
-       "DA_Vi19",
-       "DA_Varus19",
-       "DA_Camille19"
+      "DA_Lillia19": [
+       "DA_Leona19"
+      ],
+      "DA_Jax19": [
+       "DA_Kennen19",
+       "DA_Olaf19",
+       "DA_Taric19"
       ]
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Mel19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_DemonVision19",
-       "count": 3,
+       "trait": "DA_KDA19",
+       "count": 4,
        "tier": 1
       },
       {
@@ -61361,12 +63894,7 @@
        "tier": 1
       },
       {
-       "trait": "DA_Illbeats19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Swiftstriker19",
+       "trait": "DA_Prodigy19",
        "count": 2,
        "tier": 1
       },
@@ -61386,15 +63914,15 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 10,
-     "totalCost": 27,
+     "activeNonUnique": 9,
+     "totalCost": 19,
      "carry": "DA_Jhin19",
-     "tank": "DA_KSante19",
+     "tank": "DA_Ekko19",
      "early": [
-      "DA_Olaf19",
-      "DA_Jax19",
-      "DA_Illaoi19",
-      "DA_Swain19"
+      "DA_Lillia19",
+      "DA_Sett19",
+      "DA_Neeko19",
+      "DA_Jax19"
      ],
      "flex": [
       "DA_Vladimir19",
@@ -61402,68 +63930,67 @@
       "DA_Nasus19"
      ],
      "positions": {
-      "DA_KSante19": 3,
+      "DA_Ekko19": 3,
       "DA_Swain19": 2,
-      "DA_Illaoi19": 4,
-      "DA_Jax19": 1,
-      "DA_Olaf19": 5,
+      "DA_Jax19": 4,
+      "DA_Lillia19": 1,
+      "DA_Sett19": 5,
       "DA_Jhin19": 21,
-      "DA_Locke19": 27,
-      "DA_Mel19": 22,
-      "DA_Yuumi19": 26
+      "DA_Mel19": 27,
+      "DA_Neeko19": 22
      }
     },
     {
-     "level": 10,
+     "level": 9,
      "units": [
-      "DA_Olaf19",
-      "DA_Illaoi19",
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Sett19",
       "DA_Jax19",
-      "DA_KSante19",
+      "DA_Ekko19",
       "DA_Swain19",
       "DA_Jhin19",
-      "DA_Locke19",
       "DA_Mel19",
-      "DA_Yuumi19",
       "DA_Vi19"
      ],
      "add": [
       "DA_Vi19"
      ],
      "remove": [],
-     "milestones": [],
+     "milestones": [
+      10
+     ],
      "active": [
-      "DA_DemonVision19",
-      "DA_Swiftstriker19",
-      "DA_Arcanist19",
-      "DA_Frontman19",
-      "DA_Juggernaut19",
       "DA_Virtuosos19",
       "DA_Encore19",
-      "DA_RnB19",
       "DA_EDM19",
       "DA_Bodyguard19",
+      "DA_Juggernaut19",
       "DA_Heartsteel19",
-      "DA_Illbeats19"
+      "DA_Frontman19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Prodigy19",
+      "DA_KDA19"
      ],
      "viaEmblem": [
       "DA_Virtuosos19"
      ],
-     "emblemHolder": "DA_Jax19",
+     "emblemHolder": "DA_Mel19",
      "alternatives": {
       "DA_Vi19": []
      },
      "emblems": [
       {
        "trait": "DA_Virtuosos19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Mel19",
        "item": "DA_Virtuosos19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_DemonVision19",
-       "count": 3,
+       "trait": "DA_KDA19",
+       "count": 4,
        "tier": 1
       },
       {
@@ -61492,12 +64019,147 @@
        "tier": 1
       },
       {
-       "trait": "DA_Illbeats19",
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 24,
+     "carry": "DA_Jhin19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Sett19",
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Vladimir19",
+      "DA_Thresh19",
+      "DA_Nasus19"
+     ],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Ekko19": 2,
+      "DA_Swain19": 4,
+      "DA_Jax19": 1,
+      "DA_Lillia19": 5,
+      "DA_Sett19": 0,
+      "DA_Jhin19": 21,
+      "DA_Mel19": 27,
+      "DA_Neeko19": 22
+     }
+    },
+    {
+     "level": 10,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Sett19",
+      "DA_Jax19",
+      "DA_Ekko19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Vi19",
+      "DA_Zeri19"
+     ],
+     "add": [
+      "DA_Zeri19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Virtuosos19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Frontman19",
+      "DA_Arcanist19",
+      "DA_RnB19",
+      "DA_Prodigy19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [
+      "DA_Virtuosos19"
+     ],
+     "emblemHolder": "DA_Mel19",
+     "alternatives": {
+      "DA_Zeri19": [
+       "DA_Yunara19",
+       "DA_Ziggs19",
+       "DA_Bard19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_Virtuosos19",
+       "holder": "DA_Mel19",
+       "item": "DA_Virtuosos19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
       {
        "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
        "count": 2,
        "tier": 1
       },
@@ -61523,14 +64185,14 @@
       }
      ],
      "activeNonUnique": 12,
-     "totalCost": 32,
-     "carry": "DA_Jhin19",
+     "totalCost": 29,
+     "carry": "DA_Zeri19",
      "tank": "DA_Vi19",
      "early": [
-      "DA_Olaf19",
-      "DA_Jax19",
-      "DA_Illaoi19",
-      "DA_Swain19"
+      "DA_Sett19",
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Jax19"
      ],
      "flex": [
       "DA_Vladimir19",
@@ -61539,29 +64201,29 @@
      ],
      "positions": {
       "DA_Vi19": 3,
-      "DA_KSante19": 2,
+      "DA_Ekko19": 2,
       "DA_Swain19": 4,
-      "DA_Illaoi19": 1,
-      "DA_Jax19": 5,
-      "DA_Olaf19": 0,
-      "DA_Jhin19": 21,
-      "DA_Locke19": 27,
+      "DA_Jax19": 1,
+      "DA_Lillia19": 5,
+      "DA_Sett19": 0,
+      "DA_Zeri19": 21,
+      "DA_Jhin19": 27,
       "DA_Mel19": 22,
-      "DA_Yuumi19": 26
+      "DA_Neeko19": 26
      }
     }
    ],
    "units": [
-    "DA_Olaf19",
-    "DA_Illaoi19",
+    "DA_Lillia19",
+    "DA_Neeko19",
+    "DA_Sett19",
     "DA_Jax19",
-    "DA_KSante19",
+    "DA_Ekko19",
     "DA_Swain19",
     "DA_Jhin19",
-    "DA_Locke19",
     "DA_Mel19",
-    "DA_Yuumi19",
-    "DA_Vi19"
+    "DA_Vi19",
+    "DA_Zeri19"
    ],
    "emblems": [
     {
@@ -61571,27 +64233,27 @@
     }
    ],
    "activeNonUnique": 12,
-   "totalCost": 32,
-   "carry": "DA_Jhin19",
+   "totalCost": 29,
+   "carry": "DA_Zeri19",
    "tank": "DA_Vi19",
    "early": [
-    "DA_Olaf19",
-    "DA_Jax19",
-    "DA_Illaoi19",
-    "DA_Swain19"
+    "DA_Sett19",
+    "DA_Lillia19",
+    "DA_Neeko19",
+    "DA_Jax19"
    ],
    "flex": [],
    "positions": {
     "DA_Vi19": 3,
-    "DA_KSante19": 2,
+    "DA_Ekko19": 2,
     "DA_Swain19": 4,
-    "DA_Illaoi19": 1,
-    "DA_Jax19": 5,
-    "DA_Olaf19": 0,
-    "DA_Jhin19": 21,
-    "DA_Locke19": 27,
+    "DA_Jax19": 1,
+    "DA_Lillia19": 5,
+    "DA_Sett19": 0,
+    "DA_Zeri19": 21,
+    "DA_Jhin19": 27,
     "DA_Mel19": 22,
-    "DA_Yuumi19": 26
+    "DA_Neeko19": 26
    }
   },
   {
@@ -63884,8 +66546,8 @@
       "DA_Yuumi19"
      ],
      "add": [
-      "DA_Leona19",
       "DA_Braum19",
+      "DA_Leona19",
       "DA_Yuumi19"
      ],
      "remove": [
@@ -63896,28 +66558,28 @@
       9
      ],
      "active": [
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_RnB19",
       "DA_Arcanist19",
       "DA_Swiftstriker19",
-      "DA_Bodyguard19",
-      "DA_KDA19",
+      "DA_Illbeats19",
       "DA_Heartsteel19",
       "DA_Encore19",
-      "DA_Illbeats19",
-      "DA_RnB19",
-      "DA_Choreographer19"
+      "DA_Bodyguard19"
      ],
      "viaEmblem": [
       "DA_Choreographer19"
      ],
      "emblemHolder": "DA_Ezreal19",
      "alternatives": {
-      "DA_Leona19": [
-       "DA_Lillia19",
-       "DA_Gragas19"
-      ],
       "DA_Braum19": [
        "DA_Illaoi19",
        "DA_Draven19"
+      ],
+      "DA_Leona19": [
+       "DA_Lillia19",
+       "DA_Gragas19"
       ],
       "DA_Yuumi19": []
      },
@@ -63981,8 +66643,8 @@
      "tank": "DA_Leona19",
      "early": [
       "DA_Ziggs19",
-      "DA_Jax19",
       "DA_Ezreal19",
+      "DA_Jax19",
       "DA_Braum19"
      ],
      "flex": [
@@ -64022,17 +66684,17 @@
       10
      ],
      "active": [
-      "DA_EDM19",
-      "DA_Juggernaut19",
-      "DA_Arcanist19",
-      "DA_Swiftstriker19",
-      "DA_Bodyguard19",
-      "DA_KDA19",
-      "DA_Heartsteel19",
-      "DA_Encore19",
       "DA_Illbeats19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19",
+      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_Arcanist19",
       "DA_RnB19",
-      "DA_Choreographer19"
+      "DA_Heartsteel19"
      ],
      "viaEmblem": [
       "DA_Choreographer19"
@@ -70253,12 +72915,12 @@
      "tier": 1
     },
     {
-     "trait": "DA_EDM19",
+     "trait": "DA_Choreographer19",
      "count": 2,
      "tier": 1
     },
     {
-     "trait": "DA_Frontman19",
+     "trait": "DA_EDM19",
      "count": 2,
      "tier": 1
     },
@@ -70280,11 +72942,6 @@
     {
      "trait": "DA_Swiftstriker19",
      "count": 2,
-     "tier": 1
-    },
-    {
-     "trait": "DA_Heartsteel19",
-     "count": 1,
      "tier": 1
     },
     {
@@ -70312,51 +72969,54 @@
      "level": 3,
      "units": [
       "DA_Lillia19",
-      "DA_Sett19",
-      "DA_Jax19"
+      "DA_Neeko19",
+      "DA_Ezreal19"
      ],
      "add": [
-      "DA_Sett19",
-      "DA_Lillia19",
-      "DA_Jax19"
+      "DA_Ezreal19",
+      "DA_Neeko19",
+      "DA_Lillia19"
      ],
      "remove": [],
      "milestones": [
-      2
+      2,
+      3
      ],
      "active": [
       "DA_Heartsteel19",
-      "DA_Bodyguard19"
+      "DA_Encore19",
+      "DA_KDA19"
      ],
      "viaEmblem": [],
-     "emblemHolder": "DA_Jax19",
+     "emblemHolder": "DA_Ezreal19",
      "alternatives": {
-      "DA_Sett19": [
-       "DA_Gragas19",
-       "DA_Kayn19",
-       "DA_Neeko19"
+      "DA_Ezreal19": [
+       "DA_Lucian19"
+      ],
+      "DA_Neeko19": [
+       "DA_Lucian19"
       ],
       "DA_Lillia19": [
-       "DA_Elise19",
-       "DA_Kennen19",
-       "DA_Yunara19"
-      ],
-      "DA_Jax19": [
        "DA_Gragas19",
-       "DA_Elise19",
-       "DA_Kennen19"
+       "DA_Lucian19",
+       "DA_Lux19"
       ]
      },
      "emblems": [
       {
        "trait": "DA_Jazz19",
-       "holder": "DA_Jax19",
+       "holder": "DA_Ezreal19",
        "item": "DA_Jazz19_Emblem"
       }
      ],
      "traits": [
       {
-       "trait": "DA_Bodyguard19",
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
        "count": 2,
        "tier": 1
       },
@@ -70366,14 +73026,14 @@
        "tier": 1
       }
      ],
-     "activeNonUnique": 2,
+     "activeNonUnique": 3,
      "totalCost": 4,
-     "carry": "DA_Jax19",
-     "tank": "DA_Jax19",
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Lillia19",
      "early": [
-      "DA_Sett19",
+      "DA_Neeko19",
       "DA_Lillia19",
-      "DA_Jax19"
+      "DA_Ezreal19"
      ],
      "flex": [
       "DA_Bard19",
@@ -70381,40 +73041,43 @@
       "DA_Lucian19"
      ],
      "positions": {
-      "DA_Jax19": 3,
-      "DA_Lillia19": 2,
-      "DA_Sett19": 4
+      "DA_Lillia19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
      }
     },
     {
      "level": 4,
      "units": [
       "DA_Lillia19",
-      "DA_Sett19",
+      "DA_Neeko19",
       "DA_Jax19",
       "DA_Bard19"
      ],
      "add": [
+      "DA_Jax19",
       "DA_Bard19"
      ],
-     "remove": [],
+     "remove": [
+      "DA_Ezreal19"
+     ],
      "milestones": [
-      3,
       4
      ],
      "active": [
-      "DA_Heartsteel19",
-      "DA_Jazz19",
+      "DA_Bodyguard19",
       "DA_Swiftstriker19",
-      "DA_Bodyguard19"
+      "DA_KDA19",
+      "DA_Jazz19"
      ],
      "viaEmblem": [
       "DA_Jazz19"
      ],
      "emblemHolder": "DA_Jax19",
      "alternatives": {
+      "DA_Jax19": [],
       "DA_Bard19": [
-       "DA_Galio19"
+       "DA_Lucian19"
       ]
      },
      "emblems": [
@@ -70425,6 +73088,11 @@
       }
      ],
      "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
       {
        "trait": "DA_Bodyguard19",
        "count": 2,
@@ -70438,11 +73106,6 @@
       {
        "trait": "DA_Swiftstriker19",
        "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Heartsteel19",
-       "count": 1,
        "tier": 1
       }
      ],
@@ -70452,7 +73115,7 @@
      "tank": "DA_Jax19",
      "early": [
       "DA_Bard19",
-      "DA_Sett19",
+      "DA_Neeko19",
       "DA_Lillia19",
       "DA_Jax19"
      ],
@@ -70463,135 +73126,41 @@
      "positions": {
       "DA_Jax19": 3,
       "DA_Lillia19": 2,
-      "DA_Sett19": 4,
-      "DA_Bard19": 21
+      "DA_Bard19": 21,
+      "DA_Neeko19": 27
      }
     },
     {
      "level": 5,
      "units": [
       "DA_Lillia19",
-      "DA_Sett19",
-      "DA_Gragas19",
+      "DA_Neeko19",
+      "DA_Ezreal19",
       "DA_Jax19",
       "DA_Bard19"
      ],
      "add": [
-      "DA_Gragas19"
+      "DA_Ezreal19"
      ],
      "remove": [],
      "milestones": [
-      5
-     ],
-     "active": [
-      "DA_KDA19",
-      "DA_Jazz19",
-      "DA_Swiftstriker19",
-      "DA_Heartsteel19",
-      "DA_Bodyguard19"
-     ],
-     "viaEmblem": [
-      "DA_Jazz19"
-     ],
-     "emblemHolder": "DA_Jax19",
-     "alternatives": {
-      "DA_Gragas19": [
-       "DA_Swain19",
-       "DA_Elise19",
-       "DA_Neeko19"
-      ]
-     },
-     "emblems": [
-      {
-       "trait": "DA_Jazz19",
-       "holder": "DA_Jax19",
-       "item": "DA_Jazz19_Emblem"
-      }
-     ],
-     "traits": [
-      {
-       "trait": "DA_KDA19",
-       "count": 4,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Bodyguard19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Jazz19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Swiftstriker19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Heartsteel19",
-       "count": 1,
-       "tier": 1
-      }
-     ],
-     "activeNonUnique": 5,
-     "totalCost": 9,
-     "carry": "DA_Bard19",
-     "tank": "DA_Gragas19",
-     "early": [
-      "DA_Bard19",
-      "DA_Sett19",
-      "DA_Lillia19",
-      "DA_Gragas19"
-     ],
-     "flex": [
-      "DA_Galio19",
-      "DA_Lucian19"
-     ],
-     "positions": {
-      "DA_Gragas19": 3,
-      "DA_Jax19": 2,
-      "DA_Lillia19": 4,
-      "DA_Sett19": 1,
-      "DA_Bard19": 21
-     }
-    },
-    {
-     "level": 6,
-     "units": [
-      "DA_Lillia19",
-      "DA_Sett19",
-      "DA_Gragas19",
-      "DA_Jax19",
-      "DA_Bard19",
-      "DA_Swain19"
-     ],
-     "add": [
-      "DA_Swain19"
-     ],
-     "remove": [],
-     "milestones": [
+      5,
       6
      ],
      "active": [
-      "DA_Frontman19",
-      "DA_Jazz19",
+      "DA_Bodyguard19",
       "DA_Swiftstriker19",
-      "DA_Heartsteel19",
       "DA_KDA19",
-      "DA_Bodyguard19"
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_Jazz19"
      ],
      "viaEmblem": [
       "DA_Jazz19"
      ],
      "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Swain19": [
-       "DA_Elise19",
-       "DA_Olaf19",
-       "DA_Taric19"
-      ]
+      "DA_Ezreal19": []
      },
      "emblems": [
       {
@@ -70612,7 +73181,7 @@
        "tier": 1
       },
       {
-       "trait": "DA_Frontman19",
+       "trait": "DA_Encore19",
        "count": 2,
        "tier": 1
       },
@@ -70633,12 +73202,12 @@
       }
      ],
      "activeNonUnique": 6,
-     "totalCost": 12,
+     "totalCost": 9,
      "carry": "DA_Bard19",
-     "tank": "DA_Swain19",
+     "tank": "DA_Jax19",
      "early": [
       "DA_Bard19",
-      "DA_Sett19",
+      "DA_Neeko19",
       "DA_Lillia19",
       "DA_Jax19"
      ],
@@ -70647,54 +73216,165 @@
       "DA_Lucian19"
      ],
      "positions": {
-      "DA_Swain19": 3,
-      "DA_Gragas19": 2,
-      "DA_Jax19": 4,
-      "DA_Lillia19": 1,
-      "DA_Sett19": 5,
-      "DA_Bard19": 21
+      "DA_Jax19": 3,
+      "DA_Lillia19": 2,
+      "DA_Bard19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Neeko19": 22
      }
     },
     {
-     "level": 7,
+     "level": 6,
      "units": [
-      "DA_Sett19",
-      "DA_Gragas19",
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19",
       "DA_Jax19",
-      "DA_Bard19",
-      "DA_Swain19",
-      "DA_Leona19",
-      "DA_Mel19"
+      "DA_Lux19",
+      "DA_Bard19"
      ],
      "add": [
-      "DA_Leona19",
-      "DA_Mel19"
+      "DA_Lux19"
      ],
-     "remove": [
-      "DA_Lillia19"
-     ],
+     "remove": [],
      "milestones": [
-      7,
-      8
+      7
      ],
      "active": [
-      "DA_Arcanist19",
-      "DA_Frontman19",
-      "DA_Jazz19",
+      "DA_Bodyguard19",
       "DA_Swiftstriker19",
       "DA_KDA19",
-      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Prodigy19",
       "DA_Heartsteel19",
-      "DA_RnB19"
+      "DA_Jazz19"
      ],
      "viaEmblem": [
       "DA_Jazz19"
      ],
      "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Leona19": [],
+      "DA_Lux19": [
+       "DA_Ekko19",
+       "DA_Malzahar19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_Jazz19",
+       "holder": "DA_Jax19",
+       "item": "DA_Jazz19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 7,
+     "totalCost": 11,
+     "carry": "DA_Bard19",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Bard19",
+      "DA_Neeko19",
+      "DA_Lillia19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Galio19",
+      "DA_Lucian19"
+     ],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Lillia19": 2,
+      "DA_Bard19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Lux19": 22,
+      "DA_Neeko19": 26
+     }
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Neeko19",
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Annie19"
+     ],
+     "remove": [
+      "DA_Lillia19",
+      "DA_Lux19"
+     ],
+     "milestones": [
+      8
+     ],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Leona19": [
+       "DA_Gragas19",
+       "DA_Ekko19"
+      ],
       "DA_Mel19": [
-       "DA_Annie19"
+       "DA_Ekko19"
+      ],
+      "DA_Annie19": [
+       "DA_Ziggs19",
+       "DA_Zoe19",
+       "DA_Karthus19"
       ]
      },
      "emblems": [
@@ -70721,7 +73401,7 @@
        "tier": 1
       },
       {
-       "trait": "DA_Frontman19",
+       "trait": "DA_Encore19",
        "count": 2,
        "tier": 1
       },
@@ -70747,13 +73427,135 @@
       }
      ],
      "activeNonUnique": 8,
-     "totalCost": 19,
+     "totalCost": 18,
      "carry": "DA_Mel19",
      "tank": "DA_Leona19",
      "early": [
       "DA_Bard19",
-      "DA_Sett19",
-      "DA_Gragas19",
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Annie19"
+     ],
+     "flex": [
+      "DA_Galio19",
+      "DA_Lucian19"
+     ],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Annie19": 2,
+      "DA_Jax19": 4,
+      "DA_Mel19": 21,
+      "DA_Bard19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Neeko19": 26
+     }
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Neeko19",
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "remove": [],
+     "milestones": [
+      9,
+      10
+     ],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Jazz19",
+      "DA_Prodigy19",
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [
+      "DA_Jazz19"
+     ],
+     "emblemHolder": "DA_Jax19",
+     "alternatives": {
+      "DA_Ekko19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_Jazz19",
+       "holder": "DA_Jax19",
+       "item": "DA_Jazz19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 21,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Bard19",
+      "DA_Neeko19",
+      "DA_Annie19",
       "DA_Jax19"
      ],
      "flex": [
@@ -70762,53 +73564,68 @@
      ],
      "positions": {
       "DA_Leona19": 3,
-      "DA_Swain19": 2,
-      "DA_Gragas19": 4,
+      "DA_Ekko19": 2,
+      "DA_Annie19": 4,
       "DA_Jax19": 1,
-      "DA_Sett19": 5,
       "DA_Mel19": 21,
-      "DA_Bard19": 27
+      "DA_Bard19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Neeko19": 26
      }
     },
     {
-     "level": 8,
+     "level": 9,
      "units": [
-      "DA_Sett19",
-      "DA_Taric19",
-      "DA_Gragas19",
+      "DA_Annie19",
       "DA_Jax19",
       "DA_Bard19",
-      "DA_Swain19",
+      "DA_19_Ahri",
       "DA_Leona19",
-      "DA_Mel19"
+      "DA_Mel19",
+      "DA_DrMundo19",
+      "DA_Nidalee19",
+      "DA_Vi19"
      ],
      "add": [
-      "DA_Taric19"
+      "DA_Nidalee19",
+      "DA_Vi19",
+      "DA_19_Ahri",
+      "DA_DrMundo19"
      ],
-     "remove": [],
-     "milestones": [
-      9
+     "remove": [
+      "DA_Ekko19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
      ],
+     "milestones": [],
      "active": [
-      "DA_RnB19",
-      "DA_Arcanist19",
-      "DA_KDA19",
+      "DA_Choreographer19",
+      "DA_EDM19",
       "DA_Juggernaut19",
-      "DA_Jazz19",
-      "DA_Swiftstriker19",
+      "DA_KDA19",
       "DA_Bodyguard19",
-      "DA_Frontman19",
-      "DA_Heartsteel19"
+      "DA_Manager19",
+      "DA_Arcanist19",
+      "DA_RnB19",
+      "DA_Jazz19",
+      "DA_Swiftstriker19"
      ],
      "viaEmblem": [
       "DA_Jazz19"
      ],
      "emblemHolder": "DA_Jax19",
      "alternatives": {
-      "DA_Taric19": [
-       "DA_Olaf19",
-       "DA_Annie19",
-       "DA_Braum19"
+      "DA_Nidalee19": [
+       "DA_Kayn19",
+       "DA_Sett19",
+       "DA_RenataGlasc19"
+      ],
+      "DA_Vi19": [],
+      "DA_19_Ahri": [],
+      "DA_DrMundo19": [
+       "DA_Kayn19",
+       "DA_Sett19",
+       "DA_KSante19"
       ]
      },
      "emblems": [
@@ -70835,135 +73652,12 @@
        "tier": 1
       },
       {
-       "trait": "DA_Frontman19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Jazz19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Juggernaut19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Swiftstriker19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Heartsteel19",
-       "count": 1,
-       "tier": 1
-      },
-      {
-       "trait": "DA_RnB19",
-       "count": 1,
-       "tier": 1
-      }
-     ],
-     "activeNonUnique": 9,
-     "totalCost": 20,
-     "carry": "DA_Mel19",
-     "tank": "DA_Leona19",
-     "early": [
-      "DA_Bard19",
-      "DA_Sett19",
-      "DA_Taric19",
-      "DA_Gragas19"
-     ],
-     "flex": [
-      "DA_Galio19",
-      "DA_Lucian19"
-     ],
-     "positions": {
-      "DA_Leona19": 3,
-      "DA_Swain19": 2,
-      "DA_Gragas19": 4,
-      "DA_Jax19": 1,
-      "DA_Sett19": 5,
-      "DA_Taric19": 0,
-      "DA_Mel19": 21,
-      "DA_Bard19": 27
-     }
-    },
-    {
-     "level": 9,
-     "units": [
-      "DA_Sett19",
-      "DA_Gragas19",
-      "DA_Jax19",
-      "DA_Bard19",
-      "DA_Swain19",
-      "DA_Leona19",
-      "DA_Mel19",
-      "DA_DrMundo19",
-      "DA_Vi19"
-     ],
-     "add": [
-      "DA_DrMundo19",
-      "DA_Vi19"
-     ],
-     "remove": [
-      "DA_Taric19"
-     ],
-     "milestones": [
-      10
-     ],
-     "active": [
-      "DA_Manager19",
-      "DA_Heartsteel19",
-      "DA_Frontman19",
-      "DA_RnB19",
-      "DA_Arcanist19",
-      "DA_KDA19",
-      "DA_Juggernaut19",
-      "DA_Jazz19",
-      "DA_Swiftstriker19",
-      "DA_EDM19",
-      "DA_Bodyguard19"
-     ],
-     "viaEmblem": [
-      "DA_Jazz19"
-     ],
-     "emblemHolder": "DA_Jax19",
-     "alternatives": {
-      "DA_DrMundo19": [],
-      "DA_Vi19": []
-     },
-     "emblems": [
-      {
-       "trait": "DA_Jazz19",
-       "holder": "DA_Jax19",
-       "item": "DA_Jazz19_Emblem"
-      }
-     ],
-     "traits": [
-      {
-       "trait": "DA_KDA19",
-       "count": 4,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Arcanist19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Bodyguard19",
+       "trait": "DA_Choreographer19",
        "count": 2,
        "tier": 1
       },
       {
        "trait": "DA_EDM19",
-       "count": 2,
-       "tier": 1
-      },
-      {
-       "trait": "DA_Frontman19",
        "count": 2,
        "tier": 1
       },
@@ -70988,24 +73682,18 @@
        "tier": 1
       },
       {
-       "trait": "DA_Heartsteel19",
-       "count": 1,
-       "tier": 1
-      },
-      {
        "trait": "DA_RnB19",
        "count": 1,
        "tier": 1
       }
      ],
-     "activeNonUnique": 11,
-     "totalCost": 29,
+     "activeNonUnique": 10,
+     "totalCost": 34,
      "carry": "DA_DrMundo19",
      "tank": "DA_Vi19",
      "early": [
       "DA_Bard19",
-      "DA_Sett19",
-      "DA_Gragas19",
+      "DA_Annie19",
       "DA_Jax19"
      ],
      "flex": [
@@ -71015,25 +73703,25 @@
      "positions": {
       "DA_Vi19": 3,
       "DA_Leona19": 2,
-      "DA_Swain19": 4,
-      "DA_Gragas19": 1,
-      "DA_Jax19": 5,
-      "DA_Sett19": 0,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
       "DA_DrMundo19": 21,
-      "DA_Mel19": 27,
-      "DA_Bard19": 22
+      "DA_Nidalee19": 27,
+      "DA_19_Ahri": 22,
+      "DA_Mel19": 26,
+      "DA_Bard19": 23
      }
     }
    ],
    "units": [
-    "DA_Sett19",
-    "DA_Gragas19",
+    "DA_Annie19",
     "DA_Jax19",
     "DA_Bard19",
-    "DA_Swain19",
+    "DA_19_Ahri",
     "DA_Leona19",
     "DA_Mel19",
     "DA_DrMundo19",
+    "DA_Nidalee19",
     "DA_Vi19"
    ],
    "emblems": [
@@ -71043,13 +73731,12 @@
      "item": "DA_Jazz19_Emblem"
     }
    ],
-   "activeNonUnique": 11,
-   "totalCost": 29,
+   "activeNonUnique": 10,
+   "totalCost": 34,
    "carry": "DA_DrMundo19",
    "tank": "DA_Vi19",
    "early": [
-    "DA_Sett19",
-    "DA_Gragas19",
+    "DA_Annie19",
     "DA_Jax19",
     "DA_Bard19"
    ],
@@ -71057,13 +73744,13 @@
    "positions": {
     "DA_Vi19": 3,
     "DA_Leona19": 2,
-    "DA_Swain19": 4,
-    "DA_Gragas19": 1,
-    "DA_Jax19": 5,
-    "DA_Sett19": 0,
+    "DA_Annie19": 4,
+    "DA_Jax19": 1,
     "DA_DrMundo19": 21,
-    "DA_Mel19": 27,
-    "DA_Bard19": 22
+    "DA_Nidalee19": 27,
+    "DA_19_Ahri": 22,
+    "DA_Mel19": 26,
+    "DA_Bard19": 23
    }
   },
   {
@@ -74526,6 +77213,840 @@
    }
   },
   {
+   "id": "ladder-9-DA_OceanSong19",
+   "augment": "DA_TraitLadder",
+   "augments": [
+    "DA_TraitLadder"
+   ],
+   "rarity": 3,
+   "level": 9,
+   "trait": "DA_OceanSong19",
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "emblemCount": 1,
+   "milestones": [
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9,
+    10,
+    13
+   ],
+   "reached": 10,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "add": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Neeko19"
+     ],
+     "remove": [],
+     "milestones": [
+      2,
+      3
+     ],
+     "active": [
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_Lillia19": [
+       "DA_Gragas19",
+       "DA_Lux19"
+      ],
+      "DA_Ezreal19": [],
+      "DA_Neeko19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 3,
+     "totalCost": 4,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Lillia19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Lillia19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     }
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Jax19"
+     ],
+     "add": [
+      "DA_Jax19"
+     ],
+     "remove": [],
+     "milestones": [
+      4
+     ],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_Jax19": [
+       "DA_Ekko19",
+       "DA_Kennen19",
+       "DA_Lux19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 4,
+     "totalCost": 6,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Ezreal19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Lillia19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     }
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Jax19"
+     ],
+     "add": [
+      "DA_Ziggs19"
+     ],
+     "remove": [],
+     "milestones": [
+      5
+     ],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_Ziggs19": [
+       "DA_Ekko19",
+       "DA_Yunara19",
+       "DA_Lux19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 7,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Ziggs19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Lillia19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27,
+      "DA_Ziggs19": 22
+     }
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19"
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "remove": [],
+     "milestones": [
+      6
+     ],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Prodigy19",
+      "DA_Encore19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_Ekko19": [
+       "DA_Zoe19",
+       "DA_Annie19",
+       "DA_Karthus19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 10,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Ekko19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Ekko19": 3,
+      "DA_Jax19": 2,
+      "DA_Lillia19": 4,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27,
+      "DA_Ziggs19": 22
+     }
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Leona19"
+     ],
+     "remove": [
+      "DA_Lillia19"
+     ],
+     "milestones": [
+      7,
+      8
+     ],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_Mel19": [
+       "DA_Annie19"
+      ],
+      "DA_Leona19": [
+       "DA_Gragas19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 17,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Ekko19": 2,
+      "DA_Jax19": 4,
+      "DA_Mel19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Neeko19": 22,
+      "DA_Ziggs19": 26
+     }
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Neeko19",
+      "DA_Taric19",
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Taric19"
+     ],
+     "remove": [],
+     "milestones": [
+      9
+     ],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_Taric19": [
+       "DA_Olaf19",
+       "DA_Annie19",
+       "DA_Gragas19"
+      ]
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 18,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Taric19",
+      "DA_Ziggs19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Ekko19": 2,
+      "DA_Jax19": 4,
+      "DA_Taric19": 1,
+      "DA_Mel19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Neeko19": 22,
+      "DA_Ziggs19": 26
+     }
+    },
+    {
+     "level": 9,
+     "units": [
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_DrMundo19",
+      "DA_Vi19"
+     ],
+     "add": [
+      "DA_DrMundo19",
+      "DA_Vi19"
+     ],
+     "remove": [
+      "DA_Taric19"
+     ],
+     "milestones": [
+      10
+     ],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_EDM19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_KDA19",
+      "DA_Manager19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": "DA_Ezreal19",
+     "alternatives": {
+      "DA_DrMundo19": [],
+      "DA_Vi19": []
+     },
+     "emblems": [
+      {
+       "trait": "DA_OceanSong19",
+       "holder": "DA_Ezreal19",
+       "item": "DA_Oceansong19_Emblem"
+      }
+     ],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 27,
+     "carry": "DA_DrMundo19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Jax19"
+     ],
+     "flex": [
+      "DA_Taliyah19",
+      "DA_Graves19",
+      "DA_Zac19"
+     ],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Jax19": 1,
+      "DA_DrMundo19": 21,
+      "DA_Mel19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Neeko19": 26,
+      "DA_Ziggs19": 23
+     }
+    }
+   ],
+   "units": [
+    "DA_Neeko19",
+    "DA_Ziggs19",
+    "DA_Ezreal19",
+    "DA_Jax19",
+    "DA_Ekko19",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_DrMundo19",
+    "DA_Vi19"
+   ],
+   "emblems": [
+    {
+     "trait": "DA_OceanSong19",
+     "holder": "DA_DrMundo19",
+     "item": "DA_Oceansong19_Emblem"
+    }
+   ],
+   "activeNonUnique": 11,
+   "totalCost": 27,
+   "carry": "DA_DrMundo19",
+   "tank": "DA_Vi19",
+   "early": [
+    "DA_Ziggs19",
+    "DA_Neeko19",
+    "DA_Ezreal19",
+    "DA_Jax19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Vi19": 3,
+    "DA_Leona19": 2,
+    "DA_Ekko19": 4,
+    "DA_Jax19": 1,
+    "DA_DrMundo19": 21,
+    "DA_Mel19": 27,
+    "DA_Ezreal19": 22,
+    "DA_Neeko19": 26,
+    "DA_Ziggs19": 23
+   }
+  },
+  {
    "id": "ladder-9-DA_Pentakill19",
    "augment": "DA_TraitLadder",
    "augments": [
@@ -77157,9 +80678,9 @@
       "DA_Jax19"
      ],
      "add": [
-      "DA_Neeko19",
       "DA_Jax19",
-      "DA_Lillia19"
+      "DA_Lillia19",
+      "DA_Neeko19"
      ],
      "remove": [],
      "milestones": [
@@ -77167,31 +80688,31 @@
       3
      ],
      "active": [
-      "DA_KDA19",
       "DA_Bodyguard19",
-      "DA_Swiftstriker19"
+      "DA_Swiftstriker19",
+      "DA_KDA19"
      ],
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Neeko19",
+     "emblemHolder": "DA_Lillia19",
      "alternatives": {
-      "DA_Neeko19": [
-       "DA_Kayn19",
-       "DA_Sett19",
-       "DA_Ezreal19"
-      ],
       "DA_Jax19": [
        "DA_Ezreal19"
       ],
       "DA_Lillia19": [
+       "DA_Ezreal19"
+      ],
+      "DA_Neeko19": [
+       "DA_Kayn19",
+       "DA_Sett19",
        "DA_Ezreal19"
       ]
      },
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Neeko19",
+       "holder": "DA_Lillia19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
@@ -77218,8 +80739,8 @@
      "tank": "DA_Jax19",
      "early": [
       "DA_Jax19",
-      "DA_Neeko19",
-      "DA_Lillia19"
+      "DA_Lillia19",
+      "DA_Neeko19"
      ],
      "flex": [
       "DA_Zeri19",
@@ -77249,23 +80770,23 @@
       5
      ],
      "active": [
-      "DA_Heartsteel19",
-      "DA_Encore19",
       "DA_KDA19",
+      "DA_Encore19",
       "DA_Bodyguard19",
-      "DA_Swiftstriker19"
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
      ],
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Neeko19",
+     "emblemHolder": "DA_Lillia19",
      "alternatives": {
       "DA_Ezreal19": []
      },
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Neeko19",
+       "holder": "DA_Lillia19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
@@ -77335,17 +80856,17 @@
       6
      ],
      "active": [
-      "DA_KDA19",
-      "DA_Encore19",
-      "DA_Prodigy19",
       "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Prodigy19",
       "DA_Bodyguard19",
       "DA_Swiftstriker19"
      ],
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Neeko19",
+     "emblemHolder": "DA_Lillia19",
      "alternatives": {
       "DA_Ekko19": [
        "DA_Lux19",
@@ -77355,7 +80876,7 @@
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Neeko19",
+       "holder": "DA_Lillia19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
@@ -77432,18 +80953,18 @@
       7
      ],
      "active": [
-      "DA_KDA19",
-      "DA_Encore19",
-      "DA_Prodigy19",
-      "DA_Juggernaut19",
       "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19",
+      "DA_Prodigy19",
       "DA_Bodyguard19",
-      "DA_Swiftstriker19"
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19"
      ],
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Neeko19",
+     "emblemHolder": "DA_Lillia19",
      "alternatives": {
       "DA_Annie19": [
        "DA_Olaf19",
@@ -77454,7 +80975,7 @@
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Neeko19",
+       "holder": "DA_Lillia19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
@@ -77503,7 +81024,7 @@
       "DA_Jax19",
       "DA_Neeko19",
       "DA_Lillia19",
-      "DA_Annie19"
+      "DA_Ezreal19"
      ],
      "flex": [
       "DA_Zeri19",
@@ -77531,8 +81052,8 @@
       "DA_Mel19"
      ],
      "add": [
-      "DA_Mel19",
-      "DA_Leona19"
+      "DA_Leona19",
+      "DA_Mel19"
      ],
      "remove": [
       "DA_Lillia19"
@@ -77542,28 +81063,28 @@
       9
      ],
      "active": [
-      "DA_RnB19",
-      "DA_Arcanist19",
       "DA_KDA19",
       "DA_Bodyguard19",
+      "DA_Heartsteel19",
       "DA_Encore19",
       "DA_Prodigy19",
-      "DA_Juggernaut19",
-      "DA_Heartsteel19",
-      "DA_Swiftstriker19"
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Swiftstriker19",
+      "DA_Juggernaut19"
      ],
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Neeko19",
+     "emblemHolder": "DA_Leona19",
      "alternatives": {
-      "DA_Mel19": [],
-      "DA_Leona19": []
+      "DA_Leona19": [],
+      "DA_Mel19": []
      },
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Neeko19",
+       "holder": "DA_Leona19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
@@ -77621,8 +81142,8 @@
      "early": [
       "DA_Jax19",
       "DA_Neeko19",
-      "DA_Annie19",
-      "DA_Ezreal19"
+      "DA_Ezreal19",
+      "DA_Annie19"
      ],
      "flex": [
       "DA_Zeri19",
@@ -77658,8 +81179,8 @@
       "DA_Olaf19"
      ],
      "remove": [
-      "DA_Neeko19",
       "DA_Ezreal19",
+      "DA_Neeko19",
       "DA_Ekko19"
      ],
      "milestones": [],
@@ -77677,7 +81198,7 @@
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Mel19",
+     "emblemHolder": "DA_Leona19",
      "alternatives": {
       "DA_19_Ahri": [],
       "DA_Viego19": [],
@@ -77693,7 +81214,7 @@
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Mel19",
+       "holder": "DA_Leona19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
@@ -77809,7 +81330,7 @@
      "viaEmblem": [
       "DA_Swiftstriker19"
      ],
-     "emblemHolder": "DA_Mel19",
+     "emblemHolder": "DA_Leona19",
      "alternatives": {
       "DA_DrMundo19": [],
       "DA_Vi19": []
@@ -77817,7 +81338,7 @@
      "emblems": [
       {
        "trait": "DA_Swiftstriker19",
-       "holder": "DA_Mel19",
+       "holder": "DA_Leona19",
        "item": "DA_Swiftstriker19_Emblem"
       }
      ],
