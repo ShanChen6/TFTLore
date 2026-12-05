@@ -256,27 +256,44 @@ if (sona) {
     .sort((a, b) => a.loss - b.loss || a.c.cost - b.c.cost)
     .slice(0, 3)
     .map((x) => x.c.id);
-  const withSona = boardFor({ size: 10, forced: [sona], keep: ten, seed: `${key}-sona` });
-  const path = [
-    unlockStep({
-      units: ten,
-      level: 10,
-      label: "Mở khóa",
-      note: `Cấp 10. Tướng Collab mỗi trận khác nhau: thay ${flexSlots.map((id) => champById.get(id).name).join(", ")} bằng tướng Collab của trận để chúng được truyền cảm hứng đủ 20 lần.`,
-    }),
-    unlockStep({
-      units: withSona,
-      prev: ten,
-      level: 10,
-      label: "Có Sona",
-      note: "Sona xuất hiện trong shop.",
+  // Nhà Sản Xuất: Sona chọn 1 ban nhạc khi triển khai và nhận Tộc/Hệ của ban đó → mỗi ban một đội hình
+  const BANDS = ["DA_Heartsteel19", "DA_IonicSpark19", "DA_KDA19", "DA_Pentakill19", "DA_TrueDamage19"].filter((t) =>
+    set.traits.some((x) => x.id === t),
+  );
+  const tname = (t) => set.traits.find((x) => x.id === t).name;
+  for (const band of BANDS) {
+    const sonaB = { ...sona, traits: [...sona.traits, band] };
+    const withSona = boardFor({ size: 10, forced: [sonaB], keep: ten, seed: `${key}-${band}`, focus: band });
+    const path = [
+      unlockStep({
+        units: ten,
+        level: 10,
+        label: "Mở khóa",
+        note: `Cấp 10. Tướng Collab mỗi trận khác nhau: thay ${flexSlots.map((id) => champById.get(id).name).join(", ")} bằng tướng Collab của trận để chúng được truyền cảm hứng đủ 20 lần.`,
+      }),
+      unlockStep({
+        units: withSona,
+        prev: ten,
+        level: 10,
+        label: `Sona + ${tname(band)}`,
+        note: `Sona xuất hiện: khi triển khai, chọn ban nhạc ${tname(band)} để Sona tính là 1 tướng ${tname(band)}.`,
+        target: sona.id,
+        carry: sona.id,
+      }),
+    ];
+    path[0].flexSlots = flexSlots;
+    path[0].flexLabel = "Ô linh hoạt cho tướng Collab của trận";
+    unlockComps.push({
+      id: `${key}-${band}`,
       target: sona.id,
-      carry: sona.id,
-    }),
-  ];
-  path[0].flexSlots = flexSlots;
-  path[0].flexLabel = "Ô linh hoạt cho tướng Collab của trận";
-  unlockComps.push({ id: key, target: sona.id, focus: null, augments: [], ...path.at(-1), level: 10, path });
+      focus: band,
+      sonaBand: band,
+      augments: [],
+      ...path.at(-1),
+      level: 10,
+      path,
+    });
+  }
 }
 
 const out = {
