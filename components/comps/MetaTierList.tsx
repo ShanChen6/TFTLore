@@ -116,7 +116,7 @@ function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onCl
   return (
     <div
       ref={ref}
-      className="mt-3 grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3 sm:p-4 lg:grid-cols-[17rem_minmax(0,1fr)]"
+      className="mt-3 grid scroll-mt-24 grid-cols-[minmax(0,1fr)] gap-3 rounded-2xl border border-white/10 bg-white/[0.02] p-3 sm:p-4 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15rem]"
     >
       {/* cột trái: chủ lực + Lõi Nâng Cấp */}
       <div className="contents lg:grid lg:content-start lg:gap-3">
@@ -167,8 +167,8 @@ function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onCl
         )}
       </div>
 
-      {/* cột phải */}
-      <div className="grid min-w-0 content-start gap-3">
+      {/* cột giữa: đội hình + bàn cờ */}
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3">
         <section className="relative flex flex-wrap items-center gap-2 rounded-xl border border-white/[0.07] bg-slate-950/40 p-3 pr-12">
           <div className="flex flex-wrap gap-1.5">
             {v.units.map((u) => (
@@ -197,108 +197,105 @@ function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onCl
           </button>
         </section>
 
-        <div className="grid grid-cols-[minmax(0,1fr)] gap-3 sm:grid-cols-3">
-          <Panel title="Tướng đầu trận">
-            <UnitRow list={c.early} />
-          </Panel>
-          <Panel title="Trang bị ưu tiên">
-            {c.itemPriority.length ? (
-              <div className="flex flex-wrap items-center justify-center gap-1">
-                {c.itemPriority.map((it, i) => (
-                  <span key={i} className="flex items-center gap-1">
-                    {i > 0 && <IconArrowRight aria-hidden className="h-3.5 w-3.5 text-white/35" />}
-                    <Image
-                      src={it.icon}
-                      alt={it.name}
-                      title={it.name}
-                      width={36}
-                      height={36}
-                      className="h-9 w-9 rounded"
-                    />
-                  </span>
-                ))}
-              </div>
-            ) : (
-              <p className="text-center text-xs text-white/50">Không có</p>
+        <Panel title="Bàn cờ mẫu" className="relative">
+          <Link
+            href={v.href}
+            title="Mở trong Xếp đội hình"
+            className="absolute top-2 right-2 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-amber-300/40 bg-amber-300/10 px-2.5 text-xs font-semibold text-amber-100 transition hover:border-amber-300/70 hover:bg-amber-300/20"
+          >
+            <IconBuilder aria-hidden className="h-4 w-4" />
+            <span className="hidden sm:inline">Xếp đội hình</span>
+          </Link>
+          <MiniBoard
+            rows={v.board.rows}
+            cols={v.board.cols}
+            units={v.board.units}
+            maxCell={112}
+            wrap={(id, node) => (
+              <ChampHover key={id} id={id}>
+                {node}
+              </ChampHover>
             )}
-          </Panel>
-          <Panel title="Bàn tối đa">
-            {c.maxCap.length ? (
-              <ul className="flex flex-wrap justify-center gap-2">
-                {c.maxCap.map((s) => (
-                  <li
-                    key={s.unit.id}
-                    title={s.replaces.length ? `Thay ${s.replaces.map((r) => r.name).join(", ")}` : undefined}
-                    className="flex flex-col items-center"
-                  >
-                    <ChampHover id={s.unit.id}>
-                      <HexPortrait name={s.unit.name} icon={s.unit.icon} cost={s.unit.cost} size={40} />
-                    </ChampHover>
-                    {s.replaces.length > 0 && (
-                      <span className="mt-0.5 max-w-16 truncate text-[10px] text-white/45">
-                        thay {s.replaces.map((r) => r.name).join(", ")}
-                      </span>
-                    )}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="text-center text-xs text-white/50">Không có</p>
-            )}
-          </Panel>
-        </div>
+          />
+        </Panel>
+      </div>
 
-        <div
-          className={`grid grid-cols-[minmax(0,1fr)] gap-3 ${c.altBuilds.length ? "xl:grid-cols-[minmax(0,1fr)_14rem]" : ""}`}
-        >
-          <Panel title="Bàn cờ mẫu" className="relative">
-            <Link
-              href={v.href}
-              title="Mở trong Xếp đội hình"
-              className="absolute top-2 right-2 inline-flex min-h-9 items-center gap-1.5 rounded-md border border-amber-300/40 bg-amber-300/10 px-2.5 text-xs font-semibold text-amber-100 transition hover:border-amber-300/70 hover:bg-amber-300/20"
-            >
-              <IconBuilder aria-hidden className="h-4 w-4" />
-              <span className="hidden sm:inline">Xếp đội hình</span>
-            </Link>
-            <MiniBoard
-              rows={v.board.rows}
-              cols={v.board.cols}
-              units={v.board.units}
-              maxCell={84}
-              wrap={(id, node) => (
-                <ChampHover key={id} id={id}>
-                  {node}
-                </ChampHover>
-              )}
-            />
-          </Panel>
-          {c.altBuilds.length > 0 && (
-            <Panel title="Build thay thế">
-              <ul className="space-y-2">
-                {c.altBuilds.map((u, i) => (
-                  <li key={i} className="flex items-center gap-2">
-                    <ChampHover id={u.id}>
-                      <HexPortrait name={u.name} icon={u.icon} cost={u.cost} size={40} />
-                    </ChampHover>
-                    <span className="flex gap-1">
-                      {u.items.map((it, j) => (
-                        <Image
-                          key={j}
-                          src={it.icon}
-                          alt={it.name}
-                          title={it.name}
-                          width={28}
-                          height={28}
-                          className="h-7 w-7 rounded"
-                        />
-                      ))}
-                    </span>
-                  </li>
-                ))}
-              </ul>
-            </Panel>
+      {/* cột phải: đầu trận, trang bị, bàn tối đa xếp dọc */}
+      <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 sm:grid-cols-3 lg:col-span-2 xl:col-span-1 xl:grid-cols-1">
+        <Panel title="Tướng đầu trận">
+          <UnitRow list={c.early} />
+        </Panel>
+        <Panel title="Trang bị ưu tiên">
+          {c.itemPriority.length ? (
+            <div className="flex flex-wrap items-center justify-center gap-1">
+              {c.itemPriority.map((it, i) => (
+                <span key={i} className="flex items-center gap-1">
+                  {i > 0 && <IconArrowRight aria-hidden className="h-3.5 w-3.5 text-white/35" />}
+                  <Image
+                    src={it.icon}
+                    alt={it.name}
+                    title={it.name}
+                    width={36}
+                    height={36}
+                    className="h-9 w-9 rounded"
+                  />
+                </span>
+              ))}
+            </div>
+          ) : (
+            <p className="text-center text-xs text-white/50">Không có</p>
           )}
-        </div>
+        </Panel>
+        <Panel title="Bàn tối đa">
+          {c.maxCap.length ? (
+            <ul className="flex flex-wrap justify-center gap-2">
+              {c.maxCap.map((s) => (
+                <li
+                  key={s.unit.id}
+                  title={s.replaces.length ? `Thay ${s.replaces.map((r) => r.name).join(", ")}` : undefined}
+                  className="flex flex-col items-center"
+                >
+                  <ChampHover id={s.unit.id}>
+                    <HexPortrait name={s.unit.name} icon={s.unit.icon} cost={s.unit.cost} size={40} />
+                  </ChampHover>
+                  {s.replaces.length > 0 && (
+                    <span className="mt-0.5 max-w-16 truncate text-[10px] text-white/45">
+                      thay {s.replaces.map((r) => r.name).join(", ")}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          ) : (
+            <p className="text-center text-xs text-white/50">Không có</p>
+          )}
+        </Panel>
+        {c.altBuilds.length > 0 && (
+          <Panel title="Build thay thế">
+            <ul className="space-y-2">
+              {c.altBuilds.map((u, i) => (
+                <li key={i} className="flex items-center gap-2">
+                  <ChampHover id={u.id}>
+                    <HexPortrait name={u.name} icon={u.icon} cost={u.cost} size={40} />
+                  </ChampHover>
+                  <span className="flex gap-1">
+                    {u.items.map((it, j) => (
+                      <Image
+                        key={j}
+                        src={it.icon}
+                        alt={it.name}
+                        title={it.name}
+                        width={28}
+                        height={28}
+                        className="h-7 w-7 rounded"
+                      />
+                    ))}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Panel>
+        )}
       </div>
     </div>
   );
