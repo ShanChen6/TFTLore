@@ -411,11 +411,11 @@ export default function CompExplorer({
             {tab === "collab" && (
               <>
                 <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
-                  Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Chọn nhóm
-                  của trận để xem lộ trình: <span className="text-white/75">cấp 7</span> bàn thủ chắc có Collab để tích
-                  lượt truyền cảm hứng cho Sona, <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính
-                  bàn đó, <span className="text-white/75">cấp 10</span> mở khóa Sona (tướng Collab được truyền cảm hứng
-                  20 lần).
+                  Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
+                  tướng đang mang Collab để tìm nhóm của trận. Lộ trình: <span className="text-white/75">cấp 7</span>{" "}
+                  bàn thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích mốc
+                  Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
+                  <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
                 </p>
                 <FilterRow label="Nhóm Collab">
                   <CollabPicker groups={collabGroups} value={collabSel} onChange={setCollabSel} />
@@ -531,8 +531,13 @@ function CollabPicker({
   const all = useMemo(() => {
     const m = new Map<string, ChampMini>();
     for (const g of groups) for (const c of g.champions) m.set(c.id, c);
-    return [...m.values()].sort((a, b) => a.name.localeCompare(b.name, "vi"));
+    return [...m.values()].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
   }, [groups]);
+  // mỗi bậc giá một hàng để dễ tìm
+  const byCost = [...new Set(all.map((c) => c.cost))].map((cost) => ({
+    cost,
+    champs: all.filter((c) => c.cost === cost),
+  }));
   const shown = groups.filter((g) => picked.every((id) => g.champions.some((c) => c.id === id)));
   // tướng còn có thể chọn thêm (có trong ít nhất một nhóm đang hiện)
   const possible = new Set(shown.flatMap((g) => g.champions.map((c) => c.id)));
@@ -551,31 +556,40 @@ function CollabPicker({
             ? `Nhóm có ${picked.map((id) => all.find((c) => c.id === id)?.name).join(", ")}: còn ${shown.length} nhóm`
             : "Bấm vào tướng đang mang Collab trong shop để lọc nhóm (1–2 tướng thường là đủ)"}
         </p>
-        <div role="group" aria-label="Lọc theo tướng Collab" className="flex flex-wrap gap-1">
-          {all.map((c) => {
-            const on = picked.includes(c.id);
-            const dim = !on && !possible.has(c.id);
-            return (
-              <button
-                key={c.id}
-                type="button"
-                aria-pressed={on}
-                disabled={dim}
-                onClick={() => toggle(c.id)}
-                title={c.name}
-                className={`flex min-h-9 items-center gap-1 rounded-md border py-0.5 pr-2 pl-0.5 text-xs transition ${
-                  on
-                    ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
-                    : dim
-                      ? "border-white/5 text-white/25 opacity-40"
-                      : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-                }`}
-              >
-                <Image src={c.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-sm" />
-                {c.name}
-              </button>
-            );
-          })}
+        <div role="group" aria-label="Lọc theo tướng Collab" className="space-y-1.5">
+          {byCost.map((row) => (
+            <div key={row.cost} className="flex items-start gap-2">
+              <span className="w-12 shrink-0 pt-2 text-[11px] font-semibold text-white/45 tabular-nums">
+                {row.cost} vàng
+              </span>
+              <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+                {row.champs.map((c) => {
+                  const on = picked.includes(c.id);
+                  const dim = !on && !possible.has(c.id);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      aria-pressed={on}
+                      disabled={dim}
+                      onClick={() => toggle(c.id)}
+                      title={c.name}
+                      className={`flex min-h-9 items-center gap-1 rounded-md border py-0.5 pr-2 pl-0.5 text-xs transition ${
+                        on
+                          ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+                          : dim
+                            ? "border-white/5 text-white/25 opacity-40"
+                            : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+                      }`}
+                    >
+                      <Image src={c.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-sm" />
+                      {c.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
       <div
