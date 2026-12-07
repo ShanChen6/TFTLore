@@ -36,7 +36,9 @@ export default function MetaTierList({
   champInfo: Record<string, ChampInfo>;
 }) {
   const [sel, setSel] = useState<string | null>(cards[0]?.id ?? null);
-  const tiers = Object.keys(TIERS).filter((t) => cards.some((c) => c.tier === t));
+  const clicked = useRef(false);
+  // luôn hiện đủ khung S/A/B/C; X (Tình huống) chỉ khi có đội hình
+  const tiers = Object.keys(TIERS).filter((t) => t !== "X" || cards.some((c) => c.tier === t));
   return (
     <ChampHoverProvider info={champInfo}>
       <div className="space-y-3">
@@ -57,6 +59,9 @@ export default function MetaTierList({
                 <ul
                   className={`flex min-w-0 flex-1 flex-wrap content-start gap-1.5 rounded-xl border bg-white/[0.02] p-2 sm:gap-2 sm:p-3 ${TIERS[t].ring}`}
                 >
+                  {row.length === 0 && (
+                    <li className="self-center px-2 text-sm text-white/45">Tuần này chưa có đội hình hạng {t}.</li>
+                  )}
                   {row.map((c) => (
                     <li key={c.id}>
                       <button
@@ -64,7 +69,10 @@ export default function MetaTierList({
                         aria-pressed={sel === c.id}
                         aria-label={c.title}
                         title={c.title}
-                        onClick={() => setSel(sel === c.id ? null : c.id)}
+                        onClick={() => {
+                          clicked.current = true;
+                          setSel(sel === c.id ? null : c.id);
+                        }}
                         className={`relative block rounded-lg p-0.5 transition ${
                           sel === c.id ? "bg-amber-300/25 ring-2 ring-amber-300" : "hover:bg-white/[0.06]"
                         }`}
@@ -88,7 +96,7 @@ export default function MetaTierList({
                   ))}
                 </ul>
               </div>
-              {open && <MetaDetail key={open.id} c={open} onClose={() => setSel(null)} />}
+              {open && <MetaDetail key={open.id} c={open} scroll={clicked.current} onClose={() => setSel(null)} />}
             </section>
           );
         })}
@@ -97,11 +105,12 @@ export default function MetaTierList({
   );
 }
 
-function MetaDetail({ c, onClose }: { c: MetaCard; onClose: () => void }) {
+function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
-  }, []);
+    // không cuộn khi mở sẵn lúc tải trang
+    if (scroll) ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, [scroll]);
   const v = c.view;
   const extra = c.levelUp.filter((s) => s.level);
   return (
