@@ -73,6 +73,8 @@ export interface CollabComp extends UnlockComp {
   group: string[];
   /** Ban nhạc đề xuất cho Sona (Nhà Sản Xuất). */
   sonaBand: string;
+  /** Hướng đồ đầu trận: đồ phép (ap) hoặc đồ vật lý (ad). */
+  dmg?: "ap" | "ad" | null;
   /** Lõi 8 tướng mở khóa Smeech. */
   core: string[];
 }
@@ -623,7 +625,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
     return {
       id: c.id,
       kind: "unlock",
-      title: `Nhóm ${c.groupIndex}: Smeech rồi Sona`,
+      title: `Nhóm ${c.groupIndex}${c.dmg ? `, ${c.dmg === "ap" ? "đồ phép" : "đồ vật lý"}` : ""}: Smeech rồi Sona`,
       subtitle: `Collab: ${names.join(", ")}`,
       rarity: null,
       traitId: c.focus,
@@ -717,11 +719,14 @@ export function buildCompViews(set: SetData, data: CompsData) {
       targetIcon: thumb(t.icon),
     };
   });
-  const collabGroups = (data.collabComps ?? []).map((c) => ({
-    index: c.groupIndex,
-    id: c.id,
-    champions: c.group.map(mini).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi")),
-  }));
+  // mỗi nhóm có thể có hai đội hình (đồ phép, đồ vật lý): chỉ lấy một dòng cho bộ chọn nhóm
+  const collabGroups = (data.collabComps ?? [])
+    .filter((c, i, all) => all.findIndex((x) => x.groupIndex === c.groupIndex) === i)
+    .map((c) => ({
+      index: c.groupIndex,
+      id: `collab-${c.groupIndex}`,
+      champions: c.group.map(mini).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi")),
+    }));
   return {
     traitViews,
     smeechViews,

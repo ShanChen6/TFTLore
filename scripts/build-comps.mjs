@@ -301,14 +301,18 @@ if (sona) {
 // cấp 7 thủ + tích lượt truyền cảm hứng cho Sona → cấp 8–9 mở khóa Smeech từ bàn đó → cấp 10 có Sona.
 const collabFile = join(ROOT, `data/preview/collab-groups-${setId}.json`);
 const collabComps = existsSync(collabFile)
-  ? JSON.parse(readFileSync(collabFile, "utf8")).groups.map((ids, i) => ({
-      id: `collab-${i + 1}`,
-      groupIndex: i + 1,
-      target: sona?.id ?? null,
-      focus: "DA_Collab19",
-      augments: [],
-      ...createEngine(withCollab(set, ids), unlocks).collabPlan(ids, `g${i + 1}`),
-    }))
+  ? JSON.parse(readFileSync(collabFile, "utf8")).groups.flatMap((ids, i) => {
+      const engine = createEngine(withCollab(set, ids), unlocks);
+      // hai hướng theo đồ đầu trận: đồ phép, đồ vật lý
+      return ["ap", "ad"].map((dmg) => ({
+        id: `collab-${i + 1}-${dmg}`,
+        groupIndex: i + 1,
+        target: sona?.id ?? null,
+        focus: "DA_Collab19",
+        augments: [],
+        ...engine.collabPlan(ids, `g${i + 1}`, dmg),
+      }));
+    })
   : [];
 
 const out = {
@@ -346,7 +350,7 @@ for (const c of ladderComps)
   console.log(`  Thứ Hạng cấp ${c.level}, Ấn ${tname(c.trait)}: ${c.activeNonUnique} tộc (mốc ${c.reached})`);
 for (const c of collabComps)
   console.log(
-    `  Collab ${c.groupIndex}: ${c.path.map((st) => `${st.label ?? st.level}=${st.activeNonUnique}`).join(" → ")} | Sona ${tname(c.sonaBand)}`,
+    `  Collab ${c.groupIndex} ${c.dmg}: ${c.path.map((st) => `${st.label ?? st.level}=${st.activeNonUnique}`).join(" → ")} | Sona ${tname(c.sonaBand)}`,
   );
 for (const c of [...smeechComps, ...smeechByTrait])
   console.log(
