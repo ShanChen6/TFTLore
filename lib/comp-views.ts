@@ -75,6 +75,8 @@ export interface CollabComp extends UnlockComp {
   sonaBand: string;
   /** Hướng đồ đầu trận: đồ phép (ap) hoặc đồ vật lý (ad). */
   dmg?: "ap" | "ad" | null;
+  /** Tướng Collab 4–5 vàng làm chủ lực ở cấp 8–9 (hướng riêng của nhóm). */
+  carryUnit?: string | null;
   /** Lõi 8 tướng mở khóa Smeech. */
   core: string[];
 }
@@ -625,7 +627,13 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
     return {
       id: c.id,
       kind: "unlock",
-      title: `Nhóm ${c.groupIndex}${c.dmg ? `, ${c.dmg === "ap" ? "đồ phép" : "đồ vật lý"}` : ""}: Smeech rồi Sona`,
+      title: `Nhóm ${c.groupIndex}${
+        c.carryUnit
+          ? `, chủ lực ${champ.get(c.carryUnit)?.name ?? c.carryUnit}`
+          : c.dmg
+            ? `, ${c.dmg === "ap" ? "đồ phép" : "đồ vật lý"}`
+            : ""
+      }: Smeech rồi Sona`,
       subtitle: `Collab: ${names.join(", ")}`,
       rarity: null,
       traitId: c.focus,
@@ -725,6 +733,10 @@ export function buildCompViews(set: SetData, data: CompsData) {
     .map((c) => ({
       index: c.groupIndex,
       id: `collab-${c.groupIndex}`,
+      // tướng Collab 4–5 vàng có hướng chủ lực riêng
+      carries: (data.collabComps ?? [])
+        .filter((x) => x.groupIndex === c.groupIndex && x.carryUnit)
+        .map((x) => mini(x.carryUnit!)),
       champions: c.group.map(mini).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi")),
     }));
   return {
