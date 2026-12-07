@@ -284,7 +284,25 @@ export default function CompExplorer({
               ) : undefined
             }
             selects={
-              tab === "collab" ? undefined : tab === "trait" ? (
+              tab === "collab" ? (
+                <Select
+                  size="sm"
+                  align="left"
+                  prefix="Nhóm"
+                  label="Chọn nhóm Collab"
+                  className="col-span-2 sm:w-[30rem]"
+                  value={collabSel ?? ""}
+                  onChange={(v) => setCollabSel(v || null)}
+                  options={[
+                    { value: "", label: "Chọn nhóm của trận" },
+                    ...collabGroups.map((g) => ({
+                      value: g.id,
+                      label: `${g.index}: ${g.champions.map((c) => c.name).join(", ")}`,
+                      icon: g.champions.at(-1)?.icon,
+                    })),
+                  ]}
+                />
+              ) : tab === "trait" ? (
                 <>
                   <Select
                     size="sm"
@@ -410,13 +428,15 @@ export default function CompExplorer({
             )}
             {tab === "collab" && (
               <>
-                <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
-                  Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
-                  tướng đang mang Collab để tìm nhóm của trận. Lộ trình: <span className="text-white/75">cấp 7</span>{" "}
-                  bàn thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích mốc
-                  Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
-                  <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
-                </p>
+                {!collabSel && (
+                  <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
+                    Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
+                    tướng đang mang Collab để tìm nhóm của trận. Lộ trình: <span className="text-white/75">cấp 7</span>{" "}
+                    bàn thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích
+                    mốc Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
+                    <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
+                  </p>
+                )}
                 <FilterRow label="Nhóm Collab">
                   <CollabPicker groups={collabGroups} value={collabSel} onChange={setCollabSel} />
                 </FilterRow>
@@ -548,13 +568,39 @@ function CollabPicker({
     const left = groups.filter((g) => next.every((x) => g.champions.some((c) => c.id === x)));
     if (next.length && left.length === 1) onChange(left[0].id);
   };
+  const chosen = groups.find((g) => g.id === value);
+  // đã chọn nhóm: thu gọn bộ lọc, chỉ hiện nhóm đang chọn
+  if (chosen)
+    return (
+      <div className="flex flex-wrap items-center gap-2 sm:pt-1">
+        <span className="text-xs font-bold text-amber-200 tabular-nums">Nhóm {chosen.index}</span>
+        <span className="flex flex-wrap gap-0.5">
+          {chosen.champions.map((c) => (
+            <ChampHover key={c.id} id={c.id}>
+              <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} />
+            </ChampHover>
+          ))}
+        </span>
+        <span className="text-xs text-white/60">{chosen.champions.map((c) => c.name).join(", ")}</span>
+        <button
+          type="button"
+          onClick={() => {
+            setPicked([]);
+            onChange(null);
+          }}
+          className="ml-auto flex min-h-9 items-center rounded-md border border-white/15 px-3 text-xs text-white/75 transition hover:border-amber-300/60 hover:text-amber-100"
+        >
+          Đổi nhóm
+        </button>
+      </div>
+    );
   return (
     <div className="space-y-3">
       <div>
         <p className="mb-2 text-xs text-white/55 sm:pt-2.5">
           {picked.length
             ? `Nhóm có ${picked.map((id) => all.find((c) => c.id === id)?.name).join(", ")}: còn ${shown.length} nhóm`
-            : "Bấm vào tướng đang mang Collab trong shop để lọc nhóm (1–2 tướng thường là đủ)"}
+            : "Bấm vào tướng đang mang Collab trong shop để lọc nhóm (1–2 tướng thường là đủ), hoặc chọn số nhóm ở ô Nhóm phía trên"}
         </p>
         <div role="group" aria-label="Lọc theo tướng Collab" className="space-y-1.5">
           {byCost.map((row) => (
@@ -592,45 +638,47 @@ function CollabPicker({
           ))}
         </div>
       </div>
-      <div
-        role="radiogroup"
-        aria-label="Chọn nhóm Collab"
-        className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-3"
-      >
-        {shown.map((g) => {
-          const on = g.id === value;
-          return (
-            <button
-              key={g.id}
-              type="button"
-              role="radio"
-              aria-checked={on}
-              onClick={() => onChange(on ? null : g.id)}
-              className={`flex min-h-11 items-center gap-2 rounded-md border px-2 py-1.5 text-left transition ${
-                on ? "border-amber-300/70 bg-amber-300/15" : "border-white/10 bg-white/[0.03] hover:border-white/25"
-              }`}
-            >
-              <span
-                className={`w-7 shrink-0 text-center text-xs font-bold tabular-nums ${on ? "text-amber-200" : "text-white/50"}`}
+      {picked.length > 0 && (
+        <div
+          role="radiogroup"
+          aria-label="Chọn nhóm Collab"
+          className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-3"
+        >
+          {shown.map((g) => {
+            const on = g.id === value;
+            return (
+              <button
+                key={g.id}
+                type="button"
+                role="radio"
+                aria-checked={on}
+                onClick={() => onChange(on ? null : g.id)}
+                className={`flex min-h-11 items-center gap-2 rounded-md border px-2 py-1.5 text-left transition ${
+                  on ? "border-amber-300/70 bg-amber-300/15" : "border-white/10 bg-white/[0.03] hover:border-white/25"
+                }`}
               >
-                {g.index}
-              </span>
-              <span className="flex flex-wrap gap-0.5">
-                {g.champions.map((c) => (
-                  <HexPortrait
-                    key={c.id}
-                    name={c.name}
-                    icon={c.icon}
-                    cost={c.cost}
-                    size={30}
-                    highlight={picked.includes(c.id)}
-                  />
-                ))}
-              </span>
-            </button>
-          );
-        })}
-      </div>
+                <span
+                  className={`w-7 shrink-0 text-center text-xs font-bold tabular-nums ${on ? "text-amber-200" : "text-white/50"}`}
+                >
+                  {g.index}
+                </span>
+                <span className="flex flex-wrap gap-0.5">
+                  {g.champions.map((c) => (
+                    <HexPortrait
+                      key={c.id}
+                      name={c.name}
+                      icon={c.icon}
+                      cost={c.cost}
+                      size={30}
+                      highlight={picked.includes(c.id)}
+                    />
+                  ))}
+                </span>
+              </button>
+            );
+          })}
+        </div>
+      )}
     </div>
   );
 }
@@ -911,8 +959,13 @@ function LevelBar({
   });
   const showPhases = groups.length > 1;
   return (
-    <div className={className}>
-      <div role="radiogroup" aria-label="Chọn cấp" className="flex gap-2">
+    <div className={`overflow-x-auto ${className}`}>
+      {/* nhiều bước: trên điện thoại cuộn ngang thay vì bóp nhỏ nhãn */}
+      <div
+        role="radiogroup"
+        aria-label="Chọn cấp"
+        className={`flex gap-2 ${stages.length > 7 ? "min-w-max sm:min-w-0" : ""}`}
+      >
         {groups.map((g) => (
           <div key={g.phase} className="flex min-w-0 flex-col gap-1" style={{ flex: g.items.length }}>
             {showPhases && (
@@ -937,7 +990,9 @@ function LevelBar({
                         ? `Cấp ${s.level}: đạt mốc ${s.milestones.join(", ")}`
                         : `${g.phase}, cấp ${s.level}${s.label ? `: ${s.label}` : s.badge ? `: ${s.badge} Tộc/Hệ` : ""}`
                     }
-                    className={`flex min-h-11 min-w-0 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
+                    className={`flex min-h-11 flex-1 flex-col items-center justify-center rounded-md border px-0.5 py-1 transition sm:min-h-12 ${
+                      stages.length > 7 ? "min-w-16 sm:min-w-0" : "min-w-0"
+                    } ${
                       active
                         ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
                         : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
@@ -1218,7 +1273,15 @@ function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
   };
 }
 
-export function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
+export function Panel({
+  title,
+  className = "",
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
   return (
     <section className={`rounded-xl border border-white/[0.07] bg-slate-950/40 p-3 ${className}`}>
       <h4 className="mb-2.5 text-center text-xs font-semibold tracking-wide text-white/70 uppercase">{title}</h4>
