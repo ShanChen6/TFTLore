@@ -3,6 +3,7 @@ import { getChampionBuilds } from "./champion-builds";
 import { abilityHtml } from "./format";
 import type { SetData } from "./types";
 import { thumb } from "./ui";
+import { championLine } from "./board-lines.mjs";
 
 /** Thông tin tướng cho thẻ hover và đề xuất trang bị trong Đội hình đề xuất (truyền xuống client). */
 export interface ChampInfo {
@@ -12,6 +13,8 @@ export interface ChampInfo {
   splash: string | null;
   cost: number;
   role: string | null;
+  /** Hàng đứng: front = hàng 1–2, back = hàng 3–4. */
+  line: "front" | "back";
   traits: { name: string; icon: string }[];
   ability: { name: string; html: string; mana: string | null };
   /** Bộ trang bị mạnh nhất (3 món). */
@@ -34,6 +37,7 @@ export function getChampInfo(set: SetData): Record<string, ChampInfo> {
       splash: c.splash ?? null,
       cost: c.cost,
       role: c.role ?? null,
+      line: championLine(c),
       traits: c.traits
         .map((t) => trait.get(t))
         .filter((t) => !!t)

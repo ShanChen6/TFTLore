@@ -58,6 +58,8 @@ export interface Champion {
   traits: string[];
   /** Vai trò (Đỡ Đòn Phép, Thuật Sư Vật Lý…), nếu có. */
   role?: string;
+  /** Hàng đứng tính sẵn (lib/board-lines.mjs); chỉ có trong dữ liệu gọn gửi cho Web Worker xếp đội hình. */
+  line?: "front" | "back";
   stats: ChampionStats;
   ability: {
     name: string;

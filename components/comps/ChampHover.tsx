@@ -5,6 +5,7 @@ import { createContext, useContext, useLayoutEffect, useRef, useState } from "re
 import { createPortal } from "react-dom";
 import type { ChampInfo } from "@/lib/champ-info";
 import { costColor } from "@/lib/ui";
+import { LINE_LABEL } from "@/lib/board-lines.mjs";
 import { IconLock } from "../ui/icons";
 
 type Ctx = { info: Record<string, ChampInfo>; show: (id: string, el: HTMLElement) => void; hide: () => void };
@@ -88,6 +89,7 @@ function ChampCard({ c, anchor }: { c: ChampInfo; anchor: DOMRect }) {
           <p className="mt-0.5 flex items-center gap-1.5 text-xs text-white/75">
             <span className={`font-semibold ${cc.text}`}>{c.cost} vàng</span>
             {c.role && <span>· {c.role}</span>}
+            <span>· {LINE_LABEL[c.line]}</span>
           </p>
           <ul className="mt-2 space-y-1">
             {c.traits.map((t) => (

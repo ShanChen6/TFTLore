@@ -30,6 +30,7 @@ import {
   MAX_STARS,
 } from "@/lib/builder";
 import type { SetIndexEntry } from "@/lib/types";
+import { slotOrder } from "@/lib/board-lines.mjs";
 
 type Toast = { msg: string; action?: { label: string; run: () => void } };
 
@@ -143,7 +144,6 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
   const itemById = useMemo(() => new Map(data?.items.map((i) => [i.id, i])), [data]);
   const traitById = useMemo(() => new Map(data?.traits.map((t) => [t.id, t])), [data]);
   const traits = useMemo(() => (data ? computeTraits(units, data) : []), [units, data]);
-  const cells = data ? data.rows * data.cols : 0;
 
   const notify = useCallback((msg: string, action?: Toast["action"]) => {
     const next: Toast = { msg, action };
@@ -158,8 +158,10 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
       setUnits((prev) => {
         let target = pos;
         if (target === undefined) {
+          // Bấm tướng: vào ô trống đầu tiên của hàng hợp vai trò (đỡ đòn / đấu sĩ hàng 1–2, còn lại hàng 3–4).
           const used = new Set(prev.map((u) => u.pos));
-          target = Array.from({ length: cells }, (_, i) => i).find((i) => !used.has(i));
+          const line = champById.get(champion)?.line ?? "back";
+          target = slotOrder(line, data!.rows, data!.cols).find((i) => !used.has(i));
           if (target === undefined) {
             notify("Bàn cờ đã đầy.");
             return prev;
@@ -169,7 +171,7 @@ export default function TeamBuilder({ sets }: { sets: SetIndexEntry[] }) {
         return [...next, { champion, pos: target, stars: 1, items: [] }];
       });
     },
-    [cells, notify, setUnits],
+    [data, champById, notify, setUnits],
   );
 
   const moveUnit = useCallback(

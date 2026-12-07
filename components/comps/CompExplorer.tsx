@@ -81,6 +81,7 @@ export default function CompExplorer({
   const targetInfo = unlockTargets.find((t) => t.id === target);
   // trang hiện tại gắn với bộ lọc: đổi bộ lọc thì tự về trang 1
   const [collabSel, setCollabSel] = useState<string | null>(null);
+  const [collabDmg, setCollabDmg] = useState<"ap" | "ad">("ap");
   const filterKey = [tab, rarity, trait, q, level, target].join("|");
   const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
   const page = pageState.key === filterKey ? pageState.page : 1;
@@ -180,7 +181,8 @@ export default function CompExplorer({
 
   const list = useMemo(() => {
     if (tab === "collab") {
-      const c = collabComps.find((x) => x.id === collabSel);
+      const c =
+        collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ?? collabComps.find((x) => x.id === collabSel);
       return c && kit ? [kit.collabView(c)] : [];
     }
     if (picker) {
@@ -218,6 +220,7 @@ export default function CompExplorer({
     target,
     collabComps,
     collabSel,
+    collabDmg,
     kit,
   ]);
 
@@ -254,7 +257,7 @@ export default function CompExplorer({
                     {
                       value: "collab" as Tab,
                       label: "Collab: Smeech + Sona",
-                      count: collabComps.length,
+                      count: collabGroups.length,
                     },
                   ]
                 : []),
@@ -285,23 +288,38 @@ export default function CompExplorer({
             }
             selects={
               tab === "collab" ? (
-                <Select
-                  size="sm"
-                  align="left"
-                  prefix="Nhóm"
-                  label="Chọn nhóm Collab"
-                  className="col-span-2 sm:w-[30rem]"
-                  value={collabSel ?? ""}
-                  onChange={(v) => setCollabSel(v || null)}
-                  options={[
-                    { value: "", label: "Chọn nhóm của trận" },
-                    ...collabGroups.map((g) => ({
-                      value: g.id,
-                      label: `${g.index}: ${g.champions.map((c) => c.name).join(", ")}`,
-                      icon: g.champions.at(-1)?.icon,
-                    })),
-                  ]}
-                />
+                <>
+                  <Select
+                    size="sm"
+                    align="left"
+                    prefix="Nhóm"
+                    label="Chọn nhóm Collab"
+                    className="col-span-2 sm:w-[30rem]"
+                    value={collabSel ?? ""}
+                    onChange={(v) => setCollabSel(v || null)}
+                    options={[
+                      { value: "", label: "Chọn nhóm của trận" },
+                      ...collabGroups.map((g) => ({
+                        value: g.id,
+                        label: `${g.index}: ${g.champions.map((c) => c.name).join(", ")}`,
+                        icon: g.champions.at(-1)?.icon,
+                      })),
+                    ]}
+                  />
+                  {collabComps.some((c) => c.dmg) && (
+                    <Segmented
+                      size="sm"
+                      label="Đồ đầu trận"
+                      className="col-span-2"
+                      value={collabDmg}
+                      onChange={setCollabDmg}
+                      options={[
+                        { value: "ap" as const, label: "Đồ phép đầu trận" },
+                        { value: "ad" as const, label: "Đồ vật lý đầu trận" },
+                      ]}
+                    />
+                  )}
+                </>
               ) : tab === "trait" ? (
                 <>
                   <Select
@@ -431,9 +449,10 @@ export default function CompExplorer({
                 {!collabSel && (
                   <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
                     Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
-                    tướng đang mang Collab để tìm nhóm của trận. Lộ trình: <span className="text-white/75">cấp 7</span>{" "}
-                    bàn thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích
-                    mốc Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
+                    tướng đang mang Collab để tìm nhóm của trận. Chọn đồ phép hoặc đồ vật lý theo trang bị đầu trận để
+                    bàn đầu và giữa trận có chủ lực hợp đồ. Lộ trình: <span className="text-white/75">cấp 7</span> bàn
+                    thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích mốc
+                    Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
                     <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
                   </p>
                 )}

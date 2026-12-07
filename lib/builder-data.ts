@@ -3,6 +3,7 @@ import type { BuilderData, BuilderItem } from "./builder";
 import { getSet } from "./data";
 import type { Item, SetData, Trait } from "./types";
 import { thumb } from "./ui";
+import { championLine } from "./board-lines.mjs";
 
 const norm = (s: string) =>
   s
@@ -76,6 +77,7 @@ export function buildBuilderData(set: SetData, id: string): BuilderData {
         cost: c.cost,
         icon: thumb(c.icon),
         traits: c.traits,
+        line: championLine(c),
         ...(c.unlock ? { unlock: c.unlock.condition + (c.unlock.verified ? "" : " (chưa xác minh)") } : {}),
       }))
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi")),

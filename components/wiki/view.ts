@@ -10,6 +10,8 @@ export interface ChampionView {
   traits: string[];
   /** Vai trò (Đỡ Đòn Phép…), nếu có. */
   role?: string;
+  /** Hàng đứng theo vai trò: front = hàng 1–2 (đỡ đòn, đấu sĩ), back = hàng 3–4. */
+  line: "front" | "back";
   /** Có = tướng cần mở khóa trong trận. */
   unlock?: { condition: string; verified: boolean; source?: string };
   /** Đường dẫn trang chi tiết tướng. */
