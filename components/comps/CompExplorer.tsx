@@ -8,6 +8,7 @@ import {
   type ChampMini,
   type CompsData,
   type CompView,
+  type CollabComp,
   type LadderComp,
   type LadderStage,
   type SmeechComp,
@@ -27,7 +28,7 @@ import { FilterPanel, FilterRow } from "../ui/FilterPanel";
 import Select from "../ui/Select";
 import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 
-type Tab = "trait" | "ladder" | "smeech";
+type Tab = "trait" | "ladder" | "smeech" | "collab";
 type RarityFilter = "all" | "1" | "2" | "3";
 const PER_PAGE = 10;
 /** Số Ấn tối đa chọn cùng lúc (Lõi cho tối đa 3 Ấn ngẫu nhiên). */
@@ -42,6 +43,8 @@ export default function CompExplorer({
   ladderViews,
   unlockViews,
   unlockTargets,
+  collabComps = [],
+  collabGroups = [],
   traitFilters,
   smeechIcon,
   planner,
@@ -52,6 +55,9 @@ export default function CompExplorer({
   smeechTraitViews: CompView[];
   ladderViews: CompView[];
   unlockViews: CompView[];
+  /** Collab → Smeech → Sona: một đội hình cho mỗi nhóm tướng Collab của trận (dựng view khi chọn nhóm). */
+  collabComps?: CollabComp[];
+  collabGroups?: { index: number; id: string; champions: ChampMini[] }[];
   unlockTargets: {
     id: string;
     name: string;
@@ -74,6 +80,7 @@ export default function CompExplorer({
   const isSmeech = target === unlockTargets[0]?.id && smeechViews.length > 0;
   const targetInfo = unlockTargets.find((t) => t.id === target);
   // trang hiện tại gắn với bộ lọc: đổi bộ lọc thì tự về trang 1
+  const [collabSel, setCollabSel] = useState<string | null>(null);
   const filterKey = [tab, rarity, trait, q, level, target].join("|");
   const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
   const page = pageState.key === filterKey ? pageState.page : 1;
@@ -172,6 +179,10 @@ export default function CompExplorer({
   }, [comboKey, combos, planner, kit, picked, tab, level, emblemOptions]);
 
   const list = useMemo(() => {
+    if (tab === "collab") {
+      const c = collabComps.find((x) => x.id === collabSel);
+      return c && kit ? [kit.collabView(c)] : [];
+    }
     if (picker) {
       if (!picked) return [];
       if (comboKey) return combos[comboKey] ?? [];
@@ -205,6 +216,9 @@ export default function CompExplorer({
     ladderViews,
     unlockViews,
     target,
+    collabComps,
+    collabSel,
+    kit,
   ]);
 
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
@@ -235,6 +249,15 @@ export default function CompExplorer({
                     },
                   ]
                 : []),
+              ...(collabComps.length && planner
+                ? [
+                    {
+                      value: "collab" as Tab,
+                      label: "Collab: Smeech + Sona",
+                      count: collabComps.length,
+                    },
+                  ]
+                : []),
               {
                 value: "smeech" as Tab,
                 label: (
@@ -251,7 +274,7 @@ export default function CompExplorer({
           />
           <FilterPanel
             search={
-              !picker ? (
+              !picker && tab !== "collab" ? (
                 <SearchInput
                   label="Tìm đội hình"
                   value={q}
@@ -261,7 +284,7 @@ export default function CompExplorer({
               ) : undefined
             }
             selects={
-              tab === "trait" ? (
+              tab === "collab" ? undefined : tab === "trait" ? (
                 <>
                   <Select
                     size="sm"
@@ -344,27 +367,31 @@ export default function CompExplorer({
               )
             }
             count={
-              picker ? undefined : (
+              picker || tab === "collab" ? undefined : (
                 <>
                   <b className="font-semibold text-white">{list.length}</b> đội hình
                 </>
               )
             }
             onReset={
-              picker
-                ? sel?.length
-                  ? () => {
-                      setSel(null);
-                      setClosed(null);
-                    }
+              tab === "collab"
+                ? collabSel
+                  ? () => setCollabSel(null)
                   : undefined
-                : rarity !== "all" || trait !== "all" || q
-                  ? () => {
-                      setRarity("all");
-                      setTrait("all");
-                      setQ("");
-                    }
-                  : undefined
+                : picker
+                  ? sel?.length
+                    ? () => {
+                        setSel(null);
+                        setClosed(null);
+                      }
+                    : undefined
+                  : rarity !== "all" || trait !== "all" || q
+                    ? () => {
+                        setRarity("all");
+                        setTrait("all");
+                        setQ("");
+                      }
+                    : undefined
             }
           >
             {tab === "ladder" && (
@@ -380,6 +407,20 @@ export default function CompExplorer({
                   ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
                   : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
               </p>
+            )}
+            {tab === "collab" && (
+              <>
+                <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
+                  Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
+                  tướng đang mang Collab để tìm nhóm của trận. Lộ trình: <span className="text-white/75">cấp 7</span>{" "}
+                  bàn thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích mốc
+                  Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
+                  <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
+                </p>
+                <FilterRow label="Nhóm Collab">
+                  <CollabPicker groups={collabGroups} value={collabSel} onChange={setCollabSel} />
+                </FilterRow>
+              </>
             )}
             {picker && (
               <FilterRow label="Ấn ban đầu">
@@ -401,7 +442,26 @@ export default function CompExplorer({
           </FilterPanel>
         </div>
 
-        {picker ? (
+        {tab === "collab" ? (
+          !collabSel ? (
+            <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
+              Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
+            </p>
+          ) : (
+            <ul className="mt-4 space-y-3">
+              {list.map((v) => (
+                <li key={v.id}>
+                  <CompRow
+                    key={v.id}
+                    view={v}
+                    open={closed !== v.id}
+                    onToggle={() => setClosed(closed === v.id ? null : v.id)}
+                  />
+                </li>
+              ))}
+            </ul>
+          )
+        ) : picker ? (
           !picked ? (
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
@@ -429,7 +489,7 @@ export default function CompExplorer({
         ) : (
           <p ref={top} aria-hidden className="mt-4 scroll-mt-24" />
         )}
-        {picker ? null : list.length === 0 ? (
+        {picker || tab === "collab" ? null : list.length === 0 ? (
           <p className="rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
             Không có đội hình nào khớp bộ lọc.
           </p>
@@ -443,14 +503,135 @@ export default function CompExplorer({
           </ul>
         )}
         <Pagination
-          page={picker ? 1 : page}
-          total={picker ? 0 : Math.ceil(list.length / PER_PAGE)}
+          page={picker || tab === "collab" ? 1 : page}
+          total={picker || tab === "collab" ? 0 : Math.ceil(list.length / PER_PAGE)}
           onChange={setPage}
           label="Phân trang đội hình"
           className="mt-6"
         />
       </div>
     </ChampHoverProvider>
+  );
+}
+
+/**
+ * Chọn nhóm Collab của trận: gõ tên một tướng đang mang Collab để thu hẹp, rồi bấm vào nhóm khớp.
+ * Mỗi nhóm hiện đủ chân dung 5–6 tướng.
+ */
+function CollabPicker({
+  groups,
+  value,
+  onChange,
+}: {
+  groups: { index: number; id: string; champions: ChampMini[] }[];
+  value: string | null;
+  onChange: (id: string | null) => void;
+}) {
+  const [picked, setPicked] = useState<string[]>([]);
+  const all = useMemo(() => {
+    const m = new Map<string, ChampMini>();
+    for (const g of groups) for (const c of g.champions) m.set(c.id, c);
+    return [...m.values()].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
+  }, [groups]);
+  // mỗi bậc giá một hàng để dễ tìm
+  const byCost = [...new Set(all.map((c) => c.cost))].map((cost) => ({
+    cost,
+    champs: all.filter((c) => c.cost === cost),
+  }));
+  const shown = groups.filter((g) => picked.every((id) => g.champions.some((c) => c.id === id)));
+  // tướng còn có thể chọn thêm (có trong ít nhất một nhóm đang hiện)
+  const possible = new Set(shown.flatMap((g) => g.champions.map((c) => c.id)));
+  const toggle = (id: string) => {
+    const next = picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id];
+    setPicked(next);
+    // chỉ còn một nhóm khớp: chọn luôn
+    const left = groups.filter((g) => next.every((x) => g.champions.some((c) => c.id === x)));
+    if (next.length && left.length === 1) onChange(left[0].id);
+  };
+  return (
+    <div className="space-y-3">
+      <div>
+        <p className="mb-2 text-xs text-white/55 sm:pt-2.5">
+          {picked.length
+            ? `Nhóm có ${picked.map((id) => all.find((c) => c.id === id)?.name).join(", ")}: còn ${shown.length} nhóm`
+            : "Bấm vào tướng đang mang Collab trong shop để lọc nhóm (1–2 tướng thường là đủ)"}
+        </p>
+        <div role="group" aria-label="Lọc theo tướng Collab" className="space-y-1.5">
+          {byCost.map((row) => (
+            <div key={row.cost} className="flex items-start gap-2">
+              <span className="w-12 shrink-0 pt-2 text-[11px] font-semibold text-white/45 tabular-nums">
+                {row.cost} vàng
+              </span>
+              <div className="flex min-w-0 flex-1 flex-wrap gap-1">
+                {row.champs.map((c) => {
+                  const on = picked.includes(c.id);
+                  const dim = !on && !possible.has(c.id);
+                  return (
+                    <button
+                      key={c.id}
+                      type="button"
+                      aria-pressed={on}
+                      disabled={dim}
+                      onClick={() => toggle(c.id)}
+                      title={c.name}
+                      className={`flex min-h-9 items-center gap-1 rounded-md border py-0.5 pr-2 pl-0.5 text-xs transition ${
+                        on
+                          ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
+                          : dim
+                            ? "border-white/5 text-white/25 opacity-40"
+                            : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
+                      }`}
+                    >
+                      <Image src={c.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-sm" />
+                      {c.name}
+                    </button>
+                  );
+                })}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+      <div
+        role="radiogroup"
+        aria-label="Chọn nhóm Collab"
+        className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-3"
+      >
+        {shown.map((g) => {
+          const on = g.id === value;
+          return (
+            <button
+              key={g.id}
+              type="button"
+              role="radio"
+              aria-checked={on}
+              onClick={() => onChange(on ? null : g.id)}
+              className={`flex min-h-11 items-center gap-2 rounded-md border px-2 py-1.5 text-left transition ${
+                on ? "border-amber-300/70 bg-amber-300/15" : "border-white/10 bg-white/[0.03] hover:border-white/25"
+              }`}
+            >
+              <span
+                className={`w-7 shrink-0 text-center text-xs font-bold tabular-nums ${on ? "text-amber-200" : "text-white/50"}`}
+              >
+                {g.index}
+              </span>
+              <span className="flex flex-wrap gap-0.5">
+                {g.champions.map((c) => (
+                  <HexPortrait
+                    key={c.id}
+                    name={c.name}
+                    icon={c.icon}
+                    cost={c.cost}
+                    size={30}
+                    highlight={picked.includes(c.id)}
+                  />
+                ))}
+              </span>
+            </button>
+          );
+        })}
+      </div>
+    </div>
   );
 }
 
@@ -529,6 +710,7 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
   const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó
   const info = useChampInfo();
+  const collab = new Set(view.collab ?? []);
   const v: CompView = withCoreItems(stage ? { ...view, ...stage.view } : view, info);
   const main = v.augments[0];
   const r = v.rarity;
@@ -596,15 +778,17 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
         <span className="hidden flex-wrap justify-end gap-1 xl:flex xl:max-w-[38rem]">
           {v.units.map((u) => (
             <ChampHover key={u.id} id={u.id}>
-              <HexPortrait
-                name={u.name}
-                icon={u.icon}
-                cost={u.cost}
-                size={46}
-                locked={u.locked}
-                highlight={u.carry}
-                items={u.items}
-              />
+              <CollabMark on={collab.has(u.id)} icon={view.collabIcon}>
+                <HexPortrait
+                  name={u.name}
+                  icon={u.icon}
+                  cost={u.cost}
+                  size={46}
+                  locked={u.locked}
+                  highlight={u.carry}
+                  items={u.items}
+                />
+              </CollabMark>
             </ChampHover>
           ))}
         </span>
@@ -618,15 +802,17 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
         <span className="col-span-3 flex flex-wrap gap-1 xl:hidden">
           {v.units.map((u) => (
             <ChampHover key={u.id} id={u.id}>
-              <HexPortrait
-                name={u.name}
-                icon={u.icon}
-                cost={u.cost}
-                size={40}
-                locked={u.locked}
-                highlight={u.carry}
-                items={u.items}
-              />
+              <CollabMark on={collab.has(u.id)} icon={view.collabIcon}>
+                <HexPortrait
+                  name={u.name}
+                  icon={u.icon}
+                  cost={u.cost}
+                  size={40}
+                  locked={u.locked}
+                  highlight={u.carry}
+                  items={u.items}
+                />
+              </CollabMark>
             </ChampHover>
           ))}
         </span>
@@ -637,6 +823,23 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
       )}
       {open && <CompDetail v={v} stage={stage} />}
     </article>
+  );
+}
+
+/** Dấu Collab ở góc chân dung: tướng mang Collab trong trận (tab Collab). */
+function CollabMark({ on, icon, children }: { on: boolean; icon?: string; children: React.ReactNode }) {
+  if (!on || !icon) return <>{children}</>;
+  return (
+    <span className="relative inline-block" title="Mang Collab trong trận này">
+      {children}
+      <Image
+        src={icon}
+        alt="Collab"
+        width={16}
+        height={16}
+        className="absolute -top-0.5 -left-0.5 h-4 w-4 rounded-sm bg-fuchsia-950 p-px ring-1 ring-fuchsia-300/70"
+      />
+    </span>
   );
 }
 
@@ -871,7 +1074,7 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
   );
 }
 
-function TraitBadge({ t }: { t: CompView["traits"][number] }) {
+export function TraitBadge({ t }: { t: CompView["traits"][number] }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 text-xs font-semibold ${TRAIT_STYLE[t.style].className} ${
@@ -1015,7 +1218,7 @@ function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
   };
 }
 
-function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
+export function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
     <section className={`rounded-xl border border-white/[0.07] bg-slate-950/40 p-3 ${className}`}>
       <h4 className="mb-2.5 text-center text-xs font-semibold tracking-wide text-white/70 uppercase">{title}</h4>

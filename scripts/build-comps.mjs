@@ -14,7 +14,8 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
-import { createEngine } from "../lib/comp-engine.mjs";
+import { existsSync } from "node:fs";
+import { createEngine, withCollab } from "../lib/comp-engine.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const setId = process.argv[2] ?? "19";
@@ -296,6 +297,20 @@ if (sona) {
   }
 }
 
+// Collab: mỗi trận 1 trong 40 nhóm tướng mang Collab → một lộ trình cho mỗi nhóm:
+// cấp 7 thủ + tích lượt truyền cảm hứng cho Sona → cấp 8–9 mở khóa Smeech từ bàn đó → cấp 10 có Sona.
+const collabFile = join(ROOT, `data/preview/collab-groups-${setId}.json`);
+const collabComps = existsSync(collabFile)
+  ? JSON.parse(readFileSync(collabFile, "utf8")).groups.map((ids, i) => ({
+      id: `collab-${i + 1}`,
+      groupIndex: i + 1,
+      target: sona?.id ?? null,
+      focus: "DA_Collab19",
+      augments: [],
+      ...createEngine(withCollab(set, ids), unlocks).collabPlan(ids, `g${i + 1}`),
+    }))
+  : [];
+
 const out = {
   setId,
   generatedFrom: set.source,
@@ -310,6 +325,7 @@ const out = {
   smeechByTrait,
   ladderComps,
   unlockComps,
+  collabComps,
 };
 const file = join(ROOT, `data/comps/set-${setId}.json`);
 mkdirSync(dirname(file), { recursive: true });
@@ -328,6 +344,10 @@ for (const c of traitComps)
   );
 for (const c of ladderComps)
   console.log(`  Thứ Hạng cấp ${c.level}, Ấn ${tname(c.trait)}: ${c.activeNonUnique} tộc (mốc ${c.reached})`);
+for (const c of collabComps)
+  console.log(
+    `  Collab ${c.groupIndex}: ${c.path.map((st) => `${st.label ?? st.level}=${st.activeNonUnique}`).join(" → ")} | Sona ${tname(c.sonaBand)}`,
+  );
 for (const c of [...smeechComps, ...smeechByTrait])
   console.log(
     `  Smeech ${c.emblemCount} Ấn${c.trait ? ` (${tname(c.trait)})` : ""}: ${c.activeNonUnique} tộc ${c.unlocks ? "✔" : "✘"} | ${c.units
