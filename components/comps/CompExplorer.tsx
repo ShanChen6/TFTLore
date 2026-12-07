@@ -1074,7 +1074,7 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
   );
 }
 
-function TraitBadge({ t }: { t: CompView["traits"][number] }) {
+export function TraitBadge({ t }: { t: CompView["traits"][number] }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 text-xs font-semibold ${TRAIT_STYLE[t.style].className} ${
@@ -1218,7 +1218,7 @@ function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
   };
 }
 
-function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
+export function Panel({ title, className = "", children }: { title: string; className?: string; children: React.ReactNode }) {
   return (
     <section className={`rounded-xl border border-white/[0.07] bg-slate-950/40 p-3 ${className}`}>
       <h4 className="mb-2.5 text-center text-xs font-semibold tracking-wide text-white/70 uppercase">{title}</h4>

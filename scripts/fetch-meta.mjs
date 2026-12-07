@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
- * Lấy 10 đội hình meta (hạng cao nhất) của mùa hiện hành và lưu ở data/meta/set-<id>.json.
- * Chỉ lấy dữ liệu đội hình: tướng, vị trí, sao, trang bị, Ấn, Lõi Nâng Cấp, hạng. Không lấy phần mẹo viết tay.
+ * Lấy toàn bộ đội hình trong tier list của mùa hiện hành và lưu ở data/meta/set-<id>.json.
+ * Chỉ lấy dữ liệu đội hình: tướng, vị trí, sao, trang bị, Ấn, Lõi Nâng Cấp, hạng, tướng đầu trận, tướng lên cấp,
+ * trang bị ưu tiên, build thay thế. Không lấy phần mẹo viết tay.
  * Chạy hằng tuần bằng GitHub Actions (.github/workflows/meta.yml), hoặc tay: `npm run data:meta [setId]`.
  *
  * - Mùa mới chưa có đội hình nào: giữ nguyên file cũ, không ghi gì.
@@ -27,8 +28,8 @@ const set = JSON.parse(readFileSync(setFile, "utf8"));
 const unlocksFile = join(ROOT, "data/unlocks.json");
 const unlocks = existsSync(unlocksFile) ? (JSON.parse(readFileSync(unlocksFile, "utf8"))[setId] ?? {}) : {};
 
-const COUNT = 10;
-const TIER_RANK = { S: 0, A: 1, B: 2, C: 3 };
+// X: đội hình tình huống (cần Lõi hoặc điều kiện riêng)
+const TIER_RANK = { S: 0, A: 1, B: 2, C: 3, X: 4 };
 const API = `https://tftacademy.com/api/tierlist/comps?set=${encodeURIComponent(setId)}`;
 
 const res = await fetch(API, { headers: { "User-Agent": "Mozilla/5.0 (TFTLore meta)", Accept: "application/json" } });
@@ -43,13 +44,26 @@ const traitOfEmblem = new Map([...emblemItem].map(([t, i]) => [i, t]));
 
 const top = guides
   .filter((g) => g.isPublic !== false && g.tier in TIER_RANK && g.finalComp?.length)
-  .sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier] || (a.displayIndex ?? 999) - (b.displayIndex ?? 999))
-  .slice(0, COUNT);
-
+  .sort((a, b) => TIER_RANK[a.tier] - TIER_RANK[b.tier] || (a.displayIndex ?? 999) - (b.displayIndex ?? 999));
 if (!top.length) {
   console.log(`Chưa có đội hình nào cho mùa ${setId}, giữ nguyên dữ liệu cũ.`);
   process.exit(0);
 }
+
+const unitIds = (list) => (list ?? []).map((u) => u.apiName).filter((id) => champById.has(id));
+const unitsWithItems = (list) =>
+  (list ?? [])
+    .filter((u) => champById.has(u.apiName))
+    .map((u) => ({ id: u.apiName, stars: u.stars ?? 2, items: (u.items ?? []).filter((i) => itemIds.has(i)) }));
+// tướng thay vào khi lên cấp / bàn tối đa: kèm tướng bị thay (TFT_Flex_Lv9 = ô trống khi lên cấp 9)
+const swaps = (list) =>
+  (list ?? [])
+    .filter((u) => champById.has(u.apiName))
+    .map((u) => ({
+      id: u.apiName,
+      replaces: (u.predecessors ?? []).filter((p) => champById.has(p)),
+      level: (u.predecessors ?? []).map((p) => /^TFT_Flex_Lv(\d+)$/.exec(p)?.[1]).find(Boolean) ?? null,
+    }));
 
 const comps = top.map((g) => {
   const board = g.finalComp
@@ -80,7 +94,14 @@ const comps = top.map((g) => {
     units: board.map((u) => u.id).filter((id, i, a) => a.indexOf(id) === i),
     carry: main,
     tank: ex.tank,
-    early: (g.earlyComp ?? []).map((u) => u.apiName).filter((id) => champById.has(id)),
+    early: unitIds(g.earlyComp),
+    earlyBoard: unitsWithItems(g.earlyComp),
+    levelUp: swaps(g.levelUpUnits),
+    maxCap: swaps(g.maxCap),
+    itemPriority: (g.carousel ?? []).map((i) => i.apiName).filter((i) => itemIds.has(i)),
+    altBuilds: unitsWithItems(g.altBuilds),
+    augmentTypes: g.augmentTypes ?? [],
+    displayIndex: g.displayIndex ?? null,
     flex: [],
     positions: Object.fromEntries(board.map((u) => [u.id, u.pos])),
     board,
