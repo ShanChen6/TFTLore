@@ -97,7 +97,7 @@ export function ChampionPool({
         </div>
       </div>
       <p className="mt-1 text-xs text-white/55">
-        Kéo tướng lên bàn cờ hoặc bấm để tự xếp vào ô trống. Kéo tướng từ bàn cờ về đây để xóa.
+        Kéo tướng lên bàn cờ, hoặc bấm để tự xếp: đỡ đòn, đấu sĩ vào hàng 1–2, tướng còn lại vào hàng 3–4. Kéo tướng từ bàn cờ về đây để xóa.
       </p>
       <ul className="mt-2 grid max-h-64 grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2 overflow-y-auto pr-1">
         {visible.map((c) => (

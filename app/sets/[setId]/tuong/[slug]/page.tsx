@@ -10,6 +10,7 @@ import { getSet, getSetIndex } from "@/lib/data";
 import { abilityHtml } from "@/lib/format";
 import { CURRENT_SET_ID } from "@/lib/site";
 import { costColor, costLabel, thumb } from "@/lib/ui";
+import { LINE_LABEL, LINE_NAME, championLine } from "@/lib/board-lines.mjs";
 
 type Props = { params: Promise<{ setId: string; slug: string }> };
 
@@ -121,6 +122,9 @@ export default async function ChampionPage({ params }: Props) {
                   <IconGold aria-hidden className="h-4 w-4" /> {costLabel(champ.cost)}
                 </span>
                 {champ.role && <span className={`font-semibold ${roleColor(champ.role)}`}>{champ.role}</span>}
+                <span className="text-white/75">
+                  {LINE_NAME[championLine(champ)]}, đứng {LINE_LABEL[championLine(champ)].toLowerCase()}
+                </span>
               </p>
             </div>
           </div>

@@ -12,6 +12,7 @@ import type { ChampionView, TraitView } from "./view";
 import { centerInScroller } from "../ui/centerInScroller";
 import { IconArrowRight as ArrowRight, IconGold, IconLock as LockIcon, IconMana } from "../ui/icons";
 import { costColor, costLabel, costShort } from "@/lib/ui";
+import { LINE_LABEL } from "@/lib/board-lines.mjs";
 
 /** Màu theo kiểu sát thương của vai trò: Phép = xanh lam, Vật Lý = cam, Hỗn Hợp = tím. */
 const roleColor = (role: string) =>
@@ -23,6 +24,7 @@ const normalize = (s: string) =>
 export default function ChampionBrowser({ champions, traits }: { champions: ChampionView[]; traits: TraitView[] }) {
   const [cost, setCost] = useState<number | null>(null);
   const [trait, setTrait] = useState<string>("");
+  const [line, setLine] = useState<"" | "front" | "back">("");
   const [query, setQuery] = useState("");
   const [lockedOnly, setLockedOnly] = useState(false);
   const [paging, setPaging] = useState({ key: "", page: 1 });
@@ -38,12 +40,13 @@ export default function ChampionBrowser({ champions, traits }: { champions: Cham
       .filter((c) => cost === null || c.cost === cost)
       .filter((c) => !lockedOnly || c.unlock)
       .filter((c) => !trait || c.traits.includes(trait))
+      .filter((c) => !line || c.line === line)
       .filter((c) => !q || normalize(c.name).includes(q))
       .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
-  }, [champions, cost, trait, query, lockedOnly]);
+  }, [champions, cost, trait, line, query, lockedOnly]);
 
   // về trang 1 mỗi khi bộ lọc đổi
-  const filterKey = `${cost}|${trait}|${query}|${lockedOnly}`;
+  const filterKey = `${cost}|${trait}|${line}|${query}|${lockedOnly}`;
   const page = paging.key === filterKey ? paging.page : 1;
   const setPage = (p: number) => setPaging({ key: filterKey, page: p });
   const pages = Math.max(1, Math.ceil(visible.length / PER_PAGE));
@@ -84,6 +87,16 @@ export default function ChampionBrowser({ champions, traits }: { champions: Cham
           onChange={setTrait}
           label="Lọc theo Tộc/Hệ"
           options={[{ value: "", label: "Mọi Tộc/Hệ" }, ...sortedTraits.map((t) => ({ value: t.id, label: t.name }))]}
+        />
+        <Select
+          value={line}
+          onChange={(v) => setLine(v as typeof line)}
+          label="Lọc theo hàng đứng"
+          options={[
+            { value: "", label: "Mọi hàng" },
+            { value: "front", label: `${LINE_LABEL.front} · Đỡ đòn, đấu sĩ` },
+            { value: "back", label: `${LINE_LABEL.back} · Tầm xa, sát thủ` },
+          ]}
         />
         <SearchInput
           value={query}
@@ -166,7 +179,10 @@ function ChampionCard({
         <div className="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-slate-950/80 to-transparent" />
         <div className="absolute top-3 left-3">
           <h3 className="text-lg leading-tight font-bold text-white drop-shadow">{champ.name}</h3>
-          {champ.role && <p className={`text-xs font-semibold ${roleColor(champ.role)}`}>{champ.role}</p>}
+          <p className="text-xs font-semibold">
+            {champ.role && <span className={roleColor(champ.role)}>{champ.role} · </span>}
+            <span className="text-white/80">{LINE_LABEL[champ.line]}</span>
+          </p>
         </div>
         {champ.unlock && (
           <span

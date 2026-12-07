@@ -13,6 +13,8 @@ export interface BuilderChampion {
   cost: number;
   icon: string;
   traits: string[];
+  /** Hàng đứng theo vai trò (lib/board-lines.mjs): front = hàng 1–2, back = hàng 3–4. */
+  line: "front" | "back";
   /** Điều kiện mở khóa (tướng không bán sẵn trong cửa hàng). */
   unlock?: string;
 }

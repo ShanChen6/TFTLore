@@ -19,6 +19,7 @@ import { abilityHtml, formatTrait } from "@/lib/format";
 import { championSlugs } from "@/lib/champion-builds";
 import { augmentExtras, augmentSlugs } from "@/lib/augment-extra";
 import { CURRENT_SET_ID } from "@/lib/site";
+import { championLine } from "@/lib/board-lines.mjs";
 import { formatDate, thumb } from "@/lib/ui";
 
 type Props = { params: Promise<{ setId: string }> };
@@ -63,6 +64,7 @@ export default async function SetPage({ params }: Props) {
       href: `/sets/${setId}/tuong/${slugs.get(c.id)}`,
       ...(c.splash ? { splash: c.splash } : {}),
       ...(c.role ? { role: c.role } : {}),
+      line: championLine(c),
       ...(c.unlock ? { unlock: c.unlock } : {}),
       ...(c.ability.name || html ? { ability: { name: c.ability.name, html } } : {}),
       stats: c.stats,
@@ -180,6 +182,7 @@ export default async function SetPage({ params }: Props) {
                 cost: c.cost,
                 traits: c.traits,
                 icon: c.icon,
+                line: championLine(c),
                 ...(c.unlock ? { unlock: c.unlock } : {}),
               }) as SetData["champions"][number],
           ),
