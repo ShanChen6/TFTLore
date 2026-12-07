@@ -66,6 +66,16 @@ export interface UnlockComp extends CompBase {
   focus: string | null;
   path: PathStep[];
 }
+/** Collab → Sona + Smeech: một lộ trình cho mỗi nhóm tướng Collab của trận (cấp 7 thủ → Smeech → Sona). */
+export interface CollabComp extends UnlockComp {
+  groupIndex: number;
+  /** Các tướng mang Collab trong trận (5–6 tướng). */
+  group: string[];
+  /** Ban nhạc đề xuất cho Sona (Nhà Sản Xuất). */
+  sonaBand: string;
+  /** Lõi 8 tướng mở khóa Smeech. */
+  core: string[];
+}
 export interface LadderComp extends CompBase {
   trait: string;
   emblemCount: number;
@@ -108,6 +118,7 @@ export interface CompsData {
   smeechByTrait: SmeechComp[];
   ladderComps?: LadderComp[];
   unlockComps?: UnlockComp[];
+  collabComps?: CollabComp[];
 }
 
 // ---------------------------------------------------------------------------
@@ -217,6 +228,9 @@ export interface CompView {
   path?: LadderStage[];
   /** Bước hiển thị mặc định trong lộ trình. */
   defaultStage?: number;
+  /** Tướng mang Collab trong trận (tab Collab). */
+  collab?: string[];
+  collabIcon?: string;
   /** Ảnh tướng cần mở khóa (tab Tướng mở khóa). */
   targetIcon?: string;
   /** Chân dung chủ lực chính thay cho icon Lõi ở đầu thẻ (đội hình meta). */
@@ -531,6 +545,34 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       lead: m.carry && champ.has(m.carry) ? mini(m.carry) : undefined,
     };
   };
+  /** Collab → Smeech → Sona: dựng trên trình duyệt khi người chơi chọn nhóm (dữ liệu hiển thị lớn). */
+  const collabView = (c: CollabComp): CompView => {
+    const sona = champ.get(c.target);
+    const b = base(c, c.focus);
+    const names = c.group.map((id) => champ.get(id)?.name ?? id);
+    return {
+      id: c.id,
+      kind: "unlock",
+      title: `Nhóm ${c.groupIndex}: Smeech rồi Sona`,
+      subtitle: `Collab: ${names.join(", ")}`,
+      rarity: null,
+      traitId: c.focus,
+      filterKey: `collab-${c.groupIndex}`,
+      quest: null,
+      status: null,
+      ...b,
+      // Sona luôn mang Collab
+      collab: [...c.group, c.target],
+      collabIcon: trait.get("DA_Collab19")?.icon,
+      path: c.path.map((st) => unlockStage(c, st, c.focus)),
+      // mặc định mở ở bàn cấp 7 (giai đoạn 1)
+      defaultStage: Math.max(
+        0,
+        c.path.findIndex((st) => st.level === 7),
+      ),
+      targetIcon: sona ? thumb(sona.icon) : undefined,
+    };
+  };
   return {
     champ,
     trait,
@@ -540,12 +582,13 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
     unlockStage,
     smeechView,
     ladderView,
+    collabView,
     metaView,
   };
 }
 
 export function buildCompViews(set: SetData, data: CompsData) {
-  const { champ, trait, aug, base, unlockStage, smeechView, ladderView } = compViewKit(set, data.assumptions);
+  const { champ, trait, aug, mini, base, unlockStage, smeechView, ladderView } = compViewKit(set, data.assumptions);
   const traitViews: CompView[] = data.traitComps.map((c) => {
     const a = aug.get(c.augment)!;
     const tName = trait.get(c.trait)!.name;
@@ -603,12 +646,18 @@ export function buildCompViews(set: SetData, data: CompsData) {
       targetIcon: thumb(t.icon),
     };
   });
+  const collabGroups = (data.collabComps ?? []).map((c) => ({
+    index: c.groupIndex,
+    id: c.id,
+    champions: c.group.map(mini).sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi")),
+  }));
   return {
     traitViews,
     smeechViews,
     smeechTraitViews,
     ladderViews,
     unlockViews,
+    collabGroups,
   };
 }
 

@@ -137,7 +137,8 @@ export default async function SetPage({ params }: Props) {
       compViews.ladderViews.length +
       compViews.smeechViews.length +
       compViews.smeechTraitViews.length +
-      compViews.unlockViews.length;
+      compViews.unlockViews.length +
+      compViews.collabGroups.length;
     sections.push({ id: "comps", label: "Đội hình", count: n });
   }
   const usedTraits = new Set(
@@ -305,6 +306,8 @@ export default async function SetPage({ params }: Props) {
                       ladderViews={compViews.ladderViews}
                       unlockViews={compViews.unlockViews}
                       unlockTargets={unlockTargets}
+                      collabComps={compsData.collabComps}
+                      collabGroups={compViews.collabGroups}
                       traitFilters={traitFilters}
                       smeechIcon={smeech?.icon ?? null}
                       planner={planner}
