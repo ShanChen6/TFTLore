@@ -80,7 +80,25 @@ export default function CompExplorer({
   const isSmeech = target === unlockTargets[0]?.id && smeechViews.length > 0;
   const targetInfo = unlockTargets.find((t) => t.id === target);
   // trang hiện tại gắn với bộ lọc: đổi bộ lọc thì tự về trang 1
-  const [collabSel, setCollabSel] = useState<string | null>(null);
+  const [collabSel, setCollabSelState] = useState<string | null>(null);
+  // ghi nhớ nhóm Collab của trận (mỗi trận một nhóm): mở lại trang giữa trận vẫn còn, hết hạn sau 2 giờ
+  const COLLAB_KEY = "tftlore-collab-group";
+  const setCollabSel = (id: string | null) => {
+    setCollabSelState(id);
+    try {
+      if (id) localStorage.setItem(COLLAB_KEY, JSON.stringify({ id, at: Date.now() }));
+      else localStorage.removeItem(COLLAB_KEY);
+    } catch {}
+  };
+  useEffect(() => {
+    try {
+      const saved = JSON.parse(localStorage.getItem(COLLAB_KEY) ?? "null") as { id: string; at: number } | null;
+      if (saved && Date.now() - saved.at < 2 * 3600_000 && collabGroups.some((g) => g.id === saved.id))
+        setCollabSelState(saved.id);
+    } catch {}
+    // chỉ đọc một lần khi mở trang
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
   // hướng: "ap" | "ad" | "carry-<id tướng>"
   const [collabDmg, setCollabDmg] = useState<string>("ap");
   // tướng chủ lực Collab của nhóm đang chọn; đổi sang nhóm không có tướng đó thì hiển thị hướng đồ phép
@@ -296,49 +314,34 @@ export default function CompExplorer({
             }
             selects={
               tab === "collab" ? (
-                <>
-                  <Select
-                    size="sm"
-                    align="left"
-                    prefix="Nhóm"
-                    label="Chọn nhóm Collab"
-                    className="col-span-2 sm:w-[30rem]"
-                    value={collabSel ?? ""}
-                    onChange={(v) => setCollabSel(v || null)}
-                    options={[
-                      { value: "", label: "Chọn nhóm của trận" },
-                      ...collabGroups.map((g) => ({
-                        value: g.id,
-                        label: `${g.index}: ${g.champions.map((c) => c.name).join(", ")}`,
-                        icon: g.champions.at(-1)?.icon,
-                      })),
-                    ]}
-                  />
-                  {collabComps.some((c) => c.dmg) && (
-                    <Segmented
-                      size="sm"
-                      label="Hướng đồ"
-                      className="col-span-2"
-                      value={collabMode}
-                      onChange={setCollabDmg}
-                      options={[
-                        { value: "ap", label: "Đồ phép" },
-                        { value: "ad", label: "Đồ vật lý (đánh xa)" },
-                        { value: "bruiser", label: "Đồ đấu sĩ vật lý" },
-                        // tướng Collab 4–5 vàng của nhóm đang chọn làm chủ lực cấp 8–9
-                        ...groupCarries.map((c) => ({
-                          value: `carry-${c.id}`,
-                          label: (
-                            <span className="inline-flex items-center gap-1.5">
-                              <Image src={c.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
-                              Chủ lực {c.name}
-                            </span>
-                          ),
-                        })),
-                      ]}
-                    />
-                  )}
-                </>
+                collabSel ? (
+                  <>
+                    {collabComps.some((c) => c.dmg) && (
+                      <Segmented
+                        size="sm"
+                        label="Hướng đồ"
+                        className="col-span-2"
+                        value={collabMode}
+                        onChange={setCollabDmg}
+                        options={[
+                          { value: "ap", label: "Đồ phép" },
+                          { value: "ad", label: "Đồ vật lý (đánh xa)" },
+                          { value: "bruiser", label: "Đồ đấu sĩ vật lý" },
+                          // tướng Collab 4–5 vàng của nhóm đang chọn làm chủ lực cấp 8–9
+                          ...groupCarries.map((c) => ({
+                            value: `carry-${c.id}`,
+                            label: (
+                              <span className="inline-flex items-center gap-1.5">
+                                <Image src={c.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
+                                Chủ lực {c.name}
+                              </span>
+                            ),
+                          })),
+                        ]}
+                      />
+                    )}
+                  </>
+                ) : undefined
               ) : tab === "trait" ? (
                 <>
                   <Select
@@ -430,9 +433,7 @@ export default function CompExplorer({
             }
             onReset={
               tab === "collab"
-                ? collabSel
-                  ? () => setCollabSel(null)
-                  : undefined
+                ? undefined // đã có nút "Đổi nhóm" và "Bỏ lọc" trong phần chọn nhóm
                 : picker
                   ? sel?.length
                     ? () => {
@@ -574,8 +575,9 @@ export default function CompExplorer({
 }
 
 /**
- * Chọn nhóm Collab của trận: gõ tên một tướng đang mang Collab để thu hẹp, rồi bấm vào nhóm khớp.
- * Mỗi nhóm hiện đủ chân dung 5–6 tướng.
+ * Chọn nhóm Collab của trận: lưới ảnh tướng (viền màu theo giá) như shop trong game.
+ * Bấm tướng đang mang Collab để lọc dần: tướng không chung nhóm mờ đi, các nhóm còn khớp hiện thành thẻ bên dưới,
+ * còn đúng 1 nhóm thì tự chọn.
  */
 function CollabPicker({
   groups,
@@ -587,40 +589,42 @@ function CollabPicker({
   onChange: (id: string | null) => void;
 }) {
   const [picked, setPicked] = useState<string[]>([]);
+  const [showAll, setShowAll] = useState(false);
   const all = useMemo(() => {
     const m = new Map<string, ChampMini>();
     for (const g of groups) for (const c of g.champions) m.set(c.id, c);
     return [...m.values()].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
   }, [groups]);
-  // mỗi bậc giá một hàng để dễ tìm
+  // mỗi bậc giá một hàng, giống shop trong game
   const byCost = [...new Set(all.map((c) => c.cost))].map((cost) => ({
     cost,
     champs: all.filter((c) => c.cost === cost),
   }));
-  const shown = groups.filter((g) => picked.every((id) => g.champions.some((c) => c.id === id)));
-  // tướng còn có thể chọn thêm (có trong ít nhất một nhóm đang hiện)
+  const matches = (g: (typeof groups)[number], ids: string[]) =>
+    ids.every((id) => g.champions.some((c) => c.id === id));
+  const shown = groups.filter((g) => matches(g, picked));
+  // tướng còn có thể chọn thêm (có trong ít nhất một nhóm còn khớp)
   const possible = new Set(shown.flatMap((g) => g.champions.map((c) => c.id)));
   const toggle = (id: string) => {
     const next = picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id];
     setPicked(next);
-    // chỉ còn một nhóm khớp: chọn luôn
-    const left = groups.filter((g) => next.every((x) => g.champions.some((c) => c.id === x)));
+    const left = groups.filter((g) => matches(g, next));
     if (next.length && left.length === 1) onChange(left[0].id);
   };
   const chosen = groups.find((g) => g.id === value);
-  // đã chọn nhóm: thu gọn bộ lọc, chỉ hiện nhóm đang chọn
+  // đã chọn nhóm: thu gọn thành một thanh
   if (chosen)
     return (
-      <div className="flex flex-wrap items-center gap-2 sm:pt-1">
+      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:pt-1">
         <span className="text-xs font-bold text-amber-200 tabular-nums">Nhóm {chosen.index}</span>
-        <span className="flex flex-wrap gap-0.5">
+        <span className="flex flex-wrap gap-1">
           {chosen.champions.map((c) => (
             <ChampHover key={c.id} id={c.id}>
-              <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} />
+              <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} highlight={picked.includes(c.id)} />
             </ChampHover>
           ))}
         </span>
-        <span className="text-xs text-white/60">{chosen.champions.map((c) => c.name).join(", ")}</span>
+        <span className="hidden text-xs text-white/60 md:inline">{chosen.champions.map((c) => c.name).join(", ")}</span>
         <button
           type="button"
           onClick={() => {
@@ -633,91 +637,117 @@ function CollabPicker({
         </button>
       </div>
     );
+  const cards = picked.length > 0 || showAll ? shown : [];
   return (
-    <div className="space-y-3">
-      <div>
-        <p className="mb-2 text-xs text-white/55 sm:pt-2.5">
-          {picked.length
-            ? `Nhóm có ${picked.map((id) => all.find((c) => c.id === id)?.name).join(", ")}: còn ${shown.length} nhóm`
-            : "Bấm vào tướng đang mang Collab trong shop để lọc nhóm (1–2 tướng thường là đủ), hoặc chọn số nhóm ở ô Nhóm phía trên"}
-        </p>
-        <div role="group" aria-label="Lọc theo tướng Collab" className="space-y-1.5">
-          {byCost.map((row) => (
-            <div key={row.cost} className="flex items-start gap-2">
-              <span className="w-12 shrink-0 pt-2 text-[11px] font-semibold text-white/45 tabular-nums">
-                {row.cost} vàng
-              </span>
-              <div className="flex min-w-0 flex-1 flex-wrap gap-1">
-                {row.champs.map((c) => {
-                  const on = picked.includes(c.id);
-                  const dim = !on && !possible.has(c.id);
-                  return (
-                    <button
-                      key={c.id}
-                      type="button"
-                      aria-pressed={on}
-                      disabled={dim}
-                      onClick={() => toggle(c.id)}
-                      title={c.name}
-                      className={`flex min-h-9 items-center gap-1 rounded-md border py-0.5 pr-2 pl-0.5 text-xs transition ${
-                        on
-                          ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
-                          : dim
-                            ? "border-white/5 text-white/25 opacity-40"
-                            : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-                      }`}
-                    >
-                      <Image src={c.icon} alt="" width={28} height={28} className="h-7 w-7 rounded-sm" />
-                      {c.name}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          ))}
-        </div>
+    <div className="space-y-3 sm:pt-1">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-white/55">
+        <span>
+          {picked.length ? (
+            <>
+              Còn <b className="font-semibold text-white">{shown.length}</b>/{groups.length} nhóm có{" "}
+              {picked.map((id) => all.find((c) => c.id === id)?.name).join(", ")}
+            </>
+          ) : (
+            "Bấm vào tướng đang mang Collab trong shop. Thường 1–2 tướng là đủ để tìm ra nhóm của trận."
+          )}
+        </span>
+        {picked.length > 0 && (
+          <button
+            type="button"
+            onClick={() => setPicked([])}
+            className="rounded-sm border border-white/15 px-2 py-1 text-white/70 transition hover:border-white/30 hover:text-white"
+          >
+            Bỏ lọc
+          </button>
+        )}
+        {!picked.length && (
+          <button
+            type="button"
+            aria-expanded={showAll}
+            onClick={() => setShowAll(!showAll)}
+            className="rounded-sm border border-white/15 px-2 py-1 text-white/70 transition hover:border-white/30 hover:text-white"
+          >
+            {showAll ? "Ẩn danh sách nhóm" : `Xem cả ${groups.length} nhóm`}
+          </button>
+        )}
       </div>
-      {picked.length > 0 && (
+      {/* nhóm còn khớp hiện ngay dưới dòng lọc để thấy liền sau khi bấm */}
+      {cards.length > 0 && (
         <div
           role="radiogroup"
           aria-label="Chọn nhóm Collab"
           className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-3"
         >
-          {shown.map((g) => {
-            const on = g.id === value;
-            return (
-              <button
-                key={g.id}
-                type="button"
-                role="radio"
-                aria-checked={on}
-                onClick={() => onChange(on ? null : g.id)}
-                className={`flex min-h-11 items-center gap-2 rounded-md border px-2 py-1.5 text-left transition ${
-                  on ? "border-amber-300/70 bg-amber-300/15" : "border-white/10 bg-white/[0.03] hover:border-white/25"
-                }`}
-              >
-                <span
-                  className={`w-7 shrink-0 text-center text-xs font-bold tabular-nums ${on ? "text-amber-200" : "text-white/50"}`}
-                >
-                  {g.index}
-                </span>
-                <span className="flex flex-wrap gap-0.5">
-                  {g.champions.map((c) => (
-                    <HexPortrait
-                      key={c.id}
-                      name={c.name}
-                      icon={c.icon}
-                      cost={c.cost}
-                      size={30}
-                      highlight={picked.includes(c.id)}
-                    />
-                  ))}
-                </span>
-              </button>
-            );
-          })}
+          {cards.map((g) => (
+            <button
+              key={g.id}
+              type="button"
+              role="radio"
+              aria-checked={false}
+              onClick={() => onChange(g.id)}
+              className="flex min-h-11 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1.5 text-left transition hover:border-amber-300/50 hover:bg-amber-300/[0.06]"
+            >
+              <span className="w-7 shrink-0 text-center text-xs font-bold text-white/50 tabular-nums">{g.index}</span>
+              <span className="flex flex-wrap gap-0.5">
+                {g.champions.map((c) => (
+                  <HexPortrait
+                    key={c.id}
+                    name={c.name}
+                    icon={c.icon}
+                    cost={c.cost}
+                    size={30}
+                    highlight={picked.includes(c.id)}
+                  />
+                ))}
+              </span>
+            </button>
+          ))}
         </div>
       )}
+      <div role="group" aria-label="Lọc theo tướng Collab" className="space-y-2">
+        {byCost.map((row) => (
+          <div
+            key={row.cost}
+            className={`flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2 ${
+              row.champs.some((c) => possible.has(c.id)) ? "" : "max-sm:hidden"
+            }`}
+          >
+            <span className="shrink-0 text-[11px] font-semibold text-white/45 tabular-nums sm:w-10">
+              {row.cost} vàng
+            </span>
+            <div className="flex min-w-0 flex-1 flex-wrap gap-1 sm:gap-1.5">
+              {row.champs.map((c) => {
+                const on = picked.includes(c.id);
+                const dim = !on && !possible.has(c.id);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={c.name}
+                    disabled={dim}
+                    onClick={() => toggle(c.id)}
+                    className={`flex w-12 shrink-0 flex-col sm:w-14 items-center gap-0.5 rounded-md p-0.5 transition ${
+                      on
+                        ? "bg-amber-300/15 ring-1 ring-amber-300/70"
+                        : dim
+                          ? "opacity-25 grayscale max-sm:hidden"
+                          : "hover:bg-white/[0.06]"
+                    }`}
+                  >
+                    <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={40} highlight={on} />
+                    <span
+                      className={`w-full truncate text-center text-[10px] leading-tight ${on ? "text-amber-100" : "text-white/65"}`}
+                    >
+                      {c.name}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+        ))}
+      </div>
     </div>
   );
 }
