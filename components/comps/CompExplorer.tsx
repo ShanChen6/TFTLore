@@ -1187,7 +1187,10 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
     <div className="grid grid-cols-[minmax(0,1fr)] gap-3 border-t border-white/[0.07] p-3 sm:p-4 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
       <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-3 sm:grid-cols-2 lg:grid-cols-1 2xl:grid-cols-2">
         {v.augments.length > 0 && (
-          <Panel title="Lõi Nâng Cấp" className="sm:col-span-2 lg:col-span-1 2xl:col-span-2">
+          <Panel
+            title={v.augments.some((a) => a.reason) ? "Gợi ý chọn Lõi" : "Lõi Nâng Cấp"}
+            className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
+          >
             <ul className="space-y-2.5">
               {v.augments.map((a) => (
                 <li key={a.id} className="flex gap-3">
@@ -1205,6 +1208,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                         <span className={`ml-2 text-xs ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>
                       )}
                     </p>
+                    {a.reason && <p className="mt-0.5 text-xs leading-relaxed text-amber-200/90">{a.reason}</p>}
                     <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">{a.description}</p>
                   </div>
                 </li>
