@@ -16,6 +16,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { existsSync } from "node:fs";
 import { createEngine, withCollab } from "../lib/comp-engine.mjs";
+import { collabAugmentTips } from "../lib/collab-augments.mjs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
 const setId = process.argv[2] ?? "19";
@@ -323,6 +324,16 @@ const collabComps = existsSync(collabFile)
       ];
     })
   : [];
+// Gợi ý Lõi Nâng Cấp cho từng lộ trình Collab, theo đội hình gợi ý của từng Lõi (doihinhtft)
+const augFile = join(ROOT, `data/preview/doihinhtft-augments-${setId}.json`);
+if (existsSync(augFile)) {
+  const tips = collabAugmentTips(set, JSON.parse(readFileSync(augFile, "utf8")).augments);
+  for (const c of collabComps) {
+    const t = tips(c);
+    c.augments = t.map((x) => x.id);
+    c.augmentTips = Object.fromEntries(t.map((x) => [x.id, x.reason]));
+  }
+}
 
 const out = {
   setId,

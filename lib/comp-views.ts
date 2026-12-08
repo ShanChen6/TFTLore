@@ -75,6 +75,8 @@ export interface CollabComp extends UnlockComp {
   sonaBand: string;
   /** Hướng đồ đầu trận: đồ phép (ap), đồ vật lý đánh xa (ad), đồ đấu sĩ vật lý (bruiser). */
   dmg?: "ap" | "ad" | "bruiser" | null;
+  /** Lý do gợi ý từng Lõi Nâng Cấp (id → lý do). */
+  augmentTips?: Record<string, string>;
   /** Tướng Collab 4–5 vàng làm chủ lực ở cấp 8–9 (hướng riêng của nhóm). */
   carryUnit?: string | null;
   /** Lõi 8 tướng mở khóa Smeech. */
@@ -622,75 +624,6 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
     };
   };
   /** Collab → Smeech → Sona: dựng trên trình duyệt khi người chơi chọn nhóm (dữ liệu hiển thị lớn). */
-  /** Loại đồ theo vai trò: phép đánh xa, vật lý đánh xa, đấu sĩ vật lý (giống fitsDmg trong comp-engine). */
-  const dmgOf = (role: string) =>
-    role === "Đấu Sĩ Vật Lý"
-      ? "bruiser"
-      : /Hỗn Hợp/.test(role) || (role.endsWith("Phép") && !/Đấu Sĩ|Đỡ Đòn/.test(role))
-        ? "ap"
-        : role.endsWith("Vật Lý") && !/Đấu Sĩ|Đỡ Đòn/.test(role)
-          ? "ad"
-          : null;
-  const KIND = { ap: "phép", ad: "vật lý đánh xa", bruiser: "đấu sĩ vật lý" } as const;
-  /** Gợi ý chọn Lõi cho đường Collab: tướng giữ đồ, Ấn cho đủ 9 Tộc/Hệ, Jazz, Tộc/Hệ của chủ lực. */
-  const collabAugments = (c: CollabComp, unlock: PathStep | undefined) => {
-    const all = set.augments ?? [];
-    const out: { id: string; reason: string }[] = [];
-    const add = (id: string, reason: string) => !out.some((o) => o.id === id) && out.push({ id, reason });
-    const dmg = c.dmg ?? null;
-    const route = new Set(c.path.filter((st) => st.level <= 8).flatMap((st) => st.units));
-    const c9 = unlock?.carry ? champ.get(unlock.carry) : undefined;
-    // 1. Lõi tướng đổi vai trò thành đúng loại đồ của đường: tướng đó giữ đồ hộ chủ lực cấp 9
-    if (dmg)
-      for (const a of all.filter((a) => a.group === "hero")) {
-        const role = /trở thành (?:một )?(.+?(?:Phép|Vật Lý))/.exec(a.description)?.[1] ?? "";
-        const hid = a.id.replace(/_HeroAugment$/, "");
-        const h = champ.get(hid);
-        if (!h || dmgOf(role) !== dmg) continue;
-        add(
-          a.id,
-          `${h.name} thành ${role}: giữ đồ ${KIND[dmg]} hộ${c9 && c9.id !== hid ? `, cấp 9 chuyển cho ${c9.name}` : ""}${
-            route.has(hid) ? ` (${h.name} có sẵn trong lộ trình)` : ""
-          }.`,
-        );
-      }
-    // 2. Ấn ngẫu nhiên: thêm Tộc/Hệ, mở khóa Smeech (9 Tộc/Hệ) sớm hơn; Thứ Hạng Tộc Hệ hợp exodia
-    const ladder = all.find((a) => /TraitLadder$/.test(a.id));
-    if (ladder) add(ladder.id, "Đội hình nhiều Tộc/Hệ (exodia) kích mốc liên tục, kèm 1 Ấn để tiến tới 9 Tộc/Hệ.");
-    for (const a of all
-      .filter((a) => a.group === "emblem" && !/Plus$/.test(a.id))
-      .sort((x, y) => (y.emblems ?? 0) - (x.emblems ?? 0) || (y.rarity ?? 0) - (x.rarity ?? 0))
-      .slice(0, 3))
-      add(a.id, `${a.emblems ?? 1} Ấn ngẫu nhiên: thêm Tộc/Hệ để đủ 9 Tộc/Hệ mở khóa Smeech sớm hơn.`);
-    // 3. Jazz: lên mốc cao hơn, buff cả đội theo số Tộc/Hệ
-    for (const a of all.filter((a) => a.trait === "DA_Jazz19"))
-      add(
-        a.id,
-        a.tier
-          ? "Thêm 1 Ấn Jazz: Jazz lên mốc cao hơn, cả đội nhận thêm Máu và Khuếch Đại Sát Thương theo số Tộc/Hệ."
-          : "Tăng hiệu ứng Jazz của 2 tướng Jazz giữ từ đầu trận.",
-      );
-    // 4. Tộc/Hệ của chủ lực cấp 9 (Vòng Tròn, Vương Miện)
-    const before = out.length;
-    if (c9 && unlock)
-      for (const t of c9.traits) {
-        if (out.length - before >= 2) break;
-        if (t === "DA_Jazz19" || t === "DA_Collab19" || !unlock.active.includes(t)) continue;
-        for (const a of all.filter((a) => a.trait === t && (a.tier === "circlet" || a.tier === "crown")))
-          add(a.id, `Tộc/Hệ ${trait.get(t)?.name ?? t} của ${c9.name}: đặt Ấn lên tướng khác để lên mốc cao hơn.`);
-      }
-    return out
-      .map((o) => ({ o, a: aug.get(o.id)! }))
-      .filter((x) => x.a)
-      .map(({ o, a }) => ({
-        id: a.id,
-        name: a.name,
-        icon: a.icon,
-        description: a.description,
-        rarity: a.rarity ?? null,
-        reason: o.reason,
-      }));
-  };
   const collabView = (c: CollabComp): CompView => {
     const sona = champ.get(c.target);
     const b = base(c, c.focus);
@@ -712,10 +645,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       quest: null,
       status: null,
       ...b,
-      augments: collabAugments(
-        c,
-        c.path.find((st) => st.label === "Mở khóa"),
-      ),
+      augments: b.augments.map((a) => ({ ...a, reason: c.augmentTips?.[a.id] })),
       // Sona luôn mang Collab
       collab: [...c.group, c.target],
       collabIcon: trait.get("DA_Collab19")?.icon,

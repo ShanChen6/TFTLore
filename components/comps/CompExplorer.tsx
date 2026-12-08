@@ -799,7 +799,8 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
   const info = useChampInfo();
   const collab = new Set(view.collab ?? []);
   const v: CompView = withCoreItems(stage ? { ...view, ...stage.view } : view, info);
-  const main = v.augments[0];
+  // Lõi gợi ý (Collab) không phải Lõi của đội hình: ô đầu thẻ dùng ảnh tướng mở khóa
+  const main = v.augments.some((a) => a.reason) ? undefined : v.augments[0];
   const r = v.rarity;
   return (
     <article className={`surface overflow-hidden ${open ? "border-amber-300/30" : ""}`}>
