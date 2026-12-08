@@ -322,8 +322,9 @@ export default function CompExplorer({
                       value={collabMode}
                       onChange={setCollabDmg}
                       options={[
-                        { value: "ap", label: "Đồ phép đầu trận" },
-                        { value: "ad", label: "Đồ vật lý đầu trận" },
+                        { value: "ap", label: "Đồ phép" },
+                        { value: "ad", label: "Đồ vật lý (đánh xa)" },
+                        { value: "bruiser", label: "Đồ đấu sĩ vật lý" },
                         // tướng Collab 4–5 vàng của nhóm đang chọn làm chủ lực cấp 8–9
                         ...groupCarries.map((c) => ({
                           value: `carry-${c.id}`,
@@ -467,10 +468,11 @@ export default function CompExplorer({
                 {!collabSel && (
                   <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
                     Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
-                    tướng đang mang Collab để tìm nhóm của trận. Chọn đồ phép hoặc đồ vật lý theo trang bị đầu trận để
-                    bàn đầu và giữa trận có chủ lực hợp đồ. Lộ trình: <span className="text-white/75">cấp 7</span> bàn
-                    thủ chắc, đưa nhiều tướng Collab ra sân để tích lượt truyền cảm hứng cho Sona (không cần kích mốc
-                    Collab), <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
+                    tướng đang mang Collab để tìm nhóm của trận. Chọn loại đồ đầu trận (phép, vật lý đánh xa, đấu sĩ vật
+                    lý): tướng giữ đồ hộ ở đầu và giữa trận cùng loại đồ với chủ lực cấp 9 để chuyển đồ nguyên vẹn. Lộ
+                    trình: <span className="text-white/75">cấp 7</span> bàn thủ chắc, đưa nhiều tướng Collab ra sân để
+                    tích lượt truyền cảm hứng cho Sona (không cần kích mốc Collab),{" "}
+                    <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
                     <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
                   </p>
                 )}

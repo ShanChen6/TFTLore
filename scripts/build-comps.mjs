@@ -310,7 +310,7 @@ const collabComps = existsSync(collabFile)
         .map((id) => set.champions.find((c) => c.id === id))
         .filter((c) => c && c.cost >= 4 && c.role && !/Đỡ Đòn/.test(c.role));
       return [
-        ...["ap", "ad"].map((dmg) => ({
+        ...["ap", "ad", "bruiser"].map((dmg) => ({
           id: `collab-${i + 1}-${dmg}`,
           ...base,
           ...engine.collabPlan(ids, `g${i + 1}`, dmg),
