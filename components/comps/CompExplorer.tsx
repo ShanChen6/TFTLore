@@ -57,7 +57,7 @@ export default function CompExplorer({
   unlockViews: CompView[];
   /** Collab → Smeech → Sona: một đội hình cho mỗi nhóm tướng Collab của trận (dựng view khi chọn nhóm). */
   collabComps?: CollabComp[];
-  collabGroups?: { index: number; id: string; champions: ChampMini[] }[];
+  collabGroups?: { index: number; id: string; champions: ChampMini[]; carries?: ChampMini[] }[];
   unlockTargets: {
     id: string;
     name: string;
@@ -81,7 +81,12 @@ export default function CompExplorer({
   const targetInfo = unlockTargets.find((t) => t.id === target);
   // trang hiện tại gắn với bộ lọc: đổi bộ lọc thì tự về trang 1
   const [collabSel, setCollabSel] = useState<string | null>(null);
-  const [collabDmg, setCollabDmg] = useState<"ap" | "ad">("ap");
+  // hướng: "ap" | "ad" | "carry-<id tướng>"
+  const [collabDmg, setCollabDmg] = useState<string>("ap");
+  // tướng chủ lực Collab của nhóm đang chọn; đổi sang nhóm không có tướng đó thì hiển thị hướng đồ phép
+  const groupCarries = collabGroups.find((g) => g.id === collabSel)?.carries ?? [];
+  const collabMode =
+    collabDmg.startsWith("carry-") && !groupCarries.some((c) => `carry-${c.id}` === collabDmg) ? "ap" : collabDmg;
   const filterKey = [tab, rarity, trait, q, level, target].join("|");
   const [pageState, setPageState] = useState({ key: filterKey, page: 1 });
   const page = pageState.key === filterKey ? pageState.page : 1;
@@ -181,8 +186,11 @@ export default function CompExplorer({
 
   const list = useMemo(() => {
     if (tab === "collab") {
+      // nhóm mới không có tướng chủ lực đang chọn → quay về hướng đồ phép
       const c =
-        collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ?? collabComps.find((x) => x.id === collabSel);
+        collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ??
+        collabComps.find((x) => x.id === `${collabSel}-ap`) ??
+        collabComps.find((x) => x.id === collabSel);
       return c && kit ? [kit.collabView(c)] : [];
     }
     if (picker) {
@@ -309,13 +317,23 @@ export default function CompExplorer({
                   {collabComps.some((c) => c.dmg) && (
                     <Segmented
                       size="sm"
-                      label="Đồ đầu trận"
+                      label="Hướng đồ"
                       className="col-span-2"
-                      value={collabDmg}
+                      value={collabMode}
                       onChange={setCollabDmg}
                       options={[
-                        { value: "ap" as const, label: "Đồ phép đầu trận" },
-                        { value: "ad" as const, label: "Đồ vật lý đầu trận" },
+                        { value: "ap", label: "Đồ phép đầu trận" },
+                        { value: "ad", label: "Đồ vật lý đầu trận" },
+                        // tướng Collab 4–5 vàng của nhóm đang chọn làm chủ lực cấp 8–9
+                        ...groupCarries.map((c) => ({
+                          value: `carry-${c.id}`,
+                          label: (
+                            <span className="inline-flex items-center gap-1.5">
+                              <Image src={c.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
+                              Chủ lực {c.name}
+                            </span>
+                          ),
+                        })),
                       ]}
                     />
                   )}

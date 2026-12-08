@@ -304,14 +304,23 @@ const collabComps = existsSync(collabFile)
   ? JSON.parse(readFileSync(collabFile, "utf8")).groups.flatMap((ids, i) => {
       const engine = createEngine(withCollab(set, ids), unlocks);
       // hai hướng theo đồ đầu trận: đồ phép, đồ vật lý
-      return ["ap", "ad"].map((dmg) => ({
-        id: `collab-${i + 1}-${dmg}`,
-        groupIndex: i + 1,
-        target: sona?.id ?? null,
-        focus: "DA_Collab19",
-        augments: [],
-        ...engine.collabPlan(ids, `g${i + 1}`, dmg),
-      }));
+      const base = { groupIndex: i + 1, target: sona?.id ?? null, focus: "DA_Collab19", augments: [] };
+      // tướng Collab 4–5 vàng gây sát thương của nhóm: thêm hướng lấy tướng đó làm chủ lực ở cấp 8–9
+      const carries = ids
+        .map((id) => set.champions.find((c) => c.id === id))
+        .filter((c) => c && c.cost >= 4 && c.role && !/Đỡ Đòn/.test(c.role));
+      return [
+        ...["ap", "ad"].map((dmg) => ({
+          id: `collab-${i + 1}-${dmg}`,
+          ...base,
+          ...engine.collabPlan(ids, `g${i + 1}`, dmg),
+        })),
+        ...carries.map((c) => ({
+          id: `collab-${i + 1}-carry-${c.id}`,
+          ...base,
+          ...engine.collabPlan(ids, `g${i + 1}`, null, c.id),
+        })),
+      ];
     })
   : [];
 
