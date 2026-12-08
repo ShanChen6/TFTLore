@@ -73,8 +73,10 @@ export interface CollabComp extends UnlockComp {
   group: string[];
   /** Ban nhạc đề xuất cho Sona (Nhà Sản Xuất). */
   sonaBand: string;
-  /** Hướng đồ đầu trận: đồ phép (ap) hoặc đồ vật lý (ad). */
-  dmg?: "ap" | "ad" | null;
+  /** Hướng đồ đầu trận: đồ phép (ap), đồ vật lý đánh xa (ad), đồ đấu sĩ vật lý (bruiser). */
+  dmg?: "ap" | "ad" | "bruiser" | null;
+  /** Lý do gợi ý từng Lõi Nâng Cấp (id → lý do). */
+  augmentTips?: Record<string, string>;
   /** Tướng Collab 4–5 vàng làm chủ lực ở cấp 8–9 (hướng riêng của nhóm). */
   carryUnit?: string | null;
   /** Lõi 8 tướng mở khóa Smeech. */
@@ -225,6 +227,8 @@ export interface CompView {
     icon: string;
     description: string;
     rarity: 1 | 2 | 3 | null;
+    /** Lý do gợi ý (đường Collab). */
+    reason?: string;
   }[];
   emblems: {
     name: string;
@@ -631,7 +635,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
         c.carryUnit
           ? `, chủ lực ${champ.get(c.carryUnit)?.name ?? c.carryUnit}`
           : c.dmg
-            ? `, ${c.dmg === "ap" ? "đồ phép" : "đồ vật lý"}`
+            ? `, ${c.dmg === "ap" ? "đồ phép" : c.dmg === "bruiser" ? "đồ đấu sĩ vật lý" : "đồ vật lý đánh xa"}`
             : ""
       }: Smeech rồi Sona`,
       subtitle: `Collab: ${names.join(", ")}`,
@@ -641,6 +645,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       quest: null,
       status: null,
       ...b,
+      augments: b.augments.map((a) => ({ ...a, reason: c.augmentTips?.[a.id] })),
       // Sona luôn mang Collab
       collab: [...c.group, c.target],
       collabIcon: trait.get("DA_Collab19")?.icon,
