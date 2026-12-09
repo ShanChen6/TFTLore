@@ -3,6 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
+import { usePlan, type PlanInput } from "./usePlan";
 import {
   compViewKit,
   type ChampMini,
@@ -157,104 +158,88 @@ export default function CompExplorer({
     setClosed(null);
   };
 
-  // Tổ hợp từ 2 Ấn: tính trong Web Worker (lib/comp-engine.mjs), lưu lại theo khóa tổ hợp
+  // Tổ hợp từ 2 Ấn (Thứ Hạng, Smeech) và Collab có Ấn: tính trong Web Worker (lib/comp-engine.mjs).
+  // usePlan: kết quả tìm nhanh hiện ngay, kết quả tìm kỹ thay vào sau và được lưu lại trong trình duyệt.
   const comboKey = picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
-  const [combos, setCombos] = useState<Record<string, CompView[]>>({});
-  const worker = useRef<Worker | null>(null);
   const kit = useMemo(() => (planner ? compViewKit(planner.set, planner.assumptions) : null), [planner]);
-  useEffect(() => () => worker.current?.terminate(), []);
-  useEffect(() => {
-    if (!comboKey || combos[comboKey] || !planner || !kit || !picked) return;
-    if (!worker.current) {
-      worker.current = new Worker(new URL("./plan.worker.ts", import.meta.url));
+  const comboTraits = useMemo(() => (comboKey && picked ? [...picked].sort() : null), [comboKey, picked]);
+  const comboInput = useMemo<PlanInput | null>(
+    () =>
+      comboTraits ? { kind: tab === "ladder" ? "ladder" : "smeech", traits: comboTraits, level: Number(level) } : null,
+    [comboTraits, tab, level],
+  );
+  const combo = usePlan(comboKey, comboInput, planner?.set ?? null);
+  const comboViews = useMemo(() => {
+    if (!combo.comps || !comboTraits || !kit || !planner) return null;
+    const traits = comboTraits;
+    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    const id = `combo-${comboKey}`;
+    if (comboInput?.kind === "smeech") {
+      const augments = (planner.set.augments ?? [])
+        .filter((a) => a.group === "emblem" && a.emblems === traits.length)
+        .map((a) => a.id);
+      return [
+        kit.smeechView(
+          { ...(combo.comps[0] as unknown as SmeechComp), id, augments },
+          `Ấn ${names.join(" + ")}`,
+          `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
+        ),
+      ];
     }
-    const w = worker.current;
-    const traits = [...picked].sort();
-    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
-    const kind = tab === "ladder" ? "ladder" : "smeech";
-    const onMessage = (e: MessageEvent<{ key: string; comps: Record<string, unknown>[] }>) => {
-      if (e.data.key !== comboKey) return;
-      const id = `combo-${comboKey}`;
-      let views: CompView[];
-      if (kind === "smeech") {
-        const augments = (planner.set.augments ?? [])
-          .filter((a) => a.group === "emblem" && a.emblems === traits.length)
-          .map((a) => a.id);
-        views = [
-          kit.smeechView(
-            { ...(e.data.comps[0] as unknown as SmeechComp), id, augments },
-            `Ấn ${names.join(" + ")}`,
-            `${traits.length} Ấn từ Lõi Ấn ngẫu nhiên, Lõi Tộc/Hệ hoặc ghép`,
-          ),
-        ];
-      } else {
-        const ladder = (planner.set.augments ?? []).find((a) => /TraitLadder$/.test(a.id));
-        views = e.data.comps.map((raw, i) => {
-          const c = raw as unknown as LadderComp;
-          return {
-            ...kit.ladderView({
-              ...c,
-              id: `${id}-${i}`,
-              augment: ladder?.id ?? "",
-              augments: ladder ? [ladder.id] : [],
-              rarity: ladder?.rarity ?? null,
-            }),
-            title: `Ấn ${names.join(" + ")}: ${c.mode === "jazz" ? "tối ưu Jazz" : "mốc cao"}`,
-          };
-        });
-      }
-      setCombos((prev) => ({ ...prev, [comboKey]: views }));
-    };
-    w.addEventListener("message", onMessage);
-    w.postMessage({
-      key: comboKey,
-      set: planner.set,
-      kind,
-      traits,
-      level: Number(level),
+    const ladder = (planner.set.augments ?? []).find((a) => /TraitLadder$/.test(a.id));
+    return combo.comps.map((raw, i) => {
+      const c = raw as unknown as LadderComp;
+      return {
+        ...kit.ladderView({
+          ...c,
+          id: `${id}-${i}`,
+          augment: ladder?.id ?? "",
+          augments: ladder ? [ladder.id] : [],
+          rarity: ladder?.rarity ?? null,
+        }),
+        title: `Ấn ${names.join(" + ")}: ${c.mode === "jazz" ? "tối ưu Jazz" : "mốc cao"}`,
+      };
     });
-    return () => w.removeEventListener("message", onMessage);
-  }, [comboKey, combos, planner, kit, picked, tab, level, emblemOptions]);
+  }, [combo.comps, comboTraits, comboInput, comboKey, kit, planner, emblemOptions]);
 
-  const collabKey = collabBase && collabEm.length ? `collab|${collabBase.id}|${[...collabEm].sort().join("+")}` : null;
-  useEffect(() => {
-    if (!collabKey || !collabBase || combos[collabKey] || !planner || !kit) return;
-    if (!worker.current) worker.current = new Worker(new URL("./plan.worker.ts", import.meta.url));
-    const w = worker.current;
-    const traits = [...collabEm].sort();
-    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
-    const onMessage = (e: MessageEvent<{ key: string; comps: Record<string, unknown>[] }>) => {
-      if (e.data.key !== collabKey) return;
-      const raw = e.data.comps[0] as unknown as CollabComp;
-      const v = kit.collabView({
-        ...raw,
-        id: `${collabBase.id}-e-${traits.join("+")}`,
-        groupIndex: collabBase.groupIndex,
-        target: collabBase.target,
-        focus: collabBase.focus,
-        // Lõi gợi ý theo đội hình của lộ trình gốc (cùng nhóm, cùng hướng đồ)
-        augments: collabBase.augments,
-        augmentTips: collabBase.augmentTips,
-      });
-      setCombos((prev) => ({ ...prev, [collabKey]: [{ ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` }] }));
-    };
-    w.addEventListener("message", onMessage);
-    w.postMessage({
-      key: collabKey,
-      set: planner.set,
-      kind: "collab",
-      traits,
-      level: 10,
-      group: collabBase.group,
-      dmg: collabBase.dmg ?? null,
-      carry: collabBase.carryUnit ?? null,
+  const collabTraits = useMemo(() => [...collabEm].sort(), [collabEm]);
+  const collabKey = collabBase && collabTraits.length ? `collab|${collabBase.id}|${collabTraits.join("+")}` : null;
+  const collabInput = useMemo<PlanInput | null>(
+    () =>
+      collabBase && collabTraits.length
+        ? {
+            kind: "collab",
+            traits: collabTraits,
+            level: 10,
+            group: collabBase.group,
+            dmg: collabBase.dmg ?? null,
+            carry: collabBase.carryUnit ?? null,
+          }
+        : null,
+    [collabBase, collabTraits],
+  );
+  const collabPlan = usePlan(collabKey, collabInput, planner?.set ?? null);
+  const collabEmView = useMemo(() => {
+    if (!collabPlan.comps || !collabBase || !kit) return null;
+    const names = collabTraits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    const raw = collabPlan.comps[0] as unknown as CollabComp;
+    const v = kit.collabView({
+      ...raw,
+      id: `${collabBase.id}-e-${collabTraits.join("+")}`,
+      groupIndex: collabBase.groupIndex,
+      target: collabBase.target,
+      focus: collabBase.focus,
+      // Lõi gợi ý theo đội hình của lộ trình gốc (cùng nhóm, cùng hướng đồ)
+      augments: collabBase.augments,
+      augmentTips: collabBase.augmentTips,
     });
-    return () => w.removeEventListener("message", onMessage);
-  }, [collabKey, collabBase, collabEm, combos, planner, kit, emblemOptions]);
+    return { ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` };
+  }, [collabPlan.comps, collabBase, collabTraits, kit, emblemOptions]);
+  const refining = tab === "collab" ? collabPlan.refining : combo.refining;
 
   const list = useMemo(() => {
     if (tab === "collab") {
-      if (collabKey) return combos[collabKey] ?? [];
+      if (collabKey) return collabEmView ? [collabEmView] : [];
       // nhóm mới không có tướng chủ lực đang chọn → quay về hướng đồ phép
       const c =
         collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ??
@@ -264,7 +249,7 @@ export default function CompExplorer({
     }
     if (picker) {
       if (!picked) return [];
-      if (comboKey) return combos[comboKey] ?? [];
+      if (comboKey) return comboViews ?? [];
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
         ? smeechViews.filter((v) => v.id === "smeech-0")
@@ -283,7 +268,8 @@ export default function CompExplorer({
     picker,
     picked,
     comboKey,
-    combos,
+    comboViews,
+    collabEmView,
     tab,
     rarity,
     trait,
@@ -565,12 +551,21 @@ export default function CompExplorer({
           </FilterPanel>
         </div>
 
+        {refining && list.length > 0 && (
+          <p role="status" className="mt-4 flex items-center gap-2 text-xs text-white/55">
+            <span
+              aria-hidden
+              className="h-3 w-3 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+            />
+            Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào.
+          </p>
+        )}
         {tab === "collab" ? (
           !collabSel ? (
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
             </p>
-          ) : collabKey && !combos[collabKey] ? (
+          ) : collabKey && !collabEmView ? (
             <p
               role="status"
               className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
@@ -579,7 +574,7 @@ export default function CompExplorer({
                 aria-hidden
                 className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
               />
-              Đang tính lộ trình với {collabEm.length} Ấn đã chọn (khoảng 10 giây)…
+              Đang tính lộ trình với {collabEm.length} Ấn đã chọn…
             </p>
           ) : (
             <ul className="mt-4 space-y-3">
@@ -600,7 +595,7 @@ export default function CompExplorer({
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
             </p>
-          ) : comboKey && !combos[comboKey] ? (
+          ) : comboKey && !comboViews ? (
             <p
               role="status"
               className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
