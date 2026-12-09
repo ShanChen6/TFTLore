@@ -181,13 +181,11 @@ function MetaGroup({ g, scroll, onClose }: { g: Group; scroll: boolean; onClose:
     };
   }, []);
   useEffect(() => {
-    if (scroll) centerOnScreen(ref.current);
+    // mốc: hàng chân dung của hạng đang mở (thanh chọn đội hình phía trên khung chi tiết)
+    if (scroll) pinBelowNav(ref.current?.closest("section") ?? ref.current);
   }, [scroll]);
-  const pick = (k: number) => {
-    setI(k);
-    // chờ bố cục mới rồi đưa khung đội hình vào giữa màn hình
-    requestAnimationFrame(() => centerOnScreen(ref.current));
-  };
+  // đổi đội hình trong nhóm: thanh chọn đã nằm ngay dưới thanh điều hướng, không cuộn lại (tránh nhảy)
+  const pick = (k: number) => setI(k);
   const c = g.cards[Math.min(i, g.cards.length - 1)];
   return (
     <div ref={ref} className="mt-3 scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.02] p-3 sm:p-4">
@@ -240,17 +238,16 @@ function MetaGroup({ g, scroll, onClose }: { g: Group; scroll: boolean; onClose:
 }
 
 /**
- * Cuộn trang để khung nằm giữa vùng nhìn thấy (dưới thanh điều hướng dính). Khung cao hơn màn hình thì
- * đưa mép trên lên ngay dưới thanh điều hướng để thấy đầu khung.
+ * Mốc cuộn là hàng chọn đội hình (hàng chân dung phía trên khung chi tiết), không phải bàn cờ: đưa hàng này lên ngay dưới thanh điều hướng
+ * dính. Vị trí này không phụ thuộc chiều cao phần chi tiết nên đổi đội hình, ảnh tải xong… không làm trang nhảy.
  */
-function centerOnScreen(el: HTMLElement | null) {
+function pinBelowNav(el: HTMLElement | null) {
   if (!el) return;
   const nav = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
-  const r = el.getBoundingClientRect();
-  const room = window.innerHeight - nav;
-  const top = r.height <= room ? nav + (room - r.height) / 2 : nav + 12;
+  const top = el.getBoundingClientRect().top - nav - 12;
+  if (Math.abs(top) < 4) return;
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-  window.scrollTo({ top: window.scrollY + r.top - top, behavior: reduce ? "auto" : "smooth" });
+  window.scrollTo({ top: window.scrollY + top, behavior: reduce ? "auto" : "smooth" });
 }
 
 const TIER_CHIP: Record<string, string> = {
@@ -266,7 +263,6 @@ function MetaDetail({ c }: { c: MetaCard }) {
   const extra = c.levelUp.filter((s) => s.level);
   return (
     <>
-      {c.condition && <Condition a={c.condition} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)_15rem]">
         {/* cột trái: chủ lực + Lõi Nâng Cấp */}
         <div className="contents lg:grid lg:min-w-0 lg:content-start lg:gap-3">
@@ -453,40 +449,5 @@ function UnitRow({ list }: { list: MetaCard["early"] }) {
     </div>
   ) : (
     <p className="text-center text-xs text-white/50">Không có</p>
-  );
-}
-
-/** Điều kiện để chơi đội hình: Ấn/Tạo Tác cần có, hoặc Lõi bắt buộc (Lõi tướng). Tách khỏi các Lõi linh hoạt. */
-function Condition({ a }: { a: NonNullable<MetaCard["condition"]> }) {
-  const label =
-    a.kind === "item" ? (a.name.startsWith("Ấn") ? "Ấn" : "Trang bị") : a.hero ? "Lõi tướng" : "Lõi Nâng Cấp";
-  const Icon = a.kind === "item" ? IconAugEmblem : IconAugHero;
-  const tone =
-    a.kind === "item"
-      ? "border-fuchsia-300/40 from-fuchsia-500/20 via-fuchsia-500/5 text-fuchsia-200"
-      : "border-rose-300/40 from-rose-500/20 via-rose-500/5 text-rose-200";
-  return (
-    <div className={`mb-3 flex items-center gap-3 rounded-xl border bg-gradient-to-r to-transparent p-3 ${tone}`}>
-      <Image
-        src={a.icon}
-        alt={a.name}
-        width={48}
-        height={48}
-        className={`h-12 w-12 shrink-0 bg-black ${a.kind === "item" ? "rounded-lg ring-1 ring-white/30" : `rounded-lg ${a.rarity ? RARITY[a.rarity].frame : "ring-2 ring-rose-300"}`}`}
-      />
-      <div className="min-w-0">
-        <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase">
-          <Icon aria-hidden className="h-3.5 w-3.5" />
-          Điều kiện chơi: {label}
-          {a.rarity && (
-            <span className={`rounded-sm border px-1.5 py-px normal-case ${RARITY[a.rarity].chip}`}>
-              {RARITY[a.rarity].label}
-            </span>
-          )}
-        </p>
-        <p className="font-display text-base font-bold text-white">{a.name}</p>
-        {a.description && <p className="line-clamp-2 text-xs text-white/65">{a.description}</p>}
-      </div>
-    </div>
   );
 }
