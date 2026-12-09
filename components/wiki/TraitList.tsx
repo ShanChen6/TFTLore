@@ -15,9 +15,9 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
   );
 
   return (
-    <ul className="grid gap-3 md:grid-cols-2">
+    <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
       {sorted.map((t) => (
-        <li key={t.id} id={`trait-${t.id}`} className="surface p-4">
+        <li key={t.id} id={`trait-${t.id}`} className="surface flex flex-col p-4">
           <div className="flex items-center gap-3">
             <span className="hex flex h-10 w-10 shrink-0 items-center justify-center bg-slate-700">
               {t.icon && <Image src={t.icon} alt="" width={24} height={24} />}
@@ -54,7 +54,7 @@ export default function TraitList({ traits, champions }: { traits: TraitView[]; 
             </ul>
           )}
 
-          <ul className="mt-3 flex flex-wrap gap-1">
+          <ul className="mt-auto flex flex-wrap gap-1 pt-3">
             {t.champions
               .map((id) => champById.get(id))
               .filter((c): c is ChampionView => !!c)

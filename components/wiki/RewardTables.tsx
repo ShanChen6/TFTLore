@@ -136,10 +136,10 @@ export default function RewardTables({
         )}
 
         <div
-          className={`mt-5 grid items-start gap-3 ${s.tables.length > 1 ? "lg:grid-cols-2" : "max-w-4xl"}`}
+          className={`mt-5 grid gap-3 ${s.tables.length > 1 ? "grid-cols-[repeat(auto-fit,minmax(min(100%,26rem),1fr))]" : "max-w-4xl"}`}
         >
           {s.tables.map((t, ti) => (
-            <div key={ti} className="surface overflow-hidden">
+            <div key={ti} className="surface flex flex-col overflow-hidden">
               <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.07] px-4 py-2.5">
                 <h4 className="font-semibold">{t.caption}</h4>
                 {t.badge && (
