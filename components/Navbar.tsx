@@ -87,15 +87,26 @@ export default function Navbar() {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-white/[0.07] bg-slate-950/95 lg:hidden">
-          <ul className="mx-auto grid max-w-page gap-1 px-page py-3 sm:grid-cols-2">
-            {LINKS.map((l) => (
-              <li key={l.href}>
-                <NavLink link={l} active={l.match(pathname)} block />
-              </li>
-            ))}
-          </ul>
-        </div>
+        <>
+          {/* Menu đè lên trang (không đẩy nội dung xuống); bấm ra ngoài để đóng */}
+          <div
+            aria-hidden
+            className="absolute inset-x-0 top-full -z-10 h-[100dvh] bg-slate-950/60 lg:hidden"
+            onClick={() => setOpen(false)}
+          />
+          <div
+            id="mobile-menu"
+            className="absolute inset-x-0 top-full max-h-[calc(100dvh-var(--nav-h))] overflow-y-auto border-y border-white/[0.07] bg-slate-950 shadow-2xl shadow-black/50 lg:hidden"
+          >
+            <ul className="mx-auto grid max-w-page gap-1 px-page py-3 sm:grid-cols-2">
+              {LINKS.map((l) => (
+                <li key={l.href}>
+                  <NavLink link={l} active={l.match(pathname)} block />
+                </li>
+              ))}
+            </ul>
+          </div>
+        </>
       )}
     </header>
   );

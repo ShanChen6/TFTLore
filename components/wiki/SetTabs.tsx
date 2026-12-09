@@ -12,7 +12,8 @@ export interface SetTab {
 /**
  * Tab cho trang Mùa: mỗi lần chỉ hiện một phần (Tướng, Tộc/Hệ, Trang bị, Lõi Nâng Cấp).
  * Các phần vẫn được render sẵn (ẩn bằng `hidden`) để giữ nội dung cho tìm kiếm và giữ trạng thái bộ lọc khi đổi tab.
- * Tab đang mở được ghi vào #hash để chia sẻ link.
+ * Tab đang mở được ghi vào #hash để chia sẻ link. Panel có id `panel-<tab>` (khác #hash) để trình duyệt/Next
+ * không tự cuộn tới panel khi mở link có #hash: panel còn ẩn lúc cuộn nên trang bị đẩy xuống tận footer.
  */
 export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Record<string, React.ReactNode> }) {
   const [active, setActive] = useState(tabs[0]?.id);
@@ -27,6 +28,14 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
       }
     };
     fromHash();
+    // Chuyển trang bằng Link: Next cập nhật URL (có #hash) sau khi effect này chạy, nên đọc lại một nhịp sau
+    // và đưa trang về đầu (Next tự cuộn theo #hash, không tìm thấy phần tử thì cuộn lệch xuống)
+    const t = setTimeout(() => {
+      if (tabs.some((x) => `#${x.id}` === window.location.hash)) {
+        fromHash();
+        window.scrollTo({ top: 0 });
+      }
+    }, 0);
     // Link của Next đổi #hash bằng pushState nên không phát hashchange: bắt cú bấm vào liên kết cùng trang
     const onClick = (e: MouseEvent) => {
       const a = (e.target as HTMLElement | null)?.closest?.("a[href*='#']") as HTMLAnchorElement | null;
@@ -36,6 +45,7 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
     window.addEventListener("popstate", fromHash);
     document.addEventListener("click", onClick);
     return () => {
+      clearTimeout(t);
       window.removeEventListener("hashchange", fromHash);
       window.removeEventListener("popstate", fromHash);
       document.removeEventListener("click", onClick);
@@ -76,7 +86,7 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
                 type="button"
                 role="tab"
                 aria-selected={on}
-                aria-controls={t.id}
+                aria-controls={`panel-${t.id}`}
                 tabIndex={on ? 0 : -1}
                 onClick={() => select(t.id)}
                 onKeyDown={(e) => onKey(e, i)}
@@ -93,7 +103,13 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
         </div>
       </div>
       {tabs.map((t) => (
-        <section key={t.id} id={t.id} role="tabpanel" aria-labelledby={`tab-${t.id}`} hidden={t.id !== active}>
+        <section
+          key={t.id}
+          id={`panel-${t.id}`}
+          role="tabpanel"
+          aria-labelledby={`tab-${t.id}`}
+          hidden={t.id !== active}
+        >
           {panels[t.id]}
         </section>
       ))}
