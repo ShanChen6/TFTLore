@@ -99,6 +99,10 @@ export interface LadderComp extends CompBase {
 }
 /** Đội hình meta lấy hằng tuần (scripts/fetch-meta.mjs → data/meta/set-<id>.json). */
 export interface MetaComp extends CompBase {
+  /** Điều kiện để chơi: Ấn/Tạo Tác (item) hoặc Lõi bắt buộc (augment). */
+  condition?: { kind: "item" | "augment"; id: string } | null;
+  /** Hạng phụ trong nhóm Tình huống (X). */
+  subTier?: string | null;
   title: string;
   tier: string;
   style: string | null;
@@ -207,8 +211,18 @@ export interface MetaCard {
   itemPriority: IconRef[];
   altBuilds: MetaUnit[];
   augmentTypes: string[];
-  /** Lõi tướng bắt buộc (hero augment): điều kiện để chơi đội hình. */
-  hero: { id: string; name: string; icon: string; description: string; rarity: 1 | 2 | 3 | null } | null;
+  /** Điều kiện để chơi (Ấn/Tạo Tác hoặc Lõi bắt buộc, gồm Lõi tướng). */
+  condition: {
+    kind: "item" | "augment";
+    hero: boolean;
+    id: string;
+    name: string;
+    icon: string;
+    description: string;
+    rarity: 1 | 2 | 3 | null;
+  } | null;
+  /** Hạng phụ trong nhóm Tình huống (X). */
+  subTier: string | null;
 }
 export interface CompView {
   id: string;
@@ -613,14 +627,31 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       replaces: s.replaces.filter(has).map(mini),
       level: s.level,
     });
-    // tộc/hệ chính: bậc kích hoạt cao nhất, không tính tộc độc nhất
-    const main = [...m.traits]
-      .filter((t) => (trait.get(t.trait)?.breakpoints.length ?? 0) > 1)
-      .sort((a, b) => b.tier - a.tier || b.count - a.count)[0];
-    const mt = main ? trait.get(main.trait) : undefined;
-    // Lõi tướng (hero augment): điều kiện để chơi đội hình, tách riêng khỏi các Lõi linh hoạt
-    const heroAug = m.augments.map((id) => aug.get(id)).find((a) => a?.group === "hero");
-    if (heroAug) view.augments = view.augments.filter((a) => a.id !== heroAug.id);
+    // điều kiện để chơi: Ấn/Tạo Tác hoặc Lõi bắt buộc (tách khỏi các Lõi linh hoạt)
+    const ca = m.condition?.kind === "augment" ? aug.get(m.condition.id) : undefined;
+    const ci = m.condition?.kind === "item" ? item.get(m.condition.id) : undefined;
+    const condition = ca
+      ? {
+          kind: "augment" as const,
+          hero: ca.group === "hero",
+          id: ca.id,
+          name: ca.name,
+          icon: ca.icon,
+          description: ca.description,
+          rarity: ca.rarity ?? null,
+        }
+      : ci
+        ? {
+            kind: "item" as const,
+            hero: false,
+            id: ci.id,
+            name: ci.name.trim(),
+            icon: ci.icon,
+            description: ci.description,
+            rarity: null,
+          }
+        : null;
+    if (ca) view.augments = view.augments.filter((a) => a.id !== ca.id);
     return {
       id: m.id,
       tier: m.tier,
@@ -628,7 +659,7 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       style: m.style,
       difficulty: m.difficulty ? DIFFICULTY[m.difficulty] : null,
       lead: m.carry && has(m.carry) ? mini(m.carry) : null,
-      badge: mt ? { icon: mt.icon, name: mt.name } : null,
+      badge: condition ? { icon: condition.icon, name: condition.name } : null,
       view,
       early: (m.earlyBoard ?? []).filter((u) => has(u.id)).map(unit),
       levelUp: (m.levelUp ?? []).filter((s) => has(s.id)).map(swap),
@@ -636,15 +667,8 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       itemPriority: itemView(m.itemPriority ?? []),
       altBuilds: (m.altBuilds ?? []).filter((u) => has(u.id)).map(unit),
       augmentTypes: m.augmentTypes ?? [],
-      hero: heroAug
-        ? {
-            id: heroAug.id,
-            name: heroAug.name,
-            icon: heroAug.icon,
-            description: heroAug.description,
-            rarity: heroAug.rarity ?? null,
-          }
-        : null,
+      condition,
+      subTier: m.subTier ?? null,
     };
   };
   /** Collab → Smeech → Sona: dựng trên trình duyệt khi người chơi chọn nhóm (dữ liệu hiển thị lớn). */
