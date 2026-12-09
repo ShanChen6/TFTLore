@@ -401,6 +401,8 @@ export default function CompExplorer({
       max={MAX_EMBLEMS}
       search
       deferred
+      chips
+      chipNoun="Ấn"
       className="w-full sm:w-auto sm:min-w-52"
       {...extra}
     />

@@ -11,7 +11,7 @@ type Entry = { comps: Raw[]; full: boolean };
 export type PlanInput = Omit<PlanRequest, "key" | "set" | "budget">;
 
 /** Đổi khi thuật toán trong lib/comp-engine.mjs đổi, để bỏ kết quả cũ đã lưu. */
-const ENGINE_VERSION = 1;
+const ENGINE_VERSION = 2;
 const LS_PREFIX = "tftlore-plan:";
 const LS_MAX = 40;
 

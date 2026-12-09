@@ -41,6 +41,7 @@ export default function MultiSelect<T extends string>({
   closeOnPick = false,
   deferred = false,
   chips = false,
+  chipNoun = "tướng",
 }: {
   label: string;
   prefix?: string;
@@ -66,6 +67,8 @@ export default function MultiSelect<T extends string>({
   deferred?: boolean;
   /** Hiện các mục đã chọn cạnh nút, mỗi mục có dấu x ở góc để bỏ nhanh */
   chips?: boolean;
+  /** Danh từ trong nút khi có `chips`: "Đã chọn 2 tướng", "Đã chọn 1 Ấn" */
+  chipNoun?: string;
 }) {
   const id = useId();
   const [openState, setOpenState] = useState(false);
@@ -160,7 +163,7 @@ export default function MultiSelect<T extends string>({
           {o.visual ??
             (o.icon && (
               // eslint-disable-next-line @next/next/no-img-element
-              <img src={o.icon} alt={o.label} width={28} height={28} className="h-7 w-7 rounded-sm" />
+              <img src={o.icon} alt={o.label} width={32} height={32} className="h-8 w-8 rounded-sm" />
             ))}
           <button
             type="button"
@@ -193,7 +196,9 @@ export default function MultiSelect<T extends string>({
           <span className="flex min-w-0 items-center gap-1.5">
             {prefix && <span className="shrink-0 text-white/45">{prefix}</span>}
             {chips && chosen.length ? (
-              <span className="truncate text-amber-100">Đã chọn {chosen.length} tướng</span>
+              <span className="truncate text-amber-100">
+                Đã chọn {chosen.length} {chipNoun}
+              </span>
             ) : chosen.length ? (
               <>
                 <span className="flex shrink-0 -space-x-1">
