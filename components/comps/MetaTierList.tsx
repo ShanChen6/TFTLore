@@ -160,10 +160,34 @@ function groupByLead(cards: MetaCard[]): Group[] {
 /** Nhóm đội hình cùng chủ lực: thanh tab chọn từng đội hình + nút đóng để quay về tổng quan. */
 function MetaGroup({ g, scroll, onClose }: { g: Group; scroll: boolean; onClose: () => void }) {
   const ref = useRef<HTMLDivElement>(null);
+  const body = useRef<HTMLDivElement>(null);
   const [i, setI] = useState(0);
+  // chiều cao lớn nhất đã thấy của phần chi tiết: đổi sang đội hình ngắn hơn không làm trang co lại rồi nhảy
+  const [minH, setMinH] = useState(0);
   useEffect(() => {
-    if (scroll) ref.current?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+    const el = body.current;
+    if (!el) return;
+    const ro = new ResizeObserver(([e]) => {
+      const h = Math.ceil(e.borderBoxSize?.[0]?.blockSize ?? e.contentRect.height);
+      setMinH((m) => (h > m ? h : m));
+    });
+    ro.observe(el);
+    // đổi cỡ cửa sổ thì đo lại từ đầu
+    const reset = () => setMinH(0);
+    window.addEventListener("resize", reset);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", reset);
+    };
+  }, []);
+  useEffect(() => {
+    if (scroll) centerOnScreen(ref.current);
   }, [scroll]);
+  const pick = (k: number) => {
+    setI(k);
+    // chờ bố cục mới rồi đưa khung đội hình vào giữa màn hình
+    requestAnimationFrame(() => centerOnScreen(ref.current));
+  };
   const c = g.cards[Math.min(i, g.cards.length - 1)];
   return (
     <div ref={ref} className="mt-3 scroll-mt-24 rounded-2xl border border-white/10 bg-white/[0.02] p-3 sm:p-4">
@@ -179,7 +203,7 @@ function MetaGroup({ g, scroll, onClose }: { g: Group; scroll: boolean; onClose:
               type="button"
               role="tab"
               aria-selected={k === i}
-              onClick={() => setI(k)}
+              onClick={() => pick(k)}
               className={`flex h-9 shrink-0 items-center gap-1.5 rounded-sm border px-3 text-sm font-semibold transition ${
                 k === i
                   ? "border-amber-300/60 bg-amber-300/15 text-amber-100"
@@ -206,9 +230,27 @@ function MetaGroup({ g, scroll, onClose }: { g: Group; scroll: boolean; onClose:
           <span className="hidden sm:inline">Đóng</span>
         </button>
       </div>
-      <MetaDetail key={c.id} c={c} />
+      <div style={{ minHeight: minH || undefined }}>
+        <div ref={body}>
+          <MetaDetail c={c} />
+        </div>
+      </div>
     </div>
   );
+}
+
+/**
+ * Cuộn trang để khung nằm giữa vùng nhìn thấy (dưới thanh điều hướng dính). Khung cao hơn màn hình thì
+ * đưa mép trên lên ngay dưới thanh điều hướng để thấy đầu khung.
+ */
+function centerOnScreen(el: HTMLElement | null) {
+  if (!el) return;
+  const nav = document.querySelector("header")?.getBoundingClientRect().bottom ?? 0;
+  const r = el.getBoundingClientRect();
+  const room = window.innerHeight - nav;
+  const top = r.height <= room ? nav + (room - r.height) / 2 : nav + 12;
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: window.scrollY + r.top - top, behavior: reduce ? "auto" : "smooth" });
 }
 
 const TIER_CHIP: Record<string, string> = {
