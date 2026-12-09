@@ -13,23 +13,27 @@ export type PlanRequest = {
   group?: string[];
   dmg?: string | null;
   carry?: string | null;
+  /** 1 = tìm kỹ, nhỏ hơn = tìm nhanh (xem createEngine). */
+  budget?: number;
 };
 
-let engine: ReturnType<typeof createEngine> | null = null;
+const engines = new Map<number, ReturnType<typeof createEngine>>();
 // Collab: mỗi nhóm một engine (tướng trong nhóm mang thêm Tộc/Hệ Collab)
 const collabEngines = new Map<string, ReturnType<typeof createEngine>>();
 const unlocksOf = (set: SetData) => Object.fromEntries(set.champions.filter((c) => c.unlock).map((c) => [c.id, true]));
 
 self.onmessage = (e: MessageEvent<PlanRequest>) => {
-  const { key, set, kind, traits, level, group = [], dmg = null, carry = null } = e.data;
+  const { key, set, kind, traits, level, group = [], dmg = null, carry = null, budget = 1 } = e.data;
   if (kind === "collab") {
     const gk = group.join("+");
-    if (!collabEngines.has(gk)) collabEngines.set(gk, createEngine(withCollab(set, group), unlocksOf(set)));
-    const comp = collabEngines.get(gk)!.collabPlan(group, gk, carry ? null : dmg, carry, traits);
+    const ek = `${gk}@${budget}`;
+    if (!collabEngines.has(ek)) collabEngines.set(ek, createEngine(withCollab(set, group), unlocksOf(set), { budget }));
+    const comp = collabEngines.get(ek)!.collabPlan(group, gk, carry ? null : dmg, carry, traits);
     (self as unknown as Worker).postMessage({ key, comps: [comp] });
     return;
   }
-  if (!engine) engine = createEngine(set, unlocksOf(set));
+  if (!engines.has(budget)) engines.set(budget, createEngine(set, unlocksOf(set), { budget }));
+  const engine = engines.get(budget)!;
   // Thứ Hạng Tộc Hệ: hai hướng (mốc cao, tối ưu Jazz)
   const comps =
     kind === "smeech"
