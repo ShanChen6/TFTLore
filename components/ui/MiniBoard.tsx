@@ -33,38 +33,68 @@ export default function MiniBoard({
   units: MiniBoardUnit[];
   minCell?: number;
   maxCell?: number;
-  /** Có: ô co lại để cả bàn cờ vừa chiều cao màn hình trừ đi số px này (phần đầu trang, tiêu đề khung…). */
-  fitHeight?: number;
+  /**
+   * Số px: ô co lại để cả bàn cờ vừa chiều cao màn hình trừ đi số px này (phần đầu trang, tiêu đề khung…).
+   * { top, bottom }: đo vị trí bàn cờ trong khối `<article>` chứa nó, để khi đầu khối nằm ở `top` px
+   * (ngay dưới thanh dính) thì cả đầu khối, thanh cấp lẫn bàn cờ cùng hiện, chừa `bottom` px bên dưới.
+   */
+  fitHeight?: number | { top: number; bottom: number };
   /** Bọc chân dung (vd. thẻ hover), nhận id tướng. */
   wrap?: (id: string, node: React.ReactNode) => React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [vh, setVh] = useState(0);
+  const [reserve, setReserve] = useState(typeof fitHeight === "number" ? fitHeight : 0);
+  const fitTop = typeof fitHeight === "object" ? fitHeight.top : null;
+  const fitBottom = typeof fitHeight === "object" ? fitHeight.bottom : null;
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
+    // khoảng cách từ đầu <article> tới đầu bàn cờ, đo theo bố cục tĩnh (khung bàn cờ có thể đang dính)
+    const measure = () => {
+      if (fitTop == null) return;
+      const article = el.closest("article");
+      const panel = el.closest("section");
+      const grid = panel?.parentElement;
+      if (!article || !panel || !grid) return;
+      const above = grid.getBoundingClientRect().top - article.getBoundingClientRect().top;
+      const inPanel = el.getBoundingClientRect().top - panel.getBoundingClientRect().top;
+      setReserve(Math.round(fitTop + above + inPanel + (fitBottom ?? 0)));
+    };
+    const ro = new ResizeObserver(([e]) => {
+      setWidth(e.contentRect.width);
+      measure();
+    });
     ro.observe(el);
-    const onResize = () => setVh(window.innerHeight);
+    const onResize = () => {
+      setVh(window.innerHeight);
+      measure();
+    };
     onResize();
     window.addEventListener("resize", onResize);
     return () => {
       ro.disconnect();
       window.removeEventListener("resize", onResize);
     };
-  }, []);
+  }, [fitTop, fitBottom]);
   // bề rộng một hàng = cols ô + (cols - 1) khe + nửa ô thụt của hàng lẻ
   const fit = Math.floor((width - (cols - 1) * GAP - GAP / 2) / (cols + 0.5));
   // chiều cao bàn cờ ≈ ô × 1,15 × (1 + 0,78 × (số hàng − 1)) + phần trang bị lòi xuống dưới hàng cuối
   const fitH =
-    fitHeight != null && vh ? Math.floor((vh - fitHeight) / (1.15 * (1 + 0.78 * (rows - 1)) + 0.3)) : Infinity;
+    fitHeight != null && vh && reserve ? Math.floor((vh - reserve) / (1.15 * (1 + 0.78 * (rows - 1)) + 0.3)) : Infinity;
   const cell = width ? Math.max(minCell, Math.min(maxCell, fit, fitH)) : 44;
   const at = new Map(units.map((u) => [u.pos, u]));
   const h = Math.round(cell * 1.15);
   return (
     <div ref={ref} className="w-full">
-      <div className="mx-auto w-max max-w-full overflow-x-auto pb-1" role="img" aria-label="Bàn cờ mẫu">
+      {/* chỉ cho cuộn ngang khi ô đã nhỏ tới mức tối thiểu mà vẫn tràn; còn lại để hiện trọn (trang bị lòi xuống
+          dưới hàng cuối không bị cắt và không sinh thanh cuộn dọc bên trong) */}
+      <div
+        className={`mx-auto w-max max-w-full pb-1 ${width && cell > fit ? "overflow-x-auto" : "overflow-visible"}`}
+        role="img"
+        aria-label="Bàn cờ mẫu"
+      >
         {Array.from({ length: rows }, (_, r) => (
           <div
             key={r}

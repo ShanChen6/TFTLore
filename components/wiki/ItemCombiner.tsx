@@ -95,12 +95,13 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
   const htmlOf = (id: string) => (details ? (details.items[id] ?? "") : null);
   const selectedComponent = sel?.kind === "component" ? sel.id : null;
 
-  // Bố cục: bảng ghép + nhóm trang bị đặc biệt bên trái (màn hình rất rộng: xếp cạnh nhau),
-  // khung chi tiết bên phải dính theo màn hình, nên chọn trang bị ở đâu cũng thấy ngay chi tiết.
+  // Bố cục: 3 card (bảng ghép, nhóm trang bị đặc biệt, chi tiết). Màn hình rộng: 3 cột cao bằng nhau,
+  // vừa khung nhìn, cột nào dài thì tự cuộn bên trong. Màn hình vừa: 2 card trái xếp chồng, chi tiết dính bên phải.
+  const col = "xl:h-[calc(100vh-var(--nav-h)-7rem)] xl:min-h-[30rem] xl:overflow-y-auto";
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
-      <div className="flex min-w-0 flex-col gap-6 2xl:flex-row 2xl:items-start">
-        <div className="min-w-0 shrink-0 space-y-4">
+    <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[auto_minmax(0,1fr)_24rem] 2xl:grid-cols-[auto_minmax(0,1fr)_28rem]">
+      <div className="flex min-w-0 flex-col gap-4 xl:contents">
+        <div className={`surface min-w-0 space-y-4 p-4 ${col}`}>
           {families.map(([family, list]) => (
             <div key={family} className="overflow-x-auto">
               {families.length > 1 && <h3 className="mb-1 text-sm font-semibold text-white/70">{family}</h3>}
@@ -119,7 +120,7 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         </div>
 
         {special.length > 0 && (
-          <div className="min-w-0 flex-1 space-y-4">
+          <div className={`surface min-w-0 space-y-4 p-4 ${col}`}>
             {special.map(([group, list]) => (
               <div key={group}>
                 <h3 className="mb-2 text-sm font-semibold text-white/70">
@@ -148,7 +149,7 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         ref={panelRef}
         className={`surface min-w-0 p-4 max-lg:fixed max-lg:bg-slate-900 max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-40 max-lg:max-h-[55vh] max-lg:overflow-y-auto max-lg:shadow-2xl max-lg:shadow-black/70 ${
           sheet ? "" : "max-lg:hidden"
-        } lg:sticky lg:top-[calc(var(--nav-h)+5rem)] lg:max-h-[calc(100vh-var(--nav-h)-6rem)] lg:self-start lg:overflow-y-auto`}
+        } lg:sticky lg:top-[calc(var(--nav-h)+5rem)] lg:max-h-[calc(100vh-var(--nav-h)-6rem)] lg:self-start lg:overflow-y-auto ${col}`}
       >
         <button
           type="button"
