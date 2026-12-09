@@ -87,12 +87,10 @@ export default function MetaTierList({
                             clicked.current = true;
                             setSel(sel === g.key ? null : g.key);
                           }}
-                          className={`relative isolate block rounded-lg p-0.5 transition ${
-                            sel === g.key ? "bg-amber-300/25 ring-2 ring-amber-300" : "hover:bg-white/[0.06]"
-                          }`}
+                          className={`relative isolate block rounded-lg p-0.5 transition duration-200 ease-out motion-reduce:transform-none ${"hover:-translate-y-1.5 focus-visible:-translate-y-1.5"}`}
                         >
                           {/* nhiều đội hình cùng chủ lực: chân dung mờ của các đội hình còn lại xếp phía sau */}
-                          {g.cards.slice(1, 3).map((x, k) =>
+                          {g.cards.slice(1, 2).map((x, k) =>
                             x.lead ? (
                               <span
                                 key={x.id}
@@ -227,9 +225,9 @@ function MetaDetail({ c }: { c: MetaCard }) {
   return (
     <>
       {c.condition && <Condition a={c.condition} />}
-      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15rem]">
+      <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[18rem_minmax(0,1fr)] xl:grid-cols-[18rem_minmax(0,1fr)_15rem]">
         {/* cột trái: chủ lực + Lõi Nâng Cấp */}
-        <div className="contents lg:grid lg:content-start lg:gap-3">
+        <div className="contents lg:grid lg:min-w-0 lg:content-start lg:gap-3">
           <section className="flex flex-col items-center rounded-xl border border-white/[0.07] bg-gradient-to-b from-amber-300/10 to-transparent p-4 text-center">
             {c.lead && (
               <ChampHover id={c.lead.id}>
@@ -242,7 +240,7 @@ function MetaDetail({ c }: { c: MetaCard }) {
             </p>
             <div className="mt-3 flex flex-wrap justify-center gap-1">
               {v.traits.map((t) => (
-                <TraitBadge key={t.id} t={t} />
+                <TraitBadge key={t.id} t={t} compact />
               ))}
             </div>
           </section>
@@ -267,15 +265,15 @@ function MetaDetail({ c }: { c: MetaCard }) {
               {c.augmentTypes.length > 0 && (
                 <div className="mt-3">
                   <p className="text-center text-[11px] text-white/50">Thứ tự ưu tiên loại Lõi</p>
-                  <p className="mt-1 flex items-center justify-center gap-1">
+                  <p className="mt-1 flex flex-wrap items-center justify-center gap-0.5">
                     {c.augmentTypes.map((t, i) => {
                       const ty = AUG_TYPE[t];
                       const I = ty?.icon;
                       return (
-                        <span key={t} className="inline-flex items-center gap-1">
-                          {i > 0 && <IconArrowRight aria-hidden className="h-3 w-3 shrink-0 text-white/35" />}
+                        <span key={t} className="inline-flex items-center gap-0.5">
+                          {i > 0 && <IconArrowRight aria-hidden className="h-2.5 w-2.5 shrink-0 text-white/35" />}
                           <span
-                            className={`inline-flex items-center gap-1 rounded-sm border px-1.5 py-0.5 text-[11px] font-semibold whitespace-nowrap ${ty?.cls ?? "border-white/10 text-white/70"}`}
+                            className={`inline-flex items-center gap-0.5 rounded-sm border px-1 py-0.5 text-[11px] font-semibold whitespace-nowrap ${ty?.cls ?? "border-white/10 text-white/70"}`}
                           >
                             {I && <I aria-hidden className="h-3.5 w-3.5" />}
                             {ty?.label ?? t}

@@ -1397,16 +1397,23 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
   );
 }
 
-export function TraitBadge({ t }: { t: CompView["traits"][number] }) {
+/** compact: chỉ icon + số (như tftacademy), rê chuột vào icon để xem thẻ mô tả Tộc/Hệ. */
+export function TraitBadge({ t, compact }: { t: CompView["traits"][number]; compact?: boolean }) {
   return (
     <span
       className={`inline-flex items-center gap-1 rounded-md py-0.5 pr-1.5 pl-0.5 text-xs font-semibold ${TRAIT_STYLE[t.style].className} ${
         t.highlight ? "ring-2 ring-amber-200 ring-offset-1 ring-offset-slate-950" : ""
       }`}
-      title={t.name}
+      title={compact ? undefined : t.name}
     >
-      <Image src={t.icon} alt="" width={16} height={16} className="h-4 w-4 rounded-sm bg-slate-950/60 p-px" />
-      {t.count} <span className="hidden sm:inline">{t.name}</span>
+      <Image
+        src={t.icon}
+        alt={compact ? t.name : ""}
+        width={16}
+        height={16}
+        className="h-4 w-4 rounded-sm bg-slate-950/60 p-px"
+      />
+      {t.count} {!compact && <span className="hidden sm:inline">{t.name}</span>}
     </span>
   );
 }
