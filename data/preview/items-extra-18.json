@@ -1,0 +1,753 @@
+{
+ "_note": "Chỉ số, mô tả gốc (tiếng Anh) và tướng gợi ý của trang bị DA_. Sinh bởi `npm run data:items`; bản dịch ở item-desc-vi.json.",
+ "items": {
+  "DA_18_EmblemBlackthorn": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "hp": 250
+   },
+   "desc": "The holder gains the Blackthorn trait.",
+   "recommended": [
+    "DA_18_Alune",
+    "DA_18_Zyra",
+    "DA_18_Kennen",
+    "DA_18_Ivern"
+   ]
+  },
+  "DA_18_EmblemBlossom": {
+   "stats": {
+    "hp": 250
+   },
+   "desc": "The holder gains the Blossom trait.",
+   "recommended": [
+    "DA_18_Ezreal",
+    "DA_18_GnarSmall",
+    "DA_Taric18",
+    "DA_KogMaw18_AD"
+   ]
+  },
+  "DA_18_EmblemBrawler": {
+   "stats": {
+    "hp": 250
+   },
+   "desc": "The holder gains the Brawler trait.\nAttacks deal 3% of the holder's max Health as magic damage.",
+   "recommended": [
+    "DA_18_MasterYi_AD",
+    "DA_Scuttlecrab18",
+    "DA_18_Ornn",
+    "DA_Murkwolf18"
+   ]
+  },
+  "DA_18_EmblemCoven": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "The holder gains the Coven trait.",
+   "recommended": [
+    "DA_Amumu18",
+    "DA_Taric18",
+    "DA_18_Maokai",
+    "DA_18_Alune"
+   ]
+  },
+  "DA_18_EmblemDefender": {
+   "stats": {
+    "ar": 30,
+    "mr": 30
+   },
+   "desc": "The holder gains the Defender trait.\nCombat Start: Gain 6% Attack Speed for every ally that starts in the front row.",
+   "recommended": [
+    "DA_18_Rengar",
+    "DA_18_Kennen",
+    "DA_18_Sejuani",
+    "DA_18_Alistar"
+   ]
+  },
+  "DA_18_EmblemElderwood": {
+   "stats": {
+    "as": 25,
+    "ar": 35,
+    "mr": 35
+   },
+   "desc": "The holder gains the Elderwood trait.",
+   "recommended": [
+    "DA_18_Kennen",
+    "DA_Draven18",
+    "DA_18_Aphelios",
+    "DA_18_Lillia"
+   ]
+  },
+  "DA_18_EmblemExecutioner": {
+   "stats": {
+    "crit": 35
+   },
+   "desc": "The holder gains the Executioner trait.\nDamage executes enemies below 12% of their max Health.",
+   "recommended": [
+    "DA_18_Zyra",
+    "DA_18_Ahri",
+    "DA_Draven18",
+    "DA_18_Diana"
+   ]
+  },
+  "DA_18_EmblemFae": {
+   "stats": {
+    "hp": 250
+   },
+   "desc": "The holder gains the Fae trait.",
+   "recommended": [
+    "DA_18_Kayle",
+    "DA_18_Ivern",
+    "DA_Vi18",
+    "DA_18_Sivir"
+   ]
+  },
+  "DA_18_EmblemFloraFatalis": {
+   "stats": {
+    "hp": 250,
+    "manaRegen": 2
+   },
+   "desc": "The holder gains the Flora Fatalis trait.",
+   "recommended": [
+    "DA_18_Kennen",
+    "DA_18_Cassiopeia",
+    "DA_18_Alune",
+    "DA_18_Lillia"
+   ]
+  },
+  "DA_18_EmblemHunter": {
+   "stats": {
+    "ad": 30
+   },
+   "desc": "The holder gains the Hunter trait.\nTakedowns grant 12% Attack Damage.",
+   "recommended": [
+    "DA_Nidalee18_AP",
+    "DA_18_ElderDragon",
+    "DA_Murkwolf18",
+    "DA_Draven18"
+   ]
+  },
+  "DA_18_EmblemInferno": {
+   "stats": {
+    "as": 40
+   },
+   "desc": "The holder gains the Inferno trait.",
+   "recommended": [
+    "DA_18_Ivern",
+    "DA_18_GnarSmall",
+    "DA_18_Sivir",
+    "DA_18_Ashe"
+   ]
+  },
+  "DA_18_EmblemInvoker": {
+   "stats": {
+    "manaRegen": 3
+   },
+   "desc": "The holder gains the Invoker trait.\nOn cast, gain Ability Power equal to 10% of Mana spent.",
+   "recommended": [
+    "DA_18_Ahri",
+    "DA_18_Ivern",
+    "DA_Cinderling18",
+    "DA_18_Zyra"
+   ]
+  },
+  "DA_18_EmblemJuggernaut": {
+   "stats": {
+    "hp": 400
+   },
+   "desc": "The holder gains the Juggernaut trait.\nGain 15 mana whenever a Juggernaut dies.",
+   "recommended": [
+    "DA_Brambleback18",
+    "DA_18_Shen",
+    "DA_Krug18",
+    "DA_Sentinel18"
+   ]
+  },
+  "DA_18_EmblemLunar": {
+   "stats": {
+    "as": 20,
+    "manaRegen": 3
+   },
+   "desc": "The holder gains the Lunar trait.",
+   "recommended": [
+    "DA_18_Soraka",
+    "DA_18_Kennen",
+    "DA_Taric18",
+    "DA_18_Ezreal"
+   ]
+  },
+  "DA_18_EmblemPrimal": {
+   "stats": {
+    "as": 15,
+    "crit": 20,
+    "hp": 250
+   },
+   "desc": "The holder gains the Primal trait.",
+   "recommended": [
+    "DA_18_Sett",
+    "DA_18_Diana",
+    "DA_Brambleback18",
+    "DA_18_Rengar"
+   ]
+  },
+  "DA_18_EmblemRapidfire": {
+   "stats": {
+    "as": 20
+   },
+   "desc": "The holder gains the Rapidfire trait.\nAttacks deal 1% of the target's max Health as true damage.",
+   "recommended": [
+    "DA_Brambleback18",
+    "DA_18_ElderDragon",
+    "DA_18_Azir",
+    "DA_18_Camille"
+   ]
+  },
+  "DA_18_EmblemSlayer": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder gains the Ravager trait.\nGain 3% Damage Amp per 300 Health restored.",
+   "recommended": [
+    "DA_18_Varus",
+    "DA_KogMaw18_AD",
+    "DA_Nidalee18_AP",
+    "DA_18_Rengar"
+   ]
+  },
+  "DA_18_EmblemSpellweaver": {
+   "stats": {
+    "ap": 25
+   },
+   "desc": "The holder gains the Spellweaver trait.\nGain 2 Mana whenever an ally casts their Ability.",
+   "recommended": [
+    "DA_18_Morgana",
+    "DA_18_Lillia",
+    "DA_Lux18_Base",
+    "DA_18_Soraka"
+   ]
+  },
+  "DA_18_EmblemSprykin": {
+   "stats": {
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder gains the Sprykin trait.\nIf the holder is riding the BFF, gain an additional\n30% 20 20",
+   "recommended": [
+    "DA_18_Alistar",
+    "DA_18_Soraka",
+    "DA_Fiddlesticks18",
+    "DA_18_RekSai"
+   ]
+  },
+  "DA_18_EmblemVanguard": {
+   "stats": {
+    "ar": 30,
+    "mr": 30
+   },
+   "desc": "The holder gains the Vanguard trait.\nIf the holder survives 20 seconds in player combat, gain 1 player health.",
+   "recommended": [
+    "DA_Krug18",
+    "DA_Scuttlecrab18",
+    "DA_18_Sejuani",
+    "DA_Amumu18"
+   ]
+  },
+  "DA_AdaptiveHelm": {
+   "desc": "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role:\nTanks and Fighters: Gain 30 Armor and Magic Resistance.\nOther Roles: Gain 10% Attack Damage and Ability Power.",
+   "recommended": [
+    "DA_Sentinel18",
+    "DA_Amumu18",
+    "DA_18_Soraka",
+    "DA_18_Ahri"
+   ]
+  },
+  "DA_ArchangelsStaff": {
+   "stats": {
+    "ap": 30,
+    "manaRegen": 1
+   },
+   "desc": "Combat start: Gain 20% Ability Power every 5 seconds in combat.",
+   "recommended": [
+    "DA_18_Sentry",
+    "DA_18_Zyra",
+    "DA_18_Alune",
+    "DA_18_Cassiopeia"
+   ]
+  },
+  "DA_Bloodthirster": {
+   "desc": "Once per combat at 40% Health, gain a 25% max Health Shield that lasts up to 5 seconds.",
+   "recommended": [
+    "DA_Brambleback18",
+    "DA_18_Rengar",
+    "DA_18_MasterYi_AD",
+    "DA_18_Warwick"
+   ]
+  },
+  "DA_BlueBuff": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "manaRegen": 5
+   },
+   "desc": "Gain 10% additional Attack Damage and Ability Power from all sources.",
+   "recommended": [
+    "DA_18_Veigar",
+    "DA_18_Ahri",
+    "DA_Lux18_Base",
+    "DA_18_Sentry"
+   ]
+  },
+  "DA_BrambleVest": {
+   "desc": "Gain 6% max Health.\nTake 5% reduced damage from attacks. When struck by any attack, deal 100 magic damage to all adjacent enemies.",
+   "recommended": [
+    "DA_18_Sett",
+    "DA_Sentinel18",
+    "DA_Amumu18",
+    "DA_18_Malphite"
+   ]
+  },
+  "DA_Component_BFSword": {
+   "stats": {
+    "ad": 10
+   },
+   "desc": "+10% Attack Damage"
+  },
+  "DA_Component_ChainVest": {
+   "stats": {
+    "ar": 20
+   },
+   "desc": "+20 Armor"
+  },
+  "DA_Component_FryingPan": {},
+  "DA_Component_GiantsBelt": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "+150 Health"
+  },
+  "DA_Component_NeedlesslyLargeRod": {
+   "stats": {
+    "ap": 10
+   },
+   "desc": "+10% Ability Power"
+  },
+  "DA_Component_NegatronCloak": {
+   "stats": {
+    "mr": 20
+   },
+   "desc": "+20 Magic Resist"
+  },
+  "DA_Component_RecurveBow": {
+   "stats": {
+    "as": 10
+   },
+   "desc": "+10% Attack Speed"
+  },
+  "DA_Component_SparringGloves": {
+   "stats": {
+    "crit": 20
+   },
+   "desc": "+20% Critical Strike Chance"
+  },
+  "DA_Component_Spatula": {},
+  "DA_Component_TearOfTheGoddess": {
+   "stats": {
+    "manaRegen": 1
+   },
+   "desc": "+1 Mana Regeneration"
+  },
+  "DA_Crownguard": {
+   "stats": {
+    "ap": 20,
+    "hp": 100,
+    "ar": 20
+   },
+   "desc": "Combat start: Gain a 25% max Health Shield for 8 seconds.\nWhen the shield expires, gain 25% Ability Power.",
+   "recommended": [
+    "DA_18_Malphite",
+    "DA_Taric18",
+    "DA_18_Rammus",
+    "DA_18_Sejuani"
+   ]
+  },
+  "DA_Deathblade": {
+   "stats": {
+    "ad": 55
+   },
+   "recommended": [
+    "DA_Brambleback18",
+    "DA_Draven18",
+    "DA_18_Aphelios",
+    "DA_18_Ezreal"
+   ]
+  },
+  "DA_DragonsClaw": {
+   "stats": {
+    "mr": 60
+   },
+   "desc": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health.",
+   "recommended": [
+    "DA_18_Sett",
+    "DA_Sentinel18",
+    "DA_Amumu18",
+    "DA_18_Malphite"
+   ]
+  },
+  "DA_EdgeOfNight": {
+   "stats": {
+    "ad": 10,
+    "ap": 10,
+    "as": 15,
+    "ar": 20
+   },
+   "desc": "At 60% Health, briefly become untargetable, shed negative effects, and heal 20% missing health.",
+   "recommended": [
+    "DA_Murkwolf18",
+    "DA_18_MasterYi_AD",
+    "DA_Nidalee18_AP",
+    "DA_18_Kennen"
+   ]
+  },
+  "DA_Evenshroud": {
+   "stats": {
+    "mr": 20
+   },
+   "desc": "30% Sunder enemies within 2 hexes. Gain 15 Armor and Magic Resist for the first 15 seconds of combat.",
+   "recommended": [
+    "DA_18_Sett",
+    "DA_Amumu18",
+    "DA_Sentinel18",
+    "DA_Scuttlecrab18"
+   ]
+  },
+  "DA_GargoyleStoneplate": {
+   "stats": {
+    "ar": 25,
+    "mr": 25
+   },
+   "desc": "Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder.",
+   "recommended": [
+    "DA_Scuttlecrab18",
+    "DA_18_Alistar",
+    "DA_18_Rammus",
+    "DA_18_Malphite"
+   ]
+  },
+  "DA_GiantSlayer": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "as": 15
+   },
+   "desc": "Gain 15% additional Damage Amp against Tanks.",
+   "recommended": [
+    "DA_18_Aphelios",
+    "DA_18_Soraka",
+    "DA_Cinderling18",
+    "DA_Nidalee18_AP"
+   ]
+  },
+  "DA_GuinsoosRageblade": {
+   "desc": "Gain 7% stacking Attack Speed every second.",
+   "recommended": [
+    "DA_18_Aphelios",
+    "DA_18_Kayle",
+    "DA_CrimsonRaptor18",
+    "DA_18_Azir"
+   ]
+  },
+  "DA_HandOfJustice": {
+   "desc": "Gain 2 effects:\n• 15% Attack Damage and 15% Ability Power.\n• 12% Omnivamp.\nWhile above 50% health, double the Attack Damage and Ability Power. While below 50% Health, double the Omnivamp.",
+   "recommended": [
+    "DA_18_KhaZix",
+    "DA_18_Ezreal",
+    "DA_18_Kennen",
+    "DA_Murkwolf18"
+   ]
+  },
+  "DA_HextechGunblade": {
+   "desc": "Heal the lowest percent Health ally for 20% of damage dealt.",
+   "recommended": [
+    "DA_18_Azir",
+    "DA_18_Zyra",
+    "DA_18_Teemo",
+    "DA_Gromp18_AP"
+   ]
+  },
+  "DA_InfinityEdge": {
+   "stats": {
+    "ad": 35,
+    "crit": 35
+   },
+   "desc": "Gain Precision.",
+   "recommended": [
+    "DA_Cinderling18",
+    "DA_18_ElderDragon",
+    "DA_18_Aphelios",
+    "DA_Nidalee18_AP"
+   ]
+  },
+  "DA_IonicSpark": {
+   "stats": {
+    "ap": 15,
+    "hp": 250,
+    "mr": 35
+   },
+   "desc": "30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 150% of the Mana spent.",
+   "recommended": [
+    "DA_Sentinel18",
+    "DA_18_Sett",
+    "DA_18_Lillia",
+    "DA_Amumu18"
+   ]
+  },
+  "DA_JeweledGauntlet": {
+   "stats": {
+    "ap": 35,
+    "crit": 35
+   },
+   "desc": "Gain Precision.",
+   "recommended": [
+    "DA_18_Ahri",
+    "DA_Lux18_Base",
+    "DA_18_Veigar",
+    "DA_18_Kayle"
+   ]
+  },
+  "DA_KrakensFury": {
+   "stats": {
+    "ad": 10,
+    "as": 10,
+    "mr": 20
+   },
+   "desc": "Attacks grant 3.5% stacking Attack Damage, up to 15 attacks. After 15 attacks, gain 15% Attack Speed.",
+   "recommended": [
+    "DA_18_Aphelios",
+    "DA_CrimsonRaptor18",
+    "DA_Draven18",
+    "DA_18_Xayah"
+   ]
+  },
+  "DA_LastWhisper": {
+   "stats": {
+    "ad": 15,
+    "as": 20,
+    "crit": 20
+   },
+   "desc": "Attacks and Ability damage 30% Sunders the target for 3 seconds. This effect does not stack.",
+   "recommended": [
+    "DA_Draven18",
+    "DA_18_Yunara",
+    "DA_18_Ezreal",
+    "DA_Cinderling18"
+   ]
+  },
+  "DA_Morellonomicon": {
+   "desc": "Attacks and Abilities deal 1% Burn and 33% Wound to enemies for 10 seconds.",
+   "recommended": [
+    "DA_18_Morgana",
+    "DA_18_Ivern",
+    "DA_18_Zyra",
+    "DA_18_LeBlanc"
+   ]
+  },
+  "DA_NashorsTooth": {
+   "stats": {
+    "crit": 20
+   },
+   "desc": "Attacks grant 2 bonus Mana, increased to 0 if they critically strike.",
+   "recommended": [
+    "DA_18_KhaZix",
+    "DA_18_Soraka",
+    "DA_Lux18_Base",
+    "DA_18_Ahri"
+   ]
+  },
+  "DA_ProtectorsVow": {
+   "stats": {
+    "ar": 25,
+    "mr": 25,
+    "manaRegen": 1
+   },
+   "desc": "Combat Start: Gain 20 Mana.\nAt 40% Health, gain 15 Mana and a Shield equal to 20% max Health.",
+   "recommended": [
+    "DA_Sentinel18",
+    "DA_Amumu18",
+    "DA_Vi18",
+    "DA_18_Sejuani"
+   ]
+  },
+  "DA_Quicksilver": {
+   "stats": {
+    "as": 15,
+    "crit": 20,
+    "mr": 20
+   },
+   "desc": "Combat Start: Unstoppable for 18 seconds.\nGain 3% stacking Attack Speed every second.",
+   "recommended": [
+    "DA_18_Warwick",
+    "DA_Murkwolf18",
+    "DA_18_MasterYi_AD",
+    "DA_18_Rengar"
+   ]
+  },
+  "DA_RabadonsDeathcap": {
+   "stats": {
+    "ap": 55
+   },
+   "recommended": [
+    "DA_18_Kayle",
+    "DA_18_Sentry",
+    "DA_18_KhaZix",
+    "DA_18_Ahri"
+   ]
+  },
+  "DA_RedBuff": {
+   "stats": {
+    "as": 45
+   },
+   "desc": "Attacks and Abilities 1% Burn and 33% Wound enemies for 5 seconds.",
+   "recommended": [
+    "DA_18_Kayle",
+    "DA_18_Aphelios",
+    "DA_18_Ashe",
+    "DA_Draven18"
+   ]
+  },
+  "DA_SpearOfShojin": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "manaRegen": 1
+   },
+   "desc": "Attacks grant 5 bonus Mana.",
+   "recommended": [
+    "DA_18_Ezreal",
+    "DA_18_Ahri",
+    "DA_Lux18_Base",
+    "DA_Cinderling18"
+   ]
+  },
+  "DA_SpiritVisage": {
+   "desc": "Regenerate 2% of missing Health each second.",
+   "recommended": [
+    "DA_18_Malphite",
+    "DA_18_Alistar",
+    "DA_18_Maokai",
+    "DA_18_Sejuani"
+   ]
+  },
+  "DA_SteadfastHeart": {
+   "stats": {
+    "crit": 20,
+    "ar": 20
+   },
+   "desc": "Gain 5% Durability. While above 50% Health, instead gain 15% Durability.",
+   "recommended": [
+    "DA_18_Sett",
+    "DA_18_Malphite",
+    "DA_18_Maokai",
+    "DA_18_Alistar"
+   ]
+  },
+  "DA_SteraksGage": {
+   "desc": "At 60% Health, gain a Shield equal to 40% of the wearer's maximum Health that rapidly decays over 4 seconds.",
+   "recommended": [
+    "DA_Brambleback18",
+    "DA_18_Rengar",
+    "DA_Nidalee18_AP",
+    "DA_18_Warwick"
+   ]
+  },
+  "DA_StrikersFlail": {
+   "stats": {
+    "as": 10,
+    "crit": 20,
+    "hp": 150
+   },
+   "desc": "Critical Strikes grant 5% Damage Amp for 5 seconds, stacking up to 4 times.",
+   "recommended": [
+    "DA_18_Kennen",
+    "DA_18_Ahri",
+    "DA_Nidalee18_AP",
+    "DA_18_Aphelios"
+   ]
+  },
+  "DA_SunfireCape": {
+   "stats": {
+    "ar": 20
+   },
+   "desc": "Gain 8% max Health.\nEvery 2 seconds, deal 1% Burn and 33% Wound to an enemy within 2 hexes for 10 seconds.",
+   "recommended": [
+    "DA_18_Sett",
+    "DA_Sentinel18",
+    "DA_Amumu18",
+    "DA_18_Malphite"
+   ]
+  },
+  "DA_TacticiansCape": {
+   "desc": "Your team gains +1 maximum team size.\n10% chance to drop 1 gold after 10 seconds of combat."
+  },
+  "DA_TacticiansCrown": {
+   "desc": "Your team gains +1 maximum team size.\n10% chance to drop 1 gold when you win combat."
+  },
+  "DA_TacticiansShield": {
+   "desc": "Your team gains +1 maximum team size.\n10% chance to drop 1 gold when the holder dies."
+  },
+  "DA_ThiefsGloves": {
+   "stats": {
+    "crit": 20,
+    "hp": 150
+   },
+   "desc": "Each round: Equip 2 random items",
+   "recommended": [
+    "DA_18_Kennen",
+    "DA_18_Ezreal",
+    "DA_Taric18",
+    "DA_Vi18"
+   ]
+  },
+  "DA_TitansResolve": {
+   "stats": {
+    "as": 10,
+    "ar": 20
+   },
+   "desc": "Gain 2% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times.\nAt full stacks, gain 10% Damage Amp and become Unstoppable.",
+   "recommended": [
+    "DA_18_Kennen",
+    "DA_Brambleback18",
+    "DA_18_Rengar",
+    "DA_18_MasterYi_AD"
+   ]
+  },
+  "DA_VoidStaff": {
+   "stats": {
+    "ap": 35,
+    "as": 15,
+    "manaRegen": 1
+   },
+   "desc": "Attacks and Ability damage 30% Shred the target for 5 seconds. This effect does not stack.",
+   "recommended": [
+    "DA_18_Zyra",
+    "DA_18_Ivern",
+    "DA_Lux18_Base",
+    "DA_18_Cassiopeia"
+   ]
+  },
+  "DA_WarmogsArmor": {
+   "stats": {
+    "hp": 500
+   },
+   "desc": "Gain 18% max Health.",
+   "recommended": [
+    "DA_Amumu18",
+    "DA_18_Maokai",
+    "DA_18_Alistar",
+    "DA_Krug18"
+   ]
+  }
+ }
+}

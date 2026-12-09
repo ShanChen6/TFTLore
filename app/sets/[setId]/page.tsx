@@ -16,7 +16,7 @@ import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
 import type { SetData } from "@/lib/types";
 import { abilityHtml, formatTrait } from "@/lib/format";
-import { championSlugs } from "@/lib/champion-builds";
+import { championSlugs, getItemPicks } from "@/lib/champion-builds";
 import { augmentExtras, augmentSlugs } from "@/lib/augment-extra";
 import { CURRENT_SET_ID } from "@/lib/site";
 import { championLine } from "@/lib/board-lines.mjs";
@@ -88,13 +88,29 @@ export default async function SetPage({ params }: Props) {
     };
   });
 
-  const items: ItemView[] = set.items.map((i) => ({
-    id: i.id,
-    name: i.name.trim(),
-    icon: i.icon,
-    components: i.components,
-    isUnique: i.isUnique,
-  }));
+  const itemPicks = getItemPicks(setId, set);
+  const champById = new Map(set.champions.map((c) => [c.id, c]));
+  const pickView = (champId: string, extra: { avgPlace?: number | null; games?: number } = {}) => {
+    const c = champById.get(champId);
+    return c
+      ? [{ name: c.name, icon: c.icon, cost: c.cost, href: `/sets/${setId}/tuong/${slugs.get(c.id)}`, ...extra }]
+      : [];
+  };
+  const items: ItemView[] = set.items.map((i) => {
+    const stat = itemPicks.get(i.id);
+    const picks = stat?.length
+      ? stat.flatMap((p) => pickView(p.champId, { avgPlace: p.avgPlace, games: p.games }))
+      : (i.recommended ?? []).flatMap((id) => pickView(id));
+    return {
+      id: i.id,
+      name: i.name.trim(),
+      icon: i.icon,
+      components: i.components,
+      isUnique: i.isUnique,
+      ...(i.stats ? { stats: i.stats } : {}),
+      ...(picks.length ? { picks } : {}),
+    };
+  });
 
   const GROUP_ORDER = { trait: 0, emblem: 1, hero: 2, other: 3 } as const;
   const traitNames = new Map(set.traits.map((t) => [t.id, t.name]));
@@ -165,6 +181,7 @@ export default async function SetPage({ params }: Props) {
   // Dữ liệu tối thiểu để trình duyệt tự tính đội hình cho tổ hợp nhiều Ấn (lib/comp-engine.mjs trong Web Worker)
   const planner = compsData
     ? (() => {
+        const collabAugs = new Set((compsData.collabComps ?? []).flatMap((c) => c.augments));
         const emblemItems = set.items.filter((i) => /_Emblem$/i.test(i.id));
         const itemIds = new Set([
           ...emblemItems.map((i) => i.id),
@@ -183,12 +200,17 @@ export default async function SetPage({ params }: Props) {
                 traits: c.traits,
                 icon: c.icon,
                 line: championLine(c),
+                // loại đồ của tướng (lộ trình Collab theo đồ phép, vật lý, đấu sĩ)
+                ...(c.role ? { role: c.role } : {}),
                 ...(c.unlock ? { unlock: c.unlock } : {}),
               }) as SetData["champions"][number],
           ),
           traits: set.traits.map((t) => ({ ...t, description: "" })),
           items: set.items.filter((i) => itemIds.has(i.id)).map((i) => ({ ...i, description: "", variables: {} })),
-          augments: (set.augments ?? []).filter((a) => a.group === "emblem" || /TraitLadder$/.test(a.id)),
+          // Lõi Ấn, Thứ Hạng Tộc Hệ và các Lõi gợi ý cho lộ trình Collab
+          augments: (set.augments ?? []).filter(
+            (a) => a.group === "emblem" || /TraitLadder$/.test(a.id) || collabAugs.has(a.id),
+          ),
         };
         return { set: JSON.parse(JSON.stringify(lite)) as SetData, assumptions: compsData.assumptions };
       })()
