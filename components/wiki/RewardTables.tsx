@@ -4,39 +4,32 @@ import { useState } from "react";
 import { Segmented } from "../ui";
 import type { RewardCell, RewardEntry, RewardSection, RewardTable } from "@/lib/rewards";
 
-/** Một phần thưởng: icon (kèm số lượng ở góc), tên và nhãn sao. */
+/** Một phần thưởng: chỉ icon (số lượng ở góc dưới, nhãn sao ở góc trên). Tên xem ở phần chú thích. */
 function Reward({ r }: { r: RewardEntry }) {
   const label = r.name ?? r.text;
+  const desc = [label, r.qty, r.tag].filter(Boolean).join(" ");
+  if (!r.icon) return <span className="text-xs text-white/80">{desc}</span>;
   return (
-    <span className="inline-flex min-w-0 items-center gap-2">
-      {r.icon && (
-        <span className="relative shrink-0">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={r.icon}
-            alt=""
-            width={32}
-            height={32}
-            loading="lazy"
-            className="h-8 w-8 rounded-md bg-slate-800 object-cover"
-          />
-          {r.qty && (
-            <span className="absolute -right-1.5 -bottom-1.5 rounded bg-slate-950/90 px-1 text-[11px] leading-4 font-bold text-amber-200 ring-1 ring-white/10">
-              {r.qty}
-            </span>
-          )}
+    <span className="relative inline-block shrink-0" role="img" aria-label={desc}>
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={r.icon}
+        alt=""
+        width={36}
+        height={36}
+        loading="lazy"
+        className="h-9 w-9 rounded-md bg-slate-800 object-cover"
+      />
+      {r.qty && (
+        <span className="absolute -right-1.5 -bottom-1.5 rounded bg-slate-950/90 px-1 text-[10px] leading-4 font-bold text-amber-200 ring-1 ring-white/10">
+          {r.qty}
         </span>
       )}
-      <span className="min-w-0 leading-tight">
-        <span className="text-white/90">{label}</span>
-        {!r.icon && r.qty && <span className="ml-1 font-semibold text-amber-200">{r.qty}</span>}
-        {r.tag && (
-          <span className="ml-1.5 rounded bg-amber-300/15 px-1.5 py-px text-[11px] font-semibold whitespace-nowrap text-amber-200">
-            {r.tag}
-          </span>
-        )}
-        {r.sub && <span className="block text-xs text-white/50">{r.sub}</span>}
-      </span>
+      {r.tag && (
+        <span className="absolute -top-1.5 -left-1.5 rounded bg-amber-300 px-1 text-[9px] leading-[14px] font-bold whitespace-nowrap text-slate-950">
+          {r.tag.replace(/\s*sao$/, "★")}
+        </span>
+      )}
     </span>
   );
 }
@@ -45,23 +38,56 @@ function Cell({ c }: { c: RewardCell }) {
   if (typeof c === "string") return <span className="font-semibold text-white/85">{c}</span>;
   if (!c.items?.length) return <Reward r={c} />;
   return (
-    <span className="flex flex-wrap items-center gap-x-2 gap-y-2.5">
-      {c.items.map((it, i) => {
-        const prev = c.items![i - 1];
-        // giữa hai phần thưởng liền nhau là "+", chữ nối (vd "hoặc") giữ nguyên
-        const plus = i > 0 && typeof it !== "string" && typeof prev !== "string";
-        return (
-          <span key={i} className="inline-flex items-center gap-2">
-            {plus && (
-              <span aria-hidden className="text-white/35">
-                +
-              </span>
-            )}
-            {typeof it === "string" ? <span className="text-xs text-white/55 italic">{it}</span> : <Reward r={it} />}
+    <span className="flex flex-wrap items-center gap-2.5">
+      {c.items.map((it, i) =>
+        typeof it === "string" ? (
+          <span key={i} className="text-[11px] text-white/50 italic">
+            {it}
           </span>
-        );
-      })}
+        ) : (
+          <Reward key={i} r={it} />
+        ),
+      )}
     </span>
+  );
+}
+
+/** Các phần thưởng khác nhau trong một cơ chế (theo icon), để làm chú thích. */
+function legendOf(s: RewardSection) {
+  const m = new Map<string, { icon: string; name: string }>();
+  const walk = (c: RewardCell) => {
+    if (typeof c === "string") return;
+    if (c.items?.length) return c.items.forEach((x) => typeof x !== "string" && walk(x));
+    if (c.icon && !m.has(c.icon)) m.set(c.icon, { icon: c.icon, name: c.name ?? c.text });
+  };
+  for (const t of s.tables) for (const row of t.rows) (row.length > 1 ? row.slice(1) : row).forEach(walk);
+  return [...m.values()];
+}
+
+/** Chú thích: icon + tên mỗi loại phần thưởng, thay cho việc ghi tên ở từng ô. */
+function Legend({ items }: { items: { icon: string; name: string }[] }) {
+  if (!items.length) return null;
+  return (
+    <div className="mt-5 rounded-xl border border-white/[0.07] bg-white/[0.02] p-3">
+      <p className="mb-2 text-[11px] font-semibold tracking-wider text-white/45 uppercase">Chú thích phần thưởng</p>
+      <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-x-4 gap-y-1.5">
+        {items.map((x) => (
+          <li key={x.icon} className="flex min-w-0 items-center gap-2 text-xs text-white/75">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={x.icon}
+              alt=""
+              width={24}
+              height={24}
+              loading="lazy"
+              className="h-6 w-6 shrink-0 rounded bg-slate-800"
+            />
+            <span className="truncate">{x.name}</span>
+          </li>
+        ))}
+      </ul>
+      <p className="mt-2 text-[11px] text-white/45">Số ở góc dưới là số lượng, ★ ở góc trên là cấp sao của tướng.</p>
+    </div>
   );
 }
 
@@ -111,6 +137,7 @@ export default function RewardTables({ sections }: { sections: RewardSection[] }
         </div>
         {s.intro && <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/75">{s.intro}</p>}
 
+        <Legend items={legendOf(s)} />
         {s.tables.length > 1 ? <RewardMatrix tables={s.tables} /> : <RewardTiles t={s.tables[0]} />}
         {!!s.notes?.length && (
           <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-white/60">
