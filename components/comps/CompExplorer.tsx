@@ -1309,29 +1309,61 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
             title={v.augments.some((a) => a.reason) ? "Gợi ý chọn Lõi" : "Lõi Nâng Cấp"}
             className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
           >
-            <ul className="space-y-2.5">
-              {v.augments.map((a) => (
-                <li key={a.id} className="flex gap-3">
-                  <Image
-                    src={a.icon}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className={`h-10 w-10 shrink-0 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
-                  />
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold">
+            {v.augments.some((a) => a.reason) ? (
+              // Lõi gợi ý (Collab): chỉ hiện icon, rê chuột (hoặc chạm) để xem tên Lõi
+              <ul className="flex flex-wrap justify-center gap-2">
+                {v.augments.map((a) => (
+                  <li key={a.id} className="group relative">
+                    <button
+                      type="button"
+                      aria-label={a.name}
+                      className="block rounded-lg focus-visible:outline-2 focus-visible:outline-amber-300"
+                    >
+                      <Image
+                        src={a.icon}
+                        alt=""
+                        width={44}
+                        height={44}
+                        className={`h-11 w-11 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                      />
+                    </button>
+                    <span
+                      role="tooltip"
+                      className="pointer-events-none absolute top-full left-1/2 z-20 mt-1.5 hidden -translate-x-1/2 rounded-md border border-white/15 bg-slate-950 px-2 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-lg group-focus-within:block group-hover:block"
+                    >
                       {a.name}
-                      {a.rarity && (
-                        <span className={`ml-2 text-xs ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>
-                      )}
-                    </p>
-                    {a.reason && <p className="mt-0.5 text-xs leading-relaxed text-amber-200/90">{a.reason}</p>}
-                    <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">{a.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                      {a.rarity && <span className={`ml-1.5 ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="space-y-2.5">
+                {v.augments.map((a) => (
+                  <li key={a.id} className="flex gap-3">
+                    <Image
+                      src={a.icon}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className={`h-10 w-10 shrink-0 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold">
+                        {a.name}
+                        {a.rarity && (
+                          <span className={`ml-2 text-xs ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>
+                        )}
+                      </p>
+                      {a.reason && <p className="mt-0.5 text-xs leading-relaxed text-amber-200/90">{a.reason}</p>}
+                      <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">
+                        {a.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
             {v.milestones && !v.path?.length && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
             {v.quest && (
               <p
