@@ -313,6 +313,8 @@ export default function CompExplorer({
       // đang tính tổ hợp: tạm hiện đội hình có sẵn của Ấn đầu tiên (mờ đi, có dòng trạng thái)
       if (comboKey && comboViews) return comboViews;
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
+      // đang dựng lõi quanh tướng đã chọn: giữ nguyên đội hình đang xem (xem `shown`) tới khi có kết quả
+      if (!picked.length && keepKey && !keepView) return [];
       return !picked.length
         ? [
             ...(keepKey && keepView ? [keepView] : []),
@@ -386,10 +388,7 @@ export default function CompExplorer({
   };
   const chosenGroup = collabGroups.find((g) => g.id === collabSel);
   const groupLabel = (g: (typeof collabGroups)[number]) =>
-    `Nhóm ${g.index}: ${g.champions
-      .slice(0, 3)
-      .map((c) => c.name)
-      .join(", ")}${g.champions.length > 3 ? "…" : ""}`;
+    `Nhóm ${g.index}: ${g.champions.map((c) => c.name).join(", ")}`;
 
   const emblemSelect = (value: string[], onChange: (ids: string[]) => void, extra?: Partial<MultiSelectProps>) => (
     <MultiSelect
@@ -401,26 +400,33 @@ export default function CompExplorer({
       onChange={onChange}
       max={MAX_EMBLEMS}
       search
+      deferred
       className="w-full sm:w-auto sm:min-w-52"
       {...extra}
     />
   );
 
+  // Đang tính mà chưa có gì để hiện: giữ đội hình đang xem (mờ đi) thay vì thay bằng khung trống, tránh nhảy giao diện
+  const stale = useRef<CompView[]>([]);
+  const waiting = list.length === 0 && pending && stale.current.length > 0;
+  const shown = waiting ? stale.current : list;
+  useEffect(() => {
+    if (list.length) stale.current = list;
+  }, [list]);
+
+  const status =
+    (pending || refining) && (list.length > 0 || (keepKey && !keepView))
+      ? pending
+        ? tab === "collab"
+          ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
+          : keepKey
+            ? `Đang dựng lõi mở khóa quanh ${keepNames || "tướng đã chọn"}…`
+            : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
+        : "Kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."
+      : undefined;
   const toolbar =
     tab === "collab" ? (
-      <CompToolbar
-        hint={
-          chosenGroup ? (
-            <span className="hidden items-center gap-1 lg:inline-flex">
-              {chosenGroup.champions.map((c) => (
-                <ChampHover key={c.id} id={c.id}>
-                  <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={26} />
-                </ChampHover>
-              ))}
-            </span>
-          ) : undefined
-        }
-      >
+      <CompToolbar status={status}>
         <MultiSelect
           label="Tướng mang Collab trong shop"
           prefix="Tướng"
@@ -451,7 +457,20 @@ export default function CompExplorer({
             { value: "", label: collabChamps.length ? `Còn ${collabMatches.length} nhóm` : "Chưa chọn" },
             ...(collabChamps.length ? collabMatches : collabGroups)
               .concat(chosenGroup && !collabMatches.includes(chosenGroup) ? [chosenGroup] : [])
-              .map((g) => ({ value: g.id, label: groupLabel(g), icon: g.champions[0]?.icon })),
+              .map((g) => ({
+                value: g.id,
+                label: groupLabel(g),
+                render: (
+                  <>
+                    <span className="w-6 shrink-0 text-xs font-bold text-white/55 tabular-nums">{g.index}</span>
+                    <span className="flex gap-0.5">
+                      {g.champions.map((c) => (
+                        <HexPortrait key={c.id} name={c.name} icon={c.icon} cost={c.cost} size={22} />
+                      ))}
+                    </span>
+                  </>
+                ),
+              })),
           ]}
         />
         {collabSel && lazy.collabDmg && (
@@ -489,6 +508,7 @@ export default function CompExplorer({
       </CompToolbar>
     ) : picker ? (
       <CompToolbar
+        status={status}
         hint={
           tab === "ladder" ? "Lõi tặng 1 Ấn ngẫu nhiên. Mốc thưởng 2 đến 10, rồi 13 Tộc/Hệ không độc nhất." : undefined
         }
@@ -534,14 +554,15 @@ export default function CompExplorer({
             label="Tướng đang có"
             prefix="Giữ"
             placeholder="Tướng đang có"
+            // cả tướng phải mở khóa (người chơi đã mở được), trừ chính Smeech
             options={planner.set.champions
-              .filter((c) => c.cost > 0 && !c.unlock)
+              .filter((c) => c.cost > 0 && !/smeech/i.test(c.id))
               .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"))
               .map((c) => ({
                 value: c.id,
                 label: c.name,
                 group: `${c.cost} vàng`,
-                visual: <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} />,
+                visual: <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} locked={!!c.unlock} />,
               }))}
             value={keep}
             onChange={(ids) => {
@@ -550,7 +571,9 @@ export default function CompExplorer({
             }}
             max={KEEP_MAX}
             search
-            hint={`Chọn tối đa ${KEEP_MAX} tướng bạn đang có (đã lên 2 sao, ra nhiều trong shop…). Lõi mở khóa giữ các tướng này, các ô còn lại tự đề xuất.`}
+            deferred
+            chips
+            hint={`Chọn tối đa ${KEEP_MAX} tướng bạn đang có (đã lên 2 sao, ra nhiều trong shop, tướng đã mở khóa…) rồi bấm Xong. Lõi mở khóa giữ các tướng này, các ô còn lại tự đề xuất.`}
             className="w-full sm:w-auto sm:min-w-52"
           />
         )}
@@ -627,7 +650,7 @@ export default function CompExplorer({
     else if (!collabComps.length) emptyBody = <LoadingBody>Đang tải đội hình…</LoadingBody>;
     else if (collabKey && !collabEmView && !collabPreview)
       emptyBody = <LoadingBody>Đang tính lộ trình với {collabEm.length} Ấn đã chọn…</LoadingBody>;
-    else if (!list.length) emptyBody = <EmptyText>Chưa có đội hình cho nhóm này.</EmptyText>;
+    else if (!shown.length) emptyBody = <EmptyText>Chưa có đội hình cho nhóm này.</EmptyText>;
   } else if (picker) {
     if (!picked)
       emptyBody = (
@@ -659,9 +682,9 @@ export default function CompExplorer({
           }
         />
       );
-    else if (comboKey && !comboViews && list.length === 0)
+    else if (comboKey && !comboViews && shown.length === 0)
       emptyBody = <LoadingBody>Đang tính đội hình cho {picked.length} Ấn đã chọn…</LoadingBody>;
-    else if (list.length === 0)
+    else if (shown.length === 0)
       emptyBody =
         tab === "ladder" ? (
           !ladderViews.length ? (
@@ -860,33 +883,22 @@ export default function CompExplorer({
 
         {picker || tab === "collab" ? (
           <div className="mt-4 space-y-3">
-            {(pending || refining) && list.length > 0 && (
-              <p role="status" className="flex items-center gap-2 text-xs text-white/55">
-                <Spinner small />
-                {pending
-                  ? tab === "collab"
-                    ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
-                    : keepKey
-                      ? `Đang dựng lõi mở khóa quanh ${keepNames || "tướng đã chọn"}. Bên dưới là các phương án có sẵn các tướng này…`
-                      : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
-                  : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
-              </p>
-            )}
             {emptyBody ? (
               <EmptyCompCard toolbar={toolbar}>{emptyBody}</EmptyCompCard>
             ) : (
               <ul className="space-y-3">
-                {list.map((v, i) => (
+                {shown.map((v, i) => (
                   <li key={v.id}>
-                    {list.length > 1 && tab !== "collab" ? (
+                    {shown.length > 1 && tab !== "collab" ? (
                       // nhiều phương án (Smeech không cần Ấn): mở sẵn phương án đầu, bấm để xem phương án khác
                       <CompRow
                         view={v}
                         toolbar={i === 0 ? toolbar : undefined}
-                        open={(open === "-" ? null : list.some((x) => x.id === open) ? open : list[0].id) === v.id}
+                        dim={waiting}
+                        open={(open === "-" ? null : shown.some((x) => x.id === open) ? open : shown[0].id) === v.id}
                         onToggle={() =>
                           setOpen(
-                            open === v.id || (!list.some((x) => x.id === open) && open !== "-" && v.id === list[0].id)
+                            open === v.id || (!shown.some((x) => x.id === open) && open !== "-" && v.id === shown[0].id)
                               ? "-"
                               : v.id,
                           )
@@ -897,6 +909,7 @@ export default function CompExplorer({
                         key={v.id}
                         view={v}
                         toolbar={i === 0 ? toolbar : undefined}
+                        dim={waiting}
                         open={closed !== v.id}
                         onToggle={() => setClosed(closed === v.id ? null : v.id)}
                       />
@@ -940,11 +953,36 @@ const CTA_GHOST =
   "inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-white/15 px-4 text-sm text-white/80 transition hover:border-white/35 hover:text-white";
 
 /** Thanh chọn đầu khung đề xuất: Ấn, cấp, nhóm Collab… luôn nằm ngay trên đội hình đang xem. */
-function CompToolbar({ children, hint }: { children: React.ReactNode; hint?: React.ReactNode }) {
+function CompToolbar({
+  children,
+  hint,
+  status,
+}: {
+  children: React.ReactNode;
+  hint?: React.ReactNode;
+  /** Trạng thái tính đội hình: thay chỗ dòng gợi ý, không chen thêm dòng mới làm nhảy giao diện */
+  status?: React.ReactNode;
+}) {
   return (
     <div className="flex flex-col gap-2 rounded-t-[inherit] border-b border-white/[0.07] bg-black/25 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:px-4">
-      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">{children}</div>
-      {hint && <div className="text-xs leading-relaxed text-white/50 sm:ml-auto sm:max-w-sm sm:text-right">{hint}</div>}
+      <div className="flex flex-wrap items-center gap-2 max-sm:[&>*]:w-full">{children}</div>
+      {(status || hint) && (
+        <div
+          role={status ? "status" : undefined}
+          className={`line-clamp-3 text-xs leading-relaxed sm:ml-auto sm:max-w-md sm:text-right ${status ? "text-amber-100/80" : "text-white/50"}`}
+        >
+          {status ? (
+            <span className="inline-flex items-start gap-1.5 sm:justify-end">
+              <span className="mt-0.5">
+                <Spinner small />
+              </span>
+              <span>{status}</span>
+            </span>
+          ) : (
+            hint
+          )}
+        </div>
+      )}
     </div>
   );
 }
@@ -1101,10 +1139,13 @@ export function CompRow({
   open,
   onToggle,
   toolbar,
+  dim = false,
 }: {
   view: CompView;
   open: boolean;
   onToggle: () => void;
+  /** Đang tính đội hình mới: làm mờ đội hình cũ (thanh chọn vẫn dùng được) */
+  dim?: boolean;
   /** Thanh chọn (Ấn, cấp, nhóm…) đặt ở đầu khung */
   toolbar?: React.ReactNode;
 }) {
@@ -1120,113 +1161,123 @@ export function CompRow({
   return (
     <article className={`surface ${toolbar ? "" : "overflow-clip"} ${open ? "border-amber-300/30" : ""}`}>
       {toolbar}
-      <button
-        type="button"
-        onClick={onToggle}
-        aria-expanded={open}
-        className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 p-3 text-left hover:bg-white/[0.03] sm:gap-4 sm:p-4 xl:grid-cols-[auto_minmax(14rem,1fr)_auto_auto]"
-      >
-        {/* Ô bậc + icon Lõi (đội hình meta: chân dung chủ lực chính) */}
-        <span
-          className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl sm:h-16 sm:w-16 ${
-            r === 3
-              ? "bg-gradient-to-br from-cyan-300/30 via-fuchsia-400/30 to-amber-300/30"
-              : r === 2
-                ? "bg-amber-400/20"
-                : r === 1
-                  ? "bg-slate-300/15"
-                  : "bg-white/[0.06]"
-          }`}
+      <div className={`transition-opacity ${dim ? "pointer-events-none opacity-50" : ""}`}>
+        <button
+          type="button"
+          onClick={onToggle}
+          aria-expanded={open}
+          className="grid w-full grid-cols-[auto_1fr_auto] items-center gap-3 p-3 text-left hover:bg-white/[0.03] sm:gap-4 sm:p-4 xl:grid-cols-[auto_minmax(14rem,1fr)_auto_auto]"
         >
-          {v.lead ? (
-            <ChampHover id={v.lead.id}>
-              <HexPortrait name={v.lead.name} icon={v.lead.icon} cost={v.lead.cost} size={48} highlight />
-            </ChampHover>
-          ) : main ? (
-            <Image
-              src={main.icon}
-              alt=""
-              width={44}
-              height={44}
-              className={`h-10 w-10 rounded-lg sm:h-11 sm:w-11 ${r ? RARITY[r].frame : ""}`}
-            />
-          ) : v.targetIcon ? (
-            <Image src={v.targetIcon} alt="" width={44} height={44} className="h-10 w-10 rounded-lg sm:h-11 sm:w-11" />
-          ) : v.kind === "smeech" ? (
-            <IconComps aria-hidden className="h-7 w-7 text-rose-300" />
-          ) : null}
-        </span>
+          {/* Ô bậc + icon Lõi (đội hình meta: chân dung chủ lực chính) */}
+          <span
+            className={`flex h-14 w-14 shrink-0 items-center justify-center rounded-xl sm:h-16 sm:w-16 ${
+              r === 3
+                ? "bg-gradient-to-br from-cyan-300/30 via-fuchsia-400/30 to-amber-300/30"
+                : r === 2
+                  ? "bg-amber-400/20"
+                  : r === 1
+                    ? "bg-slate-300/15"
+                    : "bg-white/[0.06]"
+            }`}
+          >
+            {v.lead ? (
+              <ChampHover id={v.lead.id}>
+                <HexPortrait name={v.lead.name} icon={v.lead.icon} cost={v.lead.cost} size={48} highlight />
+              </ChampHover>
+            ) : main ? (
+              <Image
+                src={main.icon}
+                alt=""
+                width={44}
+                height={44}
+                className={`h-10 w-10 rounded-lg sm:h-11 sm:w-11 ${r ? RARITY[r].frame : ""}`}
+              />
+            ) : v.targetIcon ? (
+              <Image
+                src={v.targetIcon}
+                alt=""
+                width={44}
+                height={44}
+                className="h-10 w-10 rounded-lg sm:h-11 sm:w-11"
+              />
+            ) : v.kind === "smeech" ? (
+              <IconComps aria-hidden className="h-7 w-7 text-rose-300" />
+            ) : null}
+          </span>
 
-        <span className="min-w-0">
-          <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
-            <span className="font-display text-base font-bold sm:text-lg">{v.title}</span>
-            {r && <RarityBadge rarity={r} className="py-0 text-[11px]" />}
-            {v.status && (
-              <Chip
-                className={`py-0 text-[11px] ${v.status.ok ? "border-emerald-300/40 text-emerald-200" : "border-rose-300/40 text-rose-200"}`}
-              >
-                {v.status.text}
-              </Chip>
+          <span className="min-w-0">
+            <span className="flex flex-wrap items-center gap-x-2 gap-y-1">
+              <span className="font-display text-base font-bold sm:text-lg">{v.title}</span>
+              {r && <RarityBadge rarity={r} className="py-0 text-[11px]" />}
+              {v.status && (
+                <Chip
+                  className={`py-0 text-[11px] ${v.status.ok ? "border-emerald-300/40 text-emerald-200" : "border-rose-300/40 text-rose-200"}`}
+                >
+                  {v.status.text}
+                </Chip>
+              )}
+            </span>
+            <span className="mt-0.5 block truncate text-sm text-white/60">{v.subtitle}</span>
+            <span className="mt-2 flex flex-wrap gap-1">
+              {/* chỉ icon + mốc (như trang Meta); rê chuột vào icon để xem Tộc/Hệ */}
+              {v.traits.slice(0, 14).map((t) => (
+                <TraitBadge key={t.id} t={t} compact />
+              ))}
+            </span>
+            {v.milestones && !view.path?.length && (
+              <MilestoneTrack milestones={v.milestones} compact className="mt-2" />
             )}
           </span>
-          <span className="mt-0.5 block truncate text-sm text-white/60">{v.subtitle}</span>
-          <span className="mt-2 flex flex-wrap gap-1">
-            {/* chỉ icon + mốc (như trang Meta); rê chuột vào icon để xem Tộc/Hệ */}
-            {v.traits.slice(0, 14).map((t) => (
-              <TraitBadge key={t.id} t={t} compact />
+
+          {/* Chân dung lục giác (màn hình rộng) */}
+          <span className="hidden flex-wrap justify-end gap-1 xl:flex xl:max-w-[38rem]">
+            {v.units.map((u) => (
+              <ChampHover key={u.id} id={u.id}>
+                <CollabMark on={collab.has(u.id)} icon={view.collabIcon}>
+                  <HexPortrait
+                    name={u.name}
+                    icon={u.icon}
+                    cost={u.cost}
+                    size={46}
+                    locked={u.locked}
+                    highlight={u.carry}
+                    items={u.items}
+                  />
+                </CollabMark>
+              </ChampHover>
             ))}
           </span>
-          {v.milestones && !view.path?.length && <MilestoneTrack milestones={v.milestones} compact className="mt-2" />}
-        </span>
 
-        {/* Chân dung lục giác (màn hình rộng) */}
-        <span className="hidden flex-wrap justify-end gap-1 xl:flex xl:max-w-[38rem]">
-          {v.units.map((u) => (
-            <ChampHover key={u.id} id={u.id}>
-              <CollabMark on={collab.has(u.id)} icon={view.collabIcon}>
-                <HexPortrait
-                  name={u.name}
-                  icon={u.icon}
-                  cost={u.cost}
-                  size={46}
-                  locked={u.locked}
-                  highlight={u.carry}
-                  items={u.items}
-                />
-              </CollabMark>
-            </ChampHover>
-          ))}
-        </span>
+          <IconChevronDown
+            aria-hidden
+            className={`h-5 w-5 shrink-0 text-white/50 transition ${open ? "rotate-180" : ""}`}
+          />
 
-        <IconChevronDown
-          aria-hidden
-          className={`h-5 w-5 shrink-0 text-white/50 transition ${open ? "rotate-180" : ""}`}
-        />
+          {/* Chân dung (điện thoại / máy tính bảng) */}
+          <span className="col-span-3 flex flex-wrap gap-1 xl:hidden">
+            {v.units.map((u) => (
+              <ChampHover key={u.id} id={u.id}>
+                <CollabMark on={collab.has(u.id)} icon={view.collabIcon}>
+                  <HexPortrait
+                    name={u.name}
+                    icon={u.icon}
+                    cost={u.cost}
+                    size={40}
+                    locked={u.locked}
+                    highlight={u.carry}
+                    items={u.items}
+                  />
+                </CollabMark>
+              </ChampHover>
+            ))}
+          </span>
+        </button>
 
-        {/* Chân dung (điện thoại / máy tính bảng) */}
-        <span className="col-span-3 flex flex-wrap gap-1 xl:hidden">
-          {v.units.map((u) => (
-            <ChampHover key={u.id} id={u.id}>
-              <CollabMark on={collab.has(u.id)} icon={view.collabIcon}>
-                <HexPortrait
-                  name={u.name}
-                  icon={u.icon}
-                  cost={u.cost}
-                  size={40}
-                  locked={u.locked}
-                  highlight={u.carry}
-                  items={u.items}
-                />
-              </CollabMark>
-            </ChampHover>
-          ))}
-        </span>
-      </button>
-
-      {view.path && view.path.length > 0 && (
-        <LevelBar stages={view.path} value={si} onChange={setSi} className="px-3 pb-3 sm:px-4 sm:pb-4" />
-      )}
-      {open && <CompDetail v={v} stage={stage} />}
+        {view.path && view.path.length > 0 && (
+          <LevelBar stages={view.path} value={si} onChange={setSi} className="px-3 pb-3 sm:px-4 sm:pb-4" />
+        )}
+        {open && <CompDetail v={v} stage={stage} />}
+      </div>
     </article>
   );
 }
