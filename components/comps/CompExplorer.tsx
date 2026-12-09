@@ -238,23 +238,26 @@ export default function CompExplorer({
   }, [combo.comps, comboTraits, comboInput, comboKey, kit, planner, emblemOptions]);
 
   // Smeech không cần Ấn: người chơi chọn 1 tướng đang có, lõi mở khóa được dựng quanh tướng đó (tính trên trình duyệt)
-  const [keep, setKeep] = useState<string | null>(null);
+  const [keep, setKeep] = useState<string[]>([]);
   const keepOn = tab === "smeech" && isSmeech && picked?.length === 0;
-  const keepKey = keepOn && keep ? `smeech|keep|${keep}` : null;
+  const keepKey = keepOn && keep.length ? `smeech|keep|${[...keep].sort().join("+")}` : null;
   const keepInput = useMemo<PlanInput | null>(
-    () => (keep ? { kind: "smeech", traits: [], level: 9, units: [keep] } : null),
+    () => (keep.length ? { kind: "smeech", traits: [], level: 9, units: keep } : null),
     [keep],
   );
   const keepPlan = usePlan(keepKey, keepKey ? keepInput : null, planner?.set ?? null);
-  const keepChamp = keep ? planner?.set.champions.find((c) => c.id === keep) : undefined;
+  const keepNames = keep
+    .map((id) => planner?.set.champions.find((c) => c.id === id)?.name)
+    .filter(Boolean)
+    .join(", ");
   const keepView = useMemo(() => {
-    if (!keepKey || !keepPlan.comps || !kit || !keepChamp) return null;
+    if (!keepKey || !keepPlan.comps || !kit || !keepNames) return null;
     return kit.smeechView(
-      { ...(keepPlan.comps[0] as unknown as SmeechComp), id: `keep-${keepChamp.id}`, augments: [] },
-      `Không cần Ấn: dựng quanh ${keepChamp.name}`,
-      `Lõi mở khóa có sẵn ${keepChamp.name}, tướng bạn đang có`,
+      { ...(keepPlan.comps[0] as unknown as SmeechComp), id: `keep-${keep.join("+")}`, augments: [] },
+      `Không cần Ấn: dựng quanh ${keepNames}`,
+      `Lõi mở khóa giữ các tướng bạn đang có: ${keepNames}`,
     );
-  }, [keepKey, keepPlan.comps, kit, keepChamp]);
+  }, [keepKey, keepPlan.comps, kit, keepNames, keep]);
 
   const collabTraits = useMemo(() => [...collabEm].sort(), [collabEm]);
   const collabKey = collabBase && collabTraits.length ? `collab|${collabBase.id}|${collabTraits.join("+")}` : null;
@@ -323,7 +326,7 @@ export default function CompExplorer({
             ...smeechViews.filter(
               (v) =>
                 (v.id === "smeech-0" || v.id.startsWith("smeech-0-alt")) &&
-                (!keepKey || v.units.some((u) => u.id === keep)),
+                (!keepKey || keep.every((id) => v.units.some((u) => u.id === id))),
             ),
           ]
         : smeechTraitViews.filter((v) => v.traitId === picked[0]);
@@ -626,8 +629,8 @@ export default function CompExplorer({
                 <KeepPicker
                   champions={planner.set.champions.filter((c) => c.cost > 0 && !c.unlock)}
                   value={keep}
-                  onChange={(id) => {
-                    setKeep(id);
+                  onChange={(ids) => {
+                    setKeep(ids);
                     setOpen("");
                   }}
                 />
@@ -646,7 +649,7 @@ export default function CompExplorer({
               ? tab === "collab"
                 ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
                 : keepKey
-                  ? `Đang dựng lõi mở khóa quanh ${keepChamp?.name ?? "tướng đã chọn"}. Bên dưới là các phương án có sẵn tướng này…`
+                  ? `Đang dựng lõi mở khóa quanh ${keepNames || "tướng đã chọn"}. Bên dưới là các phương án có sẵn các tướng này…`
                   : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
               : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
           </p>
@@ -1596,9 +1599,12 @@ function ChampRow({ list }: { list: ChampMini[] }) {
   );
 }
 
+/** Số tướng tối đa được giữ trong lõi mở khóa Smeech (lõi 8 tướng, chừa chỗ để thuật toán đạt 9 Tộc/Hệ). */
+const KEEP_MAX = 5;
+
 /**
- * Smeech không cần Ấn: chọn 1 tướng đang có (đã lên 2 sao, ra nhiều trong shop…), lõi mở khóa được dựng quanh tướng đó.
- * Không ra tướng này thì đổi sang tướng khác để xoay tua.
+ * Smeech không cần Ấn: chọn các tướng đang có (đã lên 2 sao, ra nhiều trong shop…), lõi mở khóa được dựng quanh chúng.
+ * Không ra tướng nào thì bỏ chọn hoặc đổi tướng khác để xoay tua.
  */
 function KeepPicker({
   champions,
@@ -1606,41 +1612,57 @@ function KeepPicker({
   onChange,
 }: {
   champions: SetData["champions"];
-  value: string | null;
-  onChange: (id: string | null) => void;
+  value: string[];
+  onChange: (ids: string[]) => void;
 }) {
   const costs = [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b);
+  const full = value.length >= KEEP_MAX;
   return (
     <div className="space-y-2 sm:pt-1">
-      <p className="text-xs text-white/55">
-        {value
-          ? "Đội hình đầu tiên được dựng quanh tướng này. Không ra tướng này nữa thì chọn tướng khác để xoay tua."
-          : "Chọn 1 tướng bạn đang có để dựng lõi mở khóa quanh tướng đó, hoặc xem các phương án có sẵn bên dưới."}
-      </p>
-      <div role="group" aria-label="Chọn 1 tướng đang có" className="space-y-1.5">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-white/55">
+        <p>
+          {value.length
+            ? `Đã chọn ${value.length}/${KEEP_MAX}. Lõi mở khóa giữ các tướng này, các ô còn lại tự đề xuất. Không ra tướng nào thì bỏ chọn hoặc đổi tướng khác để xoay tua.`
+            : `Chọn tối đa ${KEEP_MAX} tướng bạn đang có để dựng lõi mở khóa quanh chúng, hoặc xem các phương án có sẵn bên dưới.`}
+        </p>
+        {value.length > 0 && (
+          <button
+            type="button"
+            onClick={() => onChange([])}
+            className="rounded-sm border border-white/15 px-2 py-0.5 text-white/75 transition hover:border-white/40 hover:text-white"
+          >
+            Bỏ chọn
+          </button>
+        )}
+      </div>
+      <div role="group" aria-label={`Chọn tối đa ${KEEP_MAX} tướng đang có`} className="space-y-1.5">
         {costs.map((cost) => (
           <div key={cost} className="flex flex-wrap gap-1">
             {champions
               .filter((c) => c.cost === cost)
               .sort((a, b) => a.name.localeCompare(b.name, "vi"))
-              .map((c) => (
-                <button
-                  key={c.id}
-                  type="button"
-                  aria-pressed={value === c.id}
-                  aria-label={c.name}
-                  onClick={() => onChange(value === c.id ? null : c.id)}
-                  className={`rounded-lg p-0.5 transition ${
-                    value === c.id
-                      ? "bg-amber-300/25 ring-2 ring-amber-300"
-                      : value
-                        ? "opacity-55 hover:opacity-100"
-                        : "hover:bg-white/[0.06]"
-                  }`}
-                >
-                  <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={40} />
-                </button>
-              ))}
+              .map((c) => {
+                const on = value.includes(c.id);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={c.name}
+                    disabled={!on && full}
+                    onClick={() => onChange(on ? value.filter((x) => x !== c.id) : [...value, c.id])}
+                    className={`rounded-lg p-0.5 transition disabled:cursor-not-allowed disabled:opacity-30 ${
+                      on
+                        ? "bg-amber-300/25 ring-2 ring-amber-300"
+                        : value.length
+                          ? "opacity-55 hover:opacity-100"
+                          : "hover:bg-white/[0.06]"
+                    }`}
+                  >
+                    <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={40} />
+                  </button>
+                );
+              })}
           </div>
         ))}
       </div>
