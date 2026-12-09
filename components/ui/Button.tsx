@@ -1,3 +1,4 @@
+import { CONTROL_H } from "@/lib/ui";
 import Link from "next/link";
 import type { Icon as LucideIcon } from "./icons";
 
@@ -32,7 +33,7 @@ function Inner({ icon: Icon, iconEnd: IconEnd, children }: Pick<Common, "icon" |
 /** Nút dạng liên kết (điều hướng). */
 export function ButtonLink({ href, variant = "primary", className = "", ...rest }: Common & { href: string }) {
   return (
-    <Link href={href} className={`${VARIANT[variant]} min-h-11 ${className}`}>
+    <Link href={href} className={`${VARIANT[variant]} ${CONTROL_H.md} ${className}`}>
       <Inner {...rest} />
     </Link>
   );
@@ -49,7 +50,7 @@ export function Button({
   ...props
 }: Common & Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "children">) {
   return (
-    <button type={type} className={`${VARIANT[variant]} min-h-11 ${className}`} {...props}>
+    <button type={type} className={`${VARIANT[variant]} ${CONTROL_H.md} ${className}`} {...props}>
       <Inner icon={icon} iconEnd={iconEnd}>
         {children}
       </Inner>

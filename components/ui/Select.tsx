@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTROL_H } from "@/lib/ui";
 import { useEffect, useId, useRef, useState } from "react";
 import { IconCheck, IconChevronDown } from "./icons";
 
@@ -104,7 +105,7 @@ export default function Select<T extends string>({
         onKeyDown={onKey}
         className={`flex w-full items-center justify-between gap-2 rounded-sm border bg-white/[0.04] pr-3 pl-3.5 text-left text-sm transition hover:border-white/25 focus-visible:border-amber-300/50 focus-visible:outline-none ${
           open ? "border-amber-300/50" : "border-white/10"
-        } ${size === "sm" ? "min-h-11 sm:min-h-9" : "min-h-11"}`}
+        } ${CONTROL_H[size]}`}
       >
         <span className="flex min-w-0 items-center gap-1.5">
           {prefix && <span className="shrink-0 text-white/45">{prefix}</span>}

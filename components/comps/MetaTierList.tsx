@@ -147,7 +147,7 @@ function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onCl
                     title={`${a.name}: ${a.description}`}
                     width={44}
                     height={44}
-                    className={`h-11 w-11 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                    className={`h-11 w-11 rounded-lg bg-black ${a.rarity ? RARITY[a.rarity].frame : ""}`}
                   />
                 </li>
               ))}
@@ -231,14 +231,7 @@ function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onCl
               {c.itemPriority.map((it, i) => (
                 <span key={i} className="flex items-center gap-1">
                   {i > 0 && <IconArrowRight aria-hidden className="h-3.5 w-3.5 text-white/35" />}
-                  <Image
-                    src={it.icon}
-                    alt={it.name}
-                    title={it.name}
-                    width={36}
-                    height={36}
-                    className="h-9 w-9 rounded"
-                  />
+                  <Image src={it.icon} alt={it.name} width={36} height={36} className="h-9 w-9 rounded" />
                 </span>
               ))}
             </div>
@@ -280,15 +273,7 @@ function MetaDetail({ c, scroll, onClose }: { c: MetaCard; scroll: boolean; onCl
                   </ChampHover>
                   <span className="flex gap-1">
                     {u.items.map((it, j) => (
-                      <Image
-                        key={j}
-                        src={it.icon}
-                        alt={it.name}
-                        title={it.name}
-                        width={28}
-                        height={28}
-                        className="h-7 w-7 rounded"
-                      />
+                      <Image key={j} src={it.icon} alt={it.name} width={28} height={28} className="h-7 w-7 rounded" />
                     ))}
                   </span>
                 </li>

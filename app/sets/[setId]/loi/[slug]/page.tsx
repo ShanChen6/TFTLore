@@ -43,25 +43,25 @@ const TONE: Record<number, { card: string; ribbon: string; hex: string; title: s
   0: {
     card: "border-white/10 from-white/[0.04]",
     ribbon: "bg-white/20 text-white",
-    hex: "bg-white/10",
+    hex: "bg-white/25",
     title: "text-white",
   },
   1: {
     card: "border-slate-300/30 from-slate-300/[0.1]",
     ribbon: "bg-slate-300 text-slate-900",
-    hex: "bg-gradient-to-b from-slate-300/50 to-slate-600/40",
+    hex: "bg-gradient-to-b from-slate-200 to-slate-500",
     title: "text-slate-100",
   },
   2: {
     card: "border-amber-300/40 from-amber-300/[0.12]",
     ribbon: "bg-amber-300 text-amber-950",
-    hex: "bg-gradient-to-b from-amber-300/60 to-amber-700/40",
+    hex: "bg-gradient-to-b from-amber-200 to-amber-600",
     title: "text-amber-200",
   },
   3: {
     card: "border-fuchsia-300/40 from-fuchsia-400/[0.12]",
     ribbon: "bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-200 text-slate-950",
-    hex: "bg-gradient-to-b from-fuchsia-300/60 to-sky-600/40",
+    hex: "bg-gradient-to-b from-fuchsia-300 via-sky-300 to-amber-200",
     title: "text-fuchsia-200",
   },
 };
@@ -118,7 +118,9 @@ export default async function AugmentPage({ params }: Props) {
         </ol>
       </nav>
 
-      <section className={`relative rounded-2xl mt-4 overflow-hidden border bg-gradient-to-br to-slate-950 p-5 sm:p-8 ${tone.card}`}>
+      <section
+        className={`relative rounded-2xl mt-4 overflow-hidden border bg-gradient-to-br to-slate-950 p-5 sm:p-8 ${tone.card}`}
+      >
         {aug.rarity && (
           <span
             className={`absolute top-0 right-6 rounded-b-lg px-3 py-1 text-xs font-bold tracking-wider uppercase ${tone.ribbon}`}
@@ -127,8 +129,10 @@ export default async function AugmentPage({ params }: Props) {
           </span>
         )}
         <div className="flex flex-col gap-5 sm:flex-row sm:items-center">
-          <span className={`hex flex h-24 w-24 shrink-0 items-center justify-center ${tone.hex}`}>
-            <Image src={aug.icon} alt="" width={64} height={64} className="h-16 w-16" priority />
+          <span className={`hex flex h-24 w-24 shrink-0 p-[2px] ${tone.hex}`}>
+            <span className="hex flex h-full w-full items-center justify-center bg-black">
+              <Image src={aug.icon} alt="" width={64} height={64} className="h-16 w-16" priority />
+            </span>
           </span>
           <div className="min-w-0">
             <p className="eyebrow">Lõi Nâng Cấp Mùa {setId}</p>
@@ -230,10 +234,10 @@ export default async function AugmentPage({ params }: Props) {
                       href={`/sets/${setId}/loi/${slugs.get(a.id)}`}
                       className="flex items-center gap-2.5 rounded-lg p-1.5 text-sm hover:bg-white/[0.06]"
                     >
-                      <span
-                        className={`hex flex h-9 w-9 shrink-0 items-center justify-center ${TONE[a.rarity ?? 0].hex}`}
-                      >
-                        <Image src={a.icon} alt="" width={24} height={24} className="h-6 w-6" />
+                      <span className={`hex flex h-9 w-9 shrink-0 p-[2px] ${TONE[a.rarity ?? 0].hex}`}>
+                        <span className="hex flex h-full w-full items-center justify-center bg-black">
+                          <Image src={a.icon} alt="" width={24} height={24} className="h-6 w-6" />
+                        </span>
                       </span>
                       <span className="min-w-0">
                         <span className={`block truncate font-medium ${TONE[a.rarity ?? 0].title}`}>{a.name}</span>

@@ -37,7 +37,7 @@ function TierRows({ tiers, info }: { tiers: Record<string, string[]>; info: Reco
             >
               {ids.length === 0 && <li className="self-center px-2 text-sm text-white/45">Chưa có.</li>}
               {ids.map((id) => (
-                <li key={id} className="group relative">
+                <li key={id}>
                   <button
                     type="button"
                     aria-label={info[id].name}
@@ -50,15 +50,9 @@ function TierRows({ tiers, info }: { tiers: Record<string, string[]>; info: Reco
                       alt=""
                       width={48}
                       height={48}
-                      className="h-11 w-11 rounded-md sm:h-12 sm:w-12"
+                      className="h-11 w-11 rounded-md bg-black sm:h-12 sm:w-12"
                     />
                   </button>
-                  <span
-                    role="tooltip"
-                    className="pointer-events-none absolute top-full left-1/2 z-20 mt-1 hidden -translate-x-1/2 rounded-md border border-white/15 bg-slate-950 px-2 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-lg group-hover:block"
-                  >
-                    {info[id].name}
-                  </span>
                 </li>
               ))}
             </ul>

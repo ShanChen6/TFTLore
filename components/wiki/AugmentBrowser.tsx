@@ -54,25 +54,25 @@ const CARD_TONE: Record<number, { card: string; ribbon: string; hex: string; tit
   0: {
     card: "border-white/10 from-white/[0.04]",
     ribbon: "",
-    hex: "bg-white/10",
+    hex: "bg-white/25",
     title: "text-white",
   },
   1: {
     card: "border-slate-300/30 from-slate-300/[0.08]",
     ribbon: "bg-slate-300 text-slate-900",
-    hex: "bg-gradient-to-b from-slate-300/50 to-slate-600/40",
+    hex: "bg-gradient-to-b from-slate-200 to-slate-500",
     title: "text-slate-100",
   },
   2: {
     card: "border-amber-300/40 from-amber-300/[0.09]",
     ribbon: "bg-amber-300 text-amber-950",
-    hex: "bg-gradient-to-b from-amber-300/60 to-amber-700/40",
+    hex: "bg-gradient-to-b from-amber-200 to-amber-600",
     title: "text-amber-200",
   },
   3: {
     card: "border-fuchsia-300/40 from-fuchsia-400/[0.1]",
     ribbon: "bg-gradient-to-r from-sky-300 via-fuchsia-300 to-amber-200 text-slate-950",
-    hex: "bg-gradient-to-b from-fuchsia-300/60 to-sky-600/40",
+    hex: "bg-gradient-to-b from-fuchsia-300 via-sky-300 to-amber-200",
     title: "text-fuchsia-200",
   },
 };
@@ -140,7 +140,6 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
         selects={
           <>
             <Select
-              size="sm"
               align="left"
               prefix="Bậc"
               label="Bậc Lõi Nâng Cấp"
@@ -158,7 +157,6 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
               }))}
             />
             <Select
-              size="sm"
               align="left"
               prefix="Nhóm"
               label="Nhóm Lõi Nâng Cấp"
@@ -172,7 +170,6 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
             />
             {hasStages && (
               <Select
-                size="sm"
                 align="left"
                 prefix="Vòng"
                 label="Vòng xuất hiện"
@@ -226,8 +223,10 @@ export default function AugmentBrowser({ augments }: { augments: AugmentView[] }
                   </span>
                 )}
                 <div className="flex items-center gap-3 pr-14">
-                  <span className={`hex flex h-14 w-14 shrink-0 items-center justify-center ${tone.hex}`}>
-                    <Image src={a.icon} alt="" width={40} height={40} className="h-10 w-10" />
+                  <span className={`hex flex h-14 w-14 shrink-0 p-[2px] ${tone.hex}`}>
+                    <span className="hex flex h-full w-full items-center justify-center bg-black">
+                      <Image src={a.icon} alt="" width={40} height={40} className="h-10 w-10" />
+                    </span>
                   </span>
                   <h3 className={`text-base leading-snug font-bold tracking-wide uppercase ${tone.title}`}>
                     <Link href={a.href} className="after:absolute after:inset-0 hover:underline">

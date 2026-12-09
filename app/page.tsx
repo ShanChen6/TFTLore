@@ -61,7 +61,7 @@ export default function Home() {
   return (
     <>
       {/* Hero: mùa hiện hành */}
-      <section className="relative overflow-hidden px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
+      <section data-no-hover className="relative overflow-hidden px-4 pt-14 pb-16 sm:pt-20 sm:pb-24">
         <div className="mx-auto grid max-w-page grid-cols-1 items-center gap-12 lg:grid-cols-[1.1fr_1fr]">
           <div className="min-w-0">
             <p className="eyebrow">Bách khoa toàn thư Đấu Trường Chân Lý</p>

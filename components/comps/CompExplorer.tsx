@@ -299,7 +299,7 @@ export default function CompExplorer({
       if (comboKey && comboViews) return comboViews;
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
-        ? smeechViews.filter((v) => v.id === "smeech-0")
+        ? smeechViews.filter((v) => v.id === "smeech-0" || v.id.startsWith("smeech-0-alt"))
         : smeechTraitViews.filter((v) => v.traitId === picked[0]);
     }
     const nq = norm(q.trim());
@@ -431,7 +431,6 @@ export default function CompExplorer({
               ) : tab === "trait" ? (
                 <>
                   <Select
-                    size="sm"
                     align="left"
                     prefix="Bậc"
                     label="Bậc Lõi"
@@ -450,7 +449,6 @@ export default function CompExplorer({
                     ]}
                   />
                   <Select
-                    size="sm"
                     align="left"
                     prefix="Tộc/Hệ"
                     label="Lọc theo Tộc/Hệ"
@@ -474,7 +472,6 @@ export default function CompExplorer({
                 </>
               ) : tab === "ladder" ? (
                 <Select
-                  size="sm"
                   align="left"
                   prefix="Cấp"
                   label="Cấp độ"
@@ -488,7 +485,6 @@ export default function CompExplorer({
                 />
               ) : (
                 <Select
-                  size="sm"
                   align="left"
                   prefix="Tướng"
                   label="Tướng mở khóa"
@@ -685,7 +681,26 @@ export default function CompExplorer({
             <ul className="mt-4 space-y-3">
               {list.map((v) => (
                 <li key={v.id}>
-                  <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
+                  {list.length > 1 ? (
+                    // nhiều phương án (Smeech không cần Ấn): mở sẵn phương án đầu, bấm để xem phương án khác
+                    <CompRow
+                      view={v}
+                      open={(open === "-" ? null : list.some((x) => x.id === open) ? open : list[0].id) === v.id}
+                      onToggle={() =>
+                        setOpen(
+                          open === v.id || (!list.some((x) => x.id === open) && open !== "-" && v.id === list[0].id)
+                            ? "-"
+                            : v.id,
+                        )
+                      }
+                    />
+                  ) : (
+                    <CompRow
+                      view={v}
+                      open={closed !== v.id}
+                      onToggle={() => setClosed(closed === v.id ? null : v.id)}
+                    />
+                  )}
                 </li>
               ))}
             </ul>
@@ -1255,14 +1270,7 @@ function Recipe({ parts, any }: { parts: { name: string; icon: string }[]; any?:
       {parts.map((p, i) => (
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <span aria-hidden>+</span>}
-          <Image
-            src={p.icon}
-            alt={p.name}
-            title={p.name}
-            width={22}
-            height={22}
-            className="h-[22px] w-[22px] rounded"
-          />
+          <Image src={p.icon} alt={p.name} width={22} height={22} className="h-[22px] w-[22px] rounded" />
         </span>
       ))}
       {any && (
@@ -1367,30 +1375,17 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
             className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
           >
             {v.augments.some((a) => a.reason) ? (
-              // Lõi gợi ý (Collab): chỉ hiện icon, rê chuột (hoặc chạm) để xem tên Lõi
+              // Lõi gợi ý (Collab): chỉ hiện icon, rê chuột để xem thẻ mô tả Lõi (thẻ hover dùng chung)
               <ul className="flex flex-wrap justify-center gap-2">
                 {v.augments.map((a) => (
-                  <li key={a.id} className="group relative">
-                    <button
-                      type="button"
-                      aria-label={a.name}
-                      className="block rounded-lg focus-visible:outline-2 focus-visible:outline-amber-300"
-                    >
-                      <Image
-                        src={a.icon}
-                        alt=""
-                        width={44}
-                        height={44}
-                        className={`h-11 w-11 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
-                      />
-                    </button>
-                    <span
-                      role="tooltip"
-                      className="pointer-events-none absolute top-full left-1/2 z-20 mt-1.5 hidden -translate-x-1/2 rounded-md border border-white/15 bg-slate-950 px-2 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-lg group-focus-within:block group-hover:block"
-                    >
-                      {a.name}
-                      {a.rarity && <span className={`ml-1.5 ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>}
-                    </span>
+                  <li key={a.id}>
+                    <Image
+                      src={a.icon}
+                      alt={a.name}
+                      width={44}
+                      height={44}
+                      className={`h-11 w-11 rounded-lg bg-black ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                    />
                   </li>
                 ))}
               </ul>
@@ -1403,7 +1398,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                       alt=""
                       width={40}
                       height={40}
-                      className={`h-10 w-10 shrink-0 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                      className={`h-10 w-10 shrink-0 rounded-lg bg-black ${a.rarity ? RARITY[a.rarity].frame : ""}`}
                     />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold">
