@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { usePlan, type PlanInput } from "./usePlan";
+import { createEngine, withCollab } from "@/lib/comp-engine.mjs";
+import { usePlan, usePrewarm, type PlanInput } from "./usePlan";
 import {
   compViewKit,
   type ChampMini,
@@ -235,11 +236,22 @@ export default function CompExplorer({
     });
     return { ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` };
   }, [collabPlan.comps, collabBase, collabTraits, kit, emblemOptions]);
+  // Xem trước tức thì trong lúc tìm: đeo Ấn lên lộ trình có sẵn (không tìm kiếm, vài mili giây)
+  const collabPreview = useMemo(() => {
+    if (!collabKey || collabPlan.comps || !collabBase || !kit || !planner) return null;
+    const engine = createEngine(withCollab(planner.set, collabBase.group));
+    const c = engine.previewEmblems(collabBase, collabTraits) as unknown as CollabComp;
+    const v = kit.collabView({ ...collabBase, ...c, id: `${collabBase.id}-preview` });
+    const names = collabTraits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    return { ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` };
+  }, [collabKey, collabPlan.comps, collabBase, collabTraits, kit, planner, emblemOptions]);
+  usePrewarm(planner?.set ?? null, picker || tab === "collab", tab === "collab" ? collabBase?.group : undefined);
+  const pending = tab === "collab" ? !!collabPreview : !!comboKey && !comboViews;
   const refining = tab === "collab" ? collabPlan.refining : combo.refining;
 
   const list = useMemo(() => {
     if (tab === "collab") {
-      if (collabKey) return collabEmView ? [collabEmView] : [];
+      if (collabKey) return collabEmView ? [collabEmView] : collabPreview ? [collabPreview] : [];
       // nhóm mới không có tướng chủ lực đang chọn → quay về hướng đồ phép
       const c =
         collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ??
@@ -249,7 +261,8 @@ export default function CompExplorer({
     }
     if (picker) {
       if (!picked) return [];
-      if (comboKey) return comboViews ?? [];
+      // đang tính tổ hợp: tạm hiện đội hình có sẵn của Ấn đầu tiên (mờ đi, có dòng trạng thái)
+      if (comboKey && comboViews) return comboViews;
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
         ? smeechViews.filter((v) => v.id === "smeech-0")
@@ -270,6 +283,7 @@ export default function CompExplorer({
     comboKey,
     comboViews,
     collabEmView,
+    collabPreview,
     tab,
     rarity,
     trait,
@@ -551,13 +565,17 @@ export default function CompExplorer({
           </FilterPanel>
         </div>
 
-        {refining && list.length > 0 && (
+        {(pending || refining) && list.length > 0 && (
           <p role="status" className="mt-4 flex items-center gap-2 text-xs text-white/55">
             <span
               aria-hidden
               className="h-3 w-3 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
             />
-            Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào.
+            {pending
+              ? tab === "collab"
+                ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
+                : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
+              : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
           </p>
         )}
         {tab === "collab" ? (
@@ -565,7 +583,7 @@ export default function CompExplorer({
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
             </p>
-          ) : collabKey && !collabEmView ? (
+          ) : collabKey && !collabEmView && !collabPreview ? (
             <p
               role="status"
               className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
@@ -595,7 +613,7 @@ export default function CompExplorer({
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
             </p>
-          ) : comboKey && !comboViews ? (
+          ) : comboKey && !comboViews && list.length === 0 ? (
             <p
               role="status"
               className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"

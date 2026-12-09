@@ -6,7 +6,7 @@ import type { SetData } from "@/lib/types";
 export type PlanRequest = {
   key: string;
   set: SetData;
-  kind: "smeech" | "ladder" | "collab";
+  kind: "smeech" | "ladder" | "collab" | "warm";
   traits: string[];
   level: number;
   /** Collab: nhóm tướng của trận, hướng đồ, tướng chủ lực Collab. */
@@ -24,6 +24,17 @@ const unlocksOf = (set: SetData) => Object.fromEntries(set.champions.filter((c) 
 
 self.onmessage = (e: MessageEvent<PlanRequest>) => {
   const { key, set, kind, traits, level, group = [], dmg = null, carry = null, budget = 1 } = e.data;
+  // làm nóng: tải sẵn worker và dựng engine trước khi người dùng chọn Ấn
+  if (kind === "warm") {
+    if (!engines.has(budget)) engines.set(budget, createEngine(set, unlocksOf(set), { budget }));
+    if (group.length) {
+      const ek = `${group.join("+")}@${budget}`;
+      if (!collabEngines.has(ek))
+        collabEngines.set(ek, createEngine(withCollab(set, group), unlocksOf(set), { budget }));
+    }
+    (self as unknown as Worker).postMessage({ key, comps: [] });
+    return;
+  }
   if (kind === "collab") {
     const gk = group.join("+");
     const ek = `${gk}@${budget}`;

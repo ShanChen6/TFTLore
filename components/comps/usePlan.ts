@@ -93,6 +93,7 @@ function makeQueue(budget: number, onDone: (key: string, comps: Raw[]) => void) 
 }
 const fullSets = new Map<string, SetData>();
 const fast = makeQueue(0.3, (key, comps) => {
+  if (key.startsWith("warm|")) return;
   // kết quả kỹ có thể đã về trước
   if (!mem.get(key)?.full) {
     mem.set(key, { comps, full: false });
@@ -100,6 +101,7 @@ const fast = makeQueue(0.3, (key, comps) => {
   }
 });
 const full = makeQueue(1, (key, comps) => {
+  if (key.startsWith("warm|")) return;
   mem.set(key, { comps, full: true });
   const set = fullSets.get(key);
   if (set) save(set, key, comps);
@@ -120,6 +122,21 @@ function ensure(key: string, input: PlanInput, set: SetData) {
     fullSets.set(key, set);
     full.push(key, msg);
   }
+}
+
+const warmed = new Set<string>();
+/** Làm nóng khi mở tab: tải sẵn hai worker và dựng engine (Collab: cho nhóm đang chọn), để lần chọn Ấn đầu tiên không phải chờ. */
+export function usePrewarm(set: SetData | null, active: boolean, group?: string[]) {
+  const gk = group?.join("+") ?? "";
+  useEffect(() => {
+    if (!set || !active) return;
+    const key = `warm|${gk}`;
+    if (warmed.has(key)) return;
+    warmed.add(key);
+    const msg = { key, set, kind: "warm" as const, traits: [], level: 0, group: gk ? gk.split("+") : [] };
+    fast.push(key, msg);
+    full.push(key, msg);
+  }, [set, active, gk]);
 }
 
 /**
