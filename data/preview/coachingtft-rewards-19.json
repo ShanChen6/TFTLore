@@ -150,12 +150,12 @@
             [
               "25%",
               {
-                "text": "Tướng 3 vàng ×2 + Vàng ×3",
+                "text": "Tướng 3 vàng True Damage ×2 + Vàng ×3",
                 "items": [
                   {
-                    "text": "Tướng 3 vàng ×2",
+                    "text": "Tướng 3 vàng True Damage ×2",
                     "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_3c.webp",
-                    "name": "Tướng 3 vàng",
+                    "name": "Tướng 3 vàng True Damage",
                     "qty": "×2"
                   },
                   {
@@ -363,7 +363,7 @@
             [
               "25%",
               {
-                "text": "Tướng 4 vàng ×2 + Vàng ×7 + Trang Bị Thành Phần",
+                "text": "Tướng 4 vàng ×2 + Vàng + Trang Bị Thành Phần",
                 "items": [
                   {
                     "text": "Tướng 4 vàng ×2",
@@ -372,10 +372,9 @@
                     "qty": "×2"
                   },
                   {
-                    "text": "Vàng ×7",
+                    "text": "Vàng",
                     "icon": "/assets/set19/rewards/assistgivegold.webp",
-                    "name": "Vàng",
-                    "qty": "×7"
+                    "name": "Vàng"
                   },
                   {
                     "text": "Trang Bị Thành Phần",
@@ -561,13 +560,13 @@
             [
               "25%",
               {
-                "text": "Vàng ×55 + Rương Trang Bị Ánh Sáng May Mắn",
+                "text": "Vàng ×45 + Rương Trang Bị Ánh Sáng May Mắn",
                 "items": [
                   {
-                    "text": "Vàng ×55",
+                    "text": "Vàng ×45",
                     "icon": "/assets/set19/rewards/assistgivegold.webp",
                     "name": "Vàng",
-                    "qty": "×55"
+                    "qty": "×45"
                   },
                   {
                     "text": "Rương Trang Bị Ánh Sáng May Mắn",
@@ -691,13 +690,13 @@
             [
               "25%",
               {
-                "text": "Tướng 5 vàng ×3 + Vàng ×10 + Rương Trang Bị Ánh Sáng May Mắn + Trang Bị Hoàn Chỉnh ×3 + Nam Châm Ma Thuật",
+                "text": "Tướng 5 vàng + Vàng ×10 + Rương Trang Bị Ánh Sáng May Mắn + Trang Bị Hoàn Chỉnh ×3 + Nam Châm Ma Thuật",
                 "items": [
                   {
-                    "text": "Tướng 5 vàng ×3",
+                    "text": "Tướng 5 vàng",
                     "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
                     "name": "Tướng 5 vàng",
-                    "qty": "×3"
+                    "tag": "2 sao"
                   },
                   {
                     "text": "Vàng ×10",
@@ -853,13 +852,13 @@
             [
               "33.3%",
               {
-                "text": "Tướng 5 vàng ×3 + Trang Bị Ánh Sáng ×5 + Nam Châm Hoàng Kim + Nam Châm Ma Thuật ×5 + Vàng ×30",
+                "text": "Tướng 5 vàng + Trang Bị Ánh Sáng ×5 + Nam Châm Hoàng Kim + Nam Châm Ma Thuật ×5 + Vàng ×30",
                 "items": [
                   {
-                    "text": "Tướng 5 vàng ×3",
+                    "text": "Tướng 5 vàng",
                     "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
                     "name": "Tướng 5 vàng",
-                    "qty": "×3"
+                    "tag": "2 sao"
                   },
                   {
                     "text": "Trang Bị Ánh Sáng ×5",
@@ -941,7 +940,7 @@
             [
               "50%",
               {
-                "text": "Vàng ×100 + Máy Sao Chép Tướng ×8 + Trang Bị Ánh Sáng ×3 + Trang Bị Chiến Thuật Gia",
+                "text": "Vàng ×100 + Máy Sao Chép Tướng ×8 + Trang Bị Ánh Sáng ×3 + Trang Bị Linh Thú ngẫu nhiên",
                 "items": [
                   {
                     "text": "Vàng ×100",
@@ -962,8 +961,9 @@
                     "qty": "×3"
                   },
                   {
-                    "text": "Trang Bị Chiến Thuật Gia",
-                    "icon": "/assets/set19/rewards/tft_item_forceofnature.webp"
+                    "text": "Trang Bị Linh Thú ngẫu nhiên",
+                    "icon": "/assets/set19/rewards/tft_item_forceofnature.webp",
+                    "name": "Trang Bị Linh Thú ngẫu nhiên"
                   }
                 ]
               }
@@ -971,17 +971,18 @@
             [
               "50%",
               {
-                "text": "Tướng 5 vàng ×9 + Trang Bị Chiến Thuật Gia + Bùa Xanh Ánh Sáng",
+                "text": "Tướng 5 vàng + Trang Bị Linh Thú ngẫu nhiên + Bùa Xanh Ánh Sáng",
                 "items": [
                   {
-                    "text": "Tướng 5 vàng ×9",
+                    "text": "Tướng 5 vàng",
                     "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
                     "name": "Tướng 5 vàng",
-                    "qty": "×9"
+                    "tag": "3 sao"
                   },
                   {
-                    "text": "Trang Bị Chiến Thuật Gia",
-                    "icon": "/assets/set19/rewards/tft_item_forceofnature.webp"
+                    "text": "Trang Bị Linh Thú ngẫu nhiên",
+                    "icon": "/assets/set19/rewards/tft_item_forceofnature.webp",
+                    "name": "Trang Bị Linh Thú ngẫu nhiên"
                   },
                   {
                     "text": "Bùa Xanh Ánh Sáng",
@@ -1286,22 +1287,9 @@
                 "sub": "350 điểm"
               },
               {
-                "text": "Tướng 1 vàng (2 sao) hoặc Tướng 2 vàng ×2",
-                "items": [
-                  {
-                    "text": "Tướng 1 vàng (2 sao)",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_1c.webp",
-                    "name": "Tướng 1 vàng",
-                    "tag": "2 sao"
-                  },
-                  "hoặc",
-                  {
-                    "text": "Tướng 2 vàng ×2",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_2c.webp",
-                    "name": "Tướng 2 vàng",
-                    "qty": "×2"
-                  }
-                ]
+                "text": "2–3 bản của 1 trong 8 tướng",
+                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_1c.webp",
+                "name": "2–3 bản của 1 trong 8 tướng"
               }
             ],
             [
@@ -1365,8 +1353,9 @@
                 "sub": "1.050 điểm"
               },
               {
-                "text": "Tướng 4 vàng",
-                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp"
+                "text": "1 trong 5 tướng 4 vàng",
+                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp",
+                "name": "1 trong 5 tướng 4 vàng"
               }
             ],
             [
@@ -1375,7 +1364,7 @@
                 "sub": "1.300 điểm"
               },
               {
-                "text": "Vàng ×3 + Trang Bị Thành Phần",
+                "text": "Vàng ×3 + Gói Trang Bị Thành Phần",
                 "items": [
                   {
                     "text": "Vàng ×3",
@@ -1384,8 +1373,9 @@
                     "qty": "×3"
                   },
                   {
-                    "text": "Trang Bị Thành Phần",
-                    "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp"
+                    "text": "Gói Trang Bị Thành Phần",
+                    "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
+                    "name": "Gói Trang Bị Thành Phần"
                   }
                 ]
               }
@@ -1396,15 +1386,17 @@
                 "sub": "1.600 điểm"
               },
               {
-                "text": "Tướng 4 vàng + Tướng 5 vàng",
+                "text": "1 trong 5 tướng 4 vàng + 1 trong 8 tướng 5 vàng",
                 "items": [
                   {
-                    "text": "Tướng 4 vàng",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp"
+                    "text": "1 trong 5 tướng 4 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp",
+                    "name": "1 trong 5 tướng 4 vàng"
                   },
                   {
-                    "text": "Tướng 5 vàng",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp"
+                    "text": "1 trong 8 tướng 5 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
+                    "name": "1 trong 8 tướng 5 vàng"
                   }
                 ]
               }
@@ -1415,17 +1407,10 @@
                 "sub": "2.050 điểm"
               },
               {
-                "text": "Trang Bị Thành Phần + Máy Sao Chép Tướng Cỡ Nhỏ",
-                "items": [
-                  {
-                    "text": "Trang Bị Thành Phần",
-                    "icon": "/assets/set19/rewards/assistrandomcomponent.webp"
-                  },
-                  {
-                    "text": "Máy Sao Chép Tướng Cỡ Nhỏ",
-                    "icon": "/assets/set19/rewards/championduplicator_iii.webp"
-                  }
-                ]
+                "text": "Trang Bị Thành Phần ×2",
+                "icon": "/assets/set19/rewards/assistrandomcomponent.webp",
+                "name": "Trang Bị Thành Phần",
+                "qty": "×2"
               }
             ],
             [
@@ -1434,8 +1419,9 @@
                 "sub": "2.400 điểm"
               },
               {
-                "text": "Ấn ngẫu nhiên",
-                "icon": "/assets/set19/rewards/tft5_emblemarmorykey_square.webp"
+                "text": "Ấn: 1 trong 5 tộc hệ",
+                "icon": "/assets/set19/rewards/tft5_emblemarmorykey_square.webp",
+                "name": "Ấn: 1 trong 5 tộc hệ"
               }
             ],
             [
@@ -1444,9 +1430,9 @@
                 "sub": "2.650 điểm"
               },
               {
-                "text": "Tướng 5 vàng ×2",
+                "text": "1 trong 8 tướng 5 vàng ×2",
                 "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
-                "name": "Tướng 5 vàng",
+                "name": "1 trong 8 tướng 5 vàng",
                 "qty": "×2"
               }
             ],
@@ -1478,7 +1464,7 @@
                 "sub": "3.750 điểm"
               },
               {
-                "text": "Vàng ×80 + Nâng Cấp Ánh Sáng + Vương Miện Chiến Thuật ×2",
+                "text": "Vàng ×80 + Chuyển mọi trang bị thành Ánh Sáng + Vương Miện Chiến Thuật ×2",
                 "items": [
                   {
                     "text": "Vàng ×80",
@@ -1487,8 +1473,9 @@
                     "qty": "×80"
                   },
                   {
-                    "text": "Nâng Cấp Ánh Sáng",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_randomitem_radiant.webp"
+                    "text": "Chuyển mọi trang bị thành Ánh Sáng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_randomitem_radiant.webp",
+                    "name": "Chuyển mọi trang bị thành Ánh Sáng"
                   },
                   {
                     "text": "Vương Miện Chiến Thuật ×2",
@@ -1517,7 +1504,41 @@
       "intro": "Đầu giao tranh, Twisted Fate rút một lá cho mỗi tướng đang có trong cửa hàng. Nếu trong vòng đó bạn đã làm mới cửa hàng, bạn nhận thưởng theo bộ bài rút được — càng nhiều lá giống nhau thưởng càng lớn; vài bộ bài đặc biệt có phần thưởng riêng.",
       "tables": [
         {
-          "caption": "3 lá giống nhau",
+          "caption": "Đơn hoặc Đôi — theo cấp sao của Twisted Fate",
+          "columns": [
+            "Twisted Fate",
+            "Phần thưởng"
+          ],
+          "rows": [
+            [
+              "1 sao",
+              {
+                "text": "Vàng",
+                "icon": "/assets/set19/rewards/assistgivegold.webp",
+                "name": "Vàng"
+              }
+            ],
+            [
+              "2 sao",
+              {
+                "text": "Vàng",
+                "icon": "/assets/set19/rewards/assistgivegold.webp",
+                "name": "Vàng"
+              }
+            ],
+            [
+              "3 sao",
+              {
+                "text": "Vàng ×100",
+                "icon": "/assets/set19/rewards/assistgivegold.webp",
+                "name": "Vàng",
+                "qty": "×100"
+              }
+            ]
+          ]
+        },
+        {
+          "caption": "Bộ Ba! (3 lá giống nhau)",
           "columns": [
             "Tỷ lệ",
             "Phần thưởng"
@@ -1547,14 +1568,32 @@
           ]
         },
         {
-          "caption": "4 lá giống nhau",
+          "caption": "Tứ Quý! (4 lá giống nhau)",
           "columns": [
             "Tỷ lệ",
             "Phần thưởng"
           ],
           "rows": [
             [
-              "100%",
+              "33%",
+              {
+                "text": "Tướng 4 vàng ×2",
+                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp",
+                "qty": "×2",
+                "name": "Tướng 4 vàng"
+              }
+            ],
+            [
+              "33%",
+              {
+                "text": "Vàng ×8",
+                "icon": "/assets/set19/rewards/assistgivegold.webp",
+                "name": "Vàng",
+                "qty": "×8"
+              }
+            ],
+            [
+              "33%",
               {
                 "text": "Trang Bị Thành Phần",
                 "icon": "/assets/set19/rewards/assistrandomcomponent.webp"
@@ -1563,14 +1602,39 @@
           ]
         },
         {
-          "caption": "5 lá giống nhau — Hộp Bí Ẩn",
+          "caption": "Ngũ Quý! (5 lá giống nhau) — lần đầu",
           "columns": [
             "Tỷ lệ",
             "Phần thưởng"
           ],
           "rows": [
             [
-              "33.3%",
+              "33%",
+              {
+                "text": "Gói Trang Bị Thành Phần + Twisted Fate ×2 + Vàng ×5",
+                "items": [
+                  {
+                    "text": "Gói Trang Bị Thành Phần",
+                    "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
+                    "name": "Gói Trang Bị Thành Phần"
+                  },
+                  {
+                    "text": "Twisted Fate ×2",
+                    "icon": "/assets/set19/rewards/tft19_twistedfate.webp",
+                    "qty": "×2",
+                    "name": "Twisted Fate"
+                  },
+                  {
+                    "text": "Vàng ×5",
+                    "icon": "/assets/set19/rewards/assistgivegold.webp",
+                    "name": "Vàng",
+                    "qty": "×5"
+                  }
+                ]
+              }
+            ],
+            [
+              "33%",
               {
                 "text": "Trang Bị Hoàn Chỉnh + Vàng ×12",
                 "items": [
@@ -1588,29 +1652,7 @@
               }
             ],
             [
-              "33.3%",
-              {
-                "text": "Trang Bị Thành Phần + Twisted Fate + Vàng ×5",
-                "items": [
-                  {
-                    "text": "Trang Bị Thành Phần",
-                    "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp"
-                  },
-                  {
-                    "text": "Twisted Fate",
-                    "icon": "/assets/set19/rewards/tft19_twistedfate.webp"
-                  },
-                  {
-                    "text": "Vàng ×5",
-                    "icon": "/assets/set19/rewards/assistgivegold.webp",
-                    "name": "Vàng",
-                    "qty": "×5"
-                  }
-                ]
-              }
-            ],
-            [
-              "33.3%",
+              "33%",
               {
                 "text": "Rương Trang Bị May Mắn + Vàng ×10",
                 "items": [
@@ -1630,6 +1672,66 @@
           ]
         },
         {
+          "caption": "Ngũ Quý! (5 lá giống nhau) — các lần sau",
+          "columns": [
+            "Tỷ lệ",
+            "Phần thưởng"
+          ],
+          "rows": [
+            [
+              "33%",
+              {
+                "text": "Tướng 1 vàng + Tướng 2 vàng + Tướng 3 vàng + Tướng 4 vàng",
+                "items": [
+                  {
+                    "text": "Tướng 1 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_1c.webp"
+                  },
+                  {
+                    "text": "Tướng 2 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_2c.webp"
+                  },
+                  {
+                    "text": "Tướng 3 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_3c.webp"
+                  },
+                  {
+                    "text": "Tướng 4 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp"
+                  }
+                ]
+              }
+            ],
+            [
+              "33%",
+              {
+                "text": "Vàng ×12",
+                "icon": "/assets/set19/rewards/assistgivegold.webp",
+                "name": "Vàng",
+                "qty": "×12"
+              }
+            ],
+            [
+              "33%",
+              {
+                "text": "Vàng ×6 + Tướng 5 vàng",
+                "items": [
+                  {
+                    "text": "Vàng ×6",
+                    "icon": "/assets/set19/rewards/assistgivegold.webp",
+                    "name": "Vàng",
+                    "qty": "×6"
+                  },
+                  {
+                    "text": "Tướng 5 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp"
+                  }
+                ]
+              }
+            ]
+          ]
+        },
+        {
           "caption": "Bộ bài đặc biệt",
           "columns": [
             "Bộ bài",
@@ -1637,10 +1739,54 @@
           ],
           "rows": [
             [
-              "Royal Flush",
+              "Toàn Một Lũ Hề",
               {
-                "text": "Vương Miện Chiến Thuật",
-                "icon": "/assets/set19/rewards/da_tacticianscrown.webp"
+                "text": "Twisted Fate",
+                "icon": "/assets/set19/rewards/tft19_twistedfate.webp",
+                "tag": "4 sao"
+              }
+            ],
+            [
+              "Ngũ Quý Hoàn Hảo",
+              {
+                "text": "Tướng trong bộ bài + Quà ngẫu nhiên",
+                "items": [
+                  {
+                    "text": "Tướng trong bộ bài",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_1c.webp",
+                    "name": "Tướng trong bộ bài",
+                    "tag": "3 sao"
+                  },
+                  {
+                    "text": "Quà ngẫu nhiên"
+                  }
+                ]
+              }
+            ],
+            [
+              "Vào Sinh Ra Tử",
+              {
+                "text": "Graves (2 sao) + Ấn Beach Pop + Búa Rèn + Khế Ước Vĩnh Hằng",
+                "items": [
+                  {
+                    "text": "Graves (2 sao)",
+                    "icon": "/assets/set19/rewards/tft19_graves.webp",
+                    "name": "Graves",
+                    "tag": "2 sao"
+                  },
+                  {
+                    "text": "Ấn Beach Pop",
+                    "icon": "/assets/set19/rewards/da_oceansong19_emblem.webp"
+                  },
+                  {
+                    "text": "Búa Rèn",
+                    "icon": "/assets/set19/rewards/tft_item_consumable_itemreroller.webp"
+                  },
+                  {
+                    "text": "Khế Ước Vĩnh Hằng",
+                    "icon": "/assets/set19/rewards/da_artifact_eternalpact.webp"
+                  }
+                ]
               }
             ],
             [
@@ -1670,33 +1816,7 @@
               }
             ],
             [
-              "<3",
-              {
-                "text": "Graves (2 sao) + Ấn Beach Pop + Búa Rèn + Khế Ước Vĩnh Hằng",
-                "items": [
-                  {
-                    "text": "Graves (2 sao)",
-                    "icon": "/assets/set19/rewards/tft19_graves.webp",
-                    "name": "Graves",
-                    "tag": "2 sao"
-                  },
-                  {
-                    "text": "Ấn Beach Pop",
-                    "icon": "/assets/set19/rewards/da_oceansong19_emblem.webp"
-                  },
-                  {
-                    "text": "Búa Rèn",
-                    "icon": "/assets/set19/rewards/tft_item_consumable_itemreroller.webp"
-                  },
-                  {
-                    "text": "Khế Ước Vĩnh Hằng",
-                    "icon": "/assets/set19/rewards/da_artifact_eternalpact.webp"
-                  }
-                ]
-              }
-            ],
-            [
-              "Lucky 7s",
+              "Số 7 May Mắn",
               {
                 "text": "Vàng ×40",
                 "icon": "/assets/set19/rewards/assistgivegold.webp",
@@ -1705,7 +1825,14 @@
               }
             ],
             [
-              "Fire Started",
+              "Sảnh Rồng",
+              {
+                "text": "Vương Miện Chiến Thuật",
+                "icon": "/assets/set19/rewards/da_tacticianscrown.webp"
+              }
+            ],
+            [
+              "Đã Nhóm Lửa",
               {
                 "text": "Rìu Hỏa Ngục + Búa Rèn",
                 "items": [
@@ -1723,7 +1850,13 @@
           ]
         }
       ],
-      "notes": []
+      "notes": [
+        "Toàn Một Lũ Hề: 5 lá Twisted Fate.",
+        "Ngũ Quý Hoàn Hảo: 5 lá cùng một tướng.",
+        "Vào Sinh Ra Tử: 4+ lá Graves.",
+        "Số 7 May Mắn: 3 lá liên tiếp bất kỳ.",
+        "Sảnh Rồng: 5 tướng khác nhau bất kỳ."
+      ]
     },
     {
       "id": "cheat-code",
@@ -2293,8 +2426,9 @@
             [
               "16.7%",
               {
-                "text": "Trang Bị Thành Phần",
-                "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp"
+                "text": "Gói Trang Bị Thành Phần",
+                "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
+                "name": "Gói Trang Bị Thành Phần"
               }
             ],
             [
@@ -2394,8 +2528,9 @@
             [
               "40%",
               {
-                "text": "Trang Bị Thành Phần",
-                "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp"
+                "text": "Gói Trang Bị Thành Phần",
+                "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
+                "name": "Gói Trang Bị Thành Phần"
               }
             ],
             [
@@ -2913,12 +3048,12 @@
             [
               "15%",
               {
-                "text": "Trang Bị Thành Phần ×2 + Vàng ×17",
+                "text": "Gói Trang Bị Thành Phần ×2 + Vàng ×17",
                 "items": [
                   {
-                    "text": "Trang Bị Thành Phần ×2",
+                    "text": "Gói Trang Bị Thành Phần ×2",
                     "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
-                    "name": "Trang Bị Thành Phần",
+                    "name": "Gói Trang Bị Thành Phần",
                     "qty": "×2"
                   },
                   {
@@ -3044,9 +3179,9 @@
             [
               "15%",
               {
-                "text": "Trang Bị Thành Phần ×2",
+                "text": "Gói Trang Bị Thành Phần ×2",
                 "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
-                "name": "Trang Bị Thành Phần",
+                "name": "Gói Trang Bị Thành Phần",
                 "qty": "×2"
               }
             ],
@@ -3089,15 +3224,16 @@
             [
               "10%",
               {
-                "text": "Trang Bị Hoàn Chỉnh + Trang Bị Thành Phần",
+                "text": "Trang Bị Hoàn Chỉnh + Gói Trang Bị Thành Phần",
                 "items": [
                   {
                     "text": "Trang Bị Hoàn Chỉnh",
                     "icon": "/assets/set19/rewards/tft_armorykeycompleted.webp"
                   },
                   {
-                    "text": "Trang Bị Thành Phần",
-                    "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp"
+                    "text": "Gói Trang Bị Thành Phần",
+                    "icon": "/assets/set19/rewards/tft_armorykeycomponent.webp",
+                    "name": "Gói Trang Bị Thành Phần"
                   }
                 ]
               }

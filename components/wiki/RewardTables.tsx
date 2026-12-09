@@ -58,7 +58,8 @@ function legendOf(s: RewardSection) {
   const walk = (c: RewardCell) => {
     if (typeof c === "string") return;
     if (c.items?.length) return c.items.forEach((x) => typeof x !== "string" && walk(x));
-    if (c.icon && !m.has(c.icon)) m.set(c.icon, { icon: c.icon, name: c.name ?? c.text });
+    const name = c.name ?? c.text;
+    if (c.icon && !m.has(c.icon + name)) m.set(c.icon + name, { icon: c.icon, name });
   };
   for (const t of s.tables) for (const row of t.rows) (row.length > 1 ? row.slice(1) : row).forEach(walk);
   return [...m.values()];
@@ -72,7 +73,7 @@ function Legend({ items }: { items: { icon: string; name: string }[] }) {
       <p className="mb-2 text-[11px] font-semibold tracking-wider text-white/45 uppercase">Chú thích phần thưởng</p>
       <ul className="grid grid-cols-[repeat(auto-fill,minmax(min(100%,9.5rem),1fr))] gap-x-4 gap-y-1.5">
         {items.map((x) => (
-          <li key={x.icon} className="flex min-w-0 items-center gap-2 text-xs text-white/75">
+          <li key={x.icon + x.name} className="flex min-w-0 items-center gap-2 text-xs text-white/75">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={x.icon}
