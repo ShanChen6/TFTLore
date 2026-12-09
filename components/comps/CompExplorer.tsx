@@ -120,7 +120,7 @@ export default function CompExplorer({
   const [closed, setClosed] = useState<string | null>(null);
   const picker = tab === "ladder" || (tab === "smeech" && isSmeech);
   const emblemOptions = useMemo(() => {
-    if (!picker) return [];
+    if (!picker && tab !== "collab") return [];
     const views = tab === "ladder" ? ladderViews : smeechTraitViews;
     return traitFilters
       .map((t) => {
@@ -129,6 +129,20 @@ export default function CompExplorer({
       })
       .filter((o): o is { id: string; name: string; icon: string } => o !== null);
   }, [picker, tab, ladderViews, smeechTraitViews, traitFilters]);
+  // Collab: Ấn đang có (0–3 Ấn ngẫu nhiên), tính lộ trình trên trình duyệt
+  const [collabEm, setCollabEm] = useState<string[]>([]);
+  const toggleCollabEm = (id: string) =>
+    setCollabEm((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_EMBLEMS)));
+  const collabBase = useMemo(
+    () =>
+      tab !== "collab" || !collabSel
+        ? null
+        : (collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ??
+          collabComps.find((x) => x.id === `${collabSel}-ap`) ??
+          collabComps.find((x) => x.id === collabSel) ??
+          null),
+    [tab, collabSel, collabDmg, collabComps],
+  );
   const allowNone = tab === "smeech" && smeechViews.some((v) => v.id === "smeech-0");
   const picked = useMemo(() => {
     if (!picker || sel === null) return null;
@@ -202,8 +216,45 @@ export default function CompExplorer({
     return () => w.removeEventListener("message", onMessage);
   }, [comboKey, combos, planner, kit, picked, tab, level, emblemOptions]);
 
+  const collabKey = collabBase && collabEm.length ? `collab|${collabBase.id}|${[...collabEm].sort().join("+")}` : null;
+  useEffect(() => {
+    if (!collabKey || !collabBase || combos[collabKey] || !planner || !kit) return;
+    if (!worker.current) worker.current = new Worker(new URL("./plan.worker.ts", import.meta.url));
+    const w = worker.current;
+    const traits = [...collabEm].sort();
+    const names = traits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    const onMessage = (e: MessageEvent<{ key: string; comps: Record<string, unknown>[] }>) => {
+      if (e.data.key !== collabKey) return;
+      const raw = e.data.comps[0] as unknown as CollabComp;
+      const v = kit.collabView({
+        ...raw,
+        id: `${collabBase.id}-e-${traits.join("+")}`,
+        groupIndex: collabBase.groupIndex,
+        target: collabBase.target,
+        focus: collabBase.focus,
+        // Lõi gợi ý theo đội hình của lộ trình gốc (cùng nhóm, cùng hướng đồ)
+        augments: collabBase.augments,
+        augmentTips: collabBase.augmentTips,
+      });
+      setCombos((prev) => ({ ...prev, [collabKey]: [{ ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` }] }));
+    };
+    w.addEventListener("message", onMessage);
+    w.postMessage({
+      key: collabKey,
+      set: planner.set,
+      kind: "collab",
+      traits,
+      level: 10,
+      group: collabBase.group,
+      dmg: collabBase.dmg ?? null,
+      carry: collabBase.carryUnit ?? null,
+    });
+    return () => w.removeEventListener("message", onMessage);
+  }, [collabKey, collabBase, collabEm, combos, planner, kit, emblemOptions]);
+
   const list = useMemo(() => {
     if (tab === "collab") {
+      if (collabKey) return combos[collabKey] ?? [];
       // nhóm mới không có tướng chủ lực đang chọn → quay về hướng đồ phép
       const c =
         collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ??
@@ -247,6 +298,7 @@ export default function CompExplorer({
     collabComps,
     collabSel,
     collabDmg,
+    collabKey,
     kit,
   ]);
 
@@ -480,6 +532,17 @@ export default function CompExplorer({
                 <FilterRow label="Nhóm Collab">
                   <CollabPicker groups={collabGroups} value={collabSel} onChange={setCollabSel} />
                 </FilterRow>
+                {collabSel && (
+                  <FilterRow label="Ấn đang có">
+                    <div className="space-y-2 sm:pt-1">
+                      <p className="text-xs text-white/55">
+                        Có Ấn từ Lõi hoặc ghép thì chọn Ấn đó, lộ trình tính lại để dùng Ấn mở khóa Smeech sớm hơn và
+                        giữ thêm Jazz.
+                      </p>
+                      <EmblemPicker options={emblemOptions} value={collabEm} onToggle={toggleCollabEm} />
+                    </div>
+                  </FilterRow>
+                )}
               </>
             )}
             {picker && (
@@ -506,6 +569,17 @@ export default function CompExplorer({
           !collabSel ? (
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
+            </p>
+          ) : collabKey && !combos[collabKey] ? (
+            <p
+              role="status"
+              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
+            >
+              <span
+                aria-hidden
+                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+              />
+              Đang tính lộ trình với {collabEm.length} Ấn đã chọn (khoảng 10 giây)…
             </p>
           ) : (
             <ul className="mt-4 space-y-3">

@@ -165,6 +165,7 @@ export default async function SetPage({ params }: Props) {
   // Dữ liệu tối thiểu để trình duyệt tự tính đội hình cho tổ hợp nhiều Ấn (lib/comp-engine.mjs trong Web Worker)
   const planner = compsData
     ? (() => {
+        const collabAugs = new Set((compsData.collabComps ?? []).flatMap((c) => c.augments));
         const emblemItems = set.items.filter((i) => /_Emblem$/i.test(i.id));
         const itemIds = new Set([
           ...emblemItems.map((i) => i.id),
@@ -183,12 +184,17 @@ export default async function SetPage({ params }: Props) {
                 traits: c.traits,
                 icon: c.icon,
                 line: championLine(c),
+                // loại đồ của tướng (lộ trình Collab theo đồ phép, vật lý, đấu sĩ)
+                ...(c.role ? { role: c.role } : {}),
                 ...(c.unlock ? { unlock: c.unlock } : {}),
               }) as SetData["champions"][number],
           ),
           traits: set.traits.map((t) => ({ ...t, description: "" })),
           items: set.items.filter((i) => itemIds.has(i.id)).map((i) => ({ ...i, description: "", variables: {} })),
-          augments: (set.augments ?? []).filter((a) => a.group === "emblem" || /TraitLadder$/.test(a.id)),
+          // Lõi Ấn, Thứ Hạng Tộc Hệ và các Lõi gợi ý cho lộ trình Collab
+          augments: (set.augments ?? []).filter(
+            (a) => a.group === "emblem" || /TraitLadder$/.test(a.id) || collabAugs.has(a.id),
+          ),
         };
         return { set: JSON.parse(JSON.stringify(lite)) as SetData, assumptions: compsData.assumptions };
       })()
