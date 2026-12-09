@@ -13,6 +13,8 @@ export type PlanRequest = {
   group?: string[];
   dmg?: string | null;
   carry?: string | null;
+  /** Smeech: tướng người chơi đang có, bắt buộc nằm trong lõi. */
+  units?: string[];
   /** 1 = tìm kỹ, nhỏ hơn = tìm nhanh (xem createEngine). */
   budget?: number;
 };
@@ -23,7 +25,7 @@ const collabEngines = new Map<string, ReturnType<typeof createEngine>>();
 const unlocksOf = (set: SetData) => Object.fromEntries(set.champions.filter((c) => c.unlock).map((c) => [c.id, true]));
 
 self.onmessage = (e: MessageEvent<PlanRequest>) => {
-  const { key, set, kind, traits, level, group = [], dmg = null, carry = null, budget = 1 } = e.data;
+  const { key, set, kind, traits, level, group = [], dmg = null, carry = null, units = [], budget = 1 } = e.data;
   // làm nóng: tải sẵn worker và dựng engine trước khi người dùng chọn Ấn
   if (kind === "warm") {
     if (!engines.has(budget)) engines.set(budget, createEngine(set, unlocksOf(set), { budget }));
@@ -48,7 +50,7 @@ self.onmessage = (e: MessageEvent<PlanRequest>) => {
   // Thứ Hạng Tộc Hệ: hai hướng (mốc cao, tối ưu Jazz)
   const comps =
     kind === "smeech"
-      ? [engine.smeechPlan(traits)]
+      ? [engine.smeechPlan(traits, units)]
       : [engine.ladderPlan(traits, level, "high"), engine.ladderPlan(traits, level, "jazz")];
   (self as unknown as Worker).postMessage({ key, comps });
 };

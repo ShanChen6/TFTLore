@@ -18,6 +18,9 @@ import {
   GiTrophyCup,
   GiPodiumWinner,
   GiTwoCoins,
+  GiAnvilImpact,
+  GiStarMedal,
+  GiCrownedHeart,
 } from "react-icons/gi";
 import {
   TbArrowBackUp,
@@ -76,3 +79,10 @@ export const IconCopy = TbCopy;
 export const IconImageDown = TbPhotoDown;
 export const IconTrash = TbTrash;
 export const IconPlus = TbPlus;
+
+// Loại Lõi Nâng Cấp nên chọn (meta): Kinh tế, Trang bị, Chiến đấu, Ấn, Tướng
+export const IconAugEcon = GiTwoCoins;
+export const IconAugItems = GiAnvilImpact;
+export const IconAugCombat = GiCrossedSwords;
+export const IconAugEmblem = GiStarMedal;
+export const IconAugHero = GiCrownedHeart;
