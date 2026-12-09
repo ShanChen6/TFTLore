@@ -28,7 +28,7 @@ export default function HexPortrait({
   const h = Math.round(size * 1.15);
   const itemSize = Math.max(14, Math.round(size * 0.3));
   return (
-    <span className="relative inline-flex shrink-0 flex-col items-center" style={{ width: size }} title={name}>
+    <span className="relative inline-flex shrink-0 flex-col items-center" style={{ width: size }}>
       <span
         className={`hex-v relative block p-[3px] ${costHexBg(cost)} ${highlight ? "drop-shadow-[0_0_8px_rgb(252_211_77/0.7)]" : ""}`}
         style={{ width: size, height: h }}
@@ -53,7 +53,6 @@ export default function HexPortrait({
               key={i}
               src={it.icon}
               alt={it.name}
-              title={it.name}
               width={itemSize}
               height={itemSize}
               className="rounded-sm shadow-md ring-1 shadow-black/60 ring-slate-950"

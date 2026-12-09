@@ -13,12 +13,8 @@ export const metadata: Metadata = {
 export default function BuilderPage() {
   const sets = getSetIndex();
   return (
-    <div className="mx-auto max-w-page px-page pt-8 pb-24">
-      <p className="eyebrow">Xếp đội hình cho mọi mùa</p>
-      <h1 className="mt-2 text-3xl font-bold sm:text-4xl">Xếp đội hình</h1>
-      <p className="mt-1 mb-6 text-sm text-white/60">
-        Chọn mùa, kéo tướng lên bàn cờ, gắn trang bị và chia sẻ đội hình bằng liên kết, không cần đăng nhập.
-      </p>
+    <div className="mx-auto max-w-page px-page pt-3 pb-24">
+      <h1 className="sr-only">Xếp đội hình</h1>
       <Suspense fallback={<BuilderSkeleton withToolbar />}>
         <TeamBuilder sets={sets} />
       </Suspense>

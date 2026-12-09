@@ -6836,6 +6836,6352 @@
    ]
   },
   {
+   "id": "smeech-0-alt-1",
+   "level": 9,
+   "emblemCount": 0,
+   "alt": 1,
+   "augments": [],
+   "units": [
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19",
+    "DA_Braum19",
+    "DA_KSante19",
+    "DA_Yuumi19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 27,
+   "carry": "DA_Yuumi19",
+   "tank": "DA_Rell19",
+   "early": [
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Braum19",
+    "DA_KSante19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Rell19": 3,
+    "DA_Vi19": 2,
+    "DA_Braum19": 4,
+    "DA_KSante19": 1,
+    "DA_Jax19": 5,
+    "DA_Yuumi19": 21,
+    "DA_Bard19": 27,
+    "DA_Lucian19": 22
+   },
+   "unlocks": true,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "add": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Neeko19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Heartsteel19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Lillia19": [
+       "DA_Gragas19",
+       "DA_Lux19"
+      ],
+      "DA_Ezreal19": [],
+      "DA_Neeko19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 3,
+     "totalCost": 4,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Lillia19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Lillia19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "3/9",
+     "note": "Kích hoạt 3/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "add": [
+      "DA_Bard19",
+      "DA_Jax19",
+      "DA_Lucian19"
+     ],
+     "remove": [
+      "DA_Lillia19",
+      "DA_Neeko19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_Encore19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Bard19": [],
+      "DA_Jax19": [
+       "DA_Yunara19",
+       "DA_Ziggs19"
+      ],
+      "DA_Lucian19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 4,
+     "totalCost": 9,
+     "carry": "DA_Bard19",
+     "tank": "DA_Jax19",
+     "early": [
+      "DA_Jax19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Jax19": 3,
+      "DA_Bard19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Lucian19": 22
+     },
+     "badge": "4/9",
+     "note": "Kích hoạt 4/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Varus19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_Varus19",
+      "DA_KSante19"
+     ],
+     "remove": [
+      "DA_Ezreal19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Swiftstriker19",
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Varus19": [
+       "DA_Neeko19"
+      ],
+      "DA_KSante19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 11,
+     "carry": "DA_Bard19",
+     "tank": "DA_KSante19",
+     "early": [
+      "DA_Varus19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_KSante19": 3,
+      "DA_Jax19": 2,
+      "DA_Bard19": 21,
+      "DA_Lucian19": 27,
+      "DA_Varus19": 22
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_Braum19",
+      "DA_Annie19"
+     ],
+     "remove": [
+      "DA_Varus19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Braum19": [
+       "DA_Neeko19",
+       "DA_Olaf19",
+       "DA_Taric19"
+      ],
+      "DA_Annie19": [
+       "DA_Neeko19",
+       "DA_Olaf19",
+       "DA_Taric19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 15,
+     "carry": "DA_Bard19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Annie19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_KSante19": 2,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
+      "DA_Bard19": 21,
+      "DA_Lucian19": 27
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_KSante19",
+      "DA_Yuumi19"
+     ],
+     "add": [
+      "DA_Yuumi19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Yuumi19": [
+       "DA_Mel19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 7,
+     "totalCost": 19,
+     "carry": "DA_Yuumi19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Annie19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_KSante19": 2,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
+      "DA_Yuumi19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22
+     },
+     "badge": "7/9",
+     "note": "Kích hoạt 7/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_KSante19",
+      "DA_Mel19",
+      "DA_Yuumi19"
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_RnB19",
+      "DA_Arcanist19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Mel19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 23,
+     "carry": "DA_Mel19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Annie19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_KSante19": 2,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
+      "DA_Mel19": 21,
+      "DA_Yuumi19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26
+     },
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 9,
+     "label": "Mở khóa",
+     "note": "Cấp 9: 8 tướng lõi (Jax, Lucian, Bard, Braum, K'Sante, Yuumi, Rell, Vi) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "milestones": [],
+     "active": [
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Annie19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_MissFortune19"
+     ],
+     "alternatives": {
+      "DA_Rell19": [
+       "DA_Zeri19",
+       "DA_Locke19",
+       "DA_Draven19"
+      ],
+      "DA_Vi19": [],
+      "DA_MissFortune19": [
+       "DA_Zeri19",
+       "DA_Locke19",
+       "DA_Xayah19"
+      ]
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_KSante19",
+      "DA_Yuumi19",
+      "DA_MissFortune19",
+      "DA_Rell19",
+      "DA_Vi19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 32,
+     "carry": "DA_MissFortune19",
+     "tank": "DA_Rell19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Rell19": 3,
+      "DA_Vi19": 2,
+      "DA_Braum19": 4,
+      "DA_KSante19": 1,
+      "DA_Jax19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Yuumi19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26
+     },
+     "flexSlots": [
+      "DA_MissFortune19"
+     ],
+     "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
+    },
+    {
+     "level": 9,
+     "label": "Có Smeech",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Miss Fortune, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_MissFortune19"
+     ],
+     "add": [
+      "DA_Smeech19"
+     ],
+     "alternatives": {},
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_KSante19",
+      "DA_Yuumi19",
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Braum19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Rell19": 2,
+      "DA_Vi19": 4,
+      "DA_Braum19": 1,
+      "DA_KSante19": 5,
+      "DA_Jax19": 0,
+      "DA_Yuumi19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22
+     }
+    },
+    {
+     "level": 10,
+     "label": "2 Jazz",
+     "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Lucian19"
+     ],
+     "add": [
+      "DA_Katarina19",
+      "DA_Jhin19"
+     ],
+     "alternatives": {
+      "DA_Katarina19": [],
+      "DA_Jhin19": []
+     },
+     "units": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Braum19",
+      "DA_KSante19",
+      "DA_Jhin19",
+      "DA_Yuumi19",
+      "DA_Rell19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 37,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Katarina19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Braum19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Rell19": 2,
+      "DA_Vi19": 4,
+      "DA_Braum19": 1,
+      "DA_KSante19": 5,
+      "DA_Jax19": 0,
+      "DA_Katarina19": 6,
+      "DA_Jhin19": 21,
+      "DA_Yuumi19": 27,
+      "DA_Bard19": 22
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 2,
+      "traits": 11,
+      "hp": 16.5,
+      "amp": 11,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "3 Jazz",
+     "note": "Cấp 10, 3 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Manager19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Braum19",
+      "DA_KSante19",
+      "DA_Yuumi19",
+      "DA_Rell19",
+      "DA_Katarina19",
+      "DA_Jhin19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_DrMundo19",
+      "DA_Leona19",
+      "DA_Ekko19",
+      "DA_Yone19",
+      "DA_Neeko19"
+     ],
+     "alternatives": {
+      "DA_Lucian19": [],
+      "DA_DrMundo19": [
+       "DA_MissFortune19",
+       "DA_Zeri19",
+       "DA_19_Ahri"
+      ],
+      "DA_Leona19": [],
+      "DA_Ekko19": [
+       "DA_Gragas19"
+      ],
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Neeko19": []
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_DrMundo19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Jax19",
+      "DA_Ekko19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_DrMundo19": 2,
+      "DA_Vi19": 4,
+      "DA_Leona19": 1,
+      "DA_Yone19": 5,
+      "DA_Ekko19": 0,
+      "DA_Jax19": 6,
+      "DA_Bard19": 21,
+      "DA_Lucian19": 27,
+      "DA_Neeko19": 22
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 3,
+      "traits": 11,
+      "hp": 27.5,
+      "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz (không cần Ấn Jazz) × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_DrMundo19",
+      "DA_Leona19",
+      "DA_Ekko19",
+      "DA_Neeko19",
+      "DA_Vi19",
+      "DA_Jax19"
+     ],
+     "add": [
+      "DA_MissFortune19",
+      "DA_Yuumi19",
+      "DA_Mel19",
+      "DA_Ziggs19",
+      "DA_Galio19",
+      "DA_Illaoi19"
+     ],
+     "alternatives": {
+      "DA_MissFortune19": [
+       "DA_Rell19",
+       "DA_Zeri19",
+       "DA_Locke19"
+      ],
+      "DA_Yuumi19": [],
+      "DA_Mel19": [],
+      "DA_Ziggs19": [],
+      "DA_Galio19": [],
+      "DA_Illaoi19": []
+     },
+     "units": [
+      "DA_Ziggs19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yuumi19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Yone19": 2,
+      "DA_Galio19": 4,
+      "DA_Illaoi19": 1,
+      "DA_MissFortune19": 21,
+      "DA_Mel19": 27,
+      "DA_Yuumi19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Ziggs19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "emblem": false,
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
+      "best": true
+     }
+    }
+   ],
+   "core": [
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19",
+    "DA_Braum19",
+    "DA_KSante19",
+    "DA_Yuumi19",
+    "DA_Rell19",
+    "DA_Vi19"
+   ]
+  },
+  {
+   "id": "smeech-0-alt-2",
+   "level": 9,
+   "emblemCount": 0,
+   "alt": 2,
+   "augments": [],
+   "units": [
+    "DA_Lucian19",
+    "DA_Nasus19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Jhin19",
+    "DA_Mel19",
+    "DA_MissFortune19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Virtuosos19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 26,
+   "carry": "DA_MissFortune19",
+   "tank": "DA_Galio19",
+   "early": [
+    "DA_Lucian19",
+    "DA_Nasus19",
+    "DA_Galio19",
+    "DA_Swain19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Galio19": 3,
+    "DA_KSante19": 2,
+    "DA_Swain19": 4,
+    "DA_Nasus19": 1,
+    "DA_MissFortune19": 21,
+    "DA_Jhin19": 27,
+    "DA_Mel19": 22,
+    "DA_Lucian19": 26
+   },
+   "unlocks": true,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Lillia19",
+      "DA_Neeko19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Ezreal19": [],
+      "DA_Lillia19": [
+       "DA_Gragas19",
+       "DA_Lux19"
+      ],
+      "DA_Neeko19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 3,
+     "totalCost": 4,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Lillia19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Lillia19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "3/9",
+     "note": "Kích hoạt 3/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_KSante19",
+      "DA_Lucian19"
+     ],
+     "remove": [
+      "DA_Ezreal19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_KSante19": [],
+      "DA_Lucian19": [
+       "DA_Varus19",
+       "DA_Lux19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 4,
+     "totalCost": 7,
+     "carry": "DA_Lucian19",
+     "tank": "DA_KSante19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_KSante19": 3,
+      "DA_Lillia19": 2,
+      "DA_Lucian19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "4/9",
+     "note": "Kích hoạt 4/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_KSante19"
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Lux19",
+       "DA_Bard19",
+       "DA_Ekko19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 10,
+     "carry": "DA_Lucian19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Lillia19": 4,
+      "DA_Lucian19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19"
+     ],
+     "add": [
+      "DA_Swain19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Bodyguard19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Swain19": [
+       "DA_Elise19",
+       "DA_Sett19",
+       "DA_Illaoi19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 13,
+     "carry": "DA_Lucian19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lillia19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Lillia19": 1,
+      "DA_Lucian19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "6/9",
+     "note": "Kích hoạt 6/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Nasus19",
+      "DA_Jhin19",
+      "DA_Mel19"
+     ],
+     "remove": [
+      "DA_Neeko19",
+      "DA_Lillia19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Virtuosos19",
+      "DA_Bodyguard19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Nasus19": [],
+      "DA_Jhin19": [],
+      "DA_Mel19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 21,
+     "carry": "DA_Jhin19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Nasus19": 1,
+      "DA_Jhin19": 21,
+      "DA_Mel19": 27,
+      "DA_Lucian19": 22
+     },
+     "badge": "8/9",
+     "note": "Kích hoạt 8/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Senna19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Senna19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Encore19",
+      "DA_Virtuosos19",
+      "DA_Bodyguard19",
+      "DA_Frontman19",
+      "DA_Heartsteel19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Senna19": [
+       "DA_Xayah19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 24,
+     "carry": "DA_Jhin19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_KSante19": 2,
+      "DA_Swain19": 4,
+      "DA_Nasus19": 1,
+      "DA_Jhin19": 21,
+      "DA_Mel19": 27,
+      "DA_Senna19": 22,
+      "DA_Lucian19": 26
+     },
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 9,
+     "label": "Mở khóa",
+     "note": "Cấp 9: 8 tướng lõi (Lucian, Nasus, Galio, K'Sante, Swain, Jhin, Mel, Miss Fortune) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "milestones": [],
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Jazz19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Senna19"
+     ],
+     "add": [
+      "DA_MissFortune19",
+      "DA_Rell19"
+     ],
+     "alternatives": {
+      "DA_MissFortune19": [
+       "DA_Xayah19",
+       "DA_Bard19"
+      ],
+      "DA_Rell19": [
+       "DA_Bard19"
+      ]
+     },
+     "units": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_MissFortune19",
+      "DA_Rell19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_RnB19",
+       "count": 2,
+       "tier": 2
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 31,
+     "carry": "DA_MissFortune19",
+     "tank": "DA_Rell19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Rell19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Nasus19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Lucian19": 26
+     },
+     "flexSlots": [
+      "DA_Rell19"
+     ],
+     "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
+    },
+    {
+     "level": 9,
+     "label": "Có Smeech",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Rell, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Rell19"
+     ],
+     "add": [
+      "DA_Smeech19"
+     ],
+     "alternatives": {},
+     "units": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 33,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Nasus19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Lucian19": 26
+     }
+    },
+    {
+     "level": 10,
+     "label": "2 Jazz",
+     "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Choreographer19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Jazz19",
+      "DA_Mosher19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Lucian19",
+      "DA_MissFortune19"
+     ],
+     "add": [
+      "DA_Viego19",
+      "DA_Neeko19",
+      "DA_19_Ahri"
+     ],
+     "alternatives": {
+      "DA_Viego19": [],
+      "DA_Neeko19": [],
+      "DA_19_Ahri": []
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Nasus19",
+      "DA_Galio19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_Viego19",
+      "DA_19_Ahri",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Choreographer19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Nasus19",
+      "DA_Viego19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Galio19": 2,
+      "DA_KSante19": 4,
+      "DA_Swain19": 1,
+      "DA_Viego19": 5,
+      "DA_Nasus19": 0,
+      "DA_19_Ahri": 21,
+      "DA_Jhin19": 27,
+      "DA_Mel19": 22,
+      "DA_Neeko19": 26
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 2,
+      "traits": 11,
+      "hp": 16.5,
+      "amp": 11,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "3 Jazz",
+     "note": "Cấp 10, 3 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Viego19",
+      "DA_Galio19",
+      "DA_Neeko19",
+      "DA_KSante19",
+      "DA_Swain19",
+      "DA_19_Ahri"
+     ],
+     "add": [
+      "DA_Jax19",
+      "DA_Yone19",
+      "DA_Bard19",
+      "DA_Vi19",
+      "DA_Lucian19",
+      "DA_Annie19"
+     ],
+     "alternatives": {
+      "DA_Jax19": [],
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Bard19": [],
+      "DA_Vi19": [],
+      "DA_Lucian19": [],
+      "DA_Annie19": [
+       "DA_Ziggs19"
+      ]
+     },
+     "units": [
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Bard19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Jax19",
+      "DA_Nasus19",
+      "DA_Lucian19",
+      "DA_Annie19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Vi19": 2,
+      "DA_Yone19": 4,
+      "DA_Annie19": 1,
+      "DA_Jax19": 5,
+      "DA_Nasus19": 0,
+      "DA_Jhin19": 21,
+      "DA_Mel19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 3,
+      "traits": 11,
+      "hp": 27.5,
+      "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz (không cần Ấn Jazz) × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Vi19",
+      "DA_Annie19"
+     ],
+     "add": [
+      "DA_Swain19",
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_Swain19": [
+       "DA_Ziggs19"
+      ],
+      "DA_Galio19": []
+     },
+     "units": [
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Lucian19",
+      "DA_Nasus19",
+      "DA_Jax19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Yone19": 2,
+      "DA_Galio19": 4,
+      "DA_Swain19": 1,
+      "DA_Jax19": 5,
+      "DA_Nasus19": 0,
+      "DA_Jhin19": 21,
+      "DA_Mel19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "emblem": false,
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
+      "best": true
+     }
+    }
+   ],
+   "core": [
+    "DA_Lucian19",
+    "DA_Nasus19",
+    "DA_Galio19",
+    "DA_KSante19",
+    "DA_Swain19",
+    "DA_Jhin19",
+    "DA_Mel19",
+    "DA_MissFortune19"
+   ]
+  },
+  {
+   "id": "smeech-0-alt-3",
+   "level": 9,
+   "emblemCount": 0,
+   "alt": 3,
+   "augments": [],
+   "units": [
+    "DA_Neeko19",
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19",
+    "DA_Ekko19",
+    "DA_Leona19",
+    "DA_MissFortune19",
+    "DA_Vi19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_EDM19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Prodigy19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Swiftstriker19",
+     "count": 2,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 25,
+   "carry": "DA_MissFortune19",
+   "tank": "DA_Vi19",
+   "early": [
+    "DA_Neeko19",
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Vi19": 3,
+    "DA_Leona19": 2,
+    "DA_Ekko19": 4,
+    "DA_Jax19": 1,
+    "DA_MissFortune19": 21,
+    "DA_Bard19": 27,
+    "DA_Lucian19": 22,
+    "DA_Neeko19": 26
+   },
+   "unlocks": true,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Gragas19"
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Ezreal19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Neeko19": [],
+      "DA_Gragas19": [
+       "DA_Lillia19",
+       "DA_Lux19"
+      ],
+      "DA_Ezreal19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 3,
+     "totalCost": 5,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Gragas19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Gragas19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "3/9",
+     "note": "Kích hoạt 3/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Gragas19",
+      "DA_Ekko19"
+     ],
+     "add": [
+      "DA_Ekko19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Ekko19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 8,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Ekko19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Gragas19",
+      "DA_Ezreal19",
+      "DA_Ekko19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Ekko19": 3,
+      "DA_Gragas19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19"
+     ],
+     "add": [
+      "DA_Jax19",
+      "DA_Lillia19"
+     ],
+     "remove": [
+      "DA_Gragas19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Jax19": [
+       "DA_Kennen19",
+       "DA_Olaf19",
+       "DA_Taric19"
+      ],
+      "DA_Lillia19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 9,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Ekko19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lillia19",
+      "DA_Jax19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Ekko19": 3,
+      "DA_Jax19": 2,
+      "DA_Lillia19": 4,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19"
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Annie19": [
+       "DA_Bard19",
+       "DA_Olaf19",
+       "DA_Taric19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 11,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Ekko19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Lillia19",
+      "DA_Jax19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Ekko19": 3,
+      "DA_Annie19": 2,
+      "DA_Jax19": 4,
+      "DA_Lillia19": 1,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "6/9",
+     "note": "Kích hoạt 6/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Neeko19",
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Jax19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Mel19",
+      "DA_Leona19"
+     ],
+     "remove": [
+      "DA_Lillia19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Juggernaut19",
+      "DA_Bodyguard19",
+      "DA_Arcanist19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Mel19": [
+       "DA_Ziggs19"
+      ],
+      "DA_Leona19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 18,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Annie19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Ekko19": 2,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
+      "DA_Mel19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Neeko19": 22
+     },
+     "badge": "8/9",
+     "note": "Kích hoạt 8/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Neeko19",
+      "DA_Annie19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "remove": [
+      "DA_Ezreal19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Encore19",
+      "DA_Prodigy19",
+      "DA_Bodyguard19",
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Lucian19": [],
+      "DA_Bard19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 21,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Annie19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Ekko19": 2,
+      "DA_Annie19": 4,
+      "DA_Jax19": 1,
+      "DA_Mel19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22,
+      "DA_Neeko19": 26
+     },
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 9,
+     "label": "Mở khóa",
+     "note": "Cấp 9: 8 tướng lõi (Neeko, Jax, Lucian, Bard, Ekko, Leona, Miss Fortune, Vi) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "milestones": [],
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Annie19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_MissFortune19",
+      "DA_Vi19",
+      "DA_Zeri19"
+     ],
+     "alternatives": {
+      "DA_MissFortune19": [
+       "DA_DrMundo19",
+       "DA_Rell19",
+       "DA_19_Ahri"
+      ],
+      "DA_Vi19": [
+       "DA_Gragas19"
+      ],
+      "DA_Zeri19": [
+       "DA_DrMundo19",
+       "DA_Rell19",
+       "DA_19_Ahri"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_MissFortune19",
+      "DA_Vi19",
+      "DA_Zeri19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 30,
+     "carry": "DA_MissFortune19",
+     "tank": "DA_Vi19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Vi19": 3,
+      "DA_Leona19": 2,
+      "DA_Ekko19": 4,
+      "DA_Jax19": 1,
+      "DA_MissFortune19": 21,
+      "DA_Zeri19": 27,
+      "DA_Bard19": 22,
+      "DA_Lucian19": 26,
+      "DA_Neeko19": 23
+     },
+     "flexSlots": [
+      "DA_Zeri19"
+     ],
+     "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
+    },
+    {
+     "level": 9,
+     "label": "Có Smeech",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Zeri, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Juggernaut19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Zeri19"
+     ],
+     "add": [
+      "DA_Smeech19"
+     ],
+     "alternatives": {},
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_MissFortune19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 32,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Vi19": 2,
+      "DA_Leona19": 4,
+      "DA_Ekko19": 1,
+      "DA_Jax19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22,
+      "DA_Neeko19": 26
+     }
+    },
+    {
+     "level": 10,
+     "label": "2 Jazz",
+     "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 12 Tộc/Hệ: cả đội +18% Máu, +12% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Bard19",
+      "DA_MissFortune19"
+     ],
+     "add": [
+      "DA_Ziggs19",
+      "DA_Yone19",
+      "DA_Mel19"
+     ],
+     "alternatives": {
+      "DA_Ziggs19": [],
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Mel19": []
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 12,
+     "totalCost": 33,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Ziggs19",
+      "DA_Lucian19",
+      "DA_Jax19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Vi19": 2,
+      "DA_Leona19": 4,
+      "DA_Yone19": 1,
+      "DA_Ekko19": 5,
+      "DA_Jax19": 0,
+      "DA_Mel19": 21,
+      "DA_Lucian19": 27,
+      "DA_Neeko19": 22,
+      "DA_Ziggs19": 26
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 2,
+      "traits": 12,
+      "hp": 18,
+      "amp": 12,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "3 Jazz",
+     "note": "Cấp 10, 3 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Hitmaker19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Ziggs19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Bard19",
+      "DA_MissFortune19"
+     ],
+     "alternatives": {
+      "DA_Bard19": [],
+      "DA_MissFortune19": [
+       "DA_DrMundo19",
+       "DA_Rell19",
+       "DA_Zeri19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_MissFortune19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 36,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Vi19": 2,
+      "DA_Leona19": 4,
+      "DA_Yone19": 1,
+      "DA_Ekko19": 5,
+      "DA_Jax19": 0,
+      "DA_MissFortune19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22,
+      "DA_Neeko19": 26
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 3,
+      "traits": 11,
+      "hp": 27.5,
+      "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz (không cần Ấn Jazz) × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_MissFortune19"
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "alternatives": {
+      "DA_Galio19": [
+       "DA_Kaisa19",
+       "DA_Malzahar19",
+       "DA_Senna19"
+      ]
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Ekko19",
+      "DA_Galio19",
+      "DA_Leona19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Jax19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Vi19": 2,
+      "DA_Leona19": 4,
+      "DA_Yone19": 1,
+      "DA_Ekko19": 5,
+      "DA_Galio19": 0,
+      "DA_Jax19": 6,
+      "DA_Bard19": 21,
+      "DA_Lucian19": 27,
+      "DA_Neeko19": 22
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "emblem": false,
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
+      "best": true
+     }
+    }
+   ],
+   "core": [
+    "DA_Neeko19",
+    "DA_Jax19",
+    "DA_Lucian19",
+    "DA_Bard19",
+    "DA_Ekko19",
+    "DA_Leona19",
+    "DA_MissFortune19",
+    "DA_Vi19"
+   ]
+  },
+  {
+   "id": "smeech-0-alt-4",
+   "level": 9,
+   "emblemCount": 0,
+   "alt": 4,
+   "augments": [],
+   "units": [
+    "DA_Annie19",
+    "DA_Ezreal19",
+    "DA_Illaoi19",
+    "DA_Lucian19",
+    "DA_Braum19",
+    "DA_Galio19",
+    "DA_Mel19",
+    "DA_MissFortune19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Hitmaker19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Illbeats19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Juggernaut19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 23,
+   "carry": "DA_MissFortune19",
+   "tank": "DA_Braum19",
+   "early": [
+    "DA_Lucian19",
+    "DA_Illaoi19",
+    "DA_Ezreal19",
+    "DA_Annie19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_Braum19": 3,
+    "DA_Galio19": 2,
+    "DA_Annie19": 4,
+    "DA_Illaoi19": 1,
+    "DA_MissFortune19": 21,
+    "DA_Mel19": 27,
+    "DA_Ezreal19": 22,
+    "DA_Lucian19": 26
+   },
+   "unlocks": true,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Lillia19",
+      "DA_Neeko19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_KDA19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Ezreal19": [],
+      "DA_Lillia19": [
+       "DA_Gragas19",
+       "DA_Lux19"
+      ],
+      "DA_Neeko19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 3,
+     "totalCost": 4,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Lillia19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Neeko19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Lillia19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Neeko19": 27
+     },
+     "badge": "3/9",
+     "note": "Kích hoạt 3/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "add": [
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "remove": [
+      "DA_Lillia19",
+      "DA_Neeko19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Illaoi19": [
+       "DA_Elise19",
+       "DA_Sett19",
+       "DA_Renekton19"
+      ],
+      "DA_Lucian19": [],
+      "DA_Galio19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 4,
+     "totalCost": 9,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_Illaoi19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27
+     },
+     "badge": "4/9",
+     "note": "Kích hoạt 4/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Galio19"
+     ],
+     "add": [
+      "DA_Braum19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Frontman19",
+      "DA_Jazz19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Braum19": [
+       "DA_Draven19",
+       "DA_Senna19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 12,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_Galio19": 2,
+      "DA_Illaoi19": 4,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Galio19"
+     ],
+     "add": [
+      "DA_Annie19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Frontman19",
+      "DA_Jazz19",
+      "DA_Juggernaut19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Annie19": [
+       "DA_Olaf19",
+       "DA_Taric19",
+       "DA_Gragas19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 14,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Annie19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_Galio19": 2,
+      "DA_Annie19": 4,
+      "DA_Illaoi19": 1,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27
+     },
+     "badge": "6/9",
+     "note": "Kích hoạt 6/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Galio19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Mel19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Frontman19",
+      "DA_Jazz19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Mel19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 18,
+     "carry": "DA_Mel19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_Galio19": 2,
+      "DA_Annie19": 4,
+      "DA_Illaoi19": 1,
+      "DA_Mel19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Lucian19": 22
+     },
+     "badge": "8/9",
+     "note": "Kích hoạt 8/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Galio19",
+      "DA_Senna19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Senna19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Arcanist19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Illbeats19",
+      "DA_Frontman19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Senna19": [
+       "DA_Xayah19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 21,
+     "carry": "DA_Mel19",
+     "tank": "DA_Braum19",
+     "early": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Braum19": 3,
+      "DA_Galio19": 2,
+      "DA_Annie19": 4,
+      "DA_Illaoi19": 1,
+      "DA_Mel19": 21,
+      "DA_Senna19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Lucian19": 26
+     },
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 9,
+     "label": "Mở khóa",
+     "note": "Cấp 9: 8 tướng lõi (Annie, Ezreal, Illaoi, Lucian, Braum, Galio, Mel, Miss Fortune) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "milestones": [],
+     "active": [
+      "DA_RnB19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Senna19"
+     ],
+     "add": [
+      "DA_MissFortune19",
+      "DA_Rell19"
+     ],
+     "alternatives": {
+      "DA_MissFortune19": [
+       "DA_Xayah19",
+       "DA_Yuumi19",
+       "DA_Bard19"
+      ],
+      "DA_Rell19": [
+       "DA_Yuumi19",
+       "DA_Bard19",
+       "DA_Draven19"
+      ]
+     },
+     "units": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_MissFortune19",
+      "DA_Rell19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_RnB19",
+       "count": 2,
+       "tier": 2
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 28,
+     "carry": "DA_MissFortune19",
+     "tank": "DA_Rell19",
+     "early": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Rell19": 3,
+      "DA_Braum19": 2,
+      "DA_Galio19": 4,
+      "DA_Annie19": 1,
+      "DA_Illaoi19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Mel19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Lucian19": 26
+     },
+     "flexSlots": [
+      "DA_Rell19"
+     ],
+     "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
+    },
+    {
+     "level": 9,
+     "label": "Có Smeech",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Rell, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Juggernaut19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Rell19"
+     ],
+     "add": [
+      "DA_Smeech19"
+     ],
+     "alternatives": {},
+     "units": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 30,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Braum19": 2,
+      "DA_Galio19": 4,
+      "DA_Annie19": 1,
+      "DA_Illaoi19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Mel19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Lucian19": 26
+     }
+    },
+    {
+     "level": 10,
+     "label": "2 Jazz",
+     "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Jazz19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Galio19"
+     ],
+     "add": [
+      "DA_Briar19",
+      "DA_Shyvana19"
+     ],
+     "alternatives": {
+      "DA_Briar19": [],
+      "DA_Shyvana19": [
+       "DA_Elise19"
+      ]
+     },
+     "units": [
+      "DA_Annie19",
+      "DA_Ezreal19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Braum19",
+      "DA_Briar19",
+      "DA_Mel19",
+      "DA_Shyvana19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_IonicSpark19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Annie19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Shyvana19": 2,
+      "DA_Braum19": 4,
+      "DA_Annie19": 1,
+      "DA_Illaoi19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Mel19": 27,
+      "DA_Briar19": 22,
+      "DA_Ezreal19": 26,
+      "DA_Lucian19": 23
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 2,
+      "traits": 11,
+      "hp": 16.5,
+      "amp": 11,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "3 Jazz",
+     "note": "Cấp 10, 3 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_IonicSpark19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Prodigy19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Illaoi19",
+      "DA_Braum19",
+      "DA_MissFortune19",
+      "DA_Ezreal19",
+      "DA_Briar19",
+      "DA_Shyvana19"
+     ],
+     "add": [
+      "DA_Neeko19",
+      "DA_Yone19",
+      "DA_Gragas19",
+      "DA_Yunara19",
+      "DA_Bard19",
+      "DA_Lux19"
+     ],
+     "alternatives": {
+      "DA_Neeko19": [],
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Gragas19": [],
+      "DA_Yunara19": [],
+      "DA_Bard19": [],
+      "DA_Lux19": []
+     },
+     "units": [
+      "DA_Neeko19",
+      "DA_Yunara19",
+      "DA_Annie19",
+      "DA_Gragas19",
+      "DA_Lucian19",
+      "DA_Lux19",
+      "DA_Bard19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_IonicSpark19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Prodigy19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 28,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Neeko19",
+      "DA_Yunara19",
+      "DA_Annie19",
+      "DA_Gragas19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Yone19": 2,
+      "DA_Annie19": 4,
+      "DA_Gragas19": 1,
+      "DA_Mel19": 21,
+      "DA_Bard19": 27,
+      "DA_Lucian19": 22,
+      "DA_Lux19": 26,
+      "DA_Neeko19": 23,
+      "DA_Yunara19": 25
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 3,
+      "traits": 11,
+      "hp": 27.5,
+      "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz (không cần Ấn Jazz) × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Illbeats19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Neeko19",
+      "DA_Annie19",
+      "DA_Gragas19",
+      "DA_Yunara19",
+      "DA_Lux19"
+     ],
+     "add": [
+      "DA_Ziggs19",
+      "DA_Galio19",
+      "DA_Yuumi19",
+      "DA_MissFortune19",
+      "DA_Illaoi19"
+     ],
+     "alternatives": {
+      "DA_Ziggs19": [],
+      "DA_Galio19": [],
+      "DA_Yuumi19": [],
+      "DA_MissFortune19": [
+       "DA_Rell19",
+       "DA_Zeri19",
+       "DA_Locke19"
+      ],
+      "DA_Illaoi19": []
+     },
+     "units": [
+      "DA_Ziggs19",
+      "DA_Illaoi19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Yuumi19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Illbeats19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Lucian19",
+      "DA_Illaoi19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Yone19": 2,
+      "DA_Galio19": 4,
+      "DA_Illaoi19": 1,
+      "DA_MissFortune19": 21,
+      "DA_Mel19": 27,
+      "DA_Yuumi19": 22,
+      "DA_Bard19": 26,
+      "DA_Lucian19": 23,
+      "DA_Ziggs19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "emblem": false,
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
+      "best": true
+     }
+    }
+   ],
+   "core": [
+    "DA_Annie19",
+    "DA_Ezreal19",
+    "DA_Illaoi19",
+    "DA_Lucian19",
+    "DA_Braum19",
+    "DA_Galio19",
+    "DA_Mel19",
+    "DA_MissFortune19"
+   ]
+  },
+  {
+   "id": "smeech-0-alt-5",
+   "level": 9,
+   "emblemCount": 0,
+   "alt": 5,
+   "augments": [],
+   "units": [
+    "DA_Lillia19",
+    "DA_Ezreal19",
+    "DA_Lucian19",
+    "DA_Galio19",
+    "DA_Swain19",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_DrMundo19"
+   ],
+   "emblems": [],
+   "traits": [
+    {
+     "trait": "DA_KDA19",
+     "count": 4,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Arcanist19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Bodyguard19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Encore19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Frontman19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Jazz19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Manager19",
+     "count": 2,
+     "tier": 1
+    },
+    {
+     "trait": "DA_Heartsteel19",
+     "count": 1,
+     "tier": 1
+    },
+    {
+     "trait": "DA_RnB19",
+     "count": 1,
+     "tier": 1
+    }
+   ],
+   "activeNonUnique": 9,
+   "totalCost": 24,
+   "carry": "DA_Mel19",
+   "tank": "DA_DrMundo19",
+   "early": [
+    "DA_Lillia19",
+    "DA_Lucian19",
+    "DA_Ezreal19",
+    "DA_Galio19"
+   ],
+   "flex": [],
+   "positions": {
+    "DA_DrMundo19": 3,
+    "DA_Leona19": 2,
+    "DA_Galio19": 4,
+    "DA_Swain19": 1,
+    "DA_Lillia19": 5,
+    "DA_Mel19": 21,
+    "DA_Ezreal19": 27,
+    "DA_Lucian19": 22
+   },
+   "unlocks": true,
+   "path": [
+    {
+     "level": 3,
+     "units": [
+      "DA_Sett19",
+      "DA_Ezreal19",
+      "DA_Lucian19"
+     ],
+     "add": [
+      "DA_Lucian19",
+      "DA_Sett19",
+      "DA_Ezreal19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Encore19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Lucian19": [
+       "DA_Elise19",
+       "DA_Neeko19",
+       "DA_Varus19"
+      ],
+      "DA_Sett19": [
+       "DA_Lillia19",
+       "DA_Elise19",
+       "DA_Gnar19"
+      ],
+      "DA_Ezreal19": [
+       "DA_Elise19",
+       "DA_Neeko19",
+       "DA_Varus19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 2,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 2,
+     "totalCost": 5,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Sett19",
+     "early": [
+      "DA_Sett19",
+      "DA_Lucian19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Sett19": 3,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27
+     },
+     "badge": "2/9",
+     "note": "Kích hoạt 2/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 4,
+     "units": [
+      "DA_Sett19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "add": [
+      "DA_Galio19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Heartsteel19",
+      "DA_Frontman19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Galio19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 4,
+     "totalCost": 8,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Sett19",
+      "DA_Lucian19",
+      "DA_Ezreal19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_Sett19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27
+     },
+     "badge": "4/9",
+     "note": "Kích hoạt 4/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 5,
+     "units": [
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Swain19"
+     ],
+     "add": [
+      "DA_Ziggs19",
+      "DA_Swain19"
+     ],
+     "remove": [
+      "DA_Sett19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_Arcanist19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Ziggs19": [
+       "DA_Zoe19",
+       "DA_Annie19",
+       "DA_Karthus19"
+      ],
+      "DA_Swain19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 5,
+     "totalCost": 11,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Ziggs19",
+      "DA_Lucian19",
+      "DA_Ezreal19",
+      "DA_Swain19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_Swain19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27,
+      "DA_Ziggs19": 22
+     },
+     "badge": "5/9",
+     "note": "Kích hoạt 5/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 6,
+     "units": [
+      "DA_Yunara19",
+      "DA_Ziggs19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Swain19"
+     ],
+     "add": [
+      "DA_Yunara19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_Swiftstriker19",
+      "DA_Jazz19",
+      "DA_Encore19",
+      "DA_Arcanist19",
+      "DA_Frontman19",
+      "DA_Heartsteel19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Yunara19": [
+       "DA_Jax19",
+       "DA_Bard19",
+       "DA_Senna19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 6,
+     "totalCost": 12,
+     "carry": "DA_Ezreal19",
+     "tank": "DA_Galio19",
+     "early": [
+      "DA_Yunara19",
+      "DA_Ziggs19",
+      "DA_Lucian19",
+      "DA_Ezreal19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Galio19": 3,
+      "DA_Swain19": 2,
+      "DA_Ezreal19": 21,
+      "DA_Lucian19": 27,
+      "DA_Yunara19": 22,
+      "DA_Ziggs19": 26
+     },
+     "badge": "6/9",
+     "note": "Kích hoạt 6/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 7,
+     "units": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Lillia19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "remove": [
+      "DA_Yunara19",
+      "DA_Ziggs19"
+     ],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Frontman19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Lillia19": [],
+      "DA_Leona19": [],
+      "DA_Mel19": []
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 8,
+     "totalCost": 19,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Lillia19": 1,
+      "DA_Mel19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Lucian19": 22
+     },
+     "badge": "8/9",
+     "note": "Kích hoạt 8/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 8,
+     "units": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Senna19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19"
+     ],
+     "add": [
+      "DA_Senna19"
+     ],
+     "remove": [],
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Bodyguard19",
+      "DA_Heartsteel19",
+      "DA_Encore19",
+      "DA_Jazz19",
+      "DA_Hitmaker19",
+      "DA_Frontman19",
+      "DA_Arcanist19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "alternatives": {
+      "DA_Senna19": [
+       "DA_Xayah19"
+      ]
+     },
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 22,
+     "carry": "DA_Mel19",
+     "tank": "DA_Leona19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Leona19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Lillia19": 1,
+      "DA_Mel19": 21,
+      "DA_Senna19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Lucian19": 26
+     },
+     "badge": "9/9",
+     "note": "Kích hoạt 9/9 Tộc/Hệ không độc nhất, giữ tướng để tiến tới lõi mở khóa Smeech."
+    },
+    {
+     "level": 9,
+     "label": "Mở khóa",
+     "note": "Cấp 9: 8 tướng lõi (Lillia, Ezreal, Lucian, Galio, Swain, Leona, Mel, Dr. Mundo) đã đủ 9 Tộc/Hệ không độc nhất. Ô thứ 9 đặt tướng mạnh bất kỳ.",
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Jazz19",
+      "DA_Manager19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Senna19"
+     ],
+     "add": [
+      "DA_DrMundo19",
+      "DA_MissFortune19"
+     ],
+     "alternatives": {
+      "DA_DrMundo19": [
+       "DA_Rell19",
+       "DA_19_Ahri",
+       "DA_Bard19"
+      ],
+      "DA_MissFortune19": [
+       "DA_Rell19",
+       "DA_19_Ahri",
+       "DA_Xayah19"
+      ]
+     },
+     "units": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_DrMundo19",
+      "DA_MissFortune19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 29,
+     "carry": "DA_MissFortune19",
+     "tank": "DA_DrMundo19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_DrMundo19": 3,
+      "DA_Leona19": 2,
+      "DA_Galio19": 4,
+      "DA_Swain19": 1,
+      "DA_Lillia19": 5,
+      "DA_MissFortune19": 21,
+      "DA_Mel19": 27,
+      "DA_Ezreal19": 22,
+      "DA_Lucian19": 26
+     },
+     "flexSlots": [
+      "DA_MissFortune19"
+     ],
+     "flexLabel": "Ô tự do, nhường cho Smeech khi mở khóa"
+    },
+    {
+     "level": 9,
+     "label": "Có Smeech",
+     "note": "Smeech xuất hiện: cho vào ô tự do thay Miss Fortune, không phải bán tướng lõi. Đủ 2 Jazz.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Manager19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_MissFortune19"
+     ],
+     "add": [
+      "DA_Smeech19"
+     ],
+     "alternatives": {},
+     "units": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_DrMundo19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 9,
+     "totalCost": 31,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_DrMundo19": 2,
+      "DA_Leona19": 4,
+      "DA_Galio19": 1,
+      "DA_Swain19": 5,
+      "DA_Lillia19": 0,
+      "DA_Mel19": 21,
+      "DA_Ezreal19": 27,
+      "DA_Lucian19": 22
+     }
+    },
+    {
+     "level": 10,
+     "label": "2 Jazz",
+     "note": "Cấp 10, 2 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +16,5% Máu, +11% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Jazz19",
+      "DA_Manager19",
+      "DA_Mosher19",
+      "DA_Virtuosos19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Lucian19"
+     ],
+     "add": [
+      "DA_Katarina19",
+      "DA_Jhin19"
+     ],
+     "alternatives": {
+      "DA_Katarina19": [],
+      "DA_Jhin19": [
+       "DA_Neeko19"
+      ]
+     },
+     "units": [
+      "DA_Katarina19",
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Jhin19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_DrMundo19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Jazz19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Manager19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Virtuosos19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 34,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Lillia19",
+      "DA_Katarina19",
+      "DA_Ezreal19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_DrMundo19": 2,
+      "DA_Leona19": 4,
+      "DA_Galio19": 1,
+      "DA_Swain19": 5,
+      "DA_Katarina19": 0,
+      "DA_Lillia19": 6,
+      "DA_Jhin19": 21,
+      "DA_Mel19": 27,
+      "DA_Ezreal19": 22
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 2,
+      "traits": 11,
+      "hp": 16.5,
+      "amp": 11,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "3 Jazz",
+     "note": "Cấp 10, 3 Jazz (không cần Ấn Jazz) × 11 Tộc/Hệ: cả đội +27,5% Máu, +16,5% Khuếch Đại Sát Thương.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_KDA19",
+      "DA_Arcanist19",
+      "DA_Bodyguard19",
+      "DA_EDM19",
+      "DA_Frontman19",
+      "DA_Juggernaut19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Lillia19",
+      "DA_Ezreal19",
+      "DA_Katarina19",
+      "DA_DrMundo19",
+      "DA_Jhin19"
+     ],
+     "add": [
+      "DA_Jax19",
+      "DA_Vi19",
+      "DA_Yone19",
+      "DA_Gragas19",
+      "DA_Bard19"
+     ],
+     "alternatives": {
+      "DA_Jax19": [],
+      "DA_Vi19": [],
+      "DA_Yone19": [
+       "DA_Kayn19"
+      ],
+      "DA_Gragas19": [],
+      "DA_Bard19": []
+     },
+     "units": [
+      "DA_Gragas19",
+      "DA_Jax19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Leona19",
+      "DA_Mel19",
+      "DA_Yone19",
+      "DA_Vi19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 3,
+       "tier": 2
+      },
+      {
+       "trait": "DA_KDA19",
+       "count": 4,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Bodyguard19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_EDM19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Juggernaut19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 11,
+     "totalCost": 37,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Jax19",
+      "DA_Gragas19",
+      "DA_Galio19",
+      "DA_Swain19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Vi19": 2,
+      "DA_Leona19": 4,
+      "DA_Yone19": 1,
+      "DA_Galio19": 5,
+      "DA_Swain19": 0,
+      "DA_Gragas19": 6,
+      "DA_Jax19": 10,
+      "DA_Mel19": 21,
+      "DA_Bard19": 27
+     },
+     "jazz": {
+      "emblem": false,
+      "count": 3,
+      "traits": 11,
+      "hp": 27.5,
+      "amp": 16.5,
+      "best": false
+     }
+    },
+    {
+     "level": 10,
+     "label": "4 Jazz",
+     "note": "Cấp 10, 4 Jazz (không cần Ấn Jazz) × 10 Tộc/Hệ: cả đội +30% Máu, +20% Khuếch Đại Sát Thương. Chỉ số Jazz cao nhất.",
+     "milestones": [],
+     "active": [
+      "DA_Jazz19",
+      "DA_DemonVision19",
+      "DA_Arcanist19",
+      "DA_Encore19",
+      "DA_Frontman19",
+      "DA_Hitmaker19",
+      "DA_Mosher19",
+      "DA_Swiftstriker19",
+      "DA_Heartsteel19",
+      "DA_RnB19"
+     ],
+     "viaEmblem": [],
+     "emblemHolder": null,
+     "remove": [
+      "DA_Jax19",
+      "DA_Leona19",
+      "DA_Vi19",
+      "DA_Yone19",
+      "DA_Gragas19"
+     ],
+     "add": [
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_MissFortune19",
+      "DA_Locke19",
+      "DA_Camille19"
+     ],
+     "alternatives": {
+      "DA_Ezreal19": [
+       "DA_Varus19"
+      ],
+      "DA_Lucian19": [],
+      "DA_MissFortune19": [
+       "DA_Rell19",
+       "DA_Zeri19",
+       "DA_Xayah19"
+      ],
+      "DA_Locke19": [],
+      "DA_Camille19": []
+     },
+     "units": [
+      "DA_Camille19",
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Bard19",
+      "DA_Galio19",
+      "DA_Swain19",
+      "DA_Locke19",
+      "DA_Mel19",
+      "DA_MissFortune19",
+      "DA_Smeech19"
+     ],
+     "emblems": [],
+     "traits": [
+      {
+       "trait": "DA_Jazz19",
+       "count": 4,
+       "tier": 3
+      },
+      {
+       "trait": "DA_DemonVision19",
+       "count": 3,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Arcanist19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Encore19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Frontman19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Hitmaker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Mosher19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Swiftstriker19",
+       "count": 2,
+       "tier": 1
+      },
+      {
+       "trait": "DA_Heartsteel19",
+       "count": 1,
+       "tier": 1
+      },
+      {
+       "trait": "DA_RnB19",
+       "count": 1,
+       "tier": 1
+      }
+     ],
+     "activeNonUnique": 10,
+     "totalCost": 35,
+     "carry": "DA_Smeech19",
+     "tank": "DA_Smeech19",
+     "early": [
+      "DA_Ezreal19",
+      "DA_Lucian19",
+      "DA_Camille19",
+      "DA_Galio19"
+     ],
+     "flex": [],
+     "positions": {
+      "DA_Smeech19": 3,
+      "DA_Galio19": 2,
+      "DA_Swain19": 4,
+      "DA_Camille19": 1,
+      "DA_MissFortune19": 21,
+      "DA_Locke19": 27,
+      "DA_Mel19": 22,
+      "DA_Bard19": 26,
+      "DA_Ezreal19": 23,
+      "DA_Lucian19": 25
+     },
+     "badge": "Mạnh nhất",
+     "jazz": {
+      "emblem": false,
+      "count": 4,
+      "traits": 10,
+      "hp": 30,
+      "amp": 20,
+      "best": true
+     }
+    }
+   ],
+   "core": [
+    "DA_Lillia19",
+    "DA_Ezreal19",
+    "DA_Lucian19",
+    "DA_Galio19",
+    "DA_Swain19",
+    "DA_Leona19",
+    "DA_Mel19",
+    "DA_DrMundo19"
+   ]
+  },
+  {
    "id": "smeech-1",
    "level": 9,
    "emblemCount": 1,

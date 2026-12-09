@@ -7,7 +7,7 @@ import { useMemo, useState } from "react";
 import { useDraggable, useDroppable } from "@dnd-kit/core";
 import type { BuilderChampion, BuilderItem, BuilderTrait, ItemKind } from "@/lib/builder";
 import { IconLock as LockIcon } from "../ui/icons";
-import { costColor, costLabel } from "@/lib/ui";
+import { CONTROL_H, costColor, costLabel } from "@/lib/ui";
 import { centerInScroller } from "../ui/centerInScroller";
 
 const normalize = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/đ/gi, "d").toLowerCase();
@@ -55,23 +55,31 @@ export function ChampionPool({
       className={`rounded-2xl border p-3 transition ${isOver ? "border-rose-400 bg-rose-500/10" : "border-white/10 bg-slate-900/60"}`}
     >
       <div className="flex flex-wrap items-center gap-2">
-        <h2 className="mr-auto font-semibold">
+        <h2
+          className="mr-auto font-semibold"
+          title="Kéo tướng lên bàn cờ, hoặc bấm để tự xếp (đỡ đòn, đấu sĩ hàng 1–2; còn lại hàng 3–4). Kéo tướng ra khỏi bàn cờ để gỡ."
+        >
           Tướng <span className="text-sm font-normal text-white/50">{visible.length}</span>
         </h2>
-        <SearchInput
-          value={query}
-          onChange={setQuery}
-          label="Tìm tướng"
-          placeholder="Tìm tướng…"
-          className="w-36 sm:w-44"
-        />
+        <SearchInput value={query} onChange={setQuery} label="Tìm tướng" placeholder="Tìm tướng…" className="w-36" />
         <Select
           value={trait}
           onChange={setTrait}
           label="Lọc theo Tộc/Hệ"
-          size="sm"
-          className="max-w-40"
+          className="max-w-36"
           options={[{ value: "", label: "Mọi Tộc/Hệ" }, ...sortedTraits.map((t) => ({ value: t.id, label: t.name }))]}
+        />
+        <Select
+          value={sortBy}
+          onChange={(v) => setSortBy(v as typeof sortBy)}
+          label="Sắp xếp"
+          prefix="Xếp"
+          className="w-32"
+          options={[
+            { value: "cost", label: "Giá" },
+            { value: "name", label: "Tên" },
+            { value: "trait", label: "Tộc/Hệ" },
+          ]}
         />
       </div>
       <div className="mt-2 flex flex-wrap items-center justify-between gap-2">
@@ -82,24 +90,8 @@ export function ChampionPool({
             </Pill>
           ))}
         </div>
-        <div role="radiogroup" aria-label="Sắp xếp" className="flex gap-1">
-          {(
-            [
-              ["cost", "Giá"],
-              ["name", "Tên"],
-              ["trait", "Tộc/Hệ"],
-            ] as const
-          ).map(([v, l]) => (
-            <Pill key={v} on={sortBy === v} onClick={() => setSortBy(v)}>
-              {l}
-            </Pill>
-          ))}
-        </div>
       </div>
-      <p className="mt-1 text-xs text-white/55">
-        Kéo tướng lên bàn cờ, hoặc bấm để tự xếp: đỡ đòn, đấu sĩ vào hàng 1–2, tướng còn lại vào hàng 3–4. Kéo tướng từ bàn cờ về đây để xóa.
-      </p>
-      <ul className="mt-2 grid max-h-64 grid-cols-[repeat(auto-fill,minmax(56px,1fr))] gap-2 overflow-y-auto pr-1">
+      <ul className="mt-2 grid max-h-[12.5rem] grid-cols-[repeat(auto-fill,minmax(52px,1fr))] gap-2 overflow-y-auto pr-1">
         {visible.map((c) => (
           <li key={c.id}>
             <PoolChampion champ={c} onPick={() => onPick(c.id)} />
@@ -171,7 +163,7 @@ export function ItemPool({ items, onPick }: { items: BuilderItem[]; onPick: (id:
           onChange={setQuery}
           label="Tìm trang bị"
           placeholder="Tìm trang bị…"
-          className="w-36 sm:w-44"
+          className="w-40"
         />
       </div>
       <div role="radiogroup" aria-label="Nhóm trang bị" className="scroll-thin mt-2 flex gap-1 overflow-x-auto">
@@ -181,10 +173,7 @@ export function ItemPool({ items, onPick }: { items: BuilderItem[]; onPick: (id:
           </Pill>
         ))}
       </div>
-      <p className="mt-1 text-xs text-white/55">
-        Kéo trang bị thả lên tướng, hoặc chọn tướng trên bàn cờ rồi bấm vào trang bị.
-      </p>
-      <ul className="mt-2 grid max-h-64 grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-2 overflow-y-auto pr-1">
+      <ul className="mt-2 grid max-h-[12.5rem] grid-cols-[repeat(auto-fill,minmax(44px,1fr))] gap-2 overflow-y-auto pr-1">
         {visible.map((i) => (
           <li key={i.id}>
             <PoolItem item={i} onPick={() => onPick(i.id)} />
@@ -235,7 +224,7 @@ function Pill({
         onClick();
         centerInScroller(e.currentTarget);
       }}
-      className={`flex min-h-11 shrink-0 items-center gap-1 rounded-sm border px-3 text-xs transition sm:min-h-8 ${
+      className={`flex ${CONTROL_H.sm} shrink-0 items-center gap-1 rounded-sm border px-3 text-xs transition ${
         on ? "border-amber-300/60 bg-amber-300/15 text-amber-100" : `border-white/10 hover:border-white/30 ${className}`
       }`}
     >

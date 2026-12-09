@@ -57,6 +57,8 @@ export interface SmeechComp extends CompBase {
   emblemCount: number;
   trait?: string;
   unlocks: boolean;
+  /** Không cần Ấn: phương án thay thế thứ n (lõi khác hẳn đội hình chính). */
+  alt?: number;
   /** Mở khóa → có Smeech ở cấp 9 → cấp 10. */
   path?: PathStep[];
 }
@@ -205,6 +207,8 @@ export interface MetaCard {
   itemPriority: IconRef[];
   altBuilds: MetaUnit[];
   augmentTypes: string[];
+  /** Lõi tướng bắt buộc (hero augment): điều kiện để chơi đội hình. */
+  hero: { id: string; name: string; icon: string; description: string; rarity: 1 | 2 | 3 | null } | null;
 }
 export interface CompView {
   id: string;
@@ -614,6 +618,9 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       .filter((t) => (trait.get(t.trait)?.breakpoints.length ?? 0) > 1)
       .sort((a, b) => b.tier - a.tier || b.count - a.count)[0];
     const mt = main ? trait.get(main.trait) : undefined;
+    // Lõi tướng (hero augment): điều kiện để chơi đội hình, tách riêng khỏi các Lõi linh hoạt
+    const heroAug = m.augments.map((id) => aug.get(id)).find((a) => a?.group === "hero");
+    if (heroAug) view.augments = view.augments.filter((a) => a.id !== heroAug.id);
     return {
       id: m.id,
       tier: m.tier,
@@ -629,6 +636,15 @@ export function compViewKit(set: SetData, assumptions: CompsData["assumptions"])
       itemPriority: itemView(m.itemPriority ?? []),
       altBuilds: (m.altBuilds ?? []).filter((u) => has(u.id)).map(unit),
       augmentTypes: m.augmentTypes ?? [],
+      hero: heroAug
+        ? {
+            id: heroAug.id,
+            name: heroAug.name,
+            icon: heroAug.icon,
+            description: heroAug.description,
+            rarity: heroAug.rarity ?? null,
+          }
+        : null,
     };
   };
   /** Collab → Smeech → Sona: dựng trên trình duyệt khi người chơi chọn nhóm (dữ liệu hiển thị lớn). */
@@ -710,13 +726,24 @@ export function buildCompViews(set: SetData, data: CompsData) {
     };
   });
 
-  const smeechViews = data.smeechComps.map((c) =>
-    smeechView(
+  const noEmblemAlts = data.smeechComps.some((c) => c.alt);
+  const smeechViews = data.smeechComps.map((c) => {
+    const v = smeechView(
       c,
-      c.emblemCount === 0 ? "Không cần Ấn" : `Với ${c.emblemCount} Ấn`,
+      c.emblemCount === 0
+        ? noEmblemAlts
+          ? `Không cần Ấn: phương án ${(c.alt ?? 0) + 1}`
+          : "Không cần Ấn"
+        : `Với ${c.emblemCount} Ấn`,
       c.emblemCount === 0 ? "Dùng được với mọi Lõi" : `Lõi cho ${c.emblemCount} Ấn ngẫu nhiên`,
-    ),
-  );
+    );
+    // nhiều phương án không Ấn: ghi rõ Tộc/Hệ nòng cốt để chọn theo tướng đang có
+    if (c.emblemCount === 0 && noEmblemAlts) {
+      const top = [...v.traits].sort((a, b) => b.count - a.count).slice(0, 3);
+      v.subtitle = `Nòng cốt ${top.map((t) => `${t.count} ${t.name}`).join(", ")}`;
+    }
+    return v;
+  });
   const smeechTraitViews = data.smeechByTrait.map((c) =>
     smeechView(c, `Ấn ${trait.get(c.trait!)!.name}`, "1 Ấn từ Lõi Tộc/Hệ, Lõi Ấn ngẫu nhiên hoặc ghép"),
   );

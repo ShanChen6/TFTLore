@@ -1,6 +1,7 @@
 "use client";
 
 import { IconSearch } from "./icons";
+import { CONTROL_H } from "@/lib/ui";
 
 /** Ô tìm kiếm dùng chung (bỏ dấu khi so khớp là việc của nơi dùng). */
 export default function SearchInput({
@@ -9,15 +10,18 @@ export default function SearchInput({
   label,
   placeholder,
   className = "",
+  size = "md",
 }: {
   value: string;
   onChange: (v: string) => void;
   label: string;
   placeholder?: string;
   className?: string;
+  /** Cùng cỡ với Select/Segmented đặt cạnh. */
+  size?: "sm" | "md";
 }) {
   return (
-    <label className={`relative block w-full ${className}`}>
+    <label className={`relative block ${/(^|\s)w-/.test(className) ? "" : "w-full"} ${className}`}>
       <span className="sr-only">{label}</span>
       <IconSearch
         aria-hidden
@@ -28,7 +32,7 @@ export default function SearchInput({
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="min-h-11 w-full rounded-sm border border-white/10 bg-white/[0.04] pr-4 pl-10 text-sm placeholder:text-white/40 focus:border-amber-300/50 focus:outline-none"
+        className={`${CONTROL_H[size]} w-full rounded-sm border border-white/10 bg-white/[0.04] pr-4 pl-10 text-sm placeholder:text-white/40 focus:border-amber-300/50 focus:outline-none`}
       />
     </label>
   );

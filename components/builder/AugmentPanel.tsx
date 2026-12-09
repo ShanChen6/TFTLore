@@ -74,7 +74,7 @@ export default function AugmentPanel({
                     alt=""
                     width={40}
                     height={40}
-                    className={`h-10 w-10 rounded-lg border ${r?.ring ?? "border-white/20"}`}
+                    className={`h-10 w-10 rounded-lg border bg-black ${r?.ring ?? "border-white/20"}`}
                   />
                 ) : (
                   <span className="flex h-10 w-10 items-center justify-center rounded-lg border border-dashed border-white/25 text-white/50">
@@ -145,7 +145,7 @@ export default function AugmentPanel({
                     alt=""
                     width={32}
                     height={32}
-                    className={`h-8 w-8 shrink-0 rounded-lg border ${a.rarity ? RARITY[a.rarity].ring : "border-white/20"}`}
+                    className={`h-8 w-8 shrink-0 rounded-lg border bg-black ${a.rarity ? RARITY[a.rarity].ring : "border-white/20"}`}
                   />
                   <span className="min-w-0">
                     <span className="block truncate">{a.name}</span>

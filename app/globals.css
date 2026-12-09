@@ -131,7 +131,8 @@ h3 {
   container-type: inline-size;
 }
 .hex-board {
-  --hex: min(124px, calc((100cqw - 8px) / (var(--cols) * 1.09 + 0.6)));
+  /* theo bề rộng khung, và (nếu có --hex-hmax) theo chiều cao màn hình để bàn cờ cùng khu chọn tướng vừa một màn */
+  --hex: max(56px, min(124px, calc((100cqw - 8px) / (var(--cols) * 1.09 + 0.6)), var(--hex-hmax, 124px)));
   --gap: calc(var(--hex) * 0.045);
   --item: calc(var(--hex) * 0.24);
   padding-right: calc(var(--hex) / 2);

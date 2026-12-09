@@ -237,6 +237,28 @@ export default function CompExplorer({
     });
   }, [combo.comps, comboTraits, comboInput, comboKey, kit, planner, emblemOptions]);
 
+  // Smeech không cần Ấn: người chơi chọn 1 tướng đang có, lõi mở khóa được dựng quanh tướng đó (tính trên trình duyệt)
+  const [keep, setKeep] = useState<string[]>([]);
+  const keepOn = tab === "smeech" && isSmeech && picked?.length === 0;
+  const keepKey = keepOn && keep.length ? `smeech|keep|${[...keep].sort().join("+")}` : null;
+  const keepInput = useMemo<PlanInput | null>(
+    () => (keep.length ? { kind: "smeech", traits: [], level: 9, units: keep } : null),
+    [keep],
+  );
+  const keepPlan = usePlan(keepKey, keepKey ? keepInput : null, planner?.set ?? null);
+  const keepNames = keep
+    .map((id) => planner?.set.champions.find((c) => c.id === id)?.name)
+    .filter(Boolean)
+    .join(", ");
+  const keepView = useMemo(() => {
+    if (!keepKey || !keepPlan.comps || !kit || !keepNames) return null;
+    return kit.smeechView(
+      { ...(keepPlan.comps[0] as unknown as SmeechComp), id: `keep-${keep.join("+")}`, augments: [] },
+      `Không cần Ấn: dựng quanh ${keepNames}`,
+      `Lõi mở khóa giữ các tướng bạn đang có: ${keepNames}`,
+    );
+  }, [keepKey, keepPlan.comps, kit, keepNames, keep]);
+
   const collabTraits = useMemo(() => [...collabEm].sort(), [collabEm]);
   const collabKey = collabBase && collabTraits.length ? `collab|${collabBase.id}|${collabTraits.join("+")}` : null;
   const collabInput = useMemo<PlanInput | null>(
@@ -280,8 +302,8 @@ export default function CompExplorer({
     return { ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` };
   }, [collabKey, collabPlan.comps, collabBase, collabTraits, kit, planner, emblemOptions]);
   usePrewarm(planner?.set ?? null, picker || tab === "collab", tab === "collab" ? collabBase?.group : undefined);
-  const pending = tab === "collab" ? !!collabPreview : !!comboKey && !comboViews;
-  const refining = tab === "collab" ? collabPlan.refining : combo.refining;
+  const pending = tab === "collab" ? !!collabPreview : keepKey ? !keepView : !!comboKey && !comboViews;
+  const refining = tab === "collab" ? collabPlan.refining : keepKey ? keepPlan.refining : combo.refining;
 
   const list = useMemo(() => {
     if (tab === "collab") {
@@ -299,7 +321,14 @@ export default function CompExplorer({
       if (comboKey && comboViews) return comboViews;
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
-        ? smeechViews.filter((v) => v.id === "smeech-0")
+        ? [
+            ...(keepKey && keepView ? [keepView] : []),
+            ...smeechViews.filter(
+              (v) =>
+                (v.id === "smeech-0" || v.id.startsWith("smeech-0-alt")) &&
+                (!keepKey || keep.every((id) => v.units.some((u) => u.id === id))),
+            ),
+          ]
         : smeechTraitViews.filter((v) => v.traitId === picked[0]);
     }
     const nq = norm(q.trim());
@@ -334,6 +363,9 @@ export default function CompExplorer({
     collabDmg,
     collabKey,
     kit,
+    keep,
+    keepKey,
+    keepView,
   ]);
 
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
@@ -431,7 +463,6 @@ export default function CompExplorer({
               ) : tab === "trait" ? (
                 <>
                   <Select
-                    size="sm"
                     align="left"
                     prefix="Bậc"
                     label="Bậc Lõi"
@@ -450,7 +481,6 @@ export default function CompExplorer({
                     ]}
                   />
                   <Select
-                    size="sm"
                     align="left"
                     prefix="Tộc/Hệ"
                     label="Lọc theo Tộc/Hệ"
@@ -474,7 +504,6 @@ export default function CompExplorer({
                 </>
               ) : tab === "ladder" ? (
                 <Select
-                  size="sm"
                   align="left"
                   prefix="Cấp"
                   label="Cấp độ"
@@ -488,7 +517,6 @@ export default function CompExplorer({
                 />
               ) : (
                 <Select
-                  size="sm"
                   align="left"
                   prefix="Tướng"
                   label="Tướng mở khóa"
@@ -596,6 +624,18 @@ export default function CompExplorer({
                 />
               </FilterRow>
             )}
+            {keepOn && planner && (
+              <FilterRow label="Tướng đang có">
+                <KeepPicker
+                  champions={planner.set.champions.filter((c) => c.cost > 0 && !c.unlock)}
+                  value={keep}
+                  onChange={(ids) => {
+                    setKeep(ids);
+                    setOpen("");
+                  }}
+                />
+              </FilterRow>
+            )}
           </FilterPanel>
         </div>
 
@@ -608,7 +648,9 @@ export default function CompExplorer({
             {pending
               ? tab === "collab"
                 ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
-                : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
+                : keepKey
+                  ? `Đang dựng lõi mở khóa quanh ${keepNames || "tướng đã chọn"}. Bên dưới là các phương án có sẵn các tướng này…`
+                  : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
               : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
           </p>
         )}
@@ -685,7 +727,26 @@ export default function CompExplorer({
             <ul className="mt-4 space-y-3">
               {list.map((v) => (
                 <li key={v.id}>
-                  <CompRow view={v} open={closed !== v.id} onToggle={() => setClosed(closed === v.id ? null : v.id)} />
+                  {list.length > 1 ? (
+                    // nhiều phương án (Smeech không cần Ấn): mở sẵn phương án đầu, bấm để xem phương án khác
+                    <CompRow
+                      view={v}
+                      open={(open === "-" ? null : list.some((x) => x.id === open) ? open : list[0].id) === v.id}
+                      onToggle={() =>
+                        setOpen(
+                          open === v.id || (!list.some((x) => x.id === open) && open !== "-" && v.id === list[0].id)
+                            ? "-"
+                            : v.id,
+                        )
+                      }
+                    />
+                  ) : (
+                    <CompRow
+                      view={v}
+                      open={closed !== v.id}
+                      onToggle={() => setClosed(closed === v.id ? null : v.id)}
+                    />
+                  )}
                 </li>
               ))}
             </ul>
@@ -1255,14 +1316,7 @@ function Recipe({ parts, any }: { parts: { name: string; icon: string }[]; any?:
       {parts.map((p, i) => (
         <span key={i} className="flex items-center gap-1">
           {i > 0 && <span aria-hidden>+</span>}
-          <Image
-            src={p.icon}
-            alt={p.name}
-            title={p.name}
-            width={22}
-            height={22}
-            className="h-[22px] w-[22px] rounded"
-          />
+          <Image src={p.icon} alt={p.name} width={22} height={22} className="h-[22px] w-[22px] rounded" />
         </span>
       ))}
       {any && (
@@ -1367,30 +1421,17 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
             className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
           >
             {v.augments.some((a) => a.reason) ? (
-              // Lõi gợi ý (Collab): chỉ hiện icon, rê chuột (hoặc chạm) để xem tên Lõi
+              // Lõi gợi ý (Collab): chỉ hiện icon, rê chuột để xem thẻ mô tả Lõi (thẻ hover dùng chung)
               <ul className="flex flex-wrap justify-center gap-2">
                 {v.augments.map((a) => (
-                  <li key={a.id} className="group relative">
-                    <button
-                      type="button"
-                      aria-label={a.name}
-                      className="block rounded-lg focus-visible:outline-2 focus-visible:outline-amber-300"
-                    >
-                      <Image
-                        src={a.icon}
-                        alt=""
-                        width={44}
-                        height={44}
-                        className={`h-11 w-11 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
-                      />
-                    </button>
-                    <span
-                      role="tooltip"
-                      className="pointer-events-none absolute top-full left-1/2 z-20 mt-1.5 hidden -translate-x-1/2 rounded-md border border-white/15 bg-slate-950 px-2 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-lg group-focus-within:block group-hover:block"
-                    >
-                      {a.name}
-                      {a.rarity && <span className={`ml-1.5 ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>}
-                    </span>
+                  <li key={a.id}>
+                    <Image
+                      src={a.icon}
+                      alt={a.name}
+                      width={44}
+                      height={44}
+                      className={`h-11 w-11 rounded-lg bg-black ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                    />
                   </li>
                 ))}
               </ul>
@@ -1403,7 +1444,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
                       alt=""
                       width={40}
                       height={40}
-                      className={`h-10 w-10 shrink-0 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                      className={`h-10 w-10 shrink-0 rounded-lg bg-black ${a.rarity ? RARITY[a.rarity].frame : ""}`}
                     />
                     <div className="min-w-0">
                       <p className="text-sm font-semibold">
@@ -1554,6 +1595,77 @@ function ChampRow({ list }: { list: ChampMini[] }) {
           <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={44} locked={c.locked} showName />
         </ChampHover>
       ))}
+    </div>
+  );
+}
+
+/** Số tướng tối đa được giữ trong lõi mở khóa Smeech (lõi 8 tướng, chừa chỗ để thuật toán đạt 9 Tộc/Hệ). */
+const KEEP_MAX = 5;
+
+/**
+ * Smeech không cần Ấn: chọn các tướng đang có (đã lên 2 sao, ra nhiều trong shop…), lõi mở khóa được dựng quanh chúng.
+ * Không ra tướng nào thì bỏ chọn hoặc đổi tướng khác để xoay tua.
+ */
+function KeepPicker({
+  champions,
+  value,
+  onChange,
+}: {
+  champions: SetData["champions"];
+  value: string[];
+  onChange: (ids: string[]) => void;
+}) {
+  const costs = [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b);
+  const full = value.length >= KEEP_MAX;
+  return (
+    <div className="space-y-2 sm:pt-1">
+      <div className="flex flex-wrap items-center gap-2 text-xs text-white/55">
+        <p>
+          {value.length
+            ? `Đã chọn ${value.length}/${KEEP_MAX}. Lõi mở khóa giữ các tướng này, các ô còn lại tự đề xuất. Không ra tướng nào thì bỏ chọn hoặc đổi tướng khác để xoay tua.`
+            : `Chọn tối đa ${KEEP_MAX} tướng bạn đang có để dựng lõi mở khóa quanh chúng, hoặc xem các phương án có sẵn bên dưới.`}
+        </p>
+        {value.length > 0 && (
+          <button
+            type="button"
+            onClick={() => onChange([])}
+            className="rounded-sm border border-white/15 px-2 py-0.5 text-white/75 transition hover:border-white/40 hover:text-white"
+          >
+            Bỏ chọn
+          </button>
+        )}
+      </div>
+      <div role="group" aria-label={`Chọn tối đa ${KEEP_MAX} tướng đang có`} className="space-y-1.5">
+        {costs.map((cost) => (
+          <div key={cost} className="flex flex-wrap gap-1">
+            {champions
+              .filter((c) => c.cost === cost)
+              .sort((a, b) => a.name.localeCompare(b.name, "vi"))
+              .map((c) => {
+                const on = value.includes(c.id);
+                return (
+                  <button
+                    key={c.id}
+                    type="button"
+                    aria-pressed={on}
+                    aria-label={c.name}
+                    disabled={!on && full}
+                    onClick={() => onChange(on ? value.filter((x) => x !== c.id) : [...value, c.id])}
+                    className={`rounded-lg p-0.5 transition disabled:cursor-not-allowed disabled:opacity-30 ${
+                      on
+                        ? "bg-amber-300/25 ring-2 ring-amber-300"
+                        : value.length
+                          ? "opacity-55 hover:opacity-100"
+                          : "hover:bg-white/[0.06]"
+                    }`}
+                  >
+                    <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={40} />
+                  </button>
+                );
+              })}
+          </div>
+        ))}
+      </div>
     </div>
   );
 }

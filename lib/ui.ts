@@ -101,3 +101,9 @@ export function costHexBg(cost: number): string {
       return "bg-white/30";
   }
 }
+
+/**
+ * Chiều cao chung cho mọi ô điều khiển (tìm kiếm, dropdown, nút lọc, nút thanh công cụ) để đặt cạnh nhau luôn bằng nhau.
+ * md: 44px trên điện thoại (vùng chạm), 40px từ sm. sm: 40px / 36px.
+ */
+export const CONTROL_H = { md: "h-11 sm:h-10", sm: "h-10 sm:h-9" } as const;

@@ -5,6 +5,7 @@ import Navbar from "@/components/Navbar";
 import ScrollActivity from "@/components/ScrollActivity";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/ui/BackToTop";
+import { HoverRoot } from "@/components/hover/HoverCards";
 import { SITE_NAME, SITE_URL } from "@/lib/site";
 
 const body = Be_Vietnam_Pro({
@@ -44,6 +45,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <main className="flex-1">{children}</main>
         <Footer />
         <BackToTop />
+        <HoverRoot />
       </body>
     </html>
   );

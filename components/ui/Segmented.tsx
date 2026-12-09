@@ -1,5 +1,6 @@
 "use client";
 
+import { CONTROL_H } from "@/lib/ui";
 import { centerInScroller } from "./centerInScroller";
 
 /** Nhóm nút chọn một (bộ lọc dạng tab). */
@@ -34,7 +35,7 @@ export default function Segmented<T extends string>({
               centerInScroller(e.currentTarget);
             }}
             className={`flex shrink-0 items-center gap-1.5 rounded-sm border transition ${
-              size === "sm" ? "min-h-10 px-3 text-[13px] sm:min-h-9" : "min-h-11 px-3.5 text-sm"
+              size === "sm" ? `${CONTROL_H.sm} px-3 text-[13px]` : `${CONTROL_H.md} px-3.5 text-sm`
             } ${
               active
                 ? "border-amber-300/60 bg-amber-300/15 text-amber-100"

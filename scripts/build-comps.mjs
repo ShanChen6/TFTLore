@@ -134,6 +134,22 @@ const smeechComps = [0, 1, 2, 3].map((k) => ({
   augments: k === 0 ? [] : emblemAugs(k),
   ...smeechComp(k),
 }));
+// Không cần Ấn: thêm vài lõi khác hẳn nhau (mỗi lõi chung tối đa 4 tướng với các lõi trước) để người chơi
+// chọn theo tướng đang có trong shop, thay vì chỉ một đội hình
+const SMEECH_ALTS = 5;
+for (let i = 1, avoid = [smeechComps[0].units]; i <= SMEECH_ALTS; i++) {
+  const c = {
+    id: `smeech-0-alt-${i}`,
+    level: LEVEL_SMEECH,
+    emblemCount: 0,
+    alt: i,
+    augments: [],
+    ...smeechComp(0, [], avoid),
+  };
+  if (!c.unlocks) break;
+  smeechComps.push(c);
+  avoid = [...avoid, c.units];
+}
 // Mọi Ấn có thể có (từ Lõi Tộc/Hệ, Lõi Ấn ngẫu nhiên hoặc ghép Xẻng/Chảo)
 const smeechByTrait = [...emblemItem.keys()]
   .filter((t) => !isUnique(t))
