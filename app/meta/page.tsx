@@ -34,7 +34,7 @@ export default function MetaPage() {
       </p>
       <h1 className="mt-2 text-3xl font-bold sm:text-5xl">Đội hình Meta</h1>
       <p className="mt-2 max-w-2xl text-white/60">
-        {views.length} đội hình xếp theo hạng. Bấm vào chân dung để xem cách chơi, trang bị và lõi. Cập nhật mỗi tuần
+        {views.length} đội hình xếp theo hạng. Bấm vào chân dung để xem cách chơi, trang bị và lõi. Cập nhật thứ Năm hàng tuần
         {updated
           ? `, lần gần nhất ${new Date(updated).toLocaleDateString("vi-VN", { timeZone: "Asia/Ho_Chi_Minh" })}`
           : ""}

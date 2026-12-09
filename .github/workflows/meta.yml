@@ -1,9 +1,9 @@
-# Cập nhật 10 đội hình meta mỗi tuần (thứ Hai, 7:00 giờ Việt Nam) và commit lên develop nếu có thay đổi.
+# Cập nhật 10 đội hình meta mỗi tuần (thứ Năm, 7:00 giờ Việt Nam) và commit lên develop nếu có thay đổi.
 name: Cập nhật đội hình meta
 
 on:
   schedule:
-    - cron: "0 0 * * 1"
+    - cron: "0 0 * * 4"
   workflow_dispatch:
 
 permissions:
