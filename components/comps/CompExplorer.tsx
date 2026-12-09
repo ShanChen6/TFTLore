@@ -3,7 +3,8 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useMemo, useRef, useState } from "react";
-import { usePlan, type PlanInput } from "./usePlan";
+import { createEngine, withCollab } from "@/lib/comp-engine.mjs";
+import { usePlan, usePrewarm, type PlanInput } from "./usePlan";
 import {
   compViewKit,
   type ChampMini,
@@ -235,11 +236,22 @@ export default function CompExplorer({
     });
     return { ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` };
   }, [collabPlan.comps, collabBase, collabTraits, kit, emblemOptions]);
+  // Xem trước tức thì trong lúc tìm: đeo Ấn lên lộ trình có sẵn (không tìm kiếm, vài mili giây)
+  const collabPreview = useMemo(() => {
+    if (!collabKey || collabPlan.comps || !collabBase || !kit || !planner) return null;
+    const engine = createEngine(withCollab(planner.set, collabBase.group));
+    const c = engine.previewEmblems(collabBase, collabTraits) as unknown as CollabComp;
+    const v = kit.collabView({ ...collabBase, ...c, id: `${collabBase.id}-preview` });
+    const names = collabTraits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    return { ...v, title: `${v.title}, có Ấn ${names.join(" + ")}` };
+  }, [collabKey, collabPlan.comps, collabBase, collabTraits, kit, planner, emblemOptions]);
+  usePrewarm(planner?.set ?? null, picker || tab === "collab", tab === "collab" ? collabBase?.group : undefined);
+  const pending = tab === "collab" ? !!collabPreview : !!comboKey && !comboViews;
   const refining = tab === "collab" ? collabPlan.refining : combo.refining;
 
   const list = useMemo(() => {
     if (tab === "collab") {
-      if (collabKey) return collabEmView ? [collabEmView] : [];
+      if (collabKey) return collabEmView ? [collabEmView] : collabPreview ? [collabPreview] : [];
       // nhóm mới không có tướng chủ lực đang chọn → quay về hướng đồ phép
       const c =
         collabComps.find((x) => x.id === `${collabSel}-${collabDmg}`) ??
@@ -249,7 +261,8 @@ export default function CompExplorer({
     }
     if (picker) {
       if (!picked) return [];
-      if (comboKey) return comboViews ?? [];
+      // đang tính tổ hợp: tạm hiện đội hình có sẵn của Ấn đầu tiên (mờ đi, có dòng trạng thái)
+      if (comboKey && comboViews) return comboViews;
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       return !picked.length
         ? smeechViews.filter((v) => v.id === "smeech-0")
@@ -270,6 +283,7 @@ export default function CompExplorer({
     comboKey,
     comboViews,
     collabEmView,
+    collabPreview,
     tab,
     rarity,
     trait,
@@ -551,13 +565,17 @@ export default function CompExplorer({
           </FilterPanel>
         </div>
 
-        {refining && list.length > 0 && (
+        {(pending || refining) && list.length > 0 && (
           <p role="status" className="mt-4 flex items-center gap-2 text-xs text-white/55">
             <span
               aria-hidden
               className="h-3 w-3 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
             />
-            Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào.
+            {pending
+              ? tab === "collab"
+                ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
+                : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
+              : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
           </p>
         )}
         {tab === "collab" ? (
@@ -565,7 +583,7 @@ export default function CompExplorer({
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
             </p>
-          ) : collabKey && !collabEmView ? (
+          ) : collabKey && !collabEmView && !collabPreview ? (
             <p
               role="status"
               className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
@@ -595,7 +613,7 @@ export default function CompExplorer({
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
             </p>
-          ) : comboKey && !comboViews ? (
+          ) : comboKey && !comboViews && list.length === 0 ? (
             <p
               role="status"
               className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
@@ -902,7 +920,7 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
   const main = v.augments.some((a) => a.reason) ? undefined : v.augments[0];
   const r = v.rarity;
   return (
-    <article className={`surface overflow-hidden ${open ? "border-amber-300/30" : ""}`}>
+    <article className={`surface overflow-clip ${open ? "border-amber-300/30" : ""}`}>
       <button
         type="button"
         onClick={onToggle}
@@ -1291,29 +1309,61 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
             title={v.augments.some((a) => a.reason) ? "Gợi ý chọn Lõi" : "Lõi Nâng Cấp"}
             className="sm:col-span-2 lg:col-span-1 2xl:col-span-2"
           >
-            <ul className="space-y-2.5">
-              {v.augments.map((a) => (
-                <li key={a.id} className="flex gap-3">
-                  <Image
-                    src={a.icon}
-                    alt=""
-                    width={40}
-                    height={40}
-                    className={`h-10 w-10 shrink-0 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
-                  />
-                  <div className="min-w-0">
-                    <p className="text-sm font-semibold">
+            {v.augments.some((a) => a.reason) ? (
+              // Lõi gợi ý (Collab): chỉ hiện icon, rê chuột (hoặc chạm) để xem tên Lõi
+              <ul className="flex flex-wrap justify-center gap-2">
+                {v.augments.map((a) => (
+                  <li key={a.id} className="group relative">
+                    <button
+                      type="button"
+                      aria-label={a.name}
+                      className="block rounded-lg focus-visible:outline-2 focus-visible:outline-amber-300"
+                    >
+                      <Image
+                        src={a.icon}
+                        alt=""
+                        width={44}
+                        height={44}
+                        className={`h-11 w-11 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                      />
+                    </button>
+                    <span
+                      role="tooltip"
+                      className="pointer-events-none absolute top-full left-1/2 z-20 mt-1.5 hidden -translate-x-1/2 rounded-md border border-white/15 bg-slate-950 px-2 py-1 text-xs font-semibold whitespace-nowrap text-white shadow-lg group-focus-within:block group-hover:block"
+                    >
                       {a.name}
-                      {a.rarity && (
-                        <span className={`ml-2 text-xs ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>
-                      )}
-                    </p>
-                    {a.reason && <p className="mt-0.5 text-xs leading-relaxed text-amber-200/90">{a.reason}</p>}
-                    <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">{a.description}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+                      {a.rarity && <span className={`ml-1.5 ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            ) : (
+              <ul className="space-y-2.5">
+                {v.augments.map((a) => (
+                  <li key={a.id} className="flex gap-3">
+                    <Image
+                      src={a.icon}
+                      alt=""
+                      width={40}
+                      height={40}
+                      className={`h-10 w-10 shrink-0 rounded-lg ${a.rarity ? RARITY[a.rarity].frame : ""}`}
+                    />
+                    <div className="min-w-0">
+                      <p className="text-sm font-semibold">
+                        {a.name}
+                        {a.rarity && (
+                          <span className={`ml-2 text-xs ${RARITY[a.rarity].text}`}>{RARITY[a.rarity].label}</span>
+                        )}
+                      </p>
+                      {a.reason && <p className="mt-0.5 text-xs leading-relaxed text-amber-200/90">{a.reason}</p>}
+                      <p className="mt-0.5 text-xs leading-relaxed whitespace-pre-line text-white/65">
+                        {a.description}
+                      </p>
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            )}
             {v.milestones && !v.path?.length && <MilestoneTrack milestones={v.milestones} className="mt-3" />}
             {v.quest && (
               <p
@@ -1365,7 +1415,8 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           </Panel>
         )}
       </div>
-      <Panel title="Bàn cờ mẫu" className="relative">
+      {/* máy tính: khung bàn cờ dính theo màn hình khi cột bên trái dài */}
+      <Panel title="Bàn cờ mẫu" className="relative lg:sticky lg:top-[calc(var(--nav-h)+5rem)] lg:self-start">
         {/* nút mở Xếp đội hình ở góc để bàn cờ chiếm trọn khung */}
         <Link
           href={v.href}
@@ -1380,6 +1431,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           rows={v.board.rows}
           cols={v.board.cols}
           units={v.board.units}
+          fitHeight={250}
           wrap={(id, node) => (
             <ChampHover key={id} id={id}>
               {node}

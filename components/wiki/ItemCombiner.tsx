@@ -83,16 +83,11 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
 
   const [sel, setSelRaw] = useState<Selection>(components[0] ? { kind: "component", id: components[0].id } : null);
   const [touched, setTouched] = useState(false);
+  const [sheet, setSheet] = useState(false);
   const panelRef = useRef<HTMLDivElement>(null);
-  // Chọn trang bị ở danh sách bên dưới: kéo khung chi tiết vào tầm nhìn nếu nó đang nằm ngoài màn hình.
-  const revealPanel = () => {
-    const el = panelRef.current;
-    if (!el) return;
-    const r = el.getBoundingClientRect();
-    if (r.top < 0 || r.top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: "smooth", block: "start" });
-  };
   const setSel = (s: Selection) => {
     setTouched(true);
+    setSheet(true);
     setSelRaw(s);
   };
   // Mô tả trang bị chỉ tải khi người dùng tương tác với bảng ghép đồ.
@@ -100,27 +95,68 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
   const htmlOf = (id: string) => (details ? (details.items[id] ?? "") : null);
   const selectedComponent = sel?.kind === "component" ? sel.id : null;
 
+  // Bố cục: bảng ghép + nhóm trang bị đặc biệt bên trái (màn hình rất rộng: xếp cạnh nhau),
+  // khung chi tiết bên phải dính theo màn hình, nên chọn trang bị ở đâu cũng thấy ngay chi tiết.
   return (
-    <div className="grid gap-6 lg:grid-cols-[auto_1fr]">
-      <div className="min-w-0 space-y-4">
-        {families.map(([family, list]) => (
-          <div key={family} className="overflow-x-auto">
-            {families.length > 1 && <h3 className="mb-1 text-sm font-semibold text-white/70">{family}</h3>}
-            <Matrix
-              components={list}
-              recipe={recipe}
-              selectedComponent={selectedComponent}
-              selectedItem={sel?.kind === "item" ? sel.id : null}
-              onSelect={setSel}
-            />
+    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
+      <div className="flex min-w-0 flex-col gap-6 2xl:flex-row 2xl:items-start">
+        <div className="min-w-0 shrink-0 space-y-4">
+          {families.map(([family, list]) => (
+            <div key={family} className="overflow-x-auto">
+              {families.length > 1 && <h3 className="mb-1 text-sm font-semibold text-white/70">{family}</h3>}
+              <Matrix
+                components={list}
+                recipe={recipe}
+                selectedComponent={selectedComponent}
+                selectedItem={sel?.kind === "item" ? sel.id : null}
+                onSelect={setSel}
+              />
+            </div>
+          ))}
+          <p className="mt-2 text-xs text-white/50">
+            Bấm vào mảnh trang bị để xem các công thức, hoặc bấm vào ô để xem chi tiết trang bị.
+          </p>
+        </div>
+
+        {special.length > 0 && (
+          <div className="min-w-0 flex-1 space-y-4">
+            {special.map(([group, list]) => (
+              <div key={group}>
+                <h3 className="mb-2 text-sm font-semibold text-white/70">
+                  {group} <span className="text-white/55">({list.length})</span>
+                </h3>
+                <ul className="flex flex-wrap gap-1">
+                  {list.map((i) => (
+                    <li key={i.id}>
+                      <ItemIcon
+                        item={i}
+                        size={36}
+                        active={sel?.kind === "item" && sel.id === i.id}
+                        onClick={() => setSel({ kind: "item", id: i.id })}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
           </div>
-        ))}
-        <p className="mt-2 text-xs text-white/50">
-          Bấm vào mảnh trang bị để xem các công thức, hoặc bấm vào ô để xem chi tiết trang bị.
-        </p>
+        )}
       </div>
 
-      <div ref={panelRef} className="min-w-0 scroll-mt-32 surface p-4">
+      {/* điện thoại: chi tiết hiện thành ngăn trượt ở đáy màn hình, không phải cuộn lên xuống */}
+      <div
+        ref={panelRef}
+        className={`surface min-w-0 p-4 max-lg:fixed max-lg:bg-slate-900 max-lg:inset-x-2 max-lg:bottom-2 max-lg:z-40 max-lg:max-h-[55vh] max-lg:overflow-y-auto max-lg:shadow-2xl max-lg:shadow-black/70 ${
+          sheet ? "" : "max-lg:hidden"
+        } lg:sticky lg:top-[calc(var(--nav-h)+5rem)] lg:max-h-[calc(100vh-var(--nav-h)-6rem)] lg:self-start lg:overflow-y-auto`}
+      >
+        <button
+          type="button"
+          onClick={() => setSheet(false)}
+          className="float-right -mt-1 -mr-1 ml-2 rounded-sm border border-white/15 px-2.5 py-1.5 text-xs text-white/70 lg:hidden"
+        >
+          Đóng
+        </button>
         {sel?.kind === "component" && (
           <ComponentDetail
             component={byId.get(sel.id)!}
@@ -133,33 +169,6 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         {sel?.kind === "item" && <ItemDetail item={byId.get(sel.id)!} html={htmlOf(sel.id)} byId={byId} />}
         {!sel && <p className="text-sm text-white/50">Mùa này không có dữ liệu ghép đồ.</p>}
       </div>
-
-      {special.length > 0 && (
-        <div className="lg:col-span-2">
-          {special.map(([group, list]) => (
-            <div key={group} className="mt-4">
-              <h3 className="mb-2 text-sm font-semibold text-white/70">
-                {group} <span className="text-white/55">({list.length})</span>
-              </h3>
-              <ul className="flex flex-wrap gap-1.5">
-                {list.map((i) => (
-                  <li key={i.id}>
-                    <ItemIcon
-                      item={i}
-                      size={40}
-                      active={sel?.kind === "item" && sel.id === i.id}
-                      onClick={() => {
-                        setSel({ kind: "item", id: i.id });
-                        revealPanel();
-                      }}
-                    />
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
@@ -335,7 +344,9 @@ function ItemDetail({ item, html, byId }: { item: ItemView; html: string | null;
         ) : html ? (
           <HtmlText html={html} />
         ) : (
-          <span className="text-white/55">{item.stats ? "Chỉ cộng chỉ số, không có hiệu ứng riêng." : "Chưa có mô tả."}</span>
+          <span className="text-white/55">
+            {item.stats ? "Chỉ cộng chỉ số, không có hiệu ứng riêng." : "Chưa có mô tả."}
+          </span>
         )}
       </p>
       <ItemPicks item={item} />
@@ -392,7 +403,9 @@ function ItemPicks({ item }: { item: ItemView }) {
       <h4 className="text-sm font-semibold text-white/80">
         {artifact ? "Tướng nên cầm Tạo Tác này" : "Tướng hợp với trang bị này"}
       </h4>
-      {hasStats && <p className="mt-0.5 text-xs text-white/50">Xếp theo hạng trung bình của các bộ trang bị có món này.</p>}
+      {hasStats && (
+        <p className="mt-0.5 text-xs text-white/50">Xếp theo hạng trung bình của các bộ trang bị có món này.</p>
+      )}
       <ul className="mt-2 grid gap-1 sm:grid-cols-2">
         {item.picks.map((p) => (
           <li key={p.href}>
