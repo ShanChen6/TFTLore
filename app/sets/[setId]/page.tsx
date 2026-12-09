@@ -159,6 +159,12 @@ export default async function SetPage({ params }: Props) {
       compViews.collabGroups.length;
     sections.push({ id: "comps", label: "Đội hình", count: n });
   }
+  // Ấn có đội hình → icon Ấn (nút chọn Ấn ban đầu; đội hình đầy đủ tải riêng khi mở tab)
+  const emblemIcons = (views: { traitId: string | null; emblems: { icon: string }[] }[]) => {
+    const out: Record<string, string> = {};
+    for (const v of views) if (v.traitId && !(v.traitId in out)) out[v.traitId] = v.emblems[0]?.icon ?? "";
+    return out;
+  };
   const usedTraits = new Set(
     compViews
       ? [...compViews.traitViews, ...compViews.smeechTraitViews, ...compViews.ladderViews].map((v) => v.traitId)
@@ -327,11 +333,21 @@ export default async function SetPage({ params }: Props) {
                     <CompExplorer
                       traitViews={compViews.traitViews}
                       smeechViews={compViews.smeechViews}
-                      smeechTraitViews={compViews.smeechTraitViews}
-                      ladderViews={compViews.ladderViews}
+                      lazy={{
+                        base: `/api/sets/${setId}/comps`,
+                        counts: {
+                          ladder: compViews.ladderViews.length,
+                          smeechTrait: compViews.smeechTraitViews.length,
+                          collab: compsData.collabComps?.length ?? 0,
+                        },
+                        emblems: {
+                          ladder: emblemIcons(compViews.ladderViews),
+                          smeech: emblemIcons(compViews.smeechTraitViews),
+                        },
+                        collabDmg: (compsData.collabComps ?? []).some((c) => c.dmg),
+                      }}
                       unlockViews={compViews.unlockViews}
                       unlockTargets={unlockTargets}
-                      collabComps={compsData.collabComps}
                       collabGroups={compViews.collabGroups}
                       traitFilters={traitFilters}
                       smeechIcon={smeech?.icon ?? null}

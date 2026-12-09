@@ -33,6 +33,41 @@ import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
 type Tab = "trait" | "ladder" | "smeech" | "collab";
 type RarityFilter = "all" | "1" | "2" | "3";
 const PER_PAGE = 10;
+export interface LazyComps {
+  /** Đường dẫn gốc, vd. /api/sets/19/comps */
+  base: string;
+  counts: { ladder: number; smeechTrait: number; collab: number };
+  /** Ấn có đội hình (id Tộc/Hệ → icon Ấn) cho nút chọn Ấn ban đầu. */
+  emblems: { ladder: Record<string, string>; smeech: Record<string, string> };
+  /** Collab có các hướng đồ (phép / vật lý / đấu sĩ). */
+  collabDmg: boolean;
+}
+
+// Mỗi phần chỉ tải một lần cho cả trang (đổi tab qua lại không tải lại).
+const partCache = new Map<string, Promise<unknown[]>>();
+function useLazyPart<T>(base: string, part: string, need: boolean): T[] {
+  const url = `${base}/${part}`;
+  const [data, setData] = useState<{ url: string; list: T[] } | null>(null);
+  const [want, setWant] = useState(false);
+  if (need && !want) setWant(true);
+  useEffect(() => {
+    if (!want) return;
+    let live = true;
+    let p = partCache.get(url);
+    if (!p) {
+      p = fetch(url).then((r) => (r.ok ? r.json() : []));
+      p.catch(() => partCache.delete(url));
+      partCache.set(url, p);
+    }
+    p.then((list) => live && setData({ url, list: list as T[] })).catch(() => {});
+    return () => {
+      live = false;
+    };
+  }, [url, want]);
+  return data?.url === url ? data.list : EMPTY;
+}
+const EMPTY: never[] = [];
+
 /** Số Ấn tối đa chọn cùng lúc (Lõi cho tối đa 3 Ấn ngẫu nhiên). */
 const MAX_EMBLEMS = 3;
 
@@ -41,11 +76,9 @@ const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/
 export default function CompExplorer({
   traitViews,
   smeechViews,
-  smeechTraitViews,
-  ladderViews,
+  lazy,
   unlockViews,
   unlockTargets,
-  collabComps = [],
   collabGroups = [],
   traitFilters,
   smeechIcon,
@@ -54,11 +87,12 @@ export default function CompExplorer({
 }: {
   traitViews: CompView[];
   smeechViews: CompView[];
-  smeechTraitViews: CompView[];
-  ladderViews: CompView[];
+  /**
+   * Ba phần nặng (Thứ Hạng Tộc Hệ, Smeech theo Ấn, Collab → Smeech → Sona; vài MB) tải riêng từ `base`/<phần>
+   * khi mở đúng tab. Trang chỉ mang số lượng và danh sách Ấn để dựng nút chọn ngay.
+   */
+  lazy: LazyComps;
   unlockViews: CompView[];
-  /** Collab → Smeech → Sona: một đội hình cho mỗi nhóm tướng Collab của trận (dựng view khi chọn nhóm). */
-  collabComps?: CollabComp[];
   collabGroups?: { index: number; id: string; champions: ChampMini[]; carries?: ChampMini[] }[];
   unlockTargets: {
     id: string;
@@ -74,6 +108,9 @@ export default function CompExplorer({
   champInfo?: Record<string, ChampInfo>;
 }) {
   const [tab, setTab] = useState<Tab>("trait");
+  const ladderViews = useLazyPart<CompView>(lazy.base, "ladder", tab === "ladder");
+  const smeechTraitViews = useLazyPart<CompView>(lazy.base, "smeech-trait", tab === "smeech");
+  const collabComps = useLazyPart<CollabComp>(lazy.base, "collab", tab === "collab");
   const [rarity, setRarity] = useState<RarityFilter>("all");
   const [trait, setTrait] = useState<string>("all");
   const [q, setQ] = useState("");
@@ -123,14 +160,11 @@ export default function CompExplorer({
   const picker = tab === "ladder" || (tab === "smeech" && isSmeech);
   const emblemOptions = useMemo(() => {
     if (!picker && tab !== "collab") return [];
-    const views = tab === "ladder" ? ladderViews : smeechTraitViews;
+    const icons = tab === "ladder" ? lazy.emblems.ladder : lazy.emblems.smeech;
     return traitFilters
-      .map((t) => {
-        const v = views.find((x) => x.traitId === t.id);
-        return v ? { id: t.id, name: t.name, icon: v.emblems[0]?.icon ?? t.icon } : null;
-      })
-      .filter((o): o is { id: string; name: string; icon: string } => o !== null);
-  }, [picker, tab, ladderViews, smeechTraitViews, traitFilters]);
+      .filter((t) => t.id in icons)
+      .map((t) => ({ id: t.id, name: t.name, icon: icons[t.id] || t.icon }));
+  }, [picker, tab, lazy.emblems, traitFilters]);
   // Collab: Ấn đang có (0–3 Ấn ngẫu nhiên), tính lộ trình trên trình duyệt
   const [collabEm, setCollabEm] = useState<string[]>([]);
   const toggleCollabEm = (id: string) =>
@@ -321,16 +355,16 @@ export default function CompExplorer({
                 label: "Theo Lõi Tộc/Hệ",
                 count: traitViews.length,
               },
-              ...(ladderViews.length
+              ...(lazy.counts.ladder
                 ? [
                     {
                       value: "ladder" as Tab,
                       label: "Thứ Hạng Tộc Hệ",
-                      count: ladderViews.length,
+                      count: lazy.counts.ladder,
                     },
                   ]
                 : []),
-              ...(collabComps.length && planner
+              ...(lazy.counts.collab && planner
                 ? [
                     {
                       value: "collab" as Tab,
@@ -349,7 +383,7 @@ export default function CompExplorer({
                     Tướng mở khóa
                   </span>
                 ),
-                count: smeechViews.length + smeechTraitViews.length + unlockViews.length,
+                count: smeechViews.length + lazy.counts.smeechTrait + unlockViews.length,
               },
             ]}
           />
@@ -368,7 +402,7 @@ export default function CompExplorer({
               tab === "collab" ? (
                 collabSel ? (
                   <>
-                    {collabComps.some((c) => c.dmg) && (
+                    {lazy.collabDmg && (
                       <Segmented
                         size="sm"
                         label="Hướng đồ"
@@ -470,7 +504,7 @@ export default function CompExplorer({
                     icon: t.icon,
                     count:
                       t.id === unlockTargets[0]?.id && smeechViews.length
-                        ? smeechViews.length + smeechTraitViews.length
+                        ? smeechViews.length + lazy.counts.smeechTrait
                         : unlockViews.filter((v) => v.filterKey === t.id).length,
                   }))}
                 />
@@ -583,6 +617,17 @@ export default function CompExplorer({
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
             </p>
+          ) : !collabComps.length ? (
+            <p
+              role="status"
+              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
+            >
+              <span
+                aria-hidden
+                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+              />
+              Đang tải đội hình…
+            </p>
           ) : collabKey && !collabEmView && !collabPreview ? (
             <p
               role="status"
@@ -612,6 +657,18 @@ export default function CompExplorer({
           !picked ? (
             <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
               Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
+            </p>
+          ) : list.length === 0 &&
+            (tab === "ladder" ? !ladderViews.length : picked.length > 0 && !smeechTraitViews.length) ? (
+            <p
+              role="status"
+              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
+            >
+              <span
+                aria-hidden
+                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
+              />
+              Đang tải đội hình…
             </p>
           ) : comboKey && !comboViews && list.length === 0 ? (
             <p
@@ -1431,7 +1488,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           rows={v.board.rows}
           cols={v.board.cols}
           units={v.board.units}
-          fitHeight={250}
+          fitHeight={FIT}
           wrap={(id, node) => (
             <ChampHover key={id} id={id}>
               {node}
@@ -1467,6 +1524,10 @@ function withCoreItems(v: CompView, info: Record<string, ChampInfo>): CompView {
     },
   };
 }
+
+// bàn cờ vừa màn hình khi đầu khối đội hình nằm ngay dưới thanh dính (thanh điều hướng 53px + thanh tab ~64px),
+// chừa phần chú thích dưới bàn cờ
+const FIT = { top: 125, bottom: 56 };
 
 export function Panel({
   title,

@@ -109,7 +109,55 @@ const comps = top.map((g) => {
   };
 });
 
-const out = { setId, count: comps.length, comps };
+// Tier list trang bị và Lõi Nâng Cấp (bản mới nhất của từng loại). Lỗi mạng thì bỏ qua phần này, vẫn ghi đội hình.
+const TIER_KEYS = ["S", "A", "B", "C"];
+const getJson = async (url) => {
+  try {
+    const r = await fetch(url, { headers: { "User-Agent": "Mozilla/5.0 (TFTLore meta)", Accept: "application/json" } });
+    return r.ok ? await r.json() : null;
+  } catch {
+    return null;
+  }
+};
+/** Bản cập nhật gần nhất cho mỗi khóa (loại trang bị, hoặc bậc Lõi + vòng). */
+const latestBy = (list, key) => {
+  const m = new Map();
+  for (const x of list ?? []) if (!m.has(key(x)) || m.get(key(x)).updated < x.updated) m.set(key(x), x);
+  return m;
+};
+const tiersOf = (tier, known) =>
+  Object.fromEntries(TIER_KEYS.map((t) => [t, [...new Set((tier?.[t] ?? []).filter((id) => known.has(id)))]]));
+const itemsRaw = await getJson(`https://tftacademy.com/api/tierlist/items?set=${encodeURIComponent(setId)}`);
+const augsRaw = await getJson(`https://tftacademy.com/api/tierlist/augments?set=${encodeURIComponent(setId)}`);
+// craftables: trang bị thường, radiants: Ánh Sáng, ornns: Tạo Tác, emblems: Ấn
+const items = itemsRaw
+  ? Object.fromEntries(
+      [...latestBy(itemsRaw.items_tierlists, (x) => x.type)]
+        .map(([type, x]) => [type, tiersOf(x.tier, itemIds)])
+        .filter(([, t]) => Object.values(t).some((l) => l.length)),
+    )
+  : null;
+// Lõi: bậc 1 Bạc, 2 Vàng, 3 Kim Cương; vòng "All", "2-1", "3-2", "4-2"
+const augments = augsRaw
+  ? Object.fromEntries(
+      [...latestBy(augsRaw.augments_tierlists, (x) => `${x.augmenttier}|${x.stage}`)]
+        .map(([k, x]) => [k, tiersOf(x.tier, augIds)])
+        .filter(([, t]) => Object.values(t).some((l) => l.length)),
+    )
+  : null;
+const updatedOf = (raw, key) =>
+  (raw?.[key] ?? [])
+    .map((x) => x.updated)
+    .sort()
+    .at(-1) ?? null;
+
+const out = {
+  setId,
+  count: comps.length,
+  comps,
+  ...(items ? { items, itemsUpdated: updatedOf(itemsRaw, "items_tierlists") } : {}),
+  ...(augments ? { augments, augmentsUpdated: updatedOf(augsRaw, "augments_tierlists") } : {}),
+};
 const file = join(ROOT, `data/meta/set-${setId}.json`);
 const text = JSON.stringify(out, null, 1) + "\n";
 if (existsSync(file) && readFileSync(file, "utf8") === text) {

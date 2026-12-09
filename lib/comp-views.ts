@@ -113,10 +113,18 @@ export interface MetaComp extends CompBase {
   altBuilds?: { id: string; stars: number; items: string[] }[];
   augmentTypes?: string[];
 }
+/** Tier list: hạng S/A/B/C → danh sách id. */
+export type TierLists = Record<string, Record<"S" | "A" | "B" | "C", string[]>>;
 export interface MetaData {
   setId: string;
   count: number;
   comps: MetaComp[];
+  /** Trang bị theo loại: craftables (thường), radiants (Ánh Sáng), ornns (Tạo Tác), emblems (Ấn). */
+  items?: TierLists;
+  itemsUpdated?: string | null;
+  /** Lõi theo "bậc|vòng": bậc 1 Bạc, 2 Vàng, 3 Kim Cương; vòng All, 2-1, 3-2, 4-2. */
+  augments?: TierLists;
+  augmentsUpdated?: string | null;
 }
 
 export interface CompsData {
