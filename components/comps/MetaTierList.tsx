@@ -87,17 +87,22 @@ export default function MetaTierList({
                             clicked.current = true;
                             setSel(sel === g.key ? null : g.key);
                           }}
-                          className={`relative block rounded-lg p-0.5 transition ${
+                          className={`relative isolate block rounded-lg p-0.5 transition ${
                             sel === g.key ? "bg-amber-300/25 ring-2 ring-amber-300" : "hover:bg-white/[0.06]"
                           }`}
                         >
-                          {/* nhiều đội hình cùng chủ lực: các lớp lục giác xếp chồng phía sau */}
-                          {g.cards.length > 1 && (
-                            <span
-                              aria-hidden
-                              className="hex-v absolute top-0.5 left-2 h-[60px] w-[52px] bg-white/15"
-                              style={{ transform: "translateX(6px)" }}
-                            />
+                          {/* nhiều đội hình cùng chủ lực: chân dung mờ của các đội hình còn lại xếp phía sau */}
+                          {g.cards.slice(1, 3).map((x, k) =>
+                            x.lead ? (
+                              <span
+                                key={x.id}
+                                aria-hidden
+                                className="pointer-events-none absolute top-0.5 left-0.5 opacity-35"
+                                style={{ transform: `translateX(${(k + 1) * 9}px)`, zIndex: -1 - k }}
+                              >
+                                <HexPortrait name="" icon={x.lead.icon} cost={x.lead.cost} size={52} />
+                              </span>
+                            ) : null,
                           )}
                           <span className="relative block">
                             {c.lead ? (
@@ -106,26 +111,25 @@ export default function MetaTierList({
                               <span className="block h-[60px] w-[52px]" />
                             )}
                           </span>
-                          {c.badge && (
+                          {/* điều kiện để chơi: Ấn/Tạo Tác hoặc Lõi bắt buộc */}
+                          {c.condition && (
                             <Image
-                              src={c.badge.icon}
-                              alt=""
-                              width={18}
-                              height={18}
-                              className="absolute bottom-0 left-1/2 h-[18px] w-[18px] -translate-x-1/2 rounded-full bg-slate-950 p-0.5 ring-1 ring-white/30"
+                              src={c.condition.icon}
+                              alt={c.condition.name}
+                              width={20}
+                              height={20}
+                              className={`absolute bottom-0 left-1/2 h-5 w-5 -translate-x-1/2 bg-black ring-1 ${
+                                c.condition.kind === "augment"
+                                  ? "rounded-md ring-rose-300/80"
+                                  : "rounded-full ring-white/40"
+                              }`}
                             />
                           )}
-                          {g.cards.some((x) => x.hero) && (
+                          {c.subTier && (
                             <span
-                              aria-hidden
-                              className="absolute -top-1 -left-1 flex h-5 w-5 items-center justify-center rounded-full bg-rose-400 text-slate-950 ring-2 ring-slate-950"
+                              className={`absolute -top-1 -left-1 flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-black ring-2 ring-slate-950 ${TIER_CHIP[c.subTier] ?? "bg-white/30"}`}
                             >
-                              <IconAugHero className="h-3 w-3" />
-                            </span>
-                          )}
-                          {g.cards.length > 1 && (
-                            <span className="absolute -top-1 -right-1 flex h-5 min-w-5 items-center justify-center rounded-full bg-amber-300 px-1 text-[10px] font-bold text-slate-950">
-                              {g.cards.length}
+                              {c.subTier}
                             </span>
                           )}
                         </button>
@@ -184,11 +188,12 @@ function MetaGroup({ g, scroll, onClose }: { g: Group; scroll: boolean; onClose:
                   : "border-white/10 text-white/70 hover:border-white/30 hover:text-white"
               }`}
             >
-              <span className={`rounded-sm px-1 text-[10px] font-black ${TIER_CHIP[x.tier] ?? "bg-white/20"}`}>
-                {x.tier}
+              <span
+                className={`rounded-sm px-1 text-[10px] font-black ${TIER_CHIP[x.subTier ?? x.tier] ?? "bg-white/20"}`}
+              >
+                {x.subTier ?? x.tier}
               </span>
               {x.title}
-              {x.hero && <IconAugHero aria-label="Cần Lõi tướng" className="h-3.5 w-3.5 text-rose-300" />}
             </button>
           ))}
         </div>
@@ -221,7 +226,7 @@ function MetaDetail({ c }: { c: MetaCard }) {
   const extra = c.levelUp.filter((s) => s.level);
   return (
     <>
-      {c.hero && <HeroCondition a={c.hero} />}
+      {c.condition && <Condition a={c.condition} />}
       <div className="grid grid-cols-[minmax(0,1fr)] gap-3 lg:grid-cols-[16rem_minmax(0,1fr)] xl:grid-cols-[16rem_minmax(0,1fr)_15rem]">
         {/* cột trái: chủ lực + Lõi Nâng Cấp */}
         <div className="contents lg:grid lg:content-start lg:gap-3">
@@ -242,7 +247,10 @@ function MetaDetail({ c }: { c: MetaCard }) {
             </div>
           </section>
           {c.view.augments.length > 0 && (
-            <Panel title={c.hero ? "Lõi linh hoạt" : "Lõi Nâng Cấp"} className="order-last lg:order-none">
+            <Panel
+              title={c.condition?.kind === "augment" ? "Lõi linh hoạt" : "Lõi Nâng Cấp"}
+              className="order-last lg:order-none"
+            >
               <ul className="grid grid-cols-4 justify-items-center gap-2">
                 {c.view.augments.map((a) => (
                   <li key={a.id}>
@@ -408,21 +416,28 @@ function UnitRow({ list }: { list: MetaCard["early"] }) {
   );
 }
 
-/** Lõi tướng: điều kiện để chơi đội hình (phải nhận được Lõi này), tô màu riêng, tách khỏi các Lõi linh hoạt. */
-function HeroCondition({ a }: { a: NonNullable<MetaCard["hero"]> }) {
+/** Điều kiện để chơi đội hình: Ấn/Tạo Tác cần có, hoặc Lõi bắt buộc (Lõi tướng). Tách khỏi các Lõi linh hoạt. */
+function Condition({ a }: { a: NonNullable<MetaCard["condition"]> }) {
+  const label =
+    a.kind === "item" ? (a.name.startsWith("Ấn") ? "Ấn" : "Trang bị") : a.hero ? "Lõi tướng" : "Lõi Nâng Cấp";
+  const Icon = a.kind === "item" ? IconAugEmblem : IconAugHero;
+  const tone =
+    a.kind === "item"
+      ? "border-fuchsia-300/40 from-fuchsia-500/20 via-fuchsia-500/5 text-fuchsia-200"
+      : "border-rose-300/40 from-rose-500/20 via-rose-500/5 text-rose-200";
   return (
-    <div className="mb-3 flex items-center gap-3 rounded-xl border border-rose-300/40 bg-gradient-to-r from-rose-500/20 via-rose-500/5 to-transparent p-3">
+    <div className={`mb-3 flex items-center gap-3 rounded-xl border bg-gradient-to-r to-transparent p-3 ${tone}`}>
       <Image
         src={a.icon}
         alt={a.name}
         width={48}
         height={48}
-        className={`h-12 w-12 shrink-0 rounded-lg bg-black ${a.rarity ? RARITY[a.rarity].frame : "ring-2 ring-rose-300"}`}
+        className={`h-12 w-12 shrink-0 bg-black ${a.kind === "item" ? "rounded-lg ring-1 ring-white/30" : `rounded-lg ${a.rarity ? RARITY[a.rarity].frame : "ring-2 ring-rose-300"}`}`}
       />
       <div className="min-w-0">
-        <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide text-rose-200 uppercase">
-          <IconAugHero aria-hidden className="h-3.5 w-3.5" />
-          Điều kiện chơi: Lõi tướng
+        <p className="flex flex-wrap items-center gap-1.5 text-[11px] font-semibold tracking-wide uppercase">
+          <Icon aria-hidden className="h-3.5 w-3.5" />
+          Điều kiện chơi: {label}
           {a.rarity && (
             <span className={`rounded-sm border px-1.5 py-px normal-case ${RARITY[a.rarity].chip}`}>
               {RARITY[a.rarity].label}
@@ -430,7 +445,7 @@ function HeroCondition({ a }: { a: NonNullable<MetaCard["hero"]> }) {
           )}
         </p>
         <p className="font-display text-base font-bold text-white">{a.name}</p>
-        <p className="line-clamp-2 text-xs text-white/65">{a.description}</p>
+        {a.description && <p className="line-clamp-2 text-xs text-white/65">{a.description}</p>}
       </div>
     </div>
   );

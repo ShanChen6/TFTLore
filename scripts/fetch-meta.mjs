@@ -101,6 +101,14 @@ const comps = top.map((g) => {
     itemPriority: (g.carousel ?? []).map((i) => i.apiName).filter((i) => itemIds.has(i)),
     altBuilds: unitsWithItems(g.altBuilds),
     augmentTypes: g.augmentTypes ?? [],
+    // điều kiện để chơi (biểu tượng dưới chân dung trên tftacademy): Ấn/Tạo Tác hoặc Lõi bắt buộc
+    condition: itemIds.has(g.mainItem?.apiName)
+      ? { kind: "item", id: g.mainItem.apiName }
+      : augIds.has(g.mainAugment?.apiName)
+        ? { kind: "augment", id: g.mainAugment.apiName }
+        : null,
+    // hạng X (Tình huống) có hạng phụ: sticker 9/10/11 = A/B/C
+    subTier: g.tier === "X" ? ({ 9: "A", 10: "B", 11: "C", 12: "D" }[g.sticker] ?? null) : null,
     displayIndex: g.displayIndex ?? null,
     flex: [],
     positions: Object.fromEntries(board.map((u) => [u.id, u.pos])),
