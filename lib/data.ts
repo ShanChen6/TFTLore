@@ -2,6 +2,7 @@ import "server-only";
 import { existsSync, readFileSync } from "node:fs";
 import path from "node:path";
 import { cache } from "react";
+import { applyItemExtras } from "./item-extra";
 import type { ChampionUnlock, SetData, SetIndexEntry } from "./types";
 
 const DATA_DIR = path.join(process.cwd(), "data/sets");
@@ -26,6 +27,7 @@ export const getSet = cache((id: string): SetData | null => {
   if (unlocks) {
     for (const c of set.champions) if (unlocks[c.id]) c.unlock = unlocks[c.id];
   }
+  applyItemExtras(id, set);
   return set;
 });
 

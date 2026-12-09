@@ -1,7 +1,10 @@
 "use client";
 
 import Image from "next/image";
-import { useMemo, useState } from "react";
+import Link from "next/link";
+import { useMemo, useRef, useState } from "react";
+import { ChampionAvatar } from "@/components/ui";
+import type { ItemStats } from "@/lib/types";
 import HtmlText from "./HtmlText";
 import { useSetDetails } from "./useSetDetails";
 import type { ItemView } from "./view";
@@ -80,6 +83,14 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
 
   const [sel, setSelRaw] = useState<Selection>(components[0] ? { kind: "component", id: components[0].id } : null);
   const [touched, setTouched] = useState(false);
+  const panelRef = useRef<HTMLDivElement>(null);
+  // Chọn trang bị ở danh sách bên dưới: kéo khung chi tiết vào tầm nhìn nếu nó đang nằm ngoài màn hình.
+  const revealPanel = () => {
+    const el = panelRef.current;
+    if (!el) return;
+    const r = el.getBoundingClientRect();
+    if (r.top < 0 || r.top > window.innerHeight * 0.6) el.scrollIntoView({ behavior: "smooth", block: "start" });
+  };
   const setSel = (s: Selection) => {
     setTouched(true);
     setSelRaw(s);
@@ -109,7 +120,7 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
         </p>
       </div>
 
-      <div className="min-w-0 surface p-4">
+      <div ref={panelRef} className="min-w-0 scroll-mt-32 surface p-4">
         {sel?.kind === "component" && (
           <ComponentDetail
             component={byId.get(sel.id)!}
@@ -137,7 +148,10 @@ export default function ItemCombiner({ setId, items }: { setId: string; items: I
                       item={i}
                       size={40}
                       active={sel?.kind === "item" && sel.id === i.id}
-                      onClick={() => setSel({ kind: "item", id: i.id })}
+                      onClick={() => {
+                        setSel({ kind: "item", id: i.id });
+                        revealPanel();
+                      }}
                     />
                   </li>
                 ))}
@@ -262,6 +276,7 @@ function ComponentDetail({
           <p className="text-xs text-white/50">Mảnh trang bị cơ bản</p>
         </div>
       </div>
+      <StatChips stats={component.stats} />
       {html && (
         <p className="mt-2 text-sm text-white/70">
           <HtmlText html={html} />
@@ -302,6 +317,7 @@ function ItemDetail({ item, html, byId }: { item: ItemView; html: string | null;
           {item.isUnique && <p className="text-xs text-amber-300">Duy nhất – mỗi tướng chỉ giữ 1 món</p>}
         </div>
       </div>
+      <StatChips stats={item.stats} />
       {item.components.length > 0 && (
         <div className="mt-3 flex items-center gap-2 text-sm">
           {item.components.map((c, i) => (
@@ -319,9 +335,85 @@ function ItemDetail({ item, html, byId }: { item: ItemView; html: string | null;
         ) : html ? (
           <HtmlText html={html} />
         ) : (
-          <span className="text-white/55">Chưa có mô tả.</span>
+          <span className="text-white/55">{item.stats ? "Chỉ cộng chỉ số, không có hiệu ứng riêng." : "Chưa có mô tả."}</span>
         )}
       </p>
+      <ItemPicks item={item} />
+    </div>
+  );
+}
+
+const STAT_DEFS: { key: keyof ItemStats; label: string; pct?: boolean }[] = [
+  { key: "ad", label: "Sức Mạnh Công Kích", pct: true },
+  { key: "ap", label: "Sức Mạnh Phép Thuật" },
+  { key: "as", label: "Tốc Độ Đánh", pct: true },
+  { key: "crit", label: "Tỉ Lệ Chí Mạng", pct: true },
+  { key: "hp", label: "Máu" },
+  { key: "ar", label: "Giáp" },
+  { key: "mr", label: "Kháng Phép" },
+  { key: "mana", label: "Năng Lượng" },
+  { key: "manaRegen", label: "Hồi Năng Lượng" },
+  { key: "ov", label: "Hút Máu Toàn Phần", pct: true },
+  { key: "dr", label: "Chống Chịu", pct: true },
+];
+
+const fmt = (n: number) => n.toLocaleString("vi-VN", { maximumFractionDigits: 2 });
+
+/** Chỉ số cơ bản của trang bị dạng chip: "+10% Sức Mạnh Công Kích". */
+function StatChips({ stats }: { stats?: ItemStats }) {
+  const list = STAT_DEFS.filter((d) => typeof stats?.[d.key] === "number");
+  if (!list.length) return null;
+  return (
+    <ul className="mt-3 flex flex-wrap gap-1.5" aria-label="Chỉ số">
+      {list.map((d) => {
+        const v = stats![d.key]!;
+        return (
+          <li key={d.key} className="rounded-sm border border-white/10 bg-white/5 px-2 py-1 text-xs text-white/80">
+            <span className="font-semibold text-amber-200">
+              {v > 0 ? "+" : ""}
+              {fmt(v)}
+              {d.pct ? "%" : ""}
+            </span>{" "}
+            {d.label}
+          </li>
+        );
+      })}
+    </ul>
+  );
+}
+
+/** Tướng nên cầm trang bị này (ưu tiên thống kê đội hình, xếp theo hạng trung bình). */
+function ItemPicks({ item }: { item: ItemView }) {
+  if (!item.picks?.length) return null;
+  const artifact = /artifact|ornn/i.test(item.id);
+  const hasStats = item.picks.some((p) => p.avgPlace != null);
+  return (
+    <div className="mt-4 border-t border-white/10 pt-3">
+      <h4 className="text-sm font-semibold text-white/80">
+        {artifact ? "Tướng nên cầm Tạo Tác này" : "Tướng hợp với trang bị này"}
+      </h4>
+      {hasStats && <p className="mt-0.5 text-xs text-white/50">Xếp theo hạng trung bình của các bộ trang bị có món này.</p>}
+      <ul className="mt-2 grid gap-1 sm:grid-cols-2">
+        {item.picks.map((p) => (
+          <li key={p.href}>
+            <Link
+              href={p.href}
+              className="flex min-h-11 items-center gap-2 rounded-sm p-1 pr-2 text-sm hover:bg-white/5"
+            >
+              <ChampionAvatar name={p.name} icon={p.icon} cost={p.cost} size={36} />
+              <span className="min-w-0">
+                <span className="block truncate font-medium">{p.name}</span>
+                {p.avgPlace != null && (
+                  <span className="block text-xs text-white/55">
+                    Hạng TB {fmt(p.avgPlace)}
+                    {p.games ? ` · ${fmt(p.games)} trận` : ""}
+                  </span>
+                )}
+              </span>
+            </Link>
+          </li>
+        ))}
+      </ul>
     </div>
   );
 }

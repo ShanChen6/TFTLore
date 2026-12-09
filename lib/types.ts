@@ -84,6 +84,25 @@ export interface Item {
   icon: string;
   /** Giá trị biến (@Tên@) trong mô tả trang bị. */
   variables: Record<string, number | null>;
+  /** Chỉ số cơ bản (gắn lúc đọc dữ liệu, xem lib/item-extra.ts). */
+  stats?: ItemStats;
+  /** apiName tướng hợp với trang bị (nguồn ngoài, dùng khi thiếu dữ liệu đội hình). */
+  recommended?: string[];
+}
+
+/** Chỉ số cơ bản của trang bị. ad/as/crit/ov/dr tính theo %, còn lại là số cộng thẳng. */
+export interface ItemStats {
+  ad?: number;
+  ap?: number;
+  as?: number;
+  crit?: number;
+  hp?: number;
+  ar?: number;
+  mr?: number;
+  mana?: number;
+  manaRegen?: number;
+  ov?: number;
+  dr?: number;
 }
 
 export interface SetData {
