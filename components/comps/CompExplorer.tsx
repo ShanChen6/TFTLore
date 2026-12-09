@@ -26,9 +26,10 @@ import type { ChampInfo } from "@/lib/champ-info";
 import { ChampHover, ChampHoverProvider, useChampInfo } from "./ChampHover";
 import Pagination from "../ui/Pagination";
 import Segmented from "../ui/Segmented";
-import { FilterPanel, FilterRow } from "../ui/FilterPanel";
+import { FilterPanel } from "../ui/FilterPanel";
+import MultiSelect, { type MultiSelectProps } from "../ui/MultiSelect";
 import Select from "../ui/Select";
-import { IconBuilder, IconChevronDown, IconComps, IconLock } from "../ui/icons";
+import { IconAugEmblem, IconBuilder, IconChevronDown, IconClose, IconComps, IconLock } from "../ui/icons";
 
 type Tab = "trait" | "ladder" | "smeech" | "collab";
 type RarityFilter = "all" | "1" | "2" | "3";
@@ -167,8 +168,6 @@ export default function CompExplorer({
   }, [picker, tab, lazy.emblems, traitFilters]);
   // Collab: Ấn đang có (0–3 Ấn ngẫu nhiên), tính lộ trình trên trình duyệt
   const [collabEm, setCollabEm] = useState<string[]>([]);
-  const toggleCollabEm = (id: string) =>
-    setCollabEm((cur) => (cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_EMBLEMS)));
   const collabBase = useMemo(
     () =>
       tab !== "collab" || !collabSel
@@ -186,12 +185,6 @@ export default function CompExplorer({
     const ok = sel.filter((id) => emblemOptions.some((o) => o.id === id));
     return ok.length ? ok : null;
   }, [picker, sel, allowNone, emblemOptions]);
-  const toggleEmblem = (id: string) => {
-    const cur = sel ?? [];
-    const next = cur.includes(id) ? cur.filter((x) => x !== id) : [...cur, id].slice(-MAX_EMBLEMS);
-    setSel(next.length ? next : null);
-    setClosed(null);
-  };
 
   // Tổ hợp từ 2 Ấn (Thứ Hạng, Smeech) và Collab có Ấn: tính trong Web Worker (lib/comp-engine.mjs).
   // usePlan: kết quả tìm nhanh hiện ngay, kết quả tìm kỹ thay vào sau và được lưu lại trong trình duyệt.
@@ -368,6 +361,321 @@ export default function CompExplorer({
     keepView,
   ]);
 
+  // ---- Bộ chọn nằm ngay trong khung đề xuất (Thứ Hạng Tộc Hệ, Smeech, Collab): đổi Ấn, cấp, nhóm không cần cuộn lên
+  const [emblemOpen, setEmblemOpen] = useState(false);
+  const [champOpen, setChampOpen] = useState(false);
+  const [showAllGroups, setShowAllGroups] = useState(false);
+  // tướng mang Collab đang thấy trong shop: lọc dần 40 nhóm, còn 1 nhóm thì tự chọn
+  const [collabChamps, setCollabChamps] = useState<string[]>([]);
+  const collabAll = useMemo(() => {
+    const m = new Map<string, ChampMini>();
+    for (const g of collabGroups) for (const c of g.champions) m.set(c.id, c);
+    return [...m.values()].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
+  }, [collabGroups]);
+  const groupHas = (g: (typeof collabGroups)[number], ids: string[]) =>
+    ids.every((id) => g.champions.some((c) => c.id === id));
+  const collabMatches = collabGroups.filter((g) => groupHas(g, collabChamps));
+  const collabPossible = new Set(collabMatches.flatMap((g) => g.champions.map((c) => c.id)));
+  const onCollabChamps = (ids: string[]) => {
+    setCollabChamps(ids);
+    const left = collabGroups.filter((g) => groupHas(g, ids));
+    if (ids.length && left.length === 1) {
+      setCollabSel(left[0].id);
+      setChampOpen(false);
+    }
+  };
+  const chosenGroup = collabGroups.find((g) => g.id === collabSel);
+  const groupLabel = (g: (typeof collabGroups)[number]) =>
+    `Nhóm ${g.index}: ${g.champions
+      .slice(0, 3)
+      .map((c) => c.name)
+      .join(", ")}${g.champions.length > 3 ? "…" : ""}`;
+
+  const emblemSelect = (value: string[], onChange: (ids: string[]) => void, extra?: Partial<MultiSelectProps>) => (
+    <MultiSelect
+      label={tab === "collab" ? "Ấn đang có" : "Ấn ban đầu"}
+      prefix="Ấn"
+      placeholder={tab === "collab" ? "Chưa có" : "Chưa chọn"}
+      options={emblemOptions.map((o) => ({ value: o.id, label: o.name, icon: o.icon }))}
+      value={value}
+      onChange={onChange}
+      max={MAX_EMBLEMS}
+      search
+      className="w-full sm:w-auto sm:min-w-52"
+      {...extra}
+    />
+  );
+
+  const toolbar =
+    tab === "collab" ? (
+      <CompToolbar
+        hint={
+          chosenGroup ? (
+            <span className="hidden items-center gap-1 lg:inline-flex">
+              {chosenGroup.champions.map((c) => (
+                <ChampHover key={c.id} id={c.id}>
+                  <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={26} />
+                </ChampHover>
+              ))}
+            </span>
+          ) : undefined
+        }
+      >
+        <MultiSelect
+          label="Tướng mang Collab trong shop"
+          prefix="Tướng"
+          placeholder="đang có Collab trong shop"
+          options={collabAll.map((c) => ({
+            value: c.id,
+            label: c.name,
+            group: `${c.cost} vàng`,
+            disabled: !collabPossible.has(c.id),
+            visual: <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} />,
+          }))}
+          value={collabChamps}
+          onChange={onCollabChamps}
+          search
+          hint="Bấm tướng đang mang Collab trong shop. Thường 1–2 tướng là đủ để tìm ra nhóm của trận, còn 1 nhóm thì tự chọn."
+          open={champOpen}
+          onOpenChange={setChampOpen}
+          className="w-full sm:w-auto sm:min-w-56"
+        />
+        <Select
+          align="left"
+          prefix="Nhóm"
+          label="Nhóm Collab"
+          className="w-full sm:w-auto sm:min-w-60"
+          value={collabSel ?? ""}
+          onChange={(id) => setCollabSel(id || null)}
+          options={[
+            { value: "", label: collabChamps.length ? `Còn ${collabMatches.length} nhóm` : "Chưa chọn" },
+            ...(collabChamps.length ? collabMatches : collabGroups)
+              .concat(chosenGroup && !collabMatches.includes(chosenGroup) ? [chosenGroup] : [])
+              .map((g) => ({ value: g.id, label: groupLabel(g), icon: g.champions[0]?.icon })),
+          ]}
+        />
+        {collabSel && lazy.collabDmg && (
+          <Select
+            align="left"
+            prefix="Đồ"
+            label="Hướng đồ đầu trận"
+            className="w-full sm:w-auto sm:min-w-52"
+            value={collabMode}
+            onChange={setCollabDmg}
+            options={[
+              { value: "ap", label: "Đồ phép" },
+              { value: "ad", label: "Vật lý đánh xa" },
+              { value: "bruiser", label: "Đấu sĩ vật lý" },
+              // tướng Collab 4–5 vàng của nhóm đang chọn làm chủ lực cấp 8–9
+              ...groupCarries.map((c) => ({ value: `carry-${c.id}`, label: `Chủ lực ${c.name}`, icon: c.icon })),
+            ]}
+          />
+        )}
+        {collabSel &&
+          emblemSelect(collabEm, (ids) => setCollabEm(ids), {
+            hint: "Có Ấn từ Lõi hoặc ghép thì chọn Ấn đó, lộ trình tính lại để dùng Ấn mở khóa Smeech sớm hơn và giữ thêm Jazz.",
+          })}
+        {(collabSel || collabChamps.length > 0) && (
+          <ClearButton
+            onClick={() => {
+              setCollabChamps([]);
+              setCollabEm([]);
+              setCollabSel(null);
+            }}
+          >
+            Đổi nhóm
+          </ClearButton>
+        )}
+      </CompToolbar>
+    ) : picker ? (
+      <CompToolbar
+        hint={
+          tab === "ladder" ? "Lõi tặng 1 Ấn ngẫu nhiên. Mốc thưởng 2 đến 10, rồi 13 Tộc/Hệ không độc nhất." : undefined
+        }
+      >
+        {emblemSelect(
+          picked ?? [],
+          (ids) => {
+            setSel(ids.length ? ids : null);
+            setClosed(null);
+          },
+          {
+            open: emblemOpen,
+            onOpenChange: setEmblemOpen,
+            hint: `Chọn 1 đến ${MAX_EMBLEMS} Ấn. Từ 2 Ấn, đội hình được tính ngay trên trình duyệt.`,
+            special: allowNone
+              ? {
+                  label: "Không có Ấn",
+                  active: picked?.length === 0,
+                  onSelect: () => {
+                    setSel([]);
+                    setClosed(null);
+                  },
+                }
+              : undefined,
+          },
+        )}
+        {tab === "ladder" && (
+          <Select
+            align="left"
+            prefix="Cấp"
+            label="Cấp độ"
+            className="w-full sm:w-32"
+            value={level}
+            onChange={setLevel}
+            options={[
+              { value: "10" as const, label: "10" },
+              { value: "9" as const, label: "9" },
+            ]}
+          />
+        )}
+        {keepOn && planner && (
+          <MultiSelect
+            label="Tướng đang có"
+            prefix="Giữ"
+            placeholder="Tướng đang có"
+            options={planner.set.champions
+              .filter((c) => c.cost > 0 && !c.unlock)
+              .sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"))
+              .map((c) => ({
+                value: c.id,
+                label: c.name,
+                group: `${c.cost} vàng`,
+                visual: <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} />,
+              }))}
+            value={keep}
+            onChange={(ids) => {
+              setKeep(ids);
+              setOpen("");
+            }}
+            max={KEEP_MAX}
+            search
+            hint={`Chọn tối đa ${KEEP_MAX} tướng bạn đang có (đã lên 2 sao, ra nhiều trong shop…). Lõi mở khóa giữ các tướng này, các ô còn lại tự đề xuất.`}
+            className="w-full sm:w-auto sm:min-w-52"
+          />
+        )}
+        {sel !== null && (
+          <ClearButton
+            onClick={() => {
+              setSel(null);
+              setClosed(null);
+              setKeep([]);
+            }}
+          >
+            Bỏ chọn
+          </ClearButton>
+        )}
+      </CompToolbar>
+    ) : null;
+
+  // Khung đề xuất khi chưa có đội hình để hiện (chưa chọn Ấn / nhóm, đang tải, đang tính)
+  let emptyBody: React.ReactNode = null;
+  if (tab === "collab") {
+    if (!collabSel)
+      emptyBody =
+        collabChamps.length > 0 || showAllGroups ? (
+          <div className="space-y-3 p-3 sm:p-4">
+            <div className="flex flex-wrap items-center gap-2 text-xs text-white/60">
+              {collabChamps.length ? (
+                <span>
+                  Còn <b className="font-semibold text-white">{collabMatches.length}</b>/{collabGroups.length} nhóm có{" "}
+                  {collabChamps.map((id) => collabAll.find((c) => c.id === id)?.name).join(", ")}. Chọn thêm tướng hoặc
+                  bấm vào nhóm của trận.
+                </span>
+              ) : (
+                <span>Cả {collabGroups.length} nhóm Collab. Bấm vào nhóm của trận.</span>
+              )}
+              {!collabChamps.length && (
+                <button
+                  type="button"
+                  onClick={() => setShowAllGroups(false)}
+                  className="rounded-sm border border-white/15 px-2 py-1 text-white/70 transition hover:border-white/30 hover:text-white"
+                >
+                  Ẩn danh sách
+                </button>
+              )}
+            </div>
+            <GroupCards
+              groups={collabChamps.length ? collabMatches : collabGroups}
+              marked={collabChamps}
+              onPick={setCollabSel}
+            />
+          </div>
+        ) : (
+          <GhostComp
+            title="Tìm nhóm Collab của trận"
+            text={
+              <>
+                Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Chọn tướng
+                đang mang Collab trong shop để tìm nhóm. Lộ trình: <b className="text-white/80">cấp 7</b> bàn thủ chắc,
+                tích lượt truyền cảm hứng cho Sona; <b className="text-white/80">cấp 8–9</b> mở khóa Smeech;{" "}
+                <b className="text-white/80">cấp 10</b> mở khóa Sona rồi chơi exodia + Jazz.
+              </>
+            }
+            actions={
+              <>
+                <button type="button" onClick={() => setChampOpen(true)} className={CTA}>
+                  Chọn tướng Collab
+                </button>
+                <button type="button" onClick={() => setShowAllGroups(true)} className={CTA_GHOST}>
+                  Xem cả {collabGroups.length} nhóm
+                </button>
+              </>
+            }
+          />
+        );
+    else if (!collabComps.length) emptyBody = <LoadingBody>Đang tải đội hình…</LoadingBody>;
+    else if (collabKey && !collabEmView && !collabPreview)
+      emptyBody = <LoadingBody>Đang tính lộ trình với {collabEm.length} Ấn đã chọn…</LoadingBody>;
+    else if (!list.length) emptyBody = <EmptyText>Chưa có đội hình cho nhóm này.</EmptyText>;
+  } else if (picker) {
+    if (!picked)
+      emptyBody = (
+        <GhostComp
+          title={tab === "ladder" ? "Bạn nhận được Ấn nào?" : "Bạn đang có Ấn nào?"}
+          text={
+            tab === "ladder"
+              ? "Lõi Thứ Hạng Tộc Hệ tặng 1 Ấn ngẫu nhiên. Chọn Ấn đó (thêm tối đa 2 Ấn nếu có) để xem lộ trình đầu, giữa và cuối trận cùng các mốc thưởng."
+              : "Chọn Ấn để xem đội hình mở khóa Smeech theo từng cấp. Chưa có Ấn thì chọn Không có Ấn, có thể giữ lại các tướng bạn đang có."
+          }
+          actions={
+            <>
+              <button type="button" onClick={() => setEmblemOpen(true)} className={CTA}>
+                Chọn Ấn
+              </button>
+              {allowNone && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSel([]);
+                    setClosed(null);
+                  }}
+                  className={CTA_GHOST}
+                >
+                  Không có Ấn
+                </button>
+              )}
+            </>
+          }
+        />
+      );
+    else if (comboKey && !comboViews && list.length === 0)
+      emptyBody = <LoadingBody>Đang tính đội hình cho {picked.length} Ấn đã chọn…</LoadingBody>;
+    else if (list.length === 0)
+      emptyBody =
+        tab === "ladder" ? (
+          !ladderViews.length ? (
+            <LoadingBody>Đang tải đội hình…</LoadingBody>
+          ) : (
+            <EmptyText>Chưa có đội hình cho Ấn này ở cấp {level}.</EmptyText>
+          )
+        ) : picked.length > 0 && !smeechTraitViews.length ? (
+          <LoadingBody>Đang tải đội hình…</LoadingBody>
+        ) : (
+          <EmptyText>Chưa có đội hình cho lựa chọn này.</EmptyText>
+        );
+  }
+
   const rarityCount = (r: string) => traitViews.filter((v) => (r === "all" ? true : String(v.rarity) === r)).length;
 
   return (
@@ -419,48 +727,17 @@ export default function CompExplorer({
               },
             ]}
           />
-          <FilterPanel
-            search={
-              !picker && tab !== "collab" ? (
+          {tab === "trait" && (
+            <FilterPanel
+              search={
                 <SearchInput
                   label="Tìm đội hình"
                   value={q}
                   onChange={setQ}
                   placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
                 />
-              ) : undefined
-            }
-            selects={
-              tab === "collab" ? (
-                collabSel ? (
-                  <>
-                    {lazy.collabDmg && (
-                      <Segmented
-                        size="sm"
-                        label="Hướng đồ"
-                        className="col-span-2"
-                        value={collabMode}
-                        onChange={setCollabDmg}
-                        options={[
-                          { value: "ap", label: "Đồ phép" },
-                          { value: "ad", label: "Đồ vật lý (đánh xa)" },
-                          { value: "bruiser", label: "Đồ đấu sĩ vật lý" },
-                          // tướng Collab 4–5 vàng của nhóm đang chọn làm chủ lực cấp 8–9
-                          ...groupCarries.map((c) => ({
-                            value: `carry-${c.id}`,
-                            label: (
-                              <span className="inline-flex items-center gap-1.5">
-                                <Image src={c.icon} alt="" width={20} height={20} className="h-5 w-5 rounded-full" />
-                                Chủ lực {c.name}
-                              </span>
-                            ),
-                          })),
-                        ]}
-                      />
-                    )}
-                  </>
-                ) : undefined
-              ) : tab === "trait" ? (
+              }
+              selects={
                 <>
                   <Select
                     align="left"
@@ -502,20 +779,36 @@ export default function CompExplorer({
                     ]}
                   />
                 </>
-              ) : tab === "ladder" ? (
-                <Select
-                  align="left"
-                  prefix="Cấp"
-                  label="Cấp độ"
-                  className="col-span-2 sm:w-36"
-                  value={level}
-                  onChange={setLevel}
-                  options={[
-                    { value: "10" as const, label: "10" },
-                    { value: "9" as const, label: "9" },
-                  ]}
-                />
-              ) : (
+              }
+              count={
+                <>
+                  <b className="font-semibold text-white">{list.length}</b> đội hình
+                </>
+              }
+              onReset={
+                rarity !== "all" || trait !== "all" || q
+                  ? () => {
+                      setRarity("all");
+                      setTrait("all");
+                      setQ("");
+                    }
+                  : undefined
+              }
+            />
+          )}
+          {tab === "smeech" && (
+            <FilterPanel
+              search={
+                !isSmeech ? (
+                  <SearchInput
+                    label="Tìm đội hình"
+                    value={q}
+                    onChange={setQ}
+                    placeholder="Tìm theo Lõi, tướng, Tộc/Hệ…"
+                  />
+                ) : undefined
+              }
+              selects={
                 <Select
                   align="left"
                   prefix="Tướng"
@@ -536,221 +829,83 @@ export default function CompExplorer({
                         : unlockViews.filter((v) => v.filterKey === t.id).length,
                   }))}
                 />
-              )
-            }
-            count={
-              picker || tab === "collab" ? undefined : (
-                <>
-                  <b className="font-semibold text-white">{list.length}</b> đội hình
-                </>
-              )
-            }
-            onReset={
-              tab === "collab"
-                ? undefined // đã có nút "Đổi nhóm" và "Bỏ lọc" trong phần chọn nhóm
-                : picker
-                  ? sel?.length
-                    ? () => {
-                        setSel(null);
-                        setClosed(null);
-                      }
-                    : undefined
-                  : rarity !== "all" || trait !== "all" || q
-                    ? () => {
-                        setRarity("all");
-                        setTrait("all");
-                        setQ("");
-                      }
-                    : undefined
-            }
-          >
-            {tab === "ladder" && (
-              <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
-                Lõi tặng 1 Ấn ngẫu nhiên. Chọn Ấn bạn nhận được để xem đội hình đầu, giữa và cuối trận. Mốc thưởng 2 đến
-                10, rồi 13 Tộc/Hệ.
-              </p>
-            )}
-            {tab === "smeech" && targetInfo?.condition && (
-              <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
-                <span className="text-white/75">Điều kiện mở khóa:</span> {targetInfo.condition}{" "}
-                {isSmeech
-                  ? "Chọn Ấn bạn đang có để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
-                  : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
-              </p>
-            )}
-            {tab === "collab" && (
-              <>
-                {!collabSel && (
-                  <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
-                    Mỗi trận có 1 trong {collabGroups.length} nhóm tướng mang Collab, mọi người chơi thấy chung. Bấm vào
-                    tướng đang mang Collab để tìm nhóm của trận. Chọn loại đồ đầu trận (phép, vật lý đánh xa, đấu sĩ vật
-                    lý): tướng giữ đồ hộ ở đầu và giữa trận cùng loại đồ với chủ lực cấp 9 để chuyển đồ nguyên vẹn. Lộ
-                    trình: <span className="text-white/75">cấp 7</span> bàn thủ chắc, đưa nhiều tướng Collab ra sân để
-                    tích lượt truyền cảm hứng cho Sona (không cần kích mốc Collab),{" "}
-                    <span className="text-white/75">cấp 8–9</span> mở khóa Smeech từ chính bàn đó,{" "}
-                    <span className="text-white/75">cấp 10</span> mở khóa Sona rồi chơi exodia + Jazz cùng Smeech.
-                  </p>
-                )}
-                <FilterRow label="Nhóm Collab">
-                  <CollabPicker groups={collabGroups} value={collabSel} onChange={setCollabSel} />
-                </FilterRow>
-                {collabSel && (
-                  <FilterRow label="Ấn đang có">
-                    <div className="space-y-2 sm:pt-1">
-                      <p className="text-xs text-white/55">
-                        Có Ấn từ Lõi hoặc ghép thì chọn Ấn đó, lộ trình tính lại để dùng Ấn mở khóa Smeech sớm hơn và
-                        giữ thêm Jazz.
-                      </p>
-                      <EmblemPicker options={emblemOptions} value={collabEm} onToggle={toggleCollabEm} />
-                    </div>
-                  </FilterRow>
-                )}
-              </>
-            )}
-            {picker && (
-              <FilterRow label="Ấn ban đầu">
-                <EmblemPicker
-                  options={emblemOptions}
-                  value={picked}
-                  onToggle={toggleEmblem}
-                  onNone={
-                    allowNone
-                      ? () => {
-                          setSel([]);
-                          setClosed(null);
-                        }
-                      : undefined
-                  }
-                />
-              </FilterRow>
-            )}
-            {keepOn && planner && (
-              <FilterRow label="Tướng đang có">
-                <KeepPicker
-                  champions={planner.set.champions.filter((c) => c.cost > 0 && !c.unlock)}
-                  value={keep}
-                  onChange={(ids) => {
-                    setKeep(ids);
-                    setOpen("");
-                  }}
-                />
-              </FilterRow>
-            )}
-          </FilterPanel>
+              }
+              count={
+                isSmeech ? undefined : (
+                  <>
+                    <b className="font-semibold text-white">{list.length}</b> đội hình
+                  </>
+                )
+              }
+              onReset={
+                !isSmeech && (trait !== "all" || q)
+                  ? () => {
+                      setTrait("all");
+                      setQ("");
+                    }
+                  : undefined
+              }
+            >
+              {targetInfo?.condition && (
+                <p className="px-3 py-2.5 text-xs leading-relaxed text-white/55">
+                  <span className="text-white/75">Điều kiện mở khóa:</span> {targetInfo.condition}{" "}
+                  {isSmeech
+                    ? "Chọn Ấn bạn đang có ngay trong khung đề xuất bên dưới để xem đội hình đầu, giữa trận, trước và sau khi mở khóa."
+                    : "Chọn bước trên thanh để xem đội hình trước và sau khi mở khóa."}
+                </p>
+              )}
+            </FilterPanel>
+          )}
         </div>
 
-        {(pending || refining) && list.length > 0 && (
-          <p role="status" className="mt-4 flex items-center gap-2 text-xs text-white/55">
-            <span
-              aria-hidden
-              className="h-3 w-3 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
-            />
-            {pending
-              ? tab === "collab"
-                ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
-                : keepKey
-                  ? `Đang dựng lõi mở khóa quanh ${keepNames || "tướng đã chọn"}. Bên dưới là các phương án có sẵn các tướng này…`
-                  : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
-              : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
-          </p>
-        )}
-        {tab === "collab" ? (
-          !collabSel ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
-              Chọn nhóm tướng Collab của trận ở trên để xem đội hình đề xuất.
-            </p>
-          ) : !collabComps.length ? (
-            <p
-              role="status"
-              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
-            >
-              <span
-                aria-hidden
-                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
-              />
-              Đang tải đội hình…
-            </p>
-          ) : collabKey && !collabEmView && !collabPreview ? (
-            <p
-              role="status"
-              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
-            >
-              <span
-                aria-hidden
-                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
-              />
-              Đang tính lộ trình với {collabEm.length} Ấn đã chọn…
-            </p>
-          ) : (
-            <ul className="mt-4 space-y-3">
-              {list.map((v) => (
-                <li key={v.id}>
-                  <CompRow
-                    key={v.id}
-                    view={v}
-                    open={closed !== v.id}
-                    onToggle={() => setClosed(closed === v.id ? null : v.id)}
-                  />
-                </li>
-              ))}
-            </ul>
-          )
-        ) : picker ? (
-          !picked ? (
-            <p className="mt-4 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60">
-              Chọn Ấn ban đầu ở trên để xem đội hình đề xuất.
-            </p>
-          ) : list.length === 0 &&
-            (tab === "ladder" ? !ladderViews.length : picked.length > 0 && !smeechTraitViews.length) ? (
-            <p
-              role="status"
-              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
-            >
-              <span
-                aria-hidden
-                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
-              />
-              Đang tải đội hình…
-            </p>
-          ) : comboKey && !comboViews && list.length === 0 ? (
-            <p
-              role="status"
-              className="mt-4 flex items-center justify-center gap-2 rounded-2xl border border-dashed border-white/15 p-8 text-center text-sm text-white/60"
-            >
-              <span
-                aria-hidden
-                className="h-4 w-4 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300"
-              />
-              Đang tính đội hình cho {picked.length} Ấn đã chọn…
-            </p>
-          ) : (
-            <ul className="mt-4 space-y-3">
-              {list.map((v) => (
-                <li key={v.id}>
-                  {list.length > 1 ? (
-                    // nhiều phương án (Smeech không cần Ấn): mở sẵn phương án đầu, bấm để xem phương án khác
-                    <CompRow
-                      view={v}
-                      open={(open === "-" ? null : list.some((x) => x.id === open) ? open : list[0].id) === v.id}
-                      onToggle={() =>
-                        setOpen(
-                          open === v.id || (!list.some((x) => x.id === open) && open !== "-" && v.id === list[0].id)
-                            ? "-"
-                            : v.id,
-                        )
-                      }
-                    />
-                  ) : (
-                    <CompRow
-                      view={v}
-                      open={closed !== v.id}
-                      onToggle={() => setClosed(closed === v.id ? null : v.id)}
-                    />
-                  )}
-                </li>
-              ))}
-            </ul>
-          )
+        {picker || tab === "collab" ? (
+          <div className="mt-4 space-y-3">
+            {(pending || refining) && list.length > 0 && (
+              <p role="status" className="flex items-center gap-2 text-xs text-white/55">
+                <Spinner small />
+                {pending
+                  ? tab === "collab"
+                    ? "Bản xem trước: Ấn được đeo lên lộ trình có sẵn. Đang tìm đội hình tối ưu cho Ấn đã chọn…"
+                    : keepKey
+                      ? `Đang dựng lõi mở khóa quanh ${keepNames || "tướng đã chọn"}. Bên dưới là các phương án có sẵn các tướng này…`
+                      : `Đang hiện đội hình có sẵn của Ấn đầu tiên. Đang tính đội hình cho ${picked?.length ?? 0} Ấn đã chọn…`
+                  : "Đây là kết quả tìm nhanh. Đang tìm kỹ hơn, có đội hình tốt hơn sẽ tự thay vào."}
+              </p>
+            )}
+            {emptyBody ? (
+              <EmptyCompCard toolbar={toolbar}>{emptyBody}</EmptyCompCard>
+            ) : (
+              <ul className="space-y-3">
+                {list.map((v, i) => (
+                  <li key={v.id}>
+                    {list.length > 1 && tab !== "collab" ? (
+                      // nhiều phương án (Smeech không cần Ấn): mở sẵn phương án đầu, bấm để xem phương án khác
+                      <CompRow
+                        view={v}
+                        toolbar={i === 0 ? toolbar : undefined}
+                        open={(open === "-" ? null : list.some((x) => x.id === open) ? open : list[0].id) === v.id}
+                        onToggle={() =>
+                          setOpen(
+                            open === v.id || (!list.some((x) => x.id === open) && open !== "-" && v.id === list[0].id)
+                              ? "-"
+                              : v.id,
+                          )
+                        }
+                      />
+                    ) : (
+                      <CompRow
+                        key={v.id}
+                        view={v}
+                        toolbar={i === 0 ? toolbar : undefined}
+                        open={closed !== v.id}
+                        onToggle={() => setClosed(closed === v.id ? null : v.id)}
+                      />
+                    )}
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
         ) : (
           <p ref={top} aria-hidden className="mt-4 scroll-mt-24" />
         )}
@@ -779,255 +934,180 @@ export default function CompExplorer({
   );
 }
 
-/**
- * Chọn nhóm Collab của trận: lưới ảnh tướng (viền màu theo giá) như shop trong game.
- * Bấm tướng đang mang Collab để lọc dần: tướng không chung nhóm mờ đi, các nhóm còn khớp hiện thành thẻ bên dưới,
- * còn đúng 1 nhóm thì tự chọn.
- */
-function CollabPicker({
-  groups,
-  value,
-  onChange,
-}: {
-  groups: { index: number; id: string; champions: ChampMini[] }[];
-  value: string | null;
-  onChange: (id: string | null) => void;
-}) {
-  const [picked, setPicked] = useState<string[]>([]);
-  const [showAll, setShowAll] = useState(false);
-  const all = useMemo(() => {
-    const m = new Map<string, ChampMini>();
-    for (const g of groups) for (const c of g.champions) m.set(c.id, c);
-    return [...m.values()].sort((a, b) => a.cost - b.cost || a.name.localeCompare(b.name, "vi"));
-  }, [groups]);
-  // mỗi bậc giá một hàng, giống shop trong game
-  const byCost = [...new Set(all.map((c) => c.cost))].map((cost) => ({
-    cost,
-    champs: all.filter((c) => c.cost === cost),
-  }));
-  const matches = (g: (typeof groups)[number], ids: string[]) =>
-    ids.every((id) => g.champions.some((c) => c.id === id));
-  const shown = groups.filter((g) => matches(g, picked));
-  // tướng còn có thể chọn thêm (có trong ít nhất một nhóm còn khớp)
-  const possible = new Set(shown.flatMap((g) => g.champions.map((c) => c.id)));
-  const toggle = (id: string) => {
-    const next = picked.includes(id) ? picked.filter((x) => x !== id) : [...picked, id];
-    setPicked(next);
-    const left = groups.filter((g) => matches(g, next));
-    if (next.length && left.length === 1) onChange(left[0].id);
-  };
-  const chosen = groups.find((g) => g.id === value);
-  // đã chọn nhóm: thu gọn thành một thanh
-  if (chosen)
-    return (
-      <div className="flex flex-wrap items-center gap-x-3 gap-y-2 sm:pt-1">
-        <span className="text-xs font-bold text-amber-200 tabular-nums">Nhóm {chosen.index}</span>
-        <span className="flex flex-wrap gap-1">
-          {chosen.champions.map((c) => (
-            <ChampHover key={c.id} id={c.id}>
-              <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={34} highlight={picked.includes(c.id)} />
-            </ChampHover>
-          ))}
-        </span>
-        <span className="hidden text-xs text-white/60 md:inline">{chosen.champions.map((c) => c.name).join(", ")}</span>
-        <button
-          type="button"
-          onClick={() => {
-            setPicked([]);
-            onChange(null);
-          }}
-          className="ml-auto flex min-h-9 items-center rounded-md border border-white/15 px-3 text-xs text-white/75 transition hover:border-amber-300/60 hover:text-amber-100"
-        >
-          Đổi nhóm
-        </button>
-      </div>
-    );
-  const cards = picked.length > 0 || showAll ? shown : [];
+const CTA =
+  "inline-flex min-h-10 items-center gap-1.5 rounded-sm bg-amber-300 px-4 text-sm font-semibold text-slate-950 transition hover:bg-amber-200";
+const CTA_GHOST =
+  "inline-flex min-h-10 items-center gap-1.5 rounded-sm border border-white/15 px-4 text-sm text-white/80 transition hover:border-white/35 hover:text-white";
+
+/** Thanh chọn đầu khung đề xuất: Ấn, cấp, nhóm Collab… luôn nằm ngay trên đội hình đang xem. */
+function CompToolbar({ children, hint }: { children: React.ReactNode; hint?: React.ReactNode }) {
   return (
-    <div className="space-y-3 sm:pt-1">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-white/55">
-        <span>
-          {picked.length ? (
-            <>
-              Còn <b className="font-semibold text-white">{shown.length}</b>/{groups.length} nhóm có{" "}
-              {picked.map((id) => all.find((c) => c.id === id)?.name).join(", ")}
-            </>
-          ) : (
-            "Bấm vào tướng đang mang Collab trong shop. Thường 1–2 tướng là đủ để tìm ra nhóm của trận."
-          )}
-        </span>
-        {picked.length > 0 && (
-          <button
-            type="button"
-            onClick={() => setPicked([])}
-            className="rounded-sm border border-white/15 px-2 py-1 text-white/70 transition hover:border-white/30 hover:text-white"
-          >
-            Bỏ lọc
-          </button>
-        )}
-        {!picked.length && (
-          <button
-            type="button"
-            aria-expanded={showAll}
-            onClick={() => setShowAll(!showAll)}
-            className="rounded-sm border border-white/15 px-2 py-1 text-white/70 transition hover:border-white/30 hover:text-white"
-          >
-            {showAll ? "Ẩn danh sách nhóm" : `Xem cả ${groups.length} nhóm`}
-          </button>
-        )}
-      </div>
-      {/* nhóm còn khớp hiện ngay dưới dòng lọc để thấy liền sau khi bấm */}
-      {cards.length > 0 && (
-        <div
-          role="radiogroup"
-          aria-label="Chọn nhóm Collab"
-          className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-3"
-        >
-          {cards.map((g) => (
-            <button
-              key={g.id}
-              type="button"
-              role="radio"
-              aria-checked={false}
-              onClick={() => onChange(g.id)}
-              className="flex min-h-11 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1.5 text-left transition hover:border-amber-300/50 hover:bg-amber-300/[0.06]"
-            >
-              <span className="w-7 shrink-0 text-center text-xs font-bold text-white/50 tabular-nums">{g.index}</span>
-              <span className="flex flex-wrap gap-0.5">
-                {g.champions.map((c) => (
-                  <HexPortrait
-                    key={c.id}
-                    name={c.name}
-                    icon={c.icon}
-                    cost={c.cost}
-                    size={30}
-                    highlight={picked.includes(c.id)}
-                  />
-                ))}
-              </span>
-            </button>
+    <div className="flex flex-col gap-2 rounded-t-[inherit] border-b border-white/[0.07] bg-black/25 p-3 sm:flex-row sm:flex-wrap sm:items-center sm:px-4">
+      <div className="grid grid-cols-1 gap-2 sm:flex sm:flex-wrap sm:items-center">{children}</div>
+      {hint && <div className="text-xs leading-relaxed text-white/50 sm:ml-auto sm:max-w-sm sm:text-right">{hint}</div>}
+    </div>
+  );
+}
+
+function ClearButton({ onClick, children }: { onClick: () => void; children: React.ReactNode }) {
+  return (
+    <button
+      type="button"
+      onClick={onClick}
+      className="flex min-h-10 items-center justify-center gap-1 rounded-sm px-2.5 text-[13px] text-amber-200/90 transition hover:bg-amber-300/10 hover:text-amber-100"
+    >
+      <IconClose aria-hidden className="h-3.5 w-3.5" />
+      {children}
+    </button>
+  );
+}
+
+/** Khung đề xuất chưa có đội hình: vẫn giữ thanh chọn ở đầu, thân khung là lời nhắc, trạng thái tải… */
+function EmptyCompCard({ toolbar, children }: { toolbar: React.ReactNode; children: React.ReactNode }) {
+  return (
+    <article className="surface overflow-visible">
+      {toolbar}
+      {children}
+    </article>
+  );
+}
+
+function Spinner({ small = false }: { small?: boolean }) {
+  return (
+    <span
+      aria-hidden
+      className={`shrink-0 animate-spin rounded-full border-2 border-amber-300/30 border-t-amber-300 ${small ? "h-3 w-3" : "h-4 w-4"}`}
+    />
+  );
+}
+
+function LoadingBody({ children }: { children: React.ReactNode }) {
+  return (
+    <p role="status" className="flex min-h-40 items-center justify-center gap-2 p-8 text-center text-sm text-white/60">
+      <Spinner />
+      {children}
+    </p>
+  );
+}
+
+function EmptyText({ children }: { children: React.ReactNode }) {
+  return <p className="flex min-h-40 items-center justify-center p-8 text-center text-sm text-white/60">{children}</p>;
+}
+
+/**
+ * Trạng thái chờ của khung đề xuất: bóng mờ của một đội hình (ô Lõi, dòng Tộc/Hệ, chân dung, thanh cấp, bàn cờ) để
+ * người chơi thấy trước chỗ đội hình sẽ hiện, đè lên là lời nhắc và nút mở bộ chọn.
+ */
+function GhostComp({ title, text, actions }: { title: string; text: React.ReactNode; actions: React.ReactNode }) {
+  const hex = (size: number, k: number) => (
+    <span
+      key={k}
+      className="hex-v block shrink-0 bg-white/[0.07]"
+      style={{ width: size, height: Math.round(size * 1.15) }}
+    />
+  );
+  return (
+    <div className="relative overflow-hidden">
+      <div
+        aria-hidden
+        className="pointer-events-none space-y-4 p-4 select-none [mask-image:linear-gradient(to_bottom,black_10%,transparent_95%)] sm:p-5"
+      >
+        <div className="flex items-center gap-4">
+          <span className="h-14 w-14 shrink-0 rounded-xl bg-white/[0.06] sm:h-16 sm:w-16" />
+          <span className="min-w-0 flex-1 space-y-2">
+            <span className="block h-4 w-56 max-w-full rounded-sm bg-white/[0.08]" />
+            <span className="block h-3 w-80 max-w-full rounded-sm bg-white/[0.05]" />
+            <span className="flex gap-1">
+              {Array.from({ length: 8 }, (_, k) => (
+                <span key={k} className="h-5 w-9 rounded-md bg-white/[0.06]" />
+              ))}
+            </span>
+          </span>
+          <span className="hidden gap-1 xl:flex">{Array.from({ length: 9 }, (_, k) => hex(46, k))}</span>
+        </div>
+        <div className="flex gap-1">
+          {Array.from({ length: 8 }, (_, k) => (
+            <span key={k} className="h-12 flex-1 rounded-md border border-white/[0.06] bg-white/[0.03]" />
           ))}
         </div>
-      )}
-      <div role="group" aria-label="Lọc theo tướng Collab" className="space-y-2">
-        {byCost.map((row) => (
-          <div
-            key={row.cost}
-            className={`flex flex-col gap-1 sm:flex-row sm:items-center sm:gap-2 ${
-              row.champs.some((c) => possible.has(c.id)) ? "" : "max-sm:hidden"
-            }`}
-          >
-            <span className="shrink-0 text-[11px] font-semibold text-white/45 tabular-nums sm:w-10">
-              {row.cost} vàng
-            </span>
-            <div className="flex min-w-0 flex-1 flex-wrap gap-1 sm:gap-1.5">
-              {row.champs.map((c) => {
-                const on = picked.includes(c.id);
-                const dim = !on && !possible.has(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    aria-pressed={on}
-                    aria-label={c.name}
-                    disabled={dim}
-                    onClick={() => toggle(c.id)}
-                    className={`flex w-12 shrink-0 flex-col sm:w-14 items-center gap-0.5 rounded-md p-0.5 transition ${
-                      on
-                        ? "bg-amber-300/15 ring-1 ring-amber-300/70"
-                        : dim
-                          ? "opacity-25 grayscale max-sm:hidden"
-                          : "hover:bg-white/[0.06]"
-                    }`}
-                  >
-                    <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={40} highlight={on} />
-                    <span
-                      className={`w-full truncate text-center text-[10px] leading-tight ${on ? "text-amber-100" : "text-white/65"}`}
-                    >
-                      {c.name}
-                    </span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        ))}
+        <div className="grid gap-3 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.3fr)]">
+          <span className="hidden h-48 rounded-xl bg-white/[0.03] lg:block" />
+          <span className="flex flex-col items-center gap-1 rounded-xl bg-white/[0.03] p-3">
+            {[0, 1, 2].map((r) => (
+              <span key={r} className="flex gap-1" style={{ marginLeft: r % 2 ? 24 : 0, marginTop: r ? -10 : 0 }}>
+                {Array.from({ length: 7 }, (_, k) => hex(44, k))}
+              </span>
+            ))}
+          </span>
+        </div>
       </div>
-    </div>
-  );
-}
-
-/** Chọn Ấn ban đầu: lưới icon Ấn, chọn một hoặc nhiều Ấn (tối đa 3) để xem đội hình theo lộ trình. */
-function EmblemPicker({
-  options,
-  value,
-  onToggle,
-  onNone,
-}: {
-  options: { id: string; name: string; icon: string }[];
-  value: string[] | null;
-  onToggle: (id: string) => void;
-  /** Có = hiện ô "Không có Ấn". */
-  onNone?: () => void;
-}) {
-  const none = value !== null && value.length === 0;
-  const btn = (active: boolean) =>
-    `relative flex min-h-11 flex-col items-center gap-1 rounded-md border px-1 py-2 text-center text-xs transition ${
-      active
-        ? "border-amber-300/70 bg-amber-300/15 text-amber-100"
-        : "border-white/10 bg-white/[0.03] text-white/70 hover:border-white/25 hover:text-white"
-    }`;
-  return (
-    <div>
-      <p className="mb-2 text-xs text-white/55 sm:pt-2.5">
-        <span>
-          {value?.length
-            ? `Đã chọn ${value.length}/${MAX_EMBLEMS}: ${value.map((id) => options.find((o) => o.id === id)?.name ?? id).join(", ")}`
-            : `Chọn 1 đến ${MAX_EMBLEMS} Ấn, bấm lại để bỏ chọn`}
+      <div className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-[radial-gradient(ellipse_at_center,rgb(7_8_15/0.92)_25%,transparent_70%)] px-4 text-center">
+        <span className="flex h-12 w-12 items-center justify-center rounded-full border border-amber-300/40 bg-amber-300/10">
+          <IconAugEmblemSmall />
         </span>
-      </p>
-      <div
-        role="group"
-        aria-label="Chọn Ấn ban đầu"
-        className="grid grid-cols-[repeat(auto-fill,minmax(5.5rem,1fr))] gap-1.5"
-      >
-        {onNone && (
-          <button type="button" aria-pressed={none} onClick={onNone} className={btn(none)}>
-            <span
-              aria-hidden
-              className="flex h-8 w-8 items-center justify-center rounded-sm border border-dashed border-white/25 text-white/50"
-            >
-              –
-            </span>
-            <span className="line-clamp-2 leading-tight">Không có Ấn</span>
-          </button>
-        )}
-        {options.map((o) => {
-          const i = value?.indexOf(o.id) ?? -1;
-          return (
-            <button
-              key={o.id}
-              type="button"
-              aria-pressed={i >= 0}
-              onClick={() => onToggle(o.id)}
-              className={btn(i >= 0)}
-            >
-              <Image src={o.icon} alt="" width={32} height={32} className="h-8 w-8 rounded-sm" />
-              <span className="line-clamp-2 leading-tight">{o.name}</span>
-              {i >= 0 && (value?.length ?? 0) > 1 && (
-                <span className="absolute top-1 right-1 flex h-4 min-w-4 items-center justify-center rounded-sm bg-amber-300 px-0.5 text-[10px] font-bold text-slate-950">
-                  {i + 1}
-                </span>
-              )}
-            </button>
-          );
-        })}
+        <p className="font-display text-lg font-bold">{title}</p>
+        <p className="max-w-xl text-sm leading-relaxed text-white/65">{text}</p>
+        <div className="mt-1 flex flex-wrap justify-center gap-2">{actions}</div>
       </div>
     </div>
   );
 }
 
-export function CompRow({ view, open, onToggle }: { view: CompView; open: boolean; onToggle: () => void }) {
+function IconAugEmblemSmall() {
+  return <IconAugEmblem aria-hidden className="h-6 w-6 text-amber-300" />;
+}
+
+/** Thẻ nhóm Collab (số nhóm + chân dung): bấm để chọn nhóm của trận. */
+function GroupCards({
+  groups,
+  marked,
+  onPick,
+}: {
+  groups: { index: number; id: string; champions: ChampMini[] }[];
+  marked: string[];
+  onPick: (id: string) => void;
+}) {
+  return (
+    <div role="list" aria-label="Nhóm Collab" className="grid grid-cols-1 gap-1.5 sm:grid-cols-2 xl:grid-cols-3">
+      {groups.map((g) => (
+        <button
+          key={g.id}
+          type="button"
+          role="listitem"
+          onClick={() => onPick(g.id)}
+          className="flex min-h-11 items-center gap-2 rounded-md border border-white/10 bg-white/[0.03] px-2 py-1.5 text-left transition hover:border-amber-300/50 hover:bg-amber-300/[0.06]"
+        >
+          <span className="w-7 shrink-0 text-center text-xs font-bold text-white/50 tabular-nums">{g.index}</span>
+          <span className="flex flex-wrap gap-0.5">
+            {g.champions.map((c) => (
+              <HexPortrait
+                key={c.id}
+                name={c.name}
+                icon={c.icon}
+                cost={c.cost}
+                size={30}
+                highlight={marked.includes(c.id)}
+              />
+            ))}
+          </span>
+        </button>
+      ))}
+    </div>
+  );
+}
+
+export function CompRow({
+  view,
+  open,
+  onToggle,
+  toolbar,
+}: {
+  view: CompView;
+  open: boolean;
+  onToggle: () => void;
+  /** Thanh chọn (Ấn, cấp, nhóm…) đặt ở đầu khung */
+  toolbar?: React.ReactNode;
+}) {
   const [si, setSi] = useState(view.defaultStage ?? (view.path ? view.path.length - 1 : 0));
   const stage = view.path?.[si];
   // Thứ Hạng Tộc Hệ: chọn cấp nào thì hiển thị đội hình đề xuất của cấp đó
@@ -1038,7 +1118,8 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
   const main = v.augments.some((a) => a.reason) ? undefined : v.augments[0];
   const r = v.rarity;
   return (
-    <article className={`surface overflow-clip ${open ? "border-amber-300/30" : ""}`}>
+    <article className={`surface ${toolbar ? "" : "overflow-clip"} ${open ? "border-amber-300/30" : ""}`}>
+      {toolbar}
       <button
         type="button"
         onClick={onToggle}
@@ -1090,8 +1171,9 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
           </span>
           <span className="mt-0.5 block truncate text-sm text-white/60">{v.subtitle}</span>
           <span className="mt-2 flex flex-wrap gap-1">
-            {v.traits.slice(0, v.kind === "ladder" ? 14 : 7).map((t) => (
-              <TraitBadge key={t.id} t={t} />
+            {/* chỉ icon + mốc (như trang Meta); rê chuột vào icon để xem Tộc/Hệ */}
+            {v.traits.slice(0, 14).map((t) => (
+              <TraitBadge key={t.id} t={t} compact />
             ))}
           </span>
           {v.milestones && !view.path?.length && <MilestoneTrack milestones={v.milestones} compact className="mt-2" />}
@@ -1608,71 +1690,3 @@ function ChampRow({ list }: { list: ChampMini[] }) {
 
 /** Số tướng tối đa được giữ trong lõi mở khóa Smeech (lõi 8 tướng, chừa chỗ để thuật toán đạt 9 Tộc/Hệ). */
 const KEEP_MAX = 5;
-
-/**
- * Smeech không cần Ấn: chọn các tướng đang có (đã lên 2 sao, ra nhiều trong shop…), lõi mở khóa được dựng quanh chúng.
- * Không ra tướng nào thì bỏ chọn hoặc đổi tướng khác để xoay tua.
- */
-function KeepPicker({
-  champions,
-  value,
-  onChange,
-}: {
-  champions: SetData["champions"];
-  value: string[];
-  onChange: (ids: string[]) => void;
-}) {
-  const costs = [...new Set(champions.map((c) => c.cost))].sort((a, b) => a - b);
-  const full = value.length >= KEEP_MAX;
-  return (
-    <div className="space-y-2 sm:pt-1">
-      <div className="flex flex-wrap items-center gap-2 text-xs text-white/55">
-        <p>
-          {value.length
-            ? `Đã chọn ${value.length}/${KEEP_MAX}. Lõi mở khóa giữ các tướng này, các ô còn lại tự đề xuất. Không ra tướng nào thì bỏ chọn hoặc đổi tướng khác để xoay tua.`
-            : `Chọn tối đa ${KEEP_MAX} tướng bạn đang có để dựng lõi mở khóa quanh chúng, hoặc xem các phương án có sẵn bên dưới.`}
-        </p>
-        {value.length > 0 && (
-          <button
-            type="button"
-            onClick={() => onChange([])}
-            className="rounded-sm border border-white/15 px-2 py-0.5 text-white/75 transition hover:border-white/40 hover:text-white"
-          >
-            Bỏ chọn
-          </button>
-        )}
-      </div>
-      <div role="group" aria-label={`Chọn tối đa ${KEEP_MAX} tướng đang có`} className="space-y-1.5">
-        {costs.map((cost) => (
-          <div key={cost} className="flex flex-wrap gap-1">
-            {champions
-              .filter((c) => c.cost === cost)
-              .sort((a, b) => a.name.localeCompare(b.name, "vi"))
-              .map((c) => {
-                const on = value.includes(c.id);
-                return (
-                  <button
-                    key={c.id}
-                    type="button"
-                    aria-pressed={on}
-                    aria-label={c.name}
-                    disabled={!on && full}
-                    onClick={() => onChange(on ? value.filter((x) => x !== c.id) : [...value, c.id])}
-                    className={`rounded-lg p-0.5 transition disabled:cursor-not-allowed disabled:opacity-30 ${
-                      on
-                        ? "bg-amber-300/25 ring-2 ring-amber-300"
-                        : value.length
-                          ? "opacity-55 hover:opacity-100"
-                          : "hover:bg-white/[0.06]"
-                    }`}
-                  >
-                    <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={40} />
-                  </button>
-                );
-              })}
-          </div>
-        ))}
-      </div>
-    </div>
-  );
-}
