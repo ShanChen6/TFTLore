@@ -13,7 +13,8 @@
     "data:comps": "node scripts/build-comps.mjs",
     "data:meta": "node scripts/fetch-meta.mjs",
     "assets:banners": "node scripts/import-banners.mjs",
-    "assets:fetch-banners": "NODE_USE_ENV_PROXY=1 node scripts/fetch-banners.mjs"
+    "assets:fetch-banners": "NODE_USE_ENV_PROXY=1 node scripts/fetch-banners.mjs",
+    "data:items": "NODE_USE_ENV_PROXY=1 node scripts/fetch-item-extra.mjs"
   },
   "dependencies": {
     "@dnd-kit/core": "^6.3.1",

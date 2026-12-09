@@ -1,0 +1,1790 @@
+{
+ "_note": "Chỉ số, mô tả gốc (tiếng Anh) và tướng gợi ý của trang bị DA_. Sinh bởi `npm run data:items`; bản dịch ở item-desc-vi.json.",
+ "items": {
+  "DA_AdaptiveHelm": {
+   "stats": {
+    "mr": 20,
+    "manaRegen": 3
+   },
+   "desc": "Gain an additional 15% Mana from all sources. The wearer gains an additional bonus based on their Role:\nTanks and Fighters: Gain 30 Armor and Magic Resistance.\nOther Roles: Gain 10% Attack Damage and Ability Power.",
+   "recommended": [
+    "DA_Mel19",
+    "DA_Vladimir19",
+    "DA_Garen19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_AdaptiveHelm_Radiant": {
+   "stats": {
+    "mr": 40,
+    "manaRegen": 6
+   },
+   "desc": "Gain an additional 30% Mana from all sources. The wearer gains an additional bonus based on their Role:\nTanks and Fighters: Gain 80 Armor and Magic Resistance.\nOther Roles: Gain 35% Attack Damage and Ability Power.",
+   "recommended": [
+    "DA_Sona19",
+    "DA_Vladimir19",
+    "DA_Aurora19",
+    "DA_19_Ahri"
+   ]
+  },
+  "DA_Arcanist19_Emblem": {
+   "stats": {
+    "ap": 25
+   },
+   "desc": "The holder gains the Arcanist trait.\nGain 10 Mana on kill.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Nunu19",
+    "DA_Seraphine19_Indie",
+    "DA_Taliyah19"
+   ]
+  },
+  "DA_ArchangelsStaff": {
+   "stats": {
+    "ap": 30,
+    "manaRegen": 1
+   },
+   "desc": "Gain 20% Ability Power every 5 seconds in combat.",
+   "recommended": [
+    "DA_Nunu19",
+    "DA_Vladimir19",
+    "DA_Mel19",
+    "DA_RenataGlasc19"
+   ]
+  },
+  "DA_ArchangelsStaffRadiant": {
+   "stats": {
+    "ap": 60,
+    "manaRegen": 2
+   },
+   "desc": "Gain 40% Ability Power every 5 seconds in combat.",
+   "recommended": [
+    "DA_Aurora19",
+    "DA_RenataGlasc19",
+    "DA_Seraphine19_Indie",
+    "DA_Neeko19"
+   ]
+  },
+  "DA_Artifact_AegisOfDawn": {
+   "stats": {
+    "hp": 400,
+    "ar": 50
+   },
+   "desc": "Every 2.5 seconds, steal 3 Armor from enemies within 1-hex and heal 0 of the holder's Armor.\nIf Aegis of Dusk is also equipped, trigger this item's effect every 1.25 seconds instead.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Zac19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_Artifact_AegisOfDusk": {
+   "stats": {
+    "hp": 400,
+    "mr": 70
+   },
+   "desc": "Every 2.5 seconds, steal 3 Magic Resist from enemies within 1-hex and deal 18% of the holder's Magic Resist as magic damage.\nIf Aegis of Dawn is also equipped, trigger this item's effect every 1.25 seconds instead.",
+   "recommended": [
+    "DA_Yorick19",
+    "DA_Garen19",
+    "DA_Shyvana19",
+    "DA_Alistar19"
+   ]
+  },
+  "DA_Artifact_BlightingJewel": {
+   "stats": {
+    "ap": 20,
+    "manaRegen": 2
+   },
+   "desc": "Dealing magic damage reduces the target’s Magic Resist by 3. If their Magic Resist is 0, grant the holder 2 Mana instead.",
+   "recommended": [
+    "DA_Seraphine19_Indie",
+    "DA_Mel19",
+    "DA_RenataGlasc19",
+    "DA_19_Ahri"
+   ]
+  },
+  "DA_Artifact_CappaJuice": {
+   "stats": {
+    "ad": 25,
+    "ap": 25,
+    "as": 25
+   },
+   "desc": "The holder dons a Hat on each takedown. The holder gains 1% Attack Damage and Ability Power per Hat. On death lose 20% of all Hats.",
+   "recommended": [
+    "DA_Draven19",
+    "DA_Jhin19",
+    "DA_Jinx19",
+    "DA_Kayle19"
+   ]
+  },
+  "DA_Artifact_Dawncore": {
+   "stats": {
+    "ad": 20,
+    "ap": 20,
+    "manaRegen": 1
+   },
+   "desc": "The holder's Abilities cost 10 less Mana to cast. Subsequent casts make the Ability cost 5% less, to a minimum of 15.",
+   "recommended": [
+    "DA_Neeko19",
+    "DA_Jax19",
+    "DA_19_Ahri",
+    "DA_Vladimir19"
+   ]
+  },
+  "DA_Artifact_DeathsDefiance": {
+   "stats": {
+    "ad": 25,
+    "as": 15,
+    "ar": 40,
+    "ov": 25
+   },
+   "desc": "50% of the damage the holder receives is instead dealt over 4 seconds as non-lethal damage.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Graves19",
+    "DA_Viego19",
+    "DA_Briar19"
+   ]
+  },
+  "DA_Artifact_EternalPact": {
+   "stats": {
+    "ap": 35,
+    "manaRegen": 1
+   },
+   "desc": "Once per combat, bind to the highest Max Health allied champion. If they die, gain 10 Mana regen and 40% Ability Power.\nWhen the ally uses their ability, gain 10 Mana. Every 6 seconds, shield the ally for 200% of the holder's Ability Power.",
+   "recommended": [
+    "DA_Yuumi19",
+    "DA_Seraphine19_Indie",
+    "DA_Taliyah19",
+    "DA_Malzahar19"
+   ]
+  },
+  "DA_Artifact_Fishbones": {
+   "stats": {
+    "ad": 35,
+    "as": 25
+   },
+   "desc": "The holder's attacks target random enemies. Gain +2 Attack Range.",
+   "recommended": [
+    "DA_Jhin19",
+    "DA_MissFortune19",
+    "DA_Jinx19",
+    "DA_Viego19"
+   ]
+  },
+  "DA_Artifact_ForbiddenIdol": {
+   "stats": {
+    "hp": 500,
+    "manaRegen": 2
+   },
+   "desc": "Shields have 40% of their value converted to max Health instead.",
+   "recommended": [
+    "DA_Rell19",
+    "DA_Shyvana19",
+    "DA_Thresh19"
+   ]
+  },
+  "DA_Artifact_GamblersBlade": {
+   "stats": {
+    "as": 55
+   },
+   "desc": "Grant 1% bonus Attack Speed per gold in your bank (up to 30 gold).\nEach attack has a 6% chance to drop 1 gold.",
+   "recommended": [
+    "DA_Jinx19",
+    "DA_Ziggs19",
+    "DA_TwistedFate19",
+    "DA_Vayne19"
+   ]
+  },
+  "DA_Artifact_GoldCollector": {
+   "stats": {
+    "ad": 35,
+    "crit": 20
+   },
+   "desc": "Attacks and Abilities execute enemies below 12% of their maximum Health. Executions on champions have a 33% chance to drop 1 gold.",
+   "recommended": [
+    "DA_Jhin19",
+    "DA_Jinx19",
+    "DA_Vayne19",
+    "DA_Draven19"
+   ]
+  },
+  "DA_Artifact_HellfireHatchet": {
+   "stats": {
+    "hp": 400,
+    "ov": 20
+   },
+   "desc": "Attacks deal 3% of the holder's max Health as bonus physical damage. For every 1% missing Health, gain 1.5% Attack Speed.",
+   "recommended": [
+    "DA_Graves19",
+    "DA_Briar19",
+    "DA_Yone19",
+    "DA_LeeSin19"
+   ]
+  },
+  "DA_Artifact_HorizonFocus": {
+   "stats": {
+    "hp": 250,
+    "ar": 20,
+    "mr": 20,
+    "manaRegen": 2
+   },
+   "desc": "Stunning an enemy causes lightning to strike them, dealing 30% of their max Health as magic damage.",
+   "recommended": [
+    "DA_Amumu19",
+    "DA_Alistar19",
+    "DA_Taliyah19",
+    "DA_Braum19"
+   ]
+  },
+  "DA_Artifact_Hullcrusher": {
+   "stats": {
+    "ar": 60,
+    "mr": 60
+   },
+   "desc": "Combat Start: If there are no adjacent allies, gain 500 Health, 15% Attack Damage, and 15% Ability Power.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Garen19",
+    "DA_Yorick19",
+    "DA_Nasus19"
+   ]
+  },
+  "DA_Artifact_InfinityForce": {
+   "stats": {
+    "ad": 30,
+    "ap": 30,
+    "as": 30,
+    "hp": 300,
+    "ar": 30,
+    "mr": 30
+   },
+   "recommended": [
+    "DA_Graves19",
+    "DA_Viego19",
+    "DA_Briar19",
+    "DA_Pyke19"
+   ]
+  },
+  "DA_Artifact_LichBane": {
+   "stats": {
+    "ap": 55,
+    "as": 10
+   },
+   "desc": "The holder’s first attack after each Ability cast deals 0 bonus magic damage.",
+   "recommended": [
+    "DA_Evelynn19",
+    "DA_Seraphine19_Indie",
+    "DA_Jax19",
+    "DA_Ziggs19"
+   ]
+  },
+  "DA_Artifact_LightshieldCrest": {
+   "stats": {
+    "ar": 55,
+    "mr": 55
+   },
+   "desc": "Every 3 seconds, Shield the lowest percent Health ally for 70% of the holder’s combined Armor and Magic Resist for 5 seconds.\nOn death, grant this Shield to all allies.",
+   "recommended": [
+    "DA_Gragas19",
+    "DA_Nasus19",
+    "DA_Shyvana19",
+    "DA_Wukong19"
+   ]
+  },
+  "DA_Artifact_LudensTempest": {
+   "stats": {
+    "ad": 55,
+    "ap": 55
+   },
+   "desc": "100% of overkill damage plus 130 is dealt as magic damage to the two enemies nearest the target.",
+   "recommended": [
+    "DA_Evelynn19",
+    "DA_Vladimir19",
+    "DA_Karthus19",
+    "DA_Yuumi19"
+   ]
+  },
+  "DA_Artifact_Manazane": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "manaRegen": 1
+   },
+   "desc": "After casting the first time in combat, gain 110 Mana over 5 seconds.",
+   "recommended": [
+    "DA_Yuumi19",
+    "DA_Janna19",
+    "DA_Vladimir19",
+    "DA_Seraphine19_Indie"
+   ]
+  },
+  "DA_Artifact_Mittens": {
+   "stats": {
+    "as": 65
+   },
+   "desc": "Shrinks the holder, granting them increased movement speed and immunity to Slow, Burn, and Wound.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Gwen19",
+    "DA_Viego19",
+    "DA_Ziggs19"
+   ]
+  },
+  "DA_Artifact_MogulsMail": {
+   "stats": {
+    "hp": 300
+   },
+   "desc": "Grants 1 Armor, 1 Magic Resist, and 3 Health when taking damage, stacking up to 35 times.\nAt full stacks, grant 1 gold and continue gaining 1 gold every 11 seconds.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Zac19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_Artifact_NavoriFlickerblade": {
+   "stats": {
+    "ap": 10,
+    "as": 20
+   },
+   "desc": "Attacks grant 4% stacking Attack Speed. Every 3 attacks also grant 2% Attack Damage and 2% Ability Power.",
+   "recommended": [
+    "DA_Ziggs19",
+    "DA_Vayne19",
+    "DA_Jinx19",
+    "DA_Kayle19"
+   ]
+  },
+  "DA_Artifact_RapidFireCannon": {
+   "stats": {
+    "as": 55
+   },
+   "desc": "Gain +1 Attack Range, increased by 1 whenever the holder kills an enemy.",
+   "recommended": [
+    "DA_Viego19",
+    "DA_Mordekaiser19",
+    "DA_Qiyana19"
+   ]
+  },
+  "DA_Artifact_SeekersArmguard": {
+   "stats": {
+    "ap": 25,
+    "ar": 10,
+    "mr": 10,
+    "ov": 20
+   },
+   "desc": "Takedowns increase the holder’s Armor, Magic Resist, and Ability Power by 20.",
+   "recommended": [
+    "DA_Gwen19",
+    "DA_Locke19",
+    "DA_Graves19",
+    "DA_Akali_TrueDamage19"
+   ]
+  },
+  "DA_Artifact_SilvermereDawn": {
+   "stats": {
+    "ad": 150,
+    "ar": 30,
+    "mr": 30,
+    "ov": 30
+   },
+   "desc": "Grants immunity to Stuns and the holder's attacks Stun the target for 80% seconds.\nThe holder’s Attack Speed is locked at 50%.",
+   "recommended": [
+    "DA_Smeech19",
+    "DA_Draven19",
+    "DA_Senna19",
+    "DA_Yasuo19"
+   ]
+  },
+  "DA_Artifact_StatikkShiv": {
+   "stats": {
+    "ap": 25,
+    "as": 40
+   },
+   "desc": "Every 3rd attack deals 15 + 35% of the holder's Ability Power as additional magic damage to 6 enemies.",
+   "recommended": [
+    "DA_Ziggs19",
+    "DA_Kayle19",
+    "DA_TwistedFate19",
+    "DA_Vladimir19"
+   ]
+  },
+  "DA_Artifact_TheIndomitable": {
+   "stats": {
+    "hp": 500,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder's Move Speed is drastically reduced.\nGain 15% max Health, become unstoppable, and pull the current target into melee range.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Yorick19",
+    "DA_Gragas19",
+    "DA_Shyvana19"
+   ]
+  },
+  "DA_Artifact_TitanicHydra": {
+   "stats": {
+    "ad": 20,
+    "as": 20,
+    "hp": 300
+   },
+   "desc": "Attacks deal 2% of the holder's max Health plus 4% of their Attack Damage as bonus physical damage to the target and adjacent enemies.",
+   "recommended": [
+    "DA_Graves19",
+    "DA_LeeSin19",
+    "DA_Briar19",
+    "DA_Yasuo19"
+   ]
+  },
+  "DA_Artifact_VoidGauntlet": {
+   "stats": {
+    "hp": 300,
+    "dr": 10
+   },
+   "desc": "Store 30% max Health plus 2.5% more every second. On death, unleash the stored Health as magic damage split between enemies within 4 hexes.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Kobuko19",
+    "DA_Garen19",
+    "DA_Gragas19"
+   ]
+  },
+  "DA_Artifact_WitsEnd": {
+   "stats": {
+    "as": 25,
+    "hp": 300,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "Attacks deal 0 bonus magic damage.\nHeals the holder for 25% of all magic damage dealt.",
+   "recommended": [
+    "DA_Graves19",
+    "DA_Vayne19",
+    "DA_Ziggs19",
+    "DA_Gwen19"
+   ]
+  },
+  "DA_Artifact_ZhonyasParadox": {
+   "stats": {
+    "ap": 25,
+    "ar": 25,
+    "mr": 25
+   },
+   "desc": "Once per combat at 40% Health, become invulnerable, unstoppable, and untargetable for 3 seconds.",
+   "recommended": [
+    "DA_Pyke19",
+    "DA_Nunu19",
+    "DA_Gwen19",
+    "DA_Locke19"
+   ]
+  },
+  "DA_Bloodthirster": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "mr": 20,
+    "ov": 20
+   },
+   "desc": "Once per combat at 50% Health, gain a 25% max Health Shield. After this effect triggers gain 15% Omnivamp for the rest of combat.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Pyke19",
+    "DA_Qiyana19",
+    "DA_Graves19"
+   ]
+  },
+  "DA_BloodthirsterRadiant": {
+   "stats": {
+    "ad": 30,
+    "ap": 30,
+    "mr": 40,
+    "ov": 40
+   },
+   "desc": "Once per combat at 50% Health, gain a 50% max Health Shield. After this effect triggers gain 30% Omnivamp for the rest of combat.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Briar19",
+    "DA_Akali_TrueDamage19",
+    "DA_Yasuo19"
+   ]
+  },
+  "DA_BlueBuff": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "manaRegen": 6
+   },
+   "desc": "Combat Start: Gain 10 Mana.",
+   "recommended": [
+    "DA_Sona19",
+    "DA_Vladimir19",
+    "DA_Seraphine19_Indie",
+    "DA_Mel19"
+   ]
+  },
+  "DA_BlueBuffRadiant": {
+   "stats": {
+    "ad": 40,
+    "ap": 40,
+    "manaRegen": 12
+   },
+   "desc": "Combat Start: Gain 20 Mana.",
+   "recommended": [
+    "DA_Sona19",
+    "DA_19_Ahri",
+    "DA_RenataGlasc19",
+    "DA_Draven19"
+   ]
+  },
+  "DA_Bodyguard19_Emblem": {
+   "stats": {
+    "ar": 30,
+    "mr": 30
+   },
+   "desc": "The holder gains the Bodyguard trait.\nGain Attack Damage equal to 20% of total Armor and Ability Power equal to 20% of total Magic Resist.",
+   "recommended": [
+    "DA_Braum19",
+    "DA_Galio19",
+    "DA_Shyvana19",
+    "DA_Gragas19"
+   ]
+  },
+  "DA_BrambleVest": {
+   "stats": {
+    "ar": 50
+   },
+   "desc": "Gain 6% max Health.\nTake 5% reduced damage from attacks. When struck by any attack, deal 100 magic damage to all adjacent enemies.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Yorick19"
+   ]
+  },
+  "DA_BrambleVestRadiant": {
+   "stats": {
+    "ar": 100
+   },
+   "desc": "Gain 12% max Health.\nTake 10% reduced damage from attacks. When struck by any attack, deal 200 magic damage to all adjacent enemies.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Shyvana19",
+    "DA_Kobuko19",
+    "DA_Braum19"
+   ]
+  },
+  "DA_ChaliceOfPower": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "Grant 25% Ability Power and 1 Mana Regen to the holder and allies within 2 hexes in the same row."
+  },
+  "DA_Choreographer19_Emblem": {
+   "stats": {
+    "hp": 200,
+    "manaRegen": 1
+   },
+   "desc": "The holder gains the Choreographer trait and an additional bonus based on if they're placed in the front 2 rows or back 2 rows.\nFront: 25% increased healing and shielding.\nBack: 20% Attack Speed and additional movement speed.",
+   "recommended": [
+    "DA_Zac19",
+    "DA_Leona19",
+    "DA_Yorick19",
+    "DA_DrMundo19"
+   ]
+  },
+  "DA_Component_BFSword": {
+   "stats": {
+    "ad": 10
+   },
+   "desc": "+10% Attack Damage"
+  },
+  "DA_Component_ChainVest": {
+   "stats": {
+    "ar": 20
+   },
+   "desc": "+20 Armor"
+  },
+  "DA_Component_FryingPan": {},
+  "DA_Component_GiantsBelt": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "+150 Health"
+  },
+  "DA_Component_NeedlesslyLargeRod": {
+   "stats": {
+    "ap": 10
+   },
+   "desc": "+10% Ability Power"
+  },
+  "DA_Component_NegatronCloak": {
+   "stats": {
+    "mr": 20
+   },
+   "desc": "+20 Magic Resist"
+  },
+  "DA_Component_RecurveBow": {
+   "stats": {
+    "as": 10
+   },
+   "desc": "+10% Attack Speed"
+  },
+  "DA_Component_SparringGloves": {
+   "stats": {
+    "crit": 20
+   },
+   "desc": "+20% Critical Strike Chance"
+  },
+  "DA_Component_Spatula": {},
+  "DA_Component_TearOfTheGoddess": {
+   "stats": {
+    "manaRegen": 1
+   },
+   "desc": "+1 Mana Regeneration"
+  },
+  "DA_Crownguard": {
+   "stats": {
+    "ap": 10,
+    "hp": 150,
+    "ar": 20
+   },
+   "desc": "Combat start: Gain a 20% max Health Shield for 8 seconds.\nAll healing and shielding applied to the holder is increased by 20%.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Shyvana19",
+    "DA_Zac19",
+    "DA_Garen19"
+   ]
+  },
+  "DA_CrownguardRadiant": {
+   "stats": {
+    "ap": 10,
+    "hp": 200,
+    "ar": 20
+   },
+   "desc": "Combat start: Gain a 30% max Health Shield for 8 seconds.\nAll healing and shielding applied to the holder is increased by 50%.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Braum19",
+    "DA_Amumu19",
+    "DA_Zac19"
+   ]
+  },
+  "DA_Deathblade": {
+   "stats": {
+    "ad": 60
+   },
+   "desc": "Gain 15% additional Attack Damage from all sources.",
+   "recommended": [
+    "DA_Jhin19",
+    "DA_Briar19",
+    "DA_Graves19",
+    "DA_Vayne19"
+   ]
+  },
+  "DA_DeathbladeRadiant": {
+   "stats": {
+    "ad": 100
+   },
+   "desc": "Gain 30% additional Attack Damage from all sources.",
+   "recommended": [
+    "DA_Senna19",
+    "DA_Graves19",
+    "DA_Draven19",
+    "DA_Jhin19"
+   ]
+  },
+  "DA_DemonVision19_Emblem": {
+   "stats": {
+    "as": 15,
+    "crit": 20,
+    "hp": 250
+   },
+   "desc": "The holder gains the Rock trait.",
+   "recommended": [
+    "DA_TwistedFate19",
+    "DA_Samira19",
+    "DA_Draven19",
+    "DA_Zeri19"
+   ]
+  },
+  "DA_DragonsClaw": {
+   "stats": {
+    "mr": 60
+   },
+   "desc": "Gain 6% max Health. Every 2 seconds, heal 2.5% max Health.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Zac19",
+    "DA_Shyvana19",
+    "DA_Thresh19"
+   ]
+  },
+  "DA_DragonsClawRadiant": {
+   "stats": {
+    "mr": 120
+   },
+   "desc": "Gain 28% max Health.\nEvery 2 seconds, heal 5% max Health.",
+   "recommended": [
+    "DA_Zac19",
+    "DA_Kobuko19",
+    "DA_Shyvana19",
+    "DA_Yorick19"
+   ]
+  },
+  "DA_EdgeOfNight": {
+   "stats": {
+    "ad": 10,
+    "ap": 10,
+    "as": 15,
+    "ar": 20
+   },
+   "desc": "At 40% Health, briefly become untargetable, shed negative effects, and heal 15% missing health.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Qiyana19",
+    "DA_Yasuo19",
+    "DA_Pyke19"
+   ]
+  },
+  "DA_EdgeOfNightRadiant": {
+   "stats": {
+    "ad": 30,
+    "ap": 30,
+    "as": 30,
+    "ar": 40
+   },
+   "desc": "At 40% Health, briefly become untargetable, shed negative effects, and heal all missing health.",
+   "recommended": [
+    "DA_Viego19",
+    "DA_Qiyana19",
+    "DA_Yasuo19",
+    "DA_Graves19"
+   ]
+  },
+  "DA_Evenshroud": {
+   "stats": {
+    "hp": 250,
+    "mr": 20
+   },
+   "desc": "30% Sunder enemies within 2 hexes. Gain 15 Armor and Magic Resist for the first 15 seconds of combat.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Shyvana19",
+    "DA_Yorick19",
+    "DA_Zac19"
+   ]
+  },
+  "DA_EvenshroudRadiant": {
+   "stats": {
+    "hp": 500,
+    "mr": 40
+   },
+   "desc": "30% Sunder enemies within 3 hexes. Gain 50 Armor and Magic Resist for the first 20 seconds of combat.",
+   "recommended": [
+    "DA_Yorick19",
+    "DA_Amumu19",
+    "DA_Zac19",
+    "DA_Braum19"
+   ]
+  },
+  "DA_Frontman19_Emblem": {
+   "stats": {
+    "hp": 200
+   },
+   "desc": "The holder gains the Frontman trait.\nEvery 5 seconds, the next attack deals 12% of the holder's max Health as magic damage.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Tibbers19",
+    "DA_Zac19",
+    "DA_Alistar19"
+   ]
+  },
+  "DA_GargoyleStoneplate": {
+   "stats": {
+    "hp": 100,
+    "ar": 25,
+    "mr": 25
+   },
+   "desc": "Gain 10 Armor and 10 Magic Resist for each enemy targeting the holder.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Garen19",
+    "DA_Yorick19",
+    "DA_Zac19"
+   ]
+  },
+  "DA_GargoyleStoneplate_Radiant": {
+   "stats": {
+    "hp": 400,
+    "ar": 50,
+    "mr": 50
+   },
+   "desc": "Gain 20 Armor and 20 Magic Resist for each enemy targeting the holder.",
+   "recommended": [
+    "DA_Kobuko19",
+    "DA_Shyvana19",
+    "DA_Gragas19",
+    "DA_Thresh19"
+   ]
+  },
+  "DA_GiantSlayer": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "as": 15
+   },
+   "desc": "Gain 15% additional Damage Amp against Tanks.",
+   "recommended": [
+    "DA_Yuumi19",
+    "DA_19_Ahri",
+    "DA_Jhin19",
+    "DA_Graves19"
+   ]
+  },
+  "DA_GiantSlayer_Radiant": {
+   "stats": {
+    "ad": 30,
+    "ap": 30,
+    "as": 30
+   },
+   "desc": "Gain 30% additional Damage Amp against Tanks.",
+   "recommended": [
+    "DA_Senna19",
+    "DA_Viego19",
+    "DA_Graves19",
+    "DA_Kayle19"
+   ]
+  },
+  "DA_GlitterBomb19_Emblem": {
+   "stats": {
+    "as": 20,
+    "hp": 250
+   },
+   "desc": "The holder gains the Hyperpop trait.",
+   "recommended": [
+    "DA_Zeri19",
+    "DA_Seraphine19_Indie",
+    "DA_Nunu19"
+   ]
+  },
+  "DA_GuinsoosRageblade": {
+   "stats": {
+    "ap": 10,
+    "as": 10
+   },
+   "desc": "Gain 7% stacking Attack Speed every second.",
+   "recommended": [
+    "DA_TwistedFate19",
+    "DA_Jinx19",
+    "DA_Vayne19",
+    "DA_Ziggs19"
+   ]
+  },
+  "DA_GuinsoosRagebladeRadiant": {
+   "stats": {
+    "ap": 20,
+    "as": 25
+   },
+   "desc": "Gain 16% stacking Attack Speed every second.",
+   "recommended": [
+    "DA_Jinx19",
+    "DA_Yunara19",
+    "DA_Vayne19",
+    "DA_Ziggs19"
+   ]
+  },
+  "DA_HandOfJustice": {
+   "stats": {
+    "crit": 20,
+    "manaRegen": 1
+   },
+   "desc": "Gain 2 effects:\n• 18% Attack Damage and 18% Ability Power.\n• 12% Omnivamp.\nWhile above 50% health, double the Attack Damage and Ability Power. While below 50% Health, double the Omnivamp.",
+   "recommended": [
+    "DA_Graves19",
+    "DA_Qiyana19",
+    "DA_Evelynn19",
+    "DA_Jhin19"
+   ]
+  },
+  "DA_HandOfJusticeRadiant": {
+   "stats": {
+    "crit": 40,
+    "manaRegen": 2
+   },
+   "desc": "Gain 2 effects:\n• 35% Attack Damage and 35% Ability Power.\n• 25% Omnivamp.\nWhile above 50% health, double the Attack Damage and Ability Power. While below 50% Health, double the Omnivamp.",
+   "recommended": [
+    "DA_Qiyana19",
+    "DA_Graves19",
+    "DA_Viego19",
+    "DA_Evelynn19"
+   ]
+  },
+  "DA_Heartsteel19_Emblem": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder gains the Heartsteel trait.\nBias Effect: Gain 125% of every Heartsteel bonus.",
+   "recommended": [
+    "DA_Yasuo19",
+    "DA_Shyvana19",
+    "DA_Nunu19",
+    "DA_DrMundo19"
+   ]
+  },
+  "DA_Heavenscale19_DangerousItem": {
+   "desc": "Immediately gain XP equal to of your Player Health (0 XP). The Beast Who Devours All Song looms over you for the rest of the game. If you lose player combats in a row, The Beast consumes YOU!\nWhen you win player combat, gain XP, increased to at Level 10. Reach Level 11 by gaining XP to enlighten The Beast and obtain Heavenly power."
+  },
+  "DA_Heavenscale19_HeavenlyPrayer": {
+   "desc": "Each round: equip 1 random recommended item."
+  },
+  "DA_HextechGunblade": {
+   "stats": {
+    "ad": 20,
+    "ap": 20,
+    "manaRegen": 1,
+    "ov": 15
+   },
+   "desc": "Heal the lowest percent Health ally for 20% of damage dealt.",
+   "recommended": [
+    "DA_Yuumi19",
+    "DA_MissFortune19",
+    "DA_Mel19",
+    "DA_Seraphine19_Indie"
+   ]
+  },
+  "DA_HextechGunbladeRadiant": {
+   "stats": {
+    "ad": 40,
+    "ap": 40,
+    "manaRegen": 2,
+    "ov": 30
+   },
+   "desc": "Heal the lowest percent Health ally for 40% of damage dealt.",
+   "recommended": [
+    "DA_RenataGlasc19",
+    "DA_Malzahar19",
+    "DA_19_Ahri",
+    "DA_Vayne19"
+   ]
+  },
+  "DA_Hitmaker19_Emblem": {
+   "stats": {
+    "ad": 25
+   },
+   "desc": "The holder gains the Hitmaker trait.\nBecome an additional Big Shot.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Yasuo19",
+    "DA_Jhin19",
+    "DA_Vi19"
+   ]
+  },
+  "DA_IllBeats19_Emblem": {
+   "stats": {
+    "as": 20,
+    "hp": 300
+   },
+   "desc": "The holder gains the IllBeats trait.",
+   "recommended": [
+    "DA_Viego19",
+    "DA_Vayne19",
+    "DA_Mel19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_InfinityEdge": {
+   "stats": {
+    "ad": 35,
+    "crit": 35
+   },
+   "desc": "Gain Precision.",
+   "recommended": [
+    "DA_Jhin19",
+    "DA_Zeri19",
+    "DA_Jinx19",
+    "DA_Viego19"
+   ]
+  },
+  "DA_InfinityEdgeRadiant": {
+   "stats": {
+    "ad": 75,
+    "crit": 75
+   },
+   "desc": "Gain Precision.",
+   "recommended": [
+    "DA_Yasuo19",
+    "DA_Jhin19",
+    "DA_MissFortune19",
+    "DA_Senna19"
+   ]
+  },
+  "DA_IonicSpark": {
+   "stats": {
+    "ap": 15,
+    "hp": 350,
+    "mr": 35
+   },
+   "desc": "30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 150% of the Mana spent.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Shyvana19",
+    "DA_Galio19",
+    "DA_Leona19"
+   ]
+  },
+  "DA_IonicSpark19_Emblem": {
+   "stats": {
+    "as": 20,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder gains the Ionic Spark trait.",
+   "recommended": [
+    "DA_MissFortune19",
+    "DA_Nunu19",
+    "DA_Wukong19",
+    "DA_Mel19"
+   ]
+  },
+  "DA_IonicSpark19_LargeAPConsumable": {
+   "desc": "Use on an Ionic Spark unit to give them 50% Ability Power."
+  },
+  "DA_IonicSpark19_LargeASConsumable": {
+   "desc": "Use on an Ionic Spark unit to give them 50% Attack Speed."
+  },
+  "DA_IonicSpark19_LargeCritConsumable": {
+   "desc": "Use on an Ionic Spark unit to give them 50% Critical Strike Chance."
+  },
+  "DA_IonicSpark19_LargeHPConsumable": {
+   "desc": "Use on an Ionic Spark unit to give them 50% max Health."
+  },
+  "DA_IonicSpark19_SmallADConsumable": {
+   "desc": "Use on an Ionic Spark champion to give them 15% Attack Damage."
+  },
+  "DA_IonicSpark19_SmallAPConsumable": {
+   "desc": "Use on an Ionic Spark champion to give them 15% Ability Power."
+  },
+  "DA_IonicSpark19_SmallASConsumable": {
+   "desc": "Use on an Ionic Spark champion to give them 12% Attack Speed."
+  },
+  "DA_IonicSpark19_SmallCritConsumable": {
+   "desc": "Use on an Ionic Spark champion to give them 10% Critical Strike Chance."
+  },
+  "DA_IonicSpark19_SmallHPConsumable": {
+   "desc": "Use on an Ionic Spark champion to give them 15% max Health."
+  },
+  "DA_IonicSparkRadiant": {
+   "stats": {
+    "ap": 30,
+    "hp": 700,
+    "mr": 70
+   },
+   "desc": "30% Shred enemies within 2 hexes. When enemies cast an Ability, deal magic damage equal to 300% of the Mana spent.",
+   "recommended": [
+    "DA_Rakan19",
+    "DA_Zac19",
+    "DA_Leona19",
+    "DA_Locke19"
+   ]
+  },
+  "DA_Item_Artifact_TalismanOfAscension": {
+   "stats": {
+    "ad": 20,
+    "ap": 20,
+    "hp": 450
+   },
+   "desc": "After 22 seconds gain 100% max Health, 12 Mana Regen, and 120% Damage Amp for the rest of combat.",
+   "recommended": [
+    "DA_Jax19",
+    "DA_Jinx19",
+    "DA_Vayne19",
+    "DA_Nunu19"
+   ]
+  },
+  "DA_Jazz19_Emblem": {
+   "stats": {
+    "as": 10,
+    "hp": 100
+   },
+   "desc": "The holder gains the Jazz trait.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Mel19",
+    "DA_Leona19",
+    "DA_Yone19"
+   ]
+  },
+  "DA_JeweledGauntlet": {
+   "stats": {
+    "ap": 35,
+    "crit": 35
+   },
+   "desc": "Gain Precision.",
+   "recommended": [
+    "DA_Seraphine19_Indie",
+    "DA_19_Ahri",
+    "DA_Yuumi19",
+    "DA_Malzahar19"
+   ]
+  },
+  "DA_JeweledGauntletRadiant": {
+   "stats": {
+    "ap": 75,
+    "crit": 75
+   },
+   "desc": "Gain Precision.",
+   "recommended": [
+    "DA_Seraphine19_Indie",
+    "DA_Malzahar19",
+    "DA_Yuumi19",
+    "DA_Karthus19"
+   ]
+  },
+  "DA_Juggernaut19_Emblem": {
+   "stats": {
+    "hp": 250
+   },
+   "desc": "The holder gains the Juggernaut trait and becomes unstoppable.\nThey also gain 5% Damage Amp per 1,000 max Health.",
+   "recommended": [
+    "DA_Rell19",
+    "DA_Pyke19",
+    "DA_Illaoi19",
+    "DA_Leona19"
+   ]
+  },
+  "DA_KDA19_Emblem": {
+   "stats": {
+    "ad": 10,
+    "ap": 10,
+    "hp": 100
+   },
+   "desc": "The holder gains the K/DA trait.",
+   "recommended": [
+    "DA_Seraphine19_Indie",
+    "DA_Nidalee19",
+    "DA_TwistedFate19",
+    "DA_Mel19"
+   ]
+  },
+  "DA_KrakensFury": {
+   "stats": {
+    "ad": 10,
+    "as": 10,
+    "mr": 20
+   },
+   "desc": "Attacks grant 3.5% stacking Attack Damage, up to 15 attacks. After 15 attacks, gain 15% Attack Speed.",
+   "recommended": [
+    "DA_Zeri19",
+    "DA_Graves19",
+    "DA_Vayne19",
+    "DA_Ashe19"
+   ]
+  },
+  "DA_KrakensFury_Radiant": {
+   "stats": {
+    "ad": 20,
+    "as": 20,
+    "mr": 40
+   },
+   "desc": "Attacks grant 7% stacking Attack Damage, up to 15 attacks. After 15 attacks, gain 30% Attack Speed.",
+   "recommended": [
+    "DA_Zeri19",
+    "DA_Ashe19",
+    "DA_Jinx19",
+    "DA_Vayne19"
+   ]
+  },
+  "DA_LastWhisper": {
+   "stats": {
+    "ad": 15,
+    "as": 20,
+    "crit": 20
+   },
+   "desc": "Attacks and Ability damage 30% Sunders the target for 3 seconds. This effect does not stack.",
+   "recommended": [
+    "DA_Jhin19",
+    "DA_Jinx19",
+    "DA_Vayne19",
+    "DA_Ashe19"
+   ]
+  },
+  "DA_LastWhisperRadiant": {
+   "stats": {
+    "ad": 45,
+    "as": 40,
+    "crit": 40
+   },
+   "desc": "Attacks and Ability damage 30% Sunders the target for the rest of combat. This effect does not stack.",
+   "recommended": [
+    "DA_Draven19",
+    "DA_Graves19",
+    "DA_Jinx19",
+    "DA_Aphelios19"
+   ]
+  },
+  "DA_Manager19_Emblem": {
+   "stats": {
+    "hp": 250,
+    "mana": 2
+   },
+   "desc": "The holder gains the Manager trait.\nOn cast, grant the ally in the Spotlight Hex 20% of Mana spent.",
+   "recommended": [
+    "DA_Nidalee19",
+    "DA_Nunu19",
+    "DA_Gragas19",
+    "DA_Ekko19"
+   ]
+  },
+  "DA_Morellonomicon": {
+   "stats": {
+    "ap": 20,
+    "hp": 150,
+    "manaRegen": 1
+   },
+   "desc": "Attacks and Abilities deal 1% Burn and 33% Wound to enemies for 10 seconds.",
+   "recommended": [
+    "DA_Vladimir19",
+    "DA_Aurora19",
+    "DA_Mel19",
+    "DA_Seraphine19_Indie"
+   ]
+  },
+  "DA_MorellonomiconRadiant": {
+   "stats": {
+    "ap": 35,
+    "hp": 300,
+    "manaRegen": 2
+   },
+   "desc": "Attacks and Abilities deal 2% Burn and 33% Wound to enemies for 10 seconds.",
+   "recommended": [
+    "DA_Seraphine19_Indie",
+    "DA_Vladimir19",
+    "DA_Yuumi19",
+    "DA_Aurora19"
+   ]
+  },
+  "DA_Mosher19_Emblem": {
+   "stats": {
+    "as": 15,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder gains the Slayer trait.\nDeal up to 40% more damage to enemies based on their missing Health.",
+   "recommended": [
+    "DA_Draven19",
+    "DA_Aphelios19",
+    "DA_Nidalee19",
+    "DA_Akali_TrueDamage19"
+   ]
+  },
+  "DA_NashorsTooth": {
+   "stats": {
+    "ap": 15,
+    "as": 10,
+    "crit": 20,
+    "hp": 150
+   },
+   "desc": "Attacks grant 2 bonus Mana, increased to 0 if they critically strike.",
+   "recommended": [
+    "DA_19_Ahri",
+    "DA_Aurora19",
+    "DA_Bard19",
+    "DA_Gwen19"
+   ]
+  },
+  "DA_NashorsToothRadiant": {
+   "stats": {
+    "ap": 30,
+    "as": 20,
+    "crit": 40,
+    "hp": 300
+   },
+   "desc": "Attacks grant 4 bonus Mana, increased to 0 if they critically strike.",
+   "recommended": [
+    "DA_Neeko19",
+    "DA_19_Ahri",
+    "DA_Aurora19",
+    "DA_Bard19"
+   ]
+  },
+  "DA_Oceansong19_Emblem": {
+   "stats": {
+    "hp": 250,
+    "manaRegen": 2
+   },
+   "desc": "The holder gains the Beach Pop trait.",
+   "recommended": [
+    "DA_Mel19",
+    "DA_Galio19",
+    "DA_Leona19",
+    "DA_Garen19"
+   ]
+  },
+  "DA_Pentakill19_Emblem": {
+   "stats": {
+    "ad": 15,
+    "ap": 15,
+    "hp": 250
+   },
+   "desc": "The holder gains the Pentakill trait.",
+   "recommended": [
+    "DA_TwistedFate19",
+    "DA_Mel19",
+    "DA_Zeri19",
+    "DA_Pyke19"
+   ]
+  },
+  "DA_ProtectorsVow": {
+   "stats": {
+    "ar": 25,
+    "mr": 25,
+    "manaRegen": 1
+   },
+   "desc": "Combat Start: Gain 20 Mana.\nAt 40% Health, gain 15 Mana and a Shield equal to 20% max Health.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Yorick19"
+   ]
+  },
+  "DA_ProtectorsVowRadiant": {
+   "stats": {
+    "ar": 50,
+    "mr": 50,
+    "manaRegen": 2
+   },
+   "desc": "Combat Start: Gain 40 Mana.\nAt 40% Health, gain 30 Mana and a Shield equal to 50% max Health",
+   "recommended": [
+    "DA_DrMundo19",
+    "DA_Kobuko19",
+    "DA_Thresh19",
+    "DA_Yorick19"
+   ]
+  },
+  "DA_Quicksilver": {
+   "stats": {
+    "as": 15,
+    "crit": 20,
+    "mr": 20
+   },
+   "desc": "Become Unstoppable for the first 18 seconds of combat.\nGain 3% stacking Attack Speed every second.",
+   "recommended": [
+    "DA_Gwen19",
+    "DA_LeeSin19",
+    "DA_Briar19",
+    "DA_Qiyana19"
+   ]
+  },
+  "DA_QuicksilverRadiant": {
+   "stats": {
+    "as": 40,
+    "crit": 40,
+    "mr": 40
+   },
+   "desc": "Gain Unstoppable for the first 45 seconds of combat.\nGain 6% stacking Attack Speed every second.",
+   "recommended": [
+    "DA_Pyke19",
+    "DA_Yasuo19",
+    "DA_Graves19",
+    "DA_Qiyana19"
+   ]
+  },
+  "DA_RabadonsDeathcap": {
+   "stats": {
+    "ap": 60
+   },
+   "desc": "Gain 15% additional Ability Power from all sources.",
+   "recommended": [
+    "DA_Neeko19",
+    "DA_Aurora19",
+    "DA_TwistedFate19",
+    "DA_Seraphine19_Indie"
+   ]
+  },
+  "DA_RabadonsDeathcap_Radiant": {
+   "stats": {
+    "ap": 115
+   },
+   "desc": "Gain 30% additional Ability Power from all sources.",
+   "recommended": [
+    "DA_Neeko19",
+    "DA_Seraphine19_Indie",
+    "DA_Ziggs19",
+    "DA_19_Ahri"
+   ]
+  },
+  "DA_RanduinsOmen": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "Grant 33 Armor and Magic Resist to the holder and allies within 1 hex."
+  },
+  "DA_RedBuff": {
+   "stats": {
+    "as": 45
+   },
+   "desc": "Attacks and Abilities 1% Burn and 33% Wound enemies for 5 seconds.",
+   "recommended": [
+    "DA_Jinx19",
+    "DA_Vayne19",
+    "DA_Seraphine19_Indie",
+    "DA_Vladimir19"
+   ]
+  },
+  "DA_RedBuffRadiant": {
+   "stats": {
+    "as": 80
+   },
+   "desc": "Attacks and Abilities 2% Burn and 33% Wound enemies for 5 seconds.",
+   "recommended": [
+    "DA_Jinx19",
+    "DA_Jhin19",
+    "DA_Vayne19",
+    "DA_Xayah19"
+   ]
+  },
+  "DA_Renegade19_Emblem": {
+   "stats": {
+    "crit": 20
+   },
+   "desc": "The holder gains the Renegade trait.\nCritical Strikes have a 50% chance to deal 40% bonus Critical Strike Damage.",
+   "recommended": [
+    "DA_Gwen19",
+    "DA_Draven19",
+    "DA_Kaisa19",
+    "DA_Locke19"
+   ]
+  },
+  "DA_SpearOfShojin": {
+   "stats": {
+    "ad": 18,
+    "ap": 18,
+    "manaRegen": 1
+   },
+   "desc": "Attacks grant 5 bonus Mana.",
+   "recommended": [
+    "DA_Zeri19",
+    "DA_Vladimir19",
+    "DA_Seraphine19_Indie",
+    "DA_19_Ahri"
+   ]
+  },
+  "DA_SpearOfShojinRadiant": {
+   "stats": {
+    "ad": 35,
+    "ap": 35,
+    "manaRegen": 2
+   },
+   "desc": "Attacks grant 10 bonus Mana.",
+   "recommended": [
+    "DA_Vladimir19",
+    "DA_Jax19",
+    "DA_Draven19",
+    "DA_19_Ahri"
+   ]
+  },
+  "DA_SpiritVisage": {
+   "stats": {
+    "hp": 300,
+    "manaRegen": 2
+   },
+   "desc": "Regenerate 2% of missing Health each second.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Zac19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_SpiritVisage_Radiant": {
+   "stats": {
+    "hp": 700,
+    "manaRegen": 4
+   },
+   "desc": "Regenerate 4% of missing Health each second.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Kobuko19",
+    "DA_DrMundo19"
+   ]
+  },
+  "DA_SteadfastHeart": {
+   "stats": {
+    "crit": 20,
+    "ar": 20
+   },
+   "desc": "Gain 5% Durability. While above 50% Health, instead gain 15% Durability.",
+   "recommended": [
+    "DA_Garen19",
+    "DA_Leona19",
+    "DA_Rell19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_SteadfastHeartRadiant": {
+   "stats": {
+    "crit": 40,
+    "ar": 40
+   },
+   "desc": "Gain 10% Durability. While above 50% Health, instead gain 30% Durability.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Thresh19",
+    "DA_Garen19",
+    "DA_Amumu19"
+   ]
+  },
+  "DA_SteraksGage": {
+   "stats": {
+    "ad": 45,
+    "hp": 300
+   },
+   "desc": "At 60% Health, gain a Shield equal to 40% of the wearer's maximum Health that rapidly decays over 4 seconds.",
+   "recommended": [
+    "DA_LeeSin19",
+    "DA_Graves19",
+    "DA_Qiyana19",
+    "DA_Yone19"
+   ]
+  },
+  "DA_SteraksGageRadiant": {
+   "stats": {
+    "ad": 90,
+    "hp": 600
+   },
+   "desc": "At 60% Health, gain a Shield equal to 80% of the wearer's maximum Health that rapidly decays over 6 seconds.",
+   "recommended": [
+    "DA_Yasuo19",
+    "DA_LeeSin19",
+    "DA_Yone19",
+    "DA_Briar19"
+   ]
+  },
+  "DA_StrikersFlail": {
+   "stats": {
+    "as": 10,
+    "crit": 20,
+    "hp": 150
+   },
+   "desc": "Critical Strikes grant 5% Damage Amp for 5 seconds, stacking up to 4 times.",
+   "recommended": [
+    "DA_Jhin19",
+    "DA_Viego19",
+    "DA_Zeri19",
+    "DA_Vayne19"
+   ]
+  },
+  "DA_StrikersFlailRadiant": {
+   "stats": {
+    "as": 20,
+    "crit": 40,
+    "hp": 300
+   },
+   "desc": "Critical Strikes grant 10% Damage Amp for 5 seconds, stacking up to 4 times.",
+   "recommended": [
+    "DA_Draven19",
+    "DA_Neeko19",
+    "DA_Jhin19",
+    "DA_Malzahar19"
+   ]
+  },
+  "DA_SunfireCape": {
+   "stats": {
+    "hp": 150,
+    "ar": 20
+   },
+   "desc": "Gain 8% max Health.\nEvery 2 seconds, deal 1% Burn and 33% Wound to an enemy within 2 hexes for 10 seconds.",
+   "recommended": [
+    "DA_Zac19",
+    "DA_Garen19",
+    "DA_Shyvana19",
+    "DA_Yorick19"
+   ]
+  },
+  "DA_SunfireCape_Radiant": {
+   "stats": {
+    "hp": 300,
+    "ar": 40
+   },
+   "desc": "Gain 16% max Health.\nEvery 2 seconds, deal 2% Burn and 33% Wound to an enemy within 2 hexes for 10 seconds.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Yorick19",
+    "DA_Thresh19",
+    "DA_Zac19"
+   ]
+  },
+  "DA_Swiftstriker19_Emblem": {
+   "stats": {
+    "as": 20
+   },
+   "desc": "The holder gains the Swiftstriker trait.\nAttacks deal 0 bonus true damage.",
+   "recommended": [
+    "DA_TwistedFate19",
+    "DA_Vayne19",
+    "DA_Graves19",
+    "DA_Vi19"
+   ]
+  },
+  "DA_TacticiansCape": {
+   "desc": "Your team gains +1 maximum team size.\n10% chance to drop 1 gold after 10 seconds of combat."
+  },
+  "DA_TacticiansCrown": {
+   "desc": "Your team gains +1 maximum team size.\n10% chance to drop 1 gold when you win combat."
+  },
+  "DA_TacticiansShield": {
+   "desc": "Your team gains +1 maximum team size.\n10% chance to drop 1 gold when the holder dies."
+  },
+  "DA_ThiefsGloves": {
+   "stats": {
+    "crit": 20,
+    "hp": 150
+   },
+   "desc": "Each round: Equip 2 random items",
+   "recommended": [
+    "DA_Nunu19",
+    "DA_Leona19",
+    "DA_Garen19",
+    "DA_Nidalee19"
+   ]
+  },
+  "DA_ThiefsGlovesRadiant": {
+   "stats": {
+    "crit": 20,
+    "hp": 150
+   },
+   "desc": "Each round: Equip 2 random Radiant items",
+   "recommended": [
+    "DA_Graves19",
+    "DA_Yone19",
+    "DA_Evelynn19",
+    "DA_Pyke19"
+   ]
+  },
+  "DA_TitansResolve": {
+   "stats": {
+    "as": 10,
+    "ar": 20
+   },
+   "desc": "Gain 2% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times.\nAt full stacks, gain 15% max Health and become Unstoppable.",
+   "recommended": [
+    "DA_Vi19",
+    "DA_Jax19",
+    "DA_Garen19",
+    "DA_Shyvana19"
+   ]
+  },
+  "DA_TitansResolve_Radiant": {
+   "stats": {
+    "as": 20,
+    "ar": 40
+   },
+   "desc": "Gain 4% Attack Damage and Ability Power when attacking or taking damage, stacking up to 25 times.\nAt full stacks, gain 30% max Health and become Unstoppable.",
+   "recommended": [
+    "DA_Yasuo19",
+    "DA_Jax19"
+   ]
+  },
+  "DA_TrueDamage19_Emblem": {
+   "stats": {
+    "ad": 10,
+    "ap": 10,
+    "hp": 150
+   },
+   "desc": "The holder gains the True Damage trait.",
+   "recommended": [
+    "DA_Graves19",
+    "DA_LeeSin19",
+    "DA_MissFortune19",
+    "DA_Vi19"
+   ]
+  },
+  "DA_Virtuosos19_Emblem": {
+   "stats": {
+    "as": 20,
+    "ar": 20,
+    "mr": 20
+   },
+   "desc": "The holder gains the Classical trait. Enemies hit by their Ability are Captivated for 3 seconds.",
+   "recommended": [
+    "DA_Mel19",
+    "DA_MissFortune19",
+    "DA_Smeech19",
+    "DA_Jax19"
+   ]
+  },
+  "DA_VoidStaff": {
+   "stats": {
+    "ap": 35,
+    "as": 15,
+    "manaRegen": 1
+   },
+   "desc": "Attacks and Ability damage 30% Shred the target for 5 seconds. This effect does not stack.",
+   "recommended": [
+    "DA_Vladimir19",
+    "DA_Seraphine19_Indie",
+    "DA_Mel19",
+    "DA_Aurora19"
+   ]
+  },
+  "DA_VoidStaffRadiant": {
+   "stats": {
+    "ap": 75,
+    "as": 30,
+    "manaRegen": 2
+   },
+   "desc": "Attacks and Ability damage 30% Shred the target for the rest of combat. This effect does not stack.",
+   "recommended": [
+    "DA_Seraphine19_Indie",
+    "DA_19_Ahri",
+    "DA_Vladimir19",
+    "DA_Aurora19"
+   ]
+  },
+  "DA_WarmogsArmor": {
+   "stats": {
+    "hp": 550
+   },
+   "desc": "Gain 18% max Health.",
+   "recommended": [
+    "DA_Shyvana19",
+    "DA_Garen19",
+    "DA_Zac19",
+    "DA_Gragas19"
+   ]
+  },
+  "DA_WarmogsArmorRadiant": {
+   "stats": {
+    "hp": 1300
+   },
+   "desc": "Gain 36% max Health.",
+   "recommended": [
+    "DA_Thresh19",
+    "DA_Gragas19",
+    "DA_Shyvana19",
+    "DA_Kobuko19"
+   ]
+  },
+  "DA_ZekesHerald": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "Grant 33% Attack Speed to the holder and allies within 2 hexes in the same row."
+  },
+  "DA_ZZRotPortal": {
+   "stats": {
+    "hp": 150
+   },
+   "desc": "Summon a large Voidspawn. Its strength increases with each Stage."
+  }
+ }
+}

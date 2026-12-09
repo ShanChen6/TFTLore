@@ -93,3 +93,59 @@ export function getChampionBuilds(setId: string, set: SetData, champId: string):
     radiantPicks,
   };
 }
+
+/** Tướng hợp với một trang bị: thống kê theo các bộ trang bị đã chơi. */
+export interface ItemPick {
+  champId: string;
+  /** Hạng trung bình (gia quyền theo số trận) của các bộ có trang bị này. */
+  avgPlace: number | null;
+  games: number;
+}
+
+const gamesOf = (g?: string) => Number(String(g ?? "").replace(/[.,\s]/g, "")) || 0;
+
+/**
+ * Tướng nên cầm từng trang bị, suy ra ngược từ bộ trang bị của từng tướng (doihinhtft):
+ * trang bị Tạo Tác lấy từ nhóm "artifact", trang bị khác từ nhóm "best". Mỗi trang bị giữ tối đa `limit` tướng,
+ * xếp theo hạng trung bình (bỏ tướng quá ít trận khi đã có đủ tướng đông trận).
+ */
+export function getItemPicks(setId: string, set: SetData, limit = 5): Map<string, ItemPick[]> {
+  const raw = rawFor(setId);
+  const out = new Map<string, ItemPick[]>();
+  if (!raw) return out;
+  const byName = new Map<string, Item>(set.items.map((i) => [i.name.trim(), i]));
+  const acc = new Map<string, Map<string, { w: number; g: number }>>();
+  for (const [champId, c] of Object.entries(raw)) {
+    for (const [kind, rows] of Object.entries(c.builds ?? {})) {
+      for (const r of rows) {
+        const g = Math.max(1, gamesOf(r.games));
+        for (const name of new Set(r.items.map((n) => n.trim()))) {
+          const item = byName.get(name);
+          if (!item) continue;
+          const artifact = /Artifact/i.test(item.id);
+          if (artifact ? kind !== "artifact" && kind !== "best" : kind !== "best") continue;
+          const perItem = acc.get(item.id) ?? new Map();
+          const cur = perItem.get(champId) ?? { w: 0, g: 0 };
+          if (typeof r.avp === "number") cur.w += r.avp * g;
+          cur.g += g;
+          perItem.set(champId, cur);
+          acc.set(item.id, perItem);
+        }
+      }
+    }
+  }
+  for (const [itemId, perItem] of acc) {
+    const list = [...perItem.entries()].map(([champId, { w, g }]) => ({
+      champId,
+      avgPlace: w ? Math.round((w / g) * 100) / 100 : null,
+      games: g,
+    }));
+    const maxGames = Math.max(...list.map((p) => p.games));
+    // Bỏ các bộ quá ít trận (dưới 10% bộ đông nhất) nếu vẫn còn đủ tướng.
+    const solid = list.filter((p) => p.games >= Math.max(20, maxGames * 0.1));
+    const pool = solid.length >= Math.min(3, list.length) ? solid : list;
+    pool.sort((a, b) => (a.avgPlace ?? 9) - (b.avgPlace ?? 9) || b.games - a.games);
+    out.set(itemId, pool.slice(0, limit));
+  }
+  return out;
+}

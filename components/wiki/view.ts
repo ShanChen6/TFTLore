@@ -1,5 +1,5 @@
 // Dữ liệu đã định dạng sẵn ở phía server để truyền xuống các component client.
-import type { ChampionStats, TraitStyle } from "@/lib/types";
+import type { ChampionStats, ItemStats, TraitStyle } from "@/lib/types";
 
 /** Dữ liệu tướng gọn, nhúng sẵn trong trang (lưới tướng, bộ lọc). */
 export interface ChampionView {
@@ -51,4 +51,7 @@ export interface ItemView {
   icon: string;
   components: string[];
   isUnique: boolean;
+  stats?: ItemStats;
+  /** Tướng hợp với trang bị (hạng TB/số trận có khi lấy từ thống kê đội hình). */
+  picks?: { name: string; icon: string; cost: number; href: string; avgPlace?: number | null; games?: number }[];
 }
