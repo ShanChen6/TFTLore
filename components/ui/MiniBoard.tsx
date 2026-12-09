@@ -25,6 +25,7 @@ export default function MiniBoard({
   units,
   minCell = 36,
   maxCell = 116,
+  fitHeight,
   wrap,
 }: {
   rows: number;
@@ -32,21 +33,33 @@ export default function MiniBoard({
   units: MiniBoardUnit[];
   minCell?: number;
   maxCell?: number;
+  /** Có: ô co lại để cả bàn cờ vừa chiều cao màn hình trừ đi số px này (phần đầu trang, tiêu đề khung…). */
+  fitHeight?: number;
   /** Bọc chân dung (vd. thẻ hover), nhận id tướng. */
   wrap?: (id: string, node: React.ReactNode) => React.ReactNode;
 }) {
   const ref = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
+  const [vh, setVh] = useState(0);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
     const ro = new ResizeObserver(([e]) => setWidth(e.contentRect.width));
     ro.observe(el);
-    return () => ro.disconnect();
+    const onResize = () => setVh(window.innerHeight);
+    onResize();
+    window.addEventListener("resize", onResize);
+    return () => {
+      ro.disconnect();
+      window.removeEventListener("resize", onResize);
+    };
   }, []);
   // bề rộng một hàng = cols ô + (cols - 1) khe + nửa ô thụt của hàng lẻ
   const fit = Math.floor((width - (cols - 1) * GAP - GAP / 2) / (cols + 0.5));
-  const cell = width ? Math.max(minCell, Math.min(maxCell, fit)) : 44;
+  // chiều cao bàn cờ ≈ ô × 1,15 × (1 + 0,78 × (số hàng − 1)) + phần trang bị lòi xuống dưới hàng cuối
+  const fitH =
+    fitHeight != null && vh ? Math.floor((vh - fitHeight) / (1.15 * (1 + 0.78 * (rows - 1)) + 0.3)) : Infinity;
+  const cell = width ? Math.max(minCell, Math.min(maxCell, fit, fitH)) : 44;
   const at = new Map(units.map((u) => [u.pos, u]));
   const h = Math.round(cell * 1.15);
   return (

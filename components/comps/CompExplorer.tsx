@@ -920,7 +920,7 @@ export function CompRow({ view, open, onToggle }: { view: CompView; open: boolea
   const main = v.augments.some((a) => a.reason) ? undefined : v.augments[0];
   const r = v.rarity;
   return (
-    <article className={`surface overflow-hidden ${open ? "border-amber-300/30" : ""}`}>
+    <article className={`surface overflow-clip ${open ? "border-amber-300/30" : ""}`}>
       <button
         type="button"
         onClick={onToggle}
@@ -1383,7 +1383,8 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           </Panel>
         )}
       </div>
-      <Panel title="Bàn cờ mẫu" className="relative">
+      {/* máy tính: khung bàn cờ dính theo màn hình khi cột bên trái dài */}
+      <Panel title="Bàn cờ mẫu" className="relative lg:sticky lg:top-[calc(var(--nav-h)+5rem)] lg:self-start">
         {/* nút mở Xếp đội hình ở góc để bàn cờ chiếm trọn khung */}
         <Link
           href={v.href}
@@ -1398,6 +1399,7 @@ function CompDetail({ v, stage }: { v: CompView; stage?: LadderStage }) {
           rows={v.board.rows}
           cols={v.board.cols}
           units={v.board.units}
+          fitHeight={250}
           wrap={(id, node) => (
             <ChampHover key={id} id={id}>
               {node}
