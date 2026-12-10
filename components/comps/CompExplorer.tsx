@@ -29,7 +29,15 @@ import Segmented from "../ui/Segmented";
 import { FilterPanel } from "../ui/FilterPanel";
 import MultiSelect, { type MultiSelectProps } from "../ui/MultiSelect";
 import Select from "../ui/Select";
-import { IconAugEmblem, IconBuilder, IconChevronDown, IconClose, IconComps, IconLock } from "../ui/icons";
+import {
+  IconArrowRight,
+  IconAugEmblem,
+  IconBuilder,
+  IconChevronDown,
+  IconClose,
+  IconComps,
+  IconLock,
+} from "../ui/icons";
 
 type Tab = "trait" | "ladder" | "smeech" | "collab";
 type RarityFilter = "all" | "1" | "2" | "3";
@@ -1443,6 +1451,25 @@ function LevelBar({
 
 const stageSize = (st: LadderStage) => st.view.units.length;
 
+/** Dãy chân dung tướng nhỏ (rê chuột xem thẻ tướng), thay cho danh sách tên. */
+function MiniChamps({
+  list,
+  dim,
+}: {
+  list: { id: string; name: string; icon: string; cost: number; locked?: boolean }[];
+  dim?: boolean;
+}) {
+  return (
+    <span className={`flex flex-wrap items-center gap-1 ${dim ? "opacity-60 grayscale" : ""}`}>
+      {list.map((a) => (
+        <ChampHover key={a.id} id={a.id}>
+          <HexPortrait name={a.name} icon={a.icon} cost={a.cost} size={28} locked={a.locked} />
+        </ChampHover>
+      ))}
+    </span>
+  );
+}
+
 /** Việc cần làm khi lên cấp đã chọn: tướng thêm, tướng bán, người đeo Ấn và phương án thay thế. */
 /** Công thức ghép bằng icon mảnh trang bị: [A] + [B] (hoặc [Xẻng] + 1 mảnh bất kỳ). */
 function Recipe({ parts, any }: { parts: { name: string; icon: string }[]; any?: boolean }) {
@@ -1488,9 +1515,10 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
         {!stage.label && " Chỉ dùng tướng có tỉ lệ ra trong shop ở cấp này."}
       </p>
       {stage.flex && stage.flex.length > 0 && (
-        <p className="rounded-md bg-fuchsia-400/10 px-2 py-1.5 text-fuchsia-100">
-          {stage.flexLabel ?? "Ô linh hoạt"}: <b>{stage.flex.map((c) => c.name).join(", ")}</b>
-        </p>
+        <div className="flex flex-wrap items-center gap-1.5 rounded-md bg-fuchsia-400/10 px-2 py-1.5 text-fuchsia-100">
+          <span>{stage.flexLabel ?? "Ô linh hoạt"}:</span>
+          <MiniChamps list={stage.flex} />
+        </div>
       )}
       {stage.add.length > 0 && (
         <div className="flex flex-wrap items-center gap-1.5">
@@ -1506,9 +1534,10 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
         </div>
       )}
       {stage.remove.length > 0 && (
-        <p className="text-rose-200/80">
-          <span className="font-semibold">Bán</span> {stage.remove.map((c) => c.name).join(", ")}
-        </p>
+        <div className="flex flex-wrap items-center gap-1.5 text-rose-200/80">
+          <span className="font-semibold">Bán</span>
+          <MiniChamps list={stage.remove} dim />
+        </div>
       )}
       {stage.emblemHolder && emblem && (
         <p className="flex items-center gap-1.5 text-amber-200/90">
@@ -1517,16 +1546,22 @@ function StageDetail({ stage, emblem }: { stage: LadderStage; emblem?: CompView[
         </p>
       )}
       {stage.add.some((c) => c.alternatives.length) && (
-        <ul className="space-y-0.5 text-white/55">
-          {stage.add
-            .filter((c) => c.alternatives.length)
-            .map((c) => (
-              <li key={c.id}>
-                Thay {c.name} bằng:{" "}
-                <span className="text-white/75">{c.alternatives.map((a) => `${a.name} (${a.cost})`).join(", ")}</span>
-              </li>
-            ))}
-        </ul>
+        <div className="space-y-1.5">
+          <p className="text-[11px] font-semibold tracking-wider text-white/45 uppercase">Tướng thay thế</p>
+          <ul className="space-y-1.5">
+            {stage.add
+              .filter((c) => c.alternatives.length)
+              .map((c) => (
+                <li key={c.id} className="flex flex-wrap items-center gap-1.5">
+                  <ChampHover id={c.id}>
+                    <HexPortrait name={c.name} icon={c.icon} cost={c.cost} size={28} locked={c.locked} />
+                  </ChampHover>
+                  <IconArrowRight aria-hidden className="h-3.5 w-3.5 text-white/40" />
+                  <MiniChamps list={c.alternatives} />
+                </li>
+              ))}
+          </ul>
+        </div>
       )}
     </div>
   );
