@@ -22,7 +22,8 @@ export default function Select<T extends string>({
   onChange: (v: T) => void;
   label: string;
   /** icon: ảnh nhỏ trước nhãn; dot: lớp màu cho chấm trước nhãn; count: số kết quả bên phải */
-  options: { value: T; label: string; icon?: string; dot?: string; count?: number }[];
+  /** render: nội dung hiển thị thay cho chữ (vd. hàng chân dung tướng); `label` vẫn dùng cho trình đọc màn hình */
+  options: { value: T; label: string; icon?: string; dot?: string; count?: number; render?: React.ReactNode }[];
   className?: string;
   size?: "sm" | "md";
   /** Tên bộ lọc hiển thị mờ trong nút, ví dụ "Bậc" */
@@ -153,7 +154,8 @@ export default function Select<T extends string>({
   );
 }
 
-function OptionLabel({ o }: { o: { label: string; icon?: string; dot?: string } }) {
+function OptionLabel({ o }: { o: { label: string; icon?: string; dot?: string; render?: React.ReactNode } }) {
+  if (o.render) return <span className="flex min-w-0 items-center gap-1.5">{o.render}</span>;
   return (
     <span className="flex min-w-0 items-center gap-1.5">
       {o.icon && (

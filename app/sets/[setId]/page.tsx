@@ -3,8 +3,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ButtonLink, Chip } from "@/components/ui";
-import { IconArrowLeft as ArrowLeft, IconArrowRight as ArrowRight, IconBuilder, IconInfo } from "@/components/ui/icons";
-import AugmentBrowser, { type AugmentView } from "@/components/wiki/AugmentBrowser";
+import {
+  IconArrowLeft as ArrowLeft,
+  IconArrowRight as ArrowRight,
+  IconBuilder,
+  IconInfo,
+} from "@/components/ui/icons";
+import AugmentBrowser, {
+  type AugmentView,
+} from "@/components/wiki/AugmentBrowser";
 import ChampionBrowser from "@/components/wiki/ChampionBrowser";
 import ItemCombiner from "@/components/wiki/ItemCombiner";
 import SetTabs from "@/components/wiki/SetTabs";
@@ -12,6 +19,8 @@ import CompExplorer from "@/components/comps/CompExplorer";
 import { buildCompViews, getComps } from "@/lib/comps";
 import { getChampInfo } from "@/lib/champ-info";
 import TraitList from "@/components/wiki/TraitList";
+import RewardTables from "@/components/wiki/RewardTables";
+import { getRewards } from "@/lib/rewards";
 import type { ChampionView, ItemView, TraitView } from "@/components/wiki/view";
 import { getSet, getSetIndex, setBanner } from "@/lib/data";
 import type { SetData } from "@/lib/types";
@@ -66,7 +75,9 @@ export default async function SetPage({ params }: Props) {
       ...(c.role ? { role: c.role } : {}),
       line: championLine(c),
       ...(c.unlock ? { unlock: c.unlock } : {}),
-      ...(c.ability.name || html ? { ability: { name: c.ability.name, html } } : {}),
+      ...(c.ability.name || html
+        ? { ability: { name: c.ability.name, html } }
+        : {}),
       stats: c.stats,
     };
   });
@@ -83,23 +94,38 @@ export default async function SetPage({ params }: Props) {
         style: b.style,
         effectHtml: f.effectsHtml[i] ?? "",
       })),
-      champions: set.champions.filter((c) => c.traits.includes(t.id)).map((c) => c.id),
+      champions: set.champions
+        .filter((c) => c.traits.includes(t.id))
+        .map((c) => c.id),
       ...(t.countBy ? { countBy: t.countBy } : {}),
     };
   });
 
   const itemPicks = getItemPicks(setId, set);
   const champById = new Map(set.champions.map((c) => [c.id, c]));
-  const pickView = (champId: string, extra: { avgPlace?: number | null; games?: number } = {}) => {
+  const pickView = (
+    champId: string,
+    extra: { avgPlace?: number | null; games?: number } = {},
+  ) => {
     const c = champById.get(champId);
     return c
-      ? [{ name: c.name, icon: c.icon, cost: c.cost, href: `/sets/${setId}/tuong/${slugs.get(c.id)}`, ...extra }]
+      ? [
+          {
+            name: c.name,
+            icon: c.icon,
+            cost: c.cost,
+            href: `/sets/${setId}/tuong/${slugs.get(c.id)}`,
+            ...extra,
+          },
+        ]
       : [];
   };
   const items: ItemView[] = set.items.map((i) => {
     const stat = itemPicks.get(i.id);
     const picks = stat?.length
-      ? stat.flatMap((p) => pickView(p.champId, { avgPlace: p.avgPlace, games: p.games }))
+      ? stat.flatMap((p) =>
+          pickView(p.champId, { avgPlace: p.avgPlace, games: p.games }),
+        )
       : (i.recommended ?? []).flatMap((id) => pickView(id));
     return {
       id: i.id,
@@ -120,8 +146,12 @@ export default async function SetPage({ params }: Props) {
     .map((a) => ({
       id: a.id,
       href: `/sets/${setId}/loi/${augSlugs.get(a.id)}`,
-      ...(augExtra.get(a.id)?.stages.length ? { stages: augExtra.get(a.id)!.stages } : {}),
-      ...(augExtra.get(a.id)?.comps.length ? { comps: augExtra.get(a.id)!.comps.length } : {}),
+      ...(augExtra.get(a.id)?.stages.length
+        ? { stages: augExtra.get(a.id)!.stages }
+        : {}),
+      ...(augExtra.get(a.id)?.comps.length
+        ? { comps: augExtra.get(a.id)!.comps.length }
+        : {}),
       name: a.name,
       description: a.description,
       icon: a.icon,
@@ -143,8 +173,19 @@ export default async function SetPage({ params }: Props) {
     { id: "champions", label: "Tướng", count: champions.length },
     { id: "traits", label: "Tộc/Hệ", count: traits.length },
     { id: "items", label: "Trang bị", count: items.length },
-    ...(augments.length ? [{ id: "augments", label: "Lõi Nâng Cấp", count: augments.length }] : []),
+    ...(augments.length
+      ? [{ id: "augments", label: "Lõi Nâng Cấp", count: augments.length }]
+      : []),
   ];
+
+  // Tab Phần thưởng: bảng thưởng các cơ chế của mùa (data/preview/coachingtft-rewards-<id>.json)
+  const rewards = getRewards(setId);
+  if (rewards)
+    sections.push({
+      id: "rewards",
+      label: "Phần thưởng",
+      count: rewards.length,
+    });
 
   // Tab Đội hình đề xuất (chỉ mùa có dữ liệu data/comps/set-<id>.json)
   const compsData = getComps(setId);
@@ -160,14 +201,22 @@ export default async function SetPage({ params }: Props) {
     sections.push({ id: "comps", label: "Đội hình", count: n });
   }
   // Ấn có đội hình → icon Ấn (nút chọn Ấn ban đầu; đội hình đầy đủ tải riêng khi mở tab)
-  const emblemIcons = (views: { traitId: string | null; emblems: { icon: string }[] }[]) => {
+  const emblemIcons = (
+    views: { traitId: string | null; emblems: { icon: string }[] }[],
+  ) => {
     const out: Record<string, string> = {};
-    for (const v of views) if (v.traitId && !(v.traitId in out)) out[v.traitId] = v.emblems[0]?.icon ?? "";
+    for (const v of views)
+      if (v.traitId && !(v.traitId in out))
+        out[v.traitId] = v.emblems[0]?.icon ?? "";
     return out;
   };
   const usedTraits = new Set(
     compViews
-      ? [...compViews.traitViews, ...compViews.smeechTraitViews, ...compViews.ladderViews].map((v) => v.traitId)
+      ? [
+          ...compViews.traitViews,
+          ...compViews.smeechTraitViews,
+          ...compViews.ladderViews,
+        ].map((v) => v.traitId)
       : [],
   );
   const traitFilters = set.traits
@@ -183,11 +232,18 @@ export default async function SetPage({ params }: Props) {
   ]
     .map((id) => set.champions.find((c) => c.id === id))
     .filter((c) => !!c)
-    .map((c) => ({ id: c.id, name: c.name, icon: thumb(c.icon), condition: c.unlock?.condition ?? "" }));
+    .map((c) => ({
+      id: c.id,
+      name: c.name,
+      icon: thumb(c.icon),
+      condition: c.unlock?.condition ?? "",
+    }));
   // Dữ liệu tối thiểu để trình duyệt tự tính đội hình cho tổ hợp nhiều Ấn (lib/comp-engine.mjs trong Web Worker)
   const planner = compsData
     ? (() => {
-        const collabAugs = new Set((compsData.collabComps ?? []).flatMap((c) => c.augments));
+        const collabAugs = new Set(
+          (compsData.collabComps ?? []).flatMap((c) => c.augments),
+        );
         const emblemItems = set.items.filter((i) => /_Emblem$/i.test(i.id));
         const itemIds = new Set([
           ...emblemItems.map((i) => i.id),
@@ -212,13 +268,21 @@ export default async function SetPage({ params }: Props) {
               }) as SetData["champions"][number],
           ),
           traits: set.traits.map((t) => ({ ...t, description: "" })),
-          items: set.items.filter((i) => itemIds.has(i.id)).map((i) => ({ ...i, description: "", variables: {} })),
+          items: set.items
+            .filter((i) => itemIds.has(i.id))
+            .map((i) => ({ ...i, description: "", variables: {} })),
           // Lõi Ấn, Thứ Hạng Tộc Hệ và các Lõi gợi ý cho lộ trình Collab
           augments: (set.augments ?? []).filter(
-            (a) => a.group === "emblem" || /TraitLadder$/.test(a.id) || collabAugs.has(a.id),
+            (a) =>
+              a.group === "emblem" ||
+              /TraitLadder$/.test(a.id) ||
+              collabAugs.has(a.id),
           ),
         };
-        return { set: JSON.parse(JSON.stringify(lite)) as SetData, assumptions: compsData.assumptions };
+        return {
+          set: JSON.parse(JSON.stringify(lite)) as SetData,
+          assumptions: compsData.assumptions,
+        };
       })()
     : null;
   const smeech = compsData?.assumptions.smeech
@@ -255,9 +319,13 @@ export default async function SetPage({ params }: Props) {
               <div className="flex flex-wrap items-center gap-2">
                 <Chip tone="gold">Mùa {setId}</Chip>
                 {set.isMidSet && <Chip tone="accent">Giữa mùa</Chip>}
-                {setId === CURRENT_SET_ID && <Chip tone="highlight">Mùa hiện hành</Chip>}
+                {setId === CURRENT_SET_ID && (
+                  <Chip tone="highlight">Mùa hiện hành</Chip>
+                )}
               </div>
-              <h1 className="mt-2 text-3xl font-bold sm:text-4xl">{set.name}</h1>
+              <h1 className="mt-2 text-3xl font-bold sm:text-4xl">
+                {set.name}
+              </h1>
               <ul className="mt-3 flex flex-wrap gap-2">
                 <Chip as="li">Ra mắt {formatDate(set.releaseDate)}</Chip>
                 <Chip as="li">
@@ -267,16 +335,21 @@ export default async function SetPage({ params }: Props) {
                   {set.preview
                     ? "Dữ liệu Riot Data Dragon"
                     : `Bản vá ${set.source.patch === "latest" ? "mới nhất" : set.source.patch}${
-                        set.source.lang === "en_us" ? " (một phần tiếng Anh)" : ""
+                        set.source.lang === "en_us"
+                          ? " (một phần tiếng Anh)"
+                          : ""
                       }`}
                 </Chip>
               </ul>
               {set.mechanic && (
-                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/75 sm:text-base">{set.mechanic}</p>
+                <p className="mt-3 max-w-3xl text-sm leading-relaxed text-white/75 sm:text-base">
+                  {set.mechanic}
+                </p>
               )}
               {set.preview && !set.traits.some((t) => t.description) && (
                 <p className="mt-2 max-w-3xl text-xs leading-relaxed text-amber-100/75">
-                  Mô tả Tộc/Hệ đang được cập nhật và sẽ bổ sung khi có dữ liệu đầy đủ.
+                  Mô tả Tộc/Hệ đang được cập nhật và sẽ bổ sung khi có dữ liệu
+                  đầy đủ.
                 </p>
               )}
             </div>
@@ -316,18 +389,33 @@ export default async function SetPage({ params }: Props) {
               <AugmentBrowser augments={augments} />
             </>
           ),
+          ...(rewards
+            ? {
+                rewards: (
+                  <>
+                    <h2 className="sr-only">Bảng phần thưởng cơ chế</h2>
+                    <RewardTables sections={rewards} />
+                  </>
+                ),
+              }
+            : {}),
           ...(compViews && compsData
             ? {
                 comps: (
                   <>
                     <h2 className="sr-only">Đội hình đề xuất</h2>
                     <aside className="mb-6 flex gap-3 rounded-2xl border border-sky-300/20 bg-sky-300/[0.06] p-4 text-sm leading-relaxed text-sky-50/90">
-                      <IconInfo aria-hidden className="mt-0.5 h-5 w-5 shrink-0 text-sky-300" />
+                      <IconInfo
+                        aria-hidden
+                        className="mt-0.5 h-5 w-5 shrink-0 text-sky-300"
+                      />
                       <p>
-                        Đội hình được tính tự động từ Tộc/Hệ và mốc kích hoạt: ưu tiên mốc cao nhất của Tộc/Hệ chính,
-                        sau đó kích hoạt thêm nhiều Tộc/Hệ phụ. Tướng mà Lõi tặng được đưa sẵn vào đội hình, Tộc/Hệ tính
-                        theo cấp sao giả định mọi tướng đạt {compsData.assumptions.stars} sao. Đây là gợi ý về Tộc/Hệ,
-                        chưa phản ánh sức mạnh theo meta.
+                        Đội hình được tính tự động từ Tộc/Hệ và mốc kích hoạt:
+                        ưu tiên mốc cao nhất của Tộc/Hệ chính, sau đó kích hoạt
+                        thêm nhiều Tộc/Hệ phụ. Tướng mà Lõi tặng được đưa sẵn
+                        vào đội hình, Tộc/Hệ tính theo cấp sao giả định mọi
+                        tướng đạt {compsData.assumptions.stars} sao. Đây là gợi
+                        ý về Tộc/Hệ, chưa phản ánh sức mạnh theo meta.
                       </p>
                     </aside>
                     <CompExplorer
@@ -344,7 +432,9 @@ export default async function SetPage({ params }: Props) {
                           ladder: emblemIcons(compViews.ladderViews),
                           smeech: emblemIcons(compViews.smeechTraitViews),
                         },
-                        collabDmg: (compsData.collabComps ?? []).some((c) => c.dmg),
+                        collabDmg: (compsData.collabComps ?? []).some(
+                          (c) => c.dmg,
+                        ),
                       }}
                       unlockViews={compViews.unlockViews}
                       unlockTargets={unlockTargets}
@@ -375,7 +465,10 @@ export default async function SetPage({ params }: Props) {
           <span />
         )}
         {next && (
-          <Link href={`/sets/${next.id}`} className="surface surface-hover p-4 text-right">
+          <Link
+            href={`/sets/${next.id}`}
+            className="surface surface-hover p-4 text-right"
+          >
             <span className="inline-flex items-center gap-1 text-xs text-white/50">
               Mùa sau <ArrowRight aria-hidden className="h-3.5 w-3.5" />
             </span>

@@ -19,18 +19,54 @@ import { CURRENT_SET_ID } from "@/lib/site";
 
 const CURRENT = `/sets/${CURRENT_SET_ID}`;
 
-const LINKS: { href: string; label: string; icon: Icon; match: (p: string) => boolean; badge?: string }[] = [
-  { href: CURRENT, label: `Mùa ${CURRENT_SET_ID}`, icon: IconCurrentSet, match: (p) => p === CURRENT, badge: "Mới" },
+const LINKS: {
+  href: string;
+  label: string;
+  icon: Icon;
+  match: (p: string, hash: string) => boolean;
+  badge?: string;
+}[] = [
+  {
+    href: CURRENT,
+    label: `Mùa ${CURRENT_SET_ID}`,
+    icon: IconCurrentSet,
+    match: (p, h) => p === CURRENT && h !== "#comps",
+    badge: "Mới",
+  },
   { href: "/#timeline", label: "Các mùa", icon: IconSets, match: (p) => p.startsWith("/sets/") && p !== CURRENT },
   { href: "/builder", label: "Xếp đội hình", icon: IconBuilder, match: (p) => p.startsWith("/builder") },
   { href: "/meta", label: "Meta", icon: IconMeta, match: (p) => p.startsWith("/meta") },
-  { href: `/sets/${CURRENT_SET_ID}#comps`, label: "Đội hình đề xuất", icon: IconComps, match: () => false },
+  {
+    href: `/sets/${CURRENT_SET_ID}#comps`,
+    label: "Đội hình đề xuất",
+    icon: IconComps,
+    match: (p, h) => p === CURRENT && h === "#comps",
+  },
   { href: "/nostalgia", label: "Hoài niệm", icon: IconNostalgia, match: (p) => p.startsWith("/nostalgia") },
 ];
 
 export default function Navbar() {
   const pathname = usePathname() ?? "/";
   const [open, setOpen] = useState(false);
+  // #hash hiện tại: "Mùa 19" và "Đội hình đề xuất" cùng trỏ tới trang mùa, phân biệt bằng #comps
+  const [hash, setHash] = useState("");
+  useEffect(() => {
+    const read = () => {
+      setHash(window.location.hash);
+      setOpen(false);
+    };
+    read();
+    const t = setTimeout(read, 0);
+    window.addEventListener("hashchange", read);
+    window.addEventListener("popstate", read);
+    window.addEventListener("tftlore:hash", read);
+    return () => {
+      clearTimeout(t);
+      window.removeEventListener("hashchange", read);
+      window.removeEventListener("popstate", read);
+      window.removeEventListener("tftlore:hash", read);
+    };
+  }, [pathname]);
 
   // Đóng menu khi chuyển trang hoặc bấm Esc
   useEffect(() => setOpen(false), [pathname]);
@@ -55,7 +91,7 @@ export default function Navbar() {
         <ul className="hidden items-center gap-1 text-sm lg:flex">
           {LINKS.map((l) => (
             <li key={l.href}>
-              <NavLink link={l} active={l.match(pathname)} />
+              <NavLink link={l} active={l.match(pathname, hash)} />
             </li>
           ))}
         </ul>
@@ -64,8 +100,9 @@ export default function Navbar() {
         <div className="flex items-center gap-1 lg:hidden">
           <Link
             href={CURRENT}
+            onClick={samePage}
             className={`flex min-h-11 items-center gap-1.5 rounded-sm px-3 text-sm ${
-              pathname === CURRENT ? "bg-white/10 text-white" : "text-white/75 hover:bg-white/[0.06]"
+              LINKS[0].match(pathname, hash) ? "text-amber-300" : "text-white/75 hover:text-white"
             }`}
           >
             Mùa {CURRENT_SET_ID}
@@ -101,7 +138,7 @@ export default function Navbar() {
             <ul className="mx-auto grid max-w-page gap-1 px-page py-3 sm:grid-cols-2">
               {LINKS.map((l) => (
                 <li key={l.href}>
-                  <NavLink link={l} active={l.match(pathname)} block />
+                  <NavLink link={l} active={l.match(pathname, hash)} block />
                 </li>
               ))}
             </ul>
@@ -110,6 +147,24 @@ export default function Navbar() {
       )}
     </header>
   );
+}
+
+/**
+ * Liên kết tới chính trang đang mở nhưng khác #hash (vd. "Đội hình đề xuất" khi đang ở trang Mùa 19): Link của Next
+ * đổi URL bằng pushState, không phát hashchange nên tab không đổi. Tự đổi URL, phát hashchange cho SetTabs và cuộn
+ * lên đầu trang.
+ */
+function samePage(e: React.MouseEvent<HTMLAnchorElement>) {
+  if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+  const url = new URL(e.currentTarget.href);
+  if (url.pathname !== window.location.pathname) return;
+  e.preventDefault();
+  if (url.hash !== window.location.hash) {
+    history.pushState(null, "", url.pathname + url.hash);
+    window.dispatchEvent(new HashChangeEvent("hashchange"));
+  }
+  const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  window.scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" });
 }
 
 function NavLink({
@@ -125,12 +180,13 @@ function NavLink({
   return (
     <Link
       href={l.href}
+      onClick={samePage}
       aria-current={active ? "page" : undefined}
       className={`relative flex min-h-11 items-center gap-2 rounded-sm px-3 transition ${block ? "text-base" : ""} ${
-        active ? "bg-white/10 text-white" : "text-white/70 hover:bg-white/[0.06] hover:text-white"
+        active ? "text-amber-300" : "text-white/70 hover:text-white"
       }`}
     >
-      <Icon aria-hidden className={`h-4 w-4 ${active ? "text-amber-300" : "text-white/50"}`} />
+      <Icon aria-hidden className={`h-4 w-4 transition ${active ? "text-amber-300" : "text-white/50"}`} />
       {l.label}
       {l.badge && (
         <span className="rounded-sm bg-gradient-to-r from-fuchsia-500 to-amber-400 px-1.5 text-[10px] font-bold leading-4 text-slate-950">

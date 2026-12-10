@@ -21,7 +21,8 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
 
   useEffect(() => {
     const fromHash = () => {
-      const id = window.location.hash.slice(1);
+      // không có #hash (vd. bấm "Mùa 19" trên header khi đang ở #comps): về tab đầu
+      const id = window.location.hash.slice(1) || tabs[0]?.id;
       if (tabs.some((t) => t.id === id)) {
         setActive(id);
         requestAnimationFrame(() => centerInScroller(document.getElementById(`tab-${id}`)));
@@ -56,6 +57,8 @@ export default function SetTabs({ tabs, panels }: { tabs: SetTab[]; panels: Reco
     setActive(id);
     centerInScroller(document.getElementById(`tab-${id}`));
     history.replaceState(null, "", `#${id}`);
+    // báo cho header (link "Đội hình đề xuất" sáng khi đang ở #comps)
+    window.dispatchEvent(new Event("tftlore:hash"));
     // nếu thanh tab đã dính trên đầu thì đưa nội dung về đầu tab mới
     const top = bar.current?.getBoundingClientRect().top ?? 0;
     if (top <= 80) bar.current?.scrollIntoView({ block: "start" });

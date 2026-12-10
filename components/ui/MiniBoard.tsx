@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import HexPortrait from "./HexPortrait";
 
 export interface MiniBoardUnit {
@@ -48,6 +48,11 @@ export default function MiniBoard({
   const [reserve, setReserve] = useState(typeof fitHeight === "number" ? fitHeight : 0);
   const fitTop = typeof fitHeight === "object" ? fitHeight.top : null;
   const fitBottom = typeof fitHeight === "object" ? fitHeight.bottom : null;
+  // đo bề rộng trước lần vẽ đầu: không có bước "ô nhỏ rồi phình ra" làm nhảy bố cục khi mở hoặc đổi đội hình
+  useLayoutEffect(() => {
+    if (ref.current) setWidth(ref.current.clientWidth);
+    setVh(window.innerHeight);
+  }, []);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
