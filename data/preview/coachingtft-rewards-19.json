@@ -1764,10 +1764,10 @@
             [
               "Toàn Một Lũ Hề",
               {
-                "text": "Twisted Fate ×3",
+                "text": "Twisted Fate 4 sao",
                 "name": "Twisted Fate",
                 "icon": "/assets/set19/rewards/tft19_twistedfate.webp",
-                "qty": "×3"
+                "tag": "4 sao"
               }
             ],
             [
@@ -1877,7 +1877,7 @@
       ],
       "notes": [
         "Nếu rút được từ 2 bộ trở lên, bạn nhận thưởng của bộ nằm cao hơn trong bảng.",
-        "Toàn Một Lũ Hề: 5 lá Twisted Fate.",
+        "Toàn Một Lũ Hề: 5 lá Twisted Fate; nhận 3 bản Twisted Fate 3 sao, ghép thành Twisted Fate 4 sao.",
         "Ngũ Quý Hoàn Hảo: 5 bản của cùng một tướng; nhận đủ số bản để lên 3 sao (9 bản) kèm 1 Trang Bị Hoàn Chỉnh ngẫu nhiên.",
         "Vào Sinh Ra Tử: ít nhất 4 lá Graves.",
         "BỐN!: đúng 4 lá Jhin.",
