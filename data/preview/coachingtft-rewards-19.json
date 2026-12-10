@@ -1764,24 +1764,26 @@
             [
               "Toàn Một Lũ Hề",
               {
-                "text": "Twisted Fate",
+                "text": "Twisted Fate ×3",
+                "name": "Twisted Fate",
                 "icon": "/assets/set19/rewards/tft19_twistedfate.webp",
-                "tag": "4 sao"
+                "qty": "×3"
               }
             ],
             [
               "Ngũ Quý Hoàn Hảo",
               {
-                "text": "Tướng trong bộ bài + Quà ngẫu nhiên",
+                "text": "Đủ 9 bản của tướng đó + Trang Bị Hoàn Chỉnh",
                 "items": [
                   {
-                    "text": "Tướng trong bộ bài",
+                    "text": "Đủ 9 bản của tướng đó",
+                    "name": "Đủ 9 bản của tướng trong bộ bài",
                     "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_1c.webp",
-                    "name": "Tướng trong bộ bài",
                     "tag": "3 sao"
                   },
                   {
-                    "text": "Quà ngẫu nhiên"
+                    "text": "Trang Bị Hoàn Chỉnh",
+                    "icon": "/assets/set19/rewards/tft_armorykeycompleted.webp"
                   }
                 ]
               }
@@ -1874,11 +1876,15 @@
         }
       ],
       "notes": [
+        "Nếu rút được từ 2 bộ trở lên, bạn nhận thưởng của bộ nằm cao hơn trong bảng.",
         "Toàn Một Lũ Hề: 5 lá Twisted Fate.",
-        "Ngũ Quý Hoàn Hảo: 5 lá cùng một tướng.",
-        "Vào Sinh Ra Tử: 4+ lá Graves.",
-        "Số 7 May Mắn: 3 lá liên tiếp bất kỳ.",
-        "Sảnh Rồng: 5 tướng khác nhau bất kỳ."
+        "Ngũ Quý Hoàn Hảo: 5 bản của cùng một tướng; nhận đủ số bản để lên 3 sao (9 bản) kèm 1 Trang Bị Hoàn Chỉnh ngẫu nhiên.",
+        "Vào Sinh Ra Tử: ít nhất 4 lá Graves.",
+        "BỐN!: đúng 4 lá Jhin.",
+        "Số 7 May Mắn: 3 tướng 7 vàng liên tiếp (Baron Nashor, Sona, Smeech hoặc Rakan); tướng trùng lặp vẫn được tính.",
+        "Sảnh Rồng: 5 tướng hoàng gia khác nhau (Ashe, Viego, Qiyana, Ngộ Không, Elise, Baron Nashor, Swain hoặc Mel).",
+        "Đã Nhóm Lửa: đội hình K/DA đầy đủ (Evelynn, Ahri, K/DA Akali và Kai'Sa).",
+        "Các bộ đặc biệt không có tỉ lệ, rút đúng bộ là nhận thưởng."
       ]
     },
     {
