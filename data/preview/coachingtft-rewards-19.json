@@ -1209,7 +1209,7 @@
       "title": "Hyperpop",
       "subtitle": "Cấp Phấn Khích · Tộc hệ",
       "icon": "/assets/set19/rewards/hyperpop.png",
-      "intro": "Sau mỗi giao tranh người chơi, tướng Hyperpop tạo Phấn Khích theo cấp sao (3 / 6 / 12 / 40) và thêm 1 cho mỗi lần tham gia hạ gục; mốc hệ 3 / 4 / 5 nhân Phấn Khích ×1.5 / ×2.5 / ×3. Mỗi khi đạt đủ điểm của một Cấp Phấn Khích mới, nhận phần thưởng của cấp đó.",
+      "intro": "Tướng Hyperpop nhận Máu và Tốc Độ Đánh. Sau mỗi giao tranh người chơi, họ tạo ra 3 / 6 / 12 / 40 Phấn Khích theo cấp sao, cộng 1 Phấn Khích cho mỗi lần tham gia hạ gục. Mỗi khi đạt Cấp Phấn Khích mới, bạn nhận phần thưởng của cấp đó. Mốc hệ: 2 (100 Máu, 10% Tốc Độ Đánh), 3 (150 Máu, 15%, Phấn Khích ×1.5), 4 (200 Máu, 20%, ×2.5), 5 (350 Máu, 33%, ×3).",
       "tables": [
         {
           "caption": "Phần thưởng theo Cấp Phấn Khích",
@@ -1287,9 +1287,9 @@
                 "sub": "350 điểm"
               },
               {
-                "text": "2–3 bản của 1 trong 8 tướng",
-                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_1c.webp",
-                "name": "2–3 bản của 1 trong 8 tướng"
+                "text": "Tướng giá rẻ",
+                "name": "Tướng giá rẻ",
+                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_2c.webp"
               }
             ],
             [
@@ -1353,9 +1353,9 @@
                 "sub": "1.050 điểm"
               },
               {
-                "text": "1 trong 5 tướng 4 vàng",
-                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp",
-                "name": "1 trong 5 tướng 4 vàng"
+                "text": "Tướng 4 vàng",
+                "name": "Tướng 4 vàng",
+                "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp"
               }
             ],
             [
@@ -1386,17 +1386,17 @@
                 "sub": "1.600 điểm"
               },
               {
-                "text": "1 trong 5 tướng 4 vàng + 1 trong 8 tướng 5 vàng",
+                "text": "Tướng 4 vàng + Tướng 5 vàng",
                 "items": [
                   {
-                    "text": "1 trong 5 tướng 4 vàng",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp",
-                    "name": "1 trong 5 tướng 4 vàng"
+                    "text": "Tướng 4 vàng",
+                    "name": "Tướng 4 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_4c.webp"
                   },
                   {
-                    "text": "1 trong 8 tướng 5 vàng",
-                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
-                    "name": "1 trong 8 tướng 5 vàng"
+                    "text": "Tướng 5 vàng",
+                    "name": "Tướng 5 vàng",
+                    "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp"
                   }
                 ]
               }
@@ -1419,9 +1419,29 @@
                 "sub": "2.400 điểm"
               },
               {
-                "text": "Ấn: 1 trong 5 tộc hệ",
-                "icon": "/assets/set19/rewards/tft5_emblemarmorykey_square.webp",
-                "name": "Ấn: 1 trong 5 tộc hệ"
+                "text": "1 Ấn ngẫu nhiên (20% mỗi loại): Ấn Tốc Kích, Ấn Hitmaker, Ấn Hát Chính, Ấn Biên Đạo, Ấn Pháp Sư",
+                "items": [
+                  {
+                    "text": "Ấn Tốc Kích",
+                    "icon": "/assets/set19/items/DA_Swiftstriker19_Emblem.webp"
+                  },
+                  {
+                    "text": "Ấn Hitmaker",
+                    "icon": "/assets/set19/items/DA_Hitmaker19_Emblem.webp"
+                  },
+                  {
+                    "text": "Ấn Hát Chính",
+                    "icon": "/assets/set19/items/DA_Frontman19_Emblem.webp"
+                  },
+                  {
+                    "text": "Ấn Biên Đạo",
+                    "icon": "/assets/set19/items/DA_Choreographer19_Emblem.webp"
+                  },
+                  {
+                    "text": "Ấn Pháp Sư",
+                    "icon": "/assets/set19/items/DA_Arcanist19_Emblem.webp"
+                  }
+                ]
               }
             ],
             [
@@ -1430,9 +1450,9 @@
                 "sub": "2.650 điểm"
               },
               {
-                "text": "1 trong 8 tướng 5 vàng ×2",
+                "text": "Tướng 5 vàng ×2",
+                "name": "Tướng 5 vàng",
                 "icon": "/assets/set19/rewards/doubleup_assistarmory_champ_5c.webp",
-                "name": "1 trong 8 tướng 5 vàng",
                 "qty": "×2"
               }
             ],
@@ -1464,7 +1484,7 @@
                 "sub": "3.750 điểm"
               },
               {
-                "text": "Vàng ×80 + Chuyển mọi trang bị thành Ánh Sáng + Vương Miện Chiến Thuật ×2",
+                "text": "Vàng ×80 + Tất cả trang bị chuyển thành Trang Bị Ánh Sáng + Vương Miện Chiến Thuật ×2",
                 "items": [
                   {
                     "text": "Vàng ×80",
@@ -1473,9 +1493,9 @@
                     "qty": "×80"
                   },
                   {
-                    "text": "Chuyển mọi trang bị thành Ánh Sáng",
+                    "text": "Tất cả trang bị chuyển thành Trang Bị Ánh Sáng",
                     "icon": "/assets/set19/rewards/doubleup_assistarmory_randomitem_radiant.webp",
-                    "name": "Chuyển mọi trang bị thành Ánh Sáng"
+                    "name": "Tất cả trang bị chuyển thành Trang Bị Ánh Sáng"
                   },
                   {
                     "text": "Vương Miện Chiến Thuật ×2",
@@ -1489,7 +1509,10 @@
           ]
         }
       ],
-      "notes": []
+      "notes": [
+        "Cấp 15: nhận 1 trong 5 Ấn, mỗi loại 20%.",
+        "Trang Bị Thành Phần ở cấp 9 và 14 là mảnh ngẫu nhiên, không gồm Xẻng Vàng và Chảo Vàng."
+      ]
     },
     {
       "id": "twisted-fate-cards",
