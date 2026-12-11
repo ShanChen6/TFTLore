@@ -194,9 +194,19 @@ export default function CompExplorer({
     return ok.length ? ok : null;
   }, [picker, sel, allowNone, emblemOptions]);
 
+  // Smeech: người chơi chọn tướng đang có (có hoặc không có Ấn), lõi mở khóa được dựng quanh các tướng đó (tính trên trình duyệt)
+  const [keep, setKeep] = useState<string[]>([]);
+  const keepOn = tab === "smeech" && isSmeech && picked !== null;
+  const keepTraits = useMemo(() => (keepOn && picked ? [...picked].sort() : []), [keepOn, picked]);
+  const keepKey = keepOn && keep.length ? `smeech|keep|${keepTraits.join("+")}|${[...keep].sort().join("+")}` : null;
+  const keepInput = useMemo<PlanInput | null>(
+    () => (keep.length ? { kind: "smeech", traits: keepTraits, level: 9, units: keep } : null),
+    [keep, keepTraits],
+  );
+
   // Tổ hợp từ 2 Ấn (Thứ Hạng, Smeech) và Collab có Ấn: tính trong Web Worker (lib/comp-engine.mjs).
   // usePlan: kết quả tìm nhanh hiện ngay, kết quả tìm kỹ thay vào sau và được lưu lại trong trình duyệt.
-  const comboKey = picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
+  const comboKey = !keepKey && picked && picked.length > 1 ? `${tab}|${level}|${[...picked].sort().join("+")}` : null;
   const kit = useMemo(() => (planner ? compViewKit(planner.set, planner.assumptions) : null), [planner]);
   const comboTraits = useMemo(() => (comboKey && picked ? [...picked].sort() : null), [comboKey, picked]);
   const comboInput = useMemo<PlanInput | null>(
@@ -238,14 +248,6 @@ export default function CompExplorer({
     });
   }, [combo.comps, comboTraits, comboInput, comboKey, kit, planner, emblemOptions]);
 
-  // Smeech không cần Ấn: người chơi chọn 1 tướng đang có, lõi mở khóa được dựng quanh tướng đó (tính trên trình duyệt)
-  const [keep, setKeep] = useState<string[]>([]);
-  const keepOn = tab === "smeech" && isSmeech && picked?.length === 0;
-  const keepKey = keepOn && keep.length ? `smeech|keep|${[...keep].sort().join("+")}` : null;
-  const keepInput = useMemo<PlanInput | null>(
-    () => (keep.length ? { kind: "smeech", traits: [], level: 9, units: keep } : null),
-    [keep],
-  );
   const keepPlan = usePlan(keepKey, keepKey ? keepInput : null, planner?.set ?? null);
   const keepNames = keep
     .map((id) => planner?.set.champions.find((c) => c.id === id)?.name)
@@ -253,12 +255,26 @@ export default function CompExplorer({
     .join(", ");
   const keepView = useMemo(() => {
     if (!keepKey || !keepPlan.comps || !kit || !keepNames) return null;
-    return kit.smeechView(
-      { ...(keepPlan.comps[0] as unknown as SmeechComp), id: `keep-${keep.join("+")}`, augments: [] },
-      `Không cần Ấn: dựng quanh ${keepNames}`,
+    const em = keepTraits.map((id) => emblemOptions.find((o) => o.id === id)?.name ?? id);
+    const one = keepTraits.length === 1 ? keepTraits[0] : undefined;
+    const augments =
+      em.length > 1
+        ? (planner?.set.augments ?? []).filter((a) => a.group === "emblem" && a.emblems === em.length).map((a) => a.id)
+        : [];
+    const v = kit.smeechView(
+      {
+        ...(keepPlan.comps[0] as unknown as SmeechComp),
+        id: `keep-${keepTraits.join("+")}-${keep.join("+")}`,
+        trait: one,
+        augments,
+      },
+      em.length ? `Ấn ${em.join(" + ")}: dựng quanh ${keepNames}` : `Không cần Ấn: dựng quanh ${keepNames}`,
       `Lõi mở khóa giữ các tướng bạn đang có: ${keepNames}`,
     );
-  }, [keepKey, keepPlan.comps, kit, keepNames, keep]);
+    // 1 Ấn: Lõi Tộc/Hệ của đúng Ấn đó, lấy từ đội hình có sẵn (dữ liệu Lõi Tộc/Hệ không có trong bộ tính trên trình duyệt)
+    const base = one ? smeechTraitViews.find((x) => x.traitId === one) : undefined;
+    return base ? { ...v, augments: base.augments } : v;
+  }, [keepKey, keepPlan.comps, kit, keepNames, keep, keepTraits, emblemOptions, planner, smeechTraitViews]);
 
   const collabTraits = useMemo(() => [...collabEm].sort(), [collabEm]);
   const collabKey = collabBase && collabTraits.length ? `collab|${collabBase.id}|${collabTraits.join("+")}` : null;
@@ -320,6 +336,8 @@ export default function CompExplorer({
       if (!picked) return [];
       // đang tính tổ hợp: tạm hiện đội hình có sẵn của Ấn đầu tiên (mờ đi, có dòng trạng thái)
       if (comboKey && comboViews) return comboViews;
+      // có Ấn + tướng đang có: chỉ hiện lõi dựng quanh các tướng đó
+      if (picked.length && keepKey) return keepView ? [keepView] : [];
       if (tab === "ladder") return ladderViews.filter((v) => v.level === Number(level) && v.traitId === picked[0]);
       // đang dựng lõi quanh tướng đã chọn: giữ nguyên đội hình đang xem (xem `shown`) tới khi có kết quả
       if (!picked.length && keepKey && !keepView) return [];
