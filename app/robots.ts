@@ -11,6 +11,7 @@ const AI_TRAINING_CRAWLERS = [
   "CCBot",
   "Bytespider",
   "meta-externalagent",
+  "meta-webindexer",
   "Amazonbot",
   "Applebot-Extended",
   "Google-Extended",
