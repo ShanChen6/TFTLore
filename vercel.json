@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "routes": [
+    {
+      "src": "/(.*)",
+      "has": [
+        {
+          "type": "header",
+          "key": "user-agent",
+          "value": ".*(GPTBot|ClaudeBot|anthropic-ai|CCBot|Bytespider|meta-externalagent|meta-webindexer|Amazonbot|Applebot-Extended|Diffbot|cohere-ai|ImagesiftBot|Omgilibot|Timpibot|PanguBot).*"
+        }
+      ],
+      "mitigate": { "action": "deny" }
+    }
+  ]
+}
